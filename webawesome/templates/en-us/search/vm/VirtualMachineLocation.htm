@@ -4,6 +4,11 @@
 
           {% block htmBodyGraphLocationVirtualMachinePage -%}
           {% if resultCount > 0 -%}
+          {%- if result is defined -%}
+            <wa-button onclick="flyToModel(window.mapVirtualMachine, window.result.location.coordinates[0], window.result.location.coordinates[1], parseFloat(window.result.), 50); ">
+              fly to the virtual machine
+            </wa-button>
+          {%- endif -%}
           <div id="htmBodyGraphLocationVirtualMachinePage" class="htmBodyGraphLocation "></div>
           {% endif -%}
           {% endblock htmBodyGraphLocationVirtualMachinePage -%}

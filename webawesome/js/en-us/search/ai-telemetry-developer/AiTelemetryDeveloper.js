@@ -26,7 +26,7 @@ async function websocketAiTelemetryDeveloper(success) {
       var iTemplate = document.createElement('template');
       var $headerSpan = document.createElement('span');
       $headerSpan.setAttribute('class', '');
-      $headerSpan.innerText = 'modify AI Telemetry developers in ' + json.timeRemaining;
+      $headerSpan.textContent = 'modify AI Telemetry developers in ' + json.timeRemaining;
       var $x = document.createElement('span');
       $x.setAttribute('class', 'w3-button w3-display-topright ');
       $x.setAttribute('onclick', 'document.querySelector("#card-' + pageId + '");');
@@ -42,7 +42,7 @@ async function websocketAiTelemetryDeveloper(success) {
       $progress.setAttribute('class', 'w3- ');
       $progress.setAttribute('style', 'height: 24px; width: ' + percent + '; ');
       $progress.setAttribute('id', 'progress-' + pageId);
-      $progress.innerText = numPATCH + '/' + numFound;
+      $progress.textContent = numPATCH + '/' + numFound;
       $card.append($header);
       $header.append($headerSpan);
       $header.append($x);
@@ -70,637 +70,636 @@ async function websocketAiTelemetryDeveloperInner(apiRequest) {
   var empty = apiRequest['empty'];
 
   if(pageId != null && vars.length > 0) {
-    var queryParams = "?" + Array.from(document.querySelectorAll(".pageSearchVal")).filter(elem => elem.innerText.length > 0).map(elem => elem.innerText).join("&");
+    var queryParams = "?" + Array.from(document.querySelectorAll(".pageSearchVal")).filter(elem => elem.textContent.length > 0).map(elem => elem.textContent).join("&");
     var uri = location.pathname + queryParams;
-    fetch(uri).then(response => {
-      response.text().then(text => {
-        var $response = new DOMParser().parseFromString(text, 'text/html');
-        var inputCreated = null;
-        var inputModified = null;
-        var inputArchived = null;
-        var inputName = null;
-        var inputDescription = null;
-        var inputAuthorName = null;
-        var inputAuthorUrl = null;
-        var inputPageImageUri = null;
-        var inputPageId = null;
-        var inputDisplayPage = null;
-        var inputClassCanonicalName = null;
-        var inputClassSimpleName = null;
-        var inputClassCanonicalNames = null;
-        var inputSaves = null;
-        var inputObjectTitle = null;
-        var inputApiUrl = null;
-        var inputEditPage = null;
-        var inputUserPage = null;
-        var inputDownload = null;
-        var inputObjectSuggest = null;
-        var inputObjectText = null;
-        var inputSolrId = null;
-        var inputCourseNum = null;
-        var inputLessonNum = null;
-        var inputPageImageWidth = null;
-        var inputPageImageHeight = null;
-        var inputPageImageType = null;
-        var inputPageImageAlt = null;
-        var inputPrerequisiteArticleIds = null;
-        var inputPrerequisiteArticles = null;
-        var inputNextArticleIds = null;
-        var inputNextArticles = null;
-        var inputLabelsString = null;
-        var inputLabels = null;
-        var inputRelatedArticleIds = null;
-        var inputRelatedArticles = null;
+    fetch(uri).then(async (response) => {
+      const text = await response.text();
+      var $response = new DOMParser().parseFromString(text, 'text/html');
+      var inputCreated = null;
+      var inputModified = null;
+      var inputArchived = null;
+      var inputName = null;
+      var inputDescription = null;
+      var inputAuthorName = null;
+      var inputAuthorUrl = null;
+      var inputPageImageUri = null;
+      var inputPageId = null;
+      var inputDisplayPage = null;
+      var inputClassCanonicalName = null;
+      var inputClassSimpleName = null;
+      var inputClassCanonicalNames = null;
+      var inputSaves = null;
+      var inputObjectTitle = null;
+      var inputApiUrl = null;
+      var inputEditPage = null;
+      var inputUserPage = null;
+      var inputDownload = null;
+      var inputObjectSuggest = null;
+      var inputObjectText = null;
+      var inputSolrId = null;
+      var inputCourseNum = null;
+      var inputLessonNum = null;
+      var inputPageImageWidth = null;
+      var inputPageImageHeight = null;
+      var inputPageImageType = null;
+      var inputPageImageAlt = null;
+      var inputPrerequisiteArticleIds = null;
+      var inputPrerequisiteArticles = null;
+      var inputNextArticleIds = null;
+      var inputNextArticles = null;
+      var inputLabelsString = null;
+      var inputLabels = null;
+      var inputRelatedArticleIds = null;
+      var inputRelatedArticles = null;
 
-        if(vars.includes('created'))
-          inputCreated = $response.querySelector('.AiTelemetryDeveloper_Page_created');
-        if(vars.includes('modified'))
-          inputModified = $response.querySelector('.AiTelemetryDeveloper_Page_modified');
-        if(vars.includes('archived'))
-          inputArchived = $response.querySelector('.AiTelemetryDeveloper_Page_archived');
-        if(vars.includes('name'))
-          inputName = $response.querySelector('.AiTelemetryDeveloper_Page_name');
-        if(vars.includes('description'))
-          inputDescription = $response.querySelector('.AiTelemetryDeveloper_Page_description');
-        if(vars.includes('authorName'))
-          inputAuthorName = $response.querySelector('.AiTelemetryDeveloper_Page_authorName');
-        if(vars.includes('authorUrl'))
-          inputAuthorUrl = $response.querySelector('.AiTelemetryDeveloper_Page_authorUrl');
-        if(vars.includes('pageImageUri'))
-          inputPageImageUri = $response.querySelector('.AiTelemetryDeveloper_Page_pageImageUri');
-        if(vars.includes('pageId'))
-          inputPageId = $response.querySelector('.AiTelemetryDeveloper_Page_pageId');
-        if(vars.includes('displayPage'))
-          inputDisplayPage = $response.querySelector('.AiTelemetryDeveloper_Page_displayPage');
-        if(vars.includes('classCanonicalName'))
-          inputClassCanonicalName = $response.querySelector('.AiTelemetryDeveloper_Page_classCanonicalName');
-        if(vars.includes('classSimpleName'))
-          inputClassSimpleName = $response.querySelector('.AiTelemetryDeveloper_Page_classSimpleName');
-        if(vars.includes('classCanonicalNames'))
-          inputClassCanonicalNames = $response.querySelector('.AiTelemetryDeveloper_Page_classCanonicalNames');
-        if(vars.includes('saves'))
-          inputSaves = $response.querySelector('.AiTelemetryDeveloper_Page_saves');
-        if(vars.includes('objectTitle'))
-          inputObjectTitle = $response.querySelector('.AiTelemetryDeveloper_Page_objectTitle');
-        if(vars.includes('apiUrl'))
-          inputApiUrl = $response.querySelector('.AiTelemetryDeveloper_Page_apiUrl');
-        if(vars.includes('editPage'))
-          inputEditPage = $response.querySelector('.AiTelemetryDeveloper_Page_editPage');
-        if(vars.includes('userPage'))
-          inputUserPage = $response.querySelector('.AiTelemetryDeveloper_Page_userPage');
-        if(vars.includes('download'))
-          inputDownload = $response.querySelector('.AiTelemetryDeveloper_Page_download');
-        if(vars.includes('objectSuggest'))
-          inputObjectSuggest = $response.querySelector('.AiTelemetryDeveloper_Page_objectSuggest');
-        if(vars.includes('objectText'))
-          inputObjectText = $response.querySelector('.AiTelemetryDeveloper_Page_objectText');
-        if(vars.includes('solrId'))
-          inputSolrId = $response.querySelector('.AiTelemetryDeveloper_Page_solrId');
-        if(vars.includes('courseNum'))
-          inputCourseNum = $response.querySelector('.AiTelemetryDeveloper_Page_courseNum');
-        if(vars.includes('lessonNum'))
-          inputLessonNum = $response.querySelector('.AiTelemetryDeveloper_Page_lessonNum');
-        if(vars.includes('pageImageWidth'))
-          inputPageImageWidth = $response.querySelector('.AiTelemetryDeveloper_Page_pageImageWidth');
-        if(vars.includes('pageImageHeight'))
-          inputPageImageHeight = $response.querySelector('.AiTelemetryDeveloper_Page_pageImageHeight');
-        if(vars.includes('pageImageType'))
-          inputPageImageType = $response.querySelector('.AiTelemetryDeveloper_Page_pageImageType');
-        if(vars.includes('pageImageAlt'))
-          inputPageImageAlt = $response.querySelector('.AiTelemetryDeveloper_Page_pageImageAlt');
-        if(vars.includes('prerequisiteArticleIds'))
-          inputPrerequisiteArticleIds = $response.querySelector('.AiTelemetryDeveloper_Page_prerequisiteArticleIds');
-        if(vars.includes('prerequisiteArticles'))
-          inputPrerequisiteArticles = $response.querySelector('.AiTelemetryDeveloper_Page_prerequisiteArticles');
-        if(vars.includes('nextArticleIds'))
-          inputNextArticleIds = $response.querySelector('.AiTelemetryDeveloper_Page_nextArticleIds');
-        if(vars.includes('nextArticles'))
-          inputNextArticles = $response.querySelector('.AiTelemetryDeveloper_Page_nextArticles');
-        if(vars.includes('labelsString'))
-          inputLabelsString = $response.querySelector('.AiTelemetryDeveloper_Page_labelsString');
-        if(vars.includes('labels'))
-          inputLabels = $response.querySelector('.AiTelemetryDeveloper_Page_labels');
-        if(vars.includes('relatedArticleIds'))
-          inputRelatedArticleIds = $response.querySelector('.AiTelemetryDeveloper_Page_relatedArticleIds');
-        if(vars.includes('relatedArticles'))
-          inputRelatedArticles = $response.querySelector('.AiTelemetryDeveloper_Page_relatedArticles');
+      if(vars.includes('created'))
+        inputCreated = $response.querySelector('.AiTelemetryDeveloper_Page_created');
+      if(vars.includes('modified'))
+        inputModified = $response.querySelector('.AiTelemetryDeveloper_Page_modified');
+      if(vars.includes('archived'))
+        inputArchived = $response.querySelector('.AiTelemetryDeveloper_Page_archived');
+      if(vars.includes('name'))
+        inputName = $response.querySelector('.AiTelemetryDeveloper_Page_name');
+      if(vars.includes('description'))
+        inputDescription = $response.querySelector('.AiTelemetryDeveloper_Page_description');
+      if(vars.includes('authorName'))
+        inputAuthorName = $response.querySelector('.AiTelemetryDeveloper_Page_authorName');
+      if(vars.includes('authorUrl'))
+        inputAuthorUrl = $response.querySelector('.AiTelemetryDeveloper_Page_authorUrl');
+      if(vars.includes('pageImageUri'))
+        inputPageImageUri = $response.querySelector('.AiTelemetryDeveloper_Page_pageImageUri');
+      if(vars.includes('pageId'))
+        inputPageId = $response.querySelector('.AiTelemetryDeveloper_Page_pageId');
+      if(vars.includes('displayPage'))
+        inputDisplayPage = $response.querySelector('.AiTelemetryDeveloper_Page_displayPage');
+      if(vars.includes('classCanonicalName'))
+        inputClassCanonicalName = $response.querySelector('.AiTelemetryDeveloper_Page_classCanonicalName');
+      if(vars.includes('classSimpleName'))
+        inputClassSimpleName = $response.querySelector('.AiTelemetryDeveloper_Page_classSimpleName');
+      if(vars.includes('classCanonicalNames'))
+        inputClassCanonicalNames = $response.querySelector('.AiTelemetryDeveloper_Page_classCanonicalNames');
+      if(vars.includes('saves'))
+        inputSaves = $response.querySelector('.AiTelemetryDeveloper_Page_saves');
+      if(vars.includes('objectTitle'))
+        inputObjectTitle = $response.querySelector('.AiTelemetryDeveloper_Page_objectTitle');
+      if(vars.includes('apiUrl'))
+        inputApiUrl = $response.querySelector('.AiTelemetryDeveloper_Page_apiUrl');
+      if(vars.includes('editPage'))
+        inputEditPage = $response.querySelector('.AiTelemetryDeveloper_Page_editPage');
+      if(vars.includes('userPage'))
+        inputUserPage = $response.querySelector('.AiTelemetryDeveloper_Page_userPage');
+      if(vars.includes('download'))
+        inputDownload = $response.querySelector('.AiTelemetryDeveloper_Page_download');
+      if(vars.includes('objectSuggest'))
+        inputObjectSuggest = $response.querySelector('.AiTelemetryDeveloper_Page_objectSuggest');
+      if(vars.includes('objectText'))
+        inputObjectText = $response.querySelector('.AiTelemetryDeveloper_Page_objectText');
+      if(vars.includes('solrId'))
+        inputSolrId = $response.querySelector('.AiTelemetryDeveloper_Page_solrId');
+      if(vars.includes('courseNum'))
+        inputCourseNum = $response.querySelector('.AiTelemetryDeveloper_Page_courseNum');
+      if(vars.includes('lessonNum'))
+        inputLessonNum = $response.querySelector('.AiTelemetryDeveloper_Page_lessonNum');
+      if(vars.includes('pageImageWidth'))
+        inputPageImageWidth = $response.querySelector('.AiTelemetryDeveloper_Page_pageImageWidth');
+      if(vars.includes('pageImageHeight'))
+        inputPageImageHeight = $response.querySelector('.AiTelemetryDeveloper_Page_pageImageHeight');
+      if(vars.includes('pageImageType'))
+        inputPageImageType = $response.querySelector('.AiTelemetryDeveloper_Page_pageImageType');
+      if(vars.includes('pageImageAlt'))
+        inputPageImageAlt = $response.querySelector('.AiTelemetryDeveloper_Page_pageImageAlt');
+      if(vars.includes('prerequisiteArticleIds'))
+        inputPrerequisiteArticleIds = $response.querySelector('.AiTelemetryDeveloper_Page_prerequisiteArticleIds');
+      if(vars.includes('prerequisiteArticles'))
+        inputPrerequisiteArticles = $response.querySelector('.AiTelemetryDeveloper_Page_prerequisiteArticles');
+      if(vars.includes('nextArticleIds'))
+        inputNextArticleIds = $response.querySelector('.AiTelemetryDeveloper_Page_nextArticleIds');
+      if(vars.includes('nextArticles'))
+        inputNextArticles = $response.querySelector('.AiTelemetryDeveloper_Page_nextArticles');
+      if(vars.includes('labelsString'))
+        inputLabelsString = $response.querySelector('.AiTelemetryDeveloper_Page_labelsString');
+      if(vars.includes('labels'))
+        inputLabels = $response.querySelector('.AiTelemetryDeveloper_Page_labels');
+      if(vars.includes('relatedArticleIds'))
+        inputRelatedArticleIds = $response.querySelector('.AiTelemetryDeveloper_Page_relatedArticleIds');
+      if(vars.includes('relatedArticles'))
+        inputRelatedArticles = $response.querySelector('.AiTelemetryDeveloper_Page_relatedArticles');
 
-        window.result = JSON.parse($response.querySelector('.pageForm .result')?.value);
-        window.listAiTelemetryDeveloper = JSON.parse($response.querySelector('.pageForm .listAiTelemetryDeveloper')?.value);
-        jsWebsocketAiTelemetryDeveloper(pageId, vars, $response);
+      window.result = JSON.parse($response.querySelector('.pageForm .result')?.value);
+      window.listAiTelemetryDeveloper = JSON.parse($response.querySelector('.pageForm .listAiTelemetryDeveloper')?.value);
+      jsWebsocketAiTelemetryDeveloper(pageId, vars, $response);
 
 
-        if(inputCreated) {
-          document.querySelectorAll('.AiTelemetryDeveloper_Page_created').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputCreated.getAttribute('value');
-            else
-              item.textContent = inputCreated.textContent;
-          });
-          addGlow(document.querySelector('.AiTelemetryDeveloper_Page_created'));
-        }
+      if(inputCreated) {
+        document.querySelectorAll('.AiTelemetryDeveloper_Page_created').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputCreated.getAttribute('value');
+          else
+            item.textContent = inputCreated.textContent;
+        });
+        addGlow(document.querySelector('.AiTelemetryDeveloper_Page_created'));
+      }
 
-        if(inputModified) {
-          document.querySelectorAll('.AiTelemetryDeveloper_Page_modified').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputModified.getAttribute('value');
-            else
-              item.textContent = inputModified.textContent;
-          });
-          addGlow(document.querySelector('.AiTelemetryDeveloper_Page_modified'));
-        }
+      if(inputModified) {
+        document.querySelectorAll('.AiTelemetryDeveloper_Page_modified').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputModified.getAttribute('value');
+          else
+            item.textContent = inputModified.textContent;
+        });
+        addGlow(document.querySelector('.AiTelemetryDeveloper_Page_modified'));
+      }
 
-        if(inputArchived) {
-          document.querySelectorAll('.AiTelemetryDeveloper_Page_archived').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputArchived.getAttribute('value');
-            else
-              item.textContent = inputArchived.textContent;
-          });
-          addGlow(document.querySelector('.AiTelemetryDeveloper_Page_archived'));
-        }
+      if(inputArchived) {
+        document.querySelectorAll('.AiTelemetryDeveloper_Page_archived').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputArchived.getAttribute('value');
+          else
+            item.textContent = inputArchived.textContent;
+        });
+        addGlow(document.querySelector('.AiTelemetryDeveloper_Page_archived'));
+      }
 
-        if(inputName) {
-          document.querySelectorAll('.AiTelemetryDeveloper_Page_name').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputName.getAttribute('value');
-            else
-              item.textContent = inputName.textContent;
-          });
-          addGlow(document.querySelector('.AiTelemetryDeveloper_Page_name'));
-        }
+      if(inputName) {
+        document.querySelectorAll('.AiTelemetryDeveloper_Page_name').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputName.getAttribute('value');
+          else
+            item.textContent = inputName.textContent;
+        });
+        addGlow(document.querySelector('.AiTelemetryDeveloper_Page_name'));
+      }
 
-        if(inputDescription) {
-          document.querySelectorAll('.AiTelemetryDeveloper_Page_description').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputDescription.getAttribute('value');
-            else
-              item.textContent = inputDescription.textContent;
-          });
-          addGlow(document.querySelector('.AiTelemetryDeveloper_Page_description'));
-        }
+      if(inputDescription) {
+        document.querySelectorAll('.AiTelemetryDeveloper_Page_description').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputDescription.getAttribute('value');
+          else
+            item.textContent = inputDescription.textContent;
+        });
+        addGlow(document.querySelector('.AiTelemetryDeveloper_Page_description'));
+      }
 
-        if(inputAuthorName) {
-          document.querySelectorAll('.AiTelemetryDeveloper_Page_authorName').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputAuthorName.getAttribute('value');
-            else
-              item.textContent = inputAuthorName.textContent;
-          });
-          addGlow(document.querySelector('.AiTelemetryDeveloper_Page_authorName'));
-        }
+      if(inputAuthorName) {
+        document.querySelectorAll('.AiTelemetryDeveloper_Page_authorName').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputAuthorName.getAttribute('value');
+          else
+            item.textContent = inputAuthorName.textContent;
+        });
+        addGlow(document.querySelector('.AiTelemetryDeveloper_Page_authorName'));
+      }
 
-        if(inputAuthorUrl) {
-          document.querySelectorAll('.AiTelemetryDeveloper_Page_authorUrl').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputAuthorUrl.getAttribute('value');
-            else
-              item.textContent = inputAuthorUrl.textContent;
-          });
-          addGlow(document.querySelector('.AiTelemetryDeveloper_Page_authorUrl'));
-        }
+      if(inputAuthorUrl) {
+        document.querySelectorAll('.AiTelemetryDeveloper_Page_authorUrl').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputAuthorUrl.getAttribute('value');
+          else
+            item.textContent = inputAuthorUrl.textContent;
+        });
+        addGlow(document.querySelector('.AiTelemetryDeveloper_Page_authorUrl'));
+      }
 
-        if(inputPageImageUri) {
-          document.querySelectorAll('.AiTelemetryDeveloper_Page_pageImageUri').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputPageImageUri.getAttribute('value');
-            else
-              item.textContent = inputPageImageUri.textContent;
-          });
-          addGlow(document.querySelector('.AiTelemetryDeveloper_Page_pageImageUri'));
-        }
+      if(inputPageImageUri) {
+        document.querySelectorAll('.AiTelemetryDeveloper_Page_pageImageUri').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputPageImageUri.getAttribute('value');
+          else
+            item.textContent = inputPageImageUri.textContent;
+        });
+        addGlow(document.querySelector('.AiTelemetryDeveloper_Page_pageImageUri'));
+      }
 
-        if(inputPageId) {
-          document.querySelectorAll('.AiTelemetryDeveloper_Page_pageId').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputPageId.getAttribute('value');
-            else
-              item.textContent = inputPageId.textContent;
-          });
-          addGlow(document.querySelector('.AiTelemetryDeveloper_Page_pageId'));
-        }
+      if(inputPageId) {
+        document.querySelectorAll('.AiTelemetryDeveloper_Page_pageId').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputPageId.getAttribute('value');
+          else
+            item.textContent = inputPageId.textContent;
+        });
+        addGlow(document.querySelector('.AiTelemetryDeveloper_Page_pageId'));
+      }
 
-        if(inputDisplayPage) {
-          document.querySelectorAll('.AiTelemetryDeveloper_Page_displayPage').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputDisplayPage.getAttribute('value');
-            else
-              item.textContent = inputDisplayPage.textContent;
-          });
-          addGlow(document.querySelector('.AiTelemetryDeveloper_Page_displayPage'));
-        }
+      if(inputDisplayPage) {
+        document.querySelectorAll('.AiTelemetryDeveloper_Page_displayPage').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputDisplayPage.getAttribute('value');
+          else
+            item.textContent = inputDisplayPage.textContent;
+        });
+        addGlow(document.querySelector('.AiTelemetryDeveloper_Page_displayPage'));
+      }
 
-        if(inputClassCanonicalName) {
-          document.querySelectorAll('.AiTelemetryDeveloper_Page_classCanonicalName').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputClassCanonicalName.getAttribute('value');
-            else
-              item.textContent = inputClassCanonicalName.textContent;
-          });
-          addGlow(document.querySelector('.AiTelemetryDeveloper_Page_classCanonicalName'));
-        }
+      if(inputClassCanonicalName) {
+        document.querySelectorAll('.AiTelemetryDeveloper_Page_classCanonicalName').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputClassCanonicalName.getAttribute('value');
+          else
+            item.textContent = inputClassCanonicalName.textContent;
+        });
+        addGlow(document.querySelector('.AiTelemetryDeveloper_Page_classCanonicalName'));
+      }
 
-        if(inputClassSimpleName) {
-          document.querySelectorAll('.AiTelemetryDeveloper_Page_classSimpleName').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputClassSimpleName.getAttribute('value');
-            else
-              item.textContent = inputClassSimpleName.textContent;
-          });
-          addGlow(document.querySelector('.AiTelemetryDeveloper_Page_classSimpleName'));
-        }
+      if(inputClassSimpleName) {
+        document.querySelectorAll('.AiTelemetryDeveloper_Page_classSimpleName').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputClassSimpleName.getAttribute('value');
+          else
+            item.textContent = inputClassSimpleName.textContent;
+        });
+        addGlow(document.querySelector('.AiTelemetryDeveloper_Page_classSimpleName'));
+      }
 
-        if(inputClassCanonicalNames) {
-          document.querySelectorAll('.AiTelemetryDeveloper_Page_classCanonicalNames').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputClassCanonicalNames.getAttribute('value');
-            else
-              item.textContent = inputClassCanonicalNames.textContent;
-          });
-          addGlow(document.querySelector('.AiTelemetryDeveloper_Page_classCanonicalNames'));
-        }
+      if(inputClassCanonicalNames) {
+        document.querySelectorAll('.AiTelemetryDeveloper_Page_classCanonicalNames').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputClassCanonicalNames.getAttribute('value');
+          else
+            item.textContent = inputClassCanonicalNames.textContent;
+        });
+        addGlow(document.querySelector('.AiTelemetryDeveloper_Page_classCanonicalNames'));
+      }
 
-        if(inputSaves) {
-          document.querySelectorAll('.AiTelemetryDeveloper_Page_saves').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputSaves.getAttribute('value');
-            else
-              item.textContent = inputSaves.textContent;
-          });
-          addGlow(document.querySelector('.AiTelemetryDeveloper_Page_saves'));
-        }
+      if(inputSaves) {
+        document.querySelectorAll('.AiTelemetryDeveloper_Page_saves').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputSaves.getAttribute('value');
+          else
+            item.textContent = inputSaves.textContent;
+        });
+        addGlow(document.querySelector('.AiTelemetryDeveloper_Page_saves'));
+      }
 
-        if(inputObjectTitle) {
-          document.querySelectorAll('.AiTelemetryDeveloper_Page_objectTitle').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputObjectTitle.getAttribute('value');
-            else
-              item.textContent = inputObjectTitle.textContent;
-          });
-          addGlow(document.querySelector('.AiTelemetryDeveloper_Page_objectTitle'));
-        }
+      if(inputObjectTitle) {
+        document.querySelectorAll('.AiTelemetryDeveloper_Page_objectTitle').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputObjectTitle.getAttribute('value');
+          else
+            item.textContent = inputObjectTitle.textContent;
+        });
+        addGlow(document.querySelector('.AiTelemetryDeveloper_Page_objectTitle'));
+      }
 
-        if(inputApiUrl) {
-          document.querySelectorAll('.AiTelemetryDeveloper_Page_apiUrl').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputApiUrl.getAttribute('value');
-            else
-              item.textContent = inputApiUrl.textContent;
-          });
-          addGlow(document.querySelector('.AiTelemetryDeveloper_Page_apiUrl'));
-        }
+      if(inputApiUrl) {
+        document.querySelectorAll('.AiTelemetryDeveloper_Page_apiUrl').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputApiUrl.getAttribute('value');
+          else
+            item.textContent = inputApiUrl.textContent;
+        });
+        addGlow(document.querySelector('.AiTelemetryDeveloper_Page_apiUrl'));
+      }
 
-        if(inputEditPage) {
-          document.querySelectorAll('.AiTelemetryDeveloper_Page_editPage').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputEditPage.getAttribute('value');
-            else
-              item.textContent = inputEditPage.textContent;
-          });
-          addGlow(document.querySelector('.AiTelemetryDeveloper_Page_editPage'));
-        }
+      if(inputEditPage) {
+        document.querySelectorAll('.AiTelemetryDeveloper_Page_editPage').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputEditPage.getAttribute('value');
+          else
+            item.textContent = inputEditPage.textContent;
+        });
+        addGlow(document.querySelector('.AiTelemetryDeveloper_Page_editPage'));
+      }
 
-        if(inputUserPage) {
-          document.querySelectorAll('.AiTelemetryDeveloper_Page_userPage').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputUserPage.getAttribute('value');
-            else
-              item.textContent = inputUserPage.textContent;
-          });
-          addGlow(document.querySelector('.AiTelemetryDeveloper_Page_userPage'));
-        }
+      if(inputUserPage) {
+        document.querySelectorAll('.AiTelemetryDeveloper_Page_userPage').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputUserPage.getAttribute('value');
+          else
+            item.textContent = inputUserPage.textContent;
+        });
+        addGlow(document.querySelector('.AiTelemetryDeveloper_Page_userPage'));
+      }
 
-        if(inputDownload) {
-          document.querySelectorAll('.AiTelemetryDeveloper_Page_download').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputDownload.getAttribute('value');
-            else
-              item.textContent = inputDownload.textContent;
-          });
-          addGlow(document.querySelector('.AiTelemetryDeveloper_Page_download'));
-        }
+      if(inputDownload) {
+        document.querySelectorAll('.AiTelemetryDeveloper_Page_download').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputDownload.getAttribute('value');
+          else
+            item.textContent = inputDownload.textContent;
+        });
+        addGlow(document.querySelector('.AiTelemetryDeveloper_Page_download'));
+      }
 
-        if(inputObjectSuggest) {
-          document.querySelectorAll('.AiTelemetryDeveloper_Page_objectSuggest').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputObjectSuggest.getAttribute('value');
-            else
-              item.textContent = inputObjectSuggest.textContent;
-          });
-          addGlow(document.querySelector('.AiTelemetryDeveloper_Page_objectSuggest'));
-        }
+      if(inputObjectSuggest) {
+        document.querySelectorAll('.AiTelemetryDeveloper_Page_objectSuggest').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputObjectSuggest.getAttribute('value');
+          else
+            item.textContent = inputObjectSuggest.textContent;
+        });
+        addGlow(document.querySelector('.AiTelemetryDeveloper_Page_objectSuggest'));
+      }
 
-        if(inputObjectText) {
-          document.querySelectorAll('.AiTelemetryDeveloper_Page_objectText').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputObjectText.getAttribute('value');
-            else
-              item.textContent = inputObjectText.textContent;
-          });
-          addGlow(document.querySelector('.AiTelemetryDeveloper_Page_objectText'));
-        }
+      if(inputObjectText) {
+        document.querySelectorAll('.AiTelemetryDeveloper_Page_objectText').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputObjectText.getAttribute('value');
+          else
+            item.textContent = inputObjectText.textContent;
+        });
+        addGlow(document.querySelector('.AiTelemetryDeveloper_Page_objectText'));
+      }
 
-        if(inputSolrId) {
-          document.querySelectorAll('.AiTelemetryDeveloper_Page_solrId').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputSolrId.getAttribute('value');
-            else
-              item.textContent = inputSolrId.textContent;
-          });
-          addGlow(document.querySelector('.AiTelemetryDeveloper_Page_solrId'));
-        }
+      if(inputSolrId) {
+        document.querySelectorAll('.AiTelemetryDeveloper_Page_solrId').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputSolrId.getAttribute('value');
+          else
+            item.textContent = inputSolrId.textContent;
+        });
+        addGlow(document.querySelector('.AiTelemetryDeveloper_Page_solrId'));
+      }
 
-        if(inputCourseNum) {
-          document.querySelectorAll('.AiTelemetryDeveloper_Page_courseNum').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputCourseNum.getAttribute('value');
-            else
-              item.textContent = inputCourseNum.textContent;
-          });
-          addGlow(document.querySelector('.AiTelemetryDeveloper_Page_courseNum'));
-        }
+      if(inputCourseNum) {
+        document.querySelectorAll('.AiTelemetryDeveloper_Page_courseNum').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputCourseNum.getAttribute('value');
+          else
+            item.textContent = inputCourseNum.textContent;
+        });
+        addGlow(document.querySelector('.AiTelemetryDeveloper_Page_courseNum'));
+      }
 
-        if(inputLessonNum) {
-          document.querySelectorAll('.AiTelemetryDeveloper_Page_lessonNum').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputLessonNum.getAttribute('value');
-            else
-              item.textContent = inputLessonNum.textContent;
-          });
-          addGlow(document.querySelector('.AiTelemetryDeveloper_Page_lessonNum'));
-        }
+      if(inputLessonNum) {
+        document.querySelectorAll('.AiTelemetryDeveloper_Page_lessonNum').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputLessonNum.getAttribute('value');
+          else
+            item.textContent = inputLessonNum.textContent;
+        });
+        addGlow(document.querySelector('.AiTelemetryDeveloper_Page_lessonNum'));
+      }
 
-        if(inputPageImageWidth) {
-          document.querySelectorAll('.AiTelemetryDeveloper_Page_pageImageWidth').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputPageImageWidth.getAttribute('value');
-            else
-              item.textContent = inputPageImageWidth.textContent;
-          });
-          addGlow(document.querySelector('.AiTelemetryDeveloper_Page_pageImageWidth'));
-        }
+      if(inputPageImageWidth) {
+        document.querySelectorAll('.AiTelemetryDeveloper_Page_pageImageWidth').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputPageImageWidth.getAttribute('value');
+          else
+            item.textContent = inputPageImageWidth.textContent;
+        });
+        addGlow(document.querySelector('.AiTelemetryDeveloper_Page_pageImageWidth'));
+      }
 
-        if(inputPageImageHeight) {
-          document.querySelectorAll('.AiTelemetryDeveloper_Page_pageImageHeight').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputPageImageHeight.getAttribute('value');
-            else
-              item.textContent = inputPageImageHeight.textContent;
-          });
-          addGlow(document.querySelector('.AiTelemetryDeveloper_Page_pageImageHeight'));
-        }
+      if(inputPageImageHeight) {
+        document.querySelectorAll('.AiTelemetryDeveloper_Page_pageImageHeight').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputPageImageHeight.getAttribute('value');
+          else
+            item.textContent = inputPageImageHeight.textContent;
+        });
+        addGlow(document.querySelector('.AiTelemetryDeveloper_Page_pageImageHeight'));
+      }
 
-        if(inputPageImageType) {
-          document.querySelectorAll('.AiTelemetryDeveloper_Page_pageImageType').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputPageImageType.getAttribute('value');
-            else
-              item.textContent = inputPageImageType.textContent;
-          });
-          addGlow(document.querySelector('.AiTelemetryDeveloper_Page_pageImageType'));
-        }
+      if(inputPageImageType) {
+        document.querySelectorAll('.AiTelemetryDeveloper_Page_pageImageType').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputPageImageType.getAttribute('value');
+          else
+            item.textContent = inputPageImageType.textContent;
+        });
+        addGlow(document.querySelector('.AiTelemetryDeveloper_Page_pageImageType'));
+      }
 
-        if(inputPageImageAlt) {
-          document.querySelectorAll('.AiTelemetryDeveloper_Page_pageImageAlt').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputPageImageAlt.getAttribute('value');
-            else
-              item.textContent = inputPageImageAlt.textContent;
-          });
-          addGlow(document.querySelector('.AiTelemetryDeveloper_Page_pageImageAlt'));
-        }
+      if(inputPageImageAlt) {
+        document.querySelectorAll('.AiTelemetryDeveloper_Page_pageImageAlt').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputPageImageAlt.getAttribute('value');
+          else
+            item.textContent = inputPageImageAlt.textContent;
+        });
+        addGlow(document.querySelector('.AiTelemetryDeveloper_Page_pageImageAlt'));
+      }
 
-        if(inputPrerequisiteArticleIds) {
-          document.querySelectorAll('.AiTelemetryDeveloper_Page_prerequisiteArticleIds').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputPrerequisiteArticleIds.getAttribute('value');
-            else
-              item.textContent = inputPrerequisiteArticleIds.textContent;
-          });
-          addGlow(document.querySelector('.AiTelemetryDeveloper_Page_prerequisiteArticleIds'));
-        }
+      if(inputPrerequisiteArticleIds) {
+        document.querySelectorAll('.AiTelemetryDeveloper_Page_prerequisiteArticleIds').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputPrerequisiteArticleIds.getAttribute('value');
+          else
+            item.textContent = inputPrerequisiteArticleIds.textContent;
+        });
+        addGlow(document.querySelector('.AiTelemetryDeveloper_Page_prerequisiteArticleIds'));
+      }
 
-        if(inputPrerequisiteArticles) {
-          document.querySelectorAll('.AiTelemetryDeveloper_Page_prerequisiteArticles').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputPrerequisiteArticles.getAttribute('value');
-            else
-              item.textContent = inputPrerequisiteArticles.textContent;
-          });
-          addGlow(document.querySelector('.AiTelemetryDeveloper_Page_prerequisiteArticles'));
-        }
+      if(inputPrerequisiteArticles) {
+        document.querySelectorAll('.AiTelemetryDeveloper_Page_prerequisiteArticles').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputPrerequisiteArticles.getAttribute('value');
+          else
+            item.textContent = inputPrerequisiteArticles.textContent;
+        });
+        addGlow(document.querySelector('.AiTelemetryDeveloper_Page_prerequisiteArticles'));
+      }
 
-        if(inputNextArticleIds) {
-          document.querySelectorAll('.AiTelemetryDeveloper_Page_nextArticleIds').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputNextArticleIds.getAttribute('value');
-            else
-              item.textContent = inputNextArticleIds.textContent;
-          });
-          addGlow(document.querySelector('.AiTelemetryDeveloper_Page_nextArticleIds'));
-        }
+      if(inputNextArticleIds) {
+        document.querySelectorAll('.AiTelemetryDeveloper_Page_nextArticleIds').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputNextArticleIds.getAttribute('value');
+          else
+            item.textContent = inputNextArticleIds.textContent;
+        });
+        addGlow(document.querySelector('.AiTelemetryDeveloper_Page_nextArticleIds'));
+      }
 
-        if(inputNextArticles) {
-          document.querySelectorAll('.AiTelemetryDeveloper_Page_nextArticles').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputNextArticles.getAttribute('value');
-            else
-              item.textContent = inputNextArticles.textContent;
-          });
-          addGlow(document.querySelector('.AiTelemetryDeveloper_Page_nextArticles'));
-        }
+      if(inputNextArticles) {
+        document.querySelectorAll('.AiTelemetryDeveloper_Page_nextArticles').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputNextArticles.getAttribute('value');
+          else
+            item.textContent = inputNextArticles.textContent;
+        });
+        addGlow(document.querySelector('.AiTelemetryDeveloper_Page_nextArticles'));
+      }
 
-        if(inputLabelsString) {
-          document.querySelectorAll('.AiTelemetryDeveloper_Page_labelsString').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputLabelsString.getAttribute('value');
-            else
-              item.textContent = inputLabelsString.textContent;
-          });
-          addGlow(document.querySelector('.AiTelemetryDeveloper_Page_labelsString'));
-        }
+      if(inputLabelsString) {
+        document.querySelectorAll('.AiTelemetryDeveloper_Page_labelsString').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputLabelsString.getAttribute('value');
+          else
+            item.textContent = inputLabelsString.textContent;
+        });
+        addGlow(document.querySelector('.AiTelemetryDeveloper_Page_labelsString'));
+      }
 
-        if(inputLabels) {
-          document.querySelectorAll('.AiTelemetryDeveloper_Page_labels').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputLabels.getAttribute('value');
-            else
-              item.textContent = inputLabels.textContent;
-          });
-          addGlow(document.querySelector('.AiTelemetryDeveloper_Page_labels'));
-        }
+      if(inputLabels) {
+        document.querySelectorAll('.AiTelemetryDeveloper_Page_labels').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputLabels.getAttribute('value');
+          else
+            item.textContent = inputLabels.textContent;
+        });
+        addGlow(document.querySelector('.AiTelemetryDeveloper_Page_labels'));
+      }
 
-        if(inputRelatedArticleIds) {
-          document.querySelectorAll('.AiTelemetryDeveloper_Page_relatedArticleIds').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputRelatedArticleIds.getAttribute('value');
-            else
-              item.textContent = inputRelatedArticleIds.textContent;
-          });
-          addGlow(document.querySelector('.AiTelemetryDeveloper_Page_relatedArticleIds'));
-        }
+      if(inputRelatedArticleIds) {
+        document.querySelectorAll('.AiTelemetryDeveloper_Page_relatedArticleIds').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputRelatedArticleIds.getAttribute('value');
+          else
+            item.textContent = inputRelatedArticleIds.textContent;
+        });
+        addGlow(document.querySelector('.AiTelemetryDeveloper_Page_relatedArticleIds'));
+      }
 
-        if(inputRelatedArticles) {
-          document.querySelectorAll('.AiTelemetryDeveloper_Page_relatedArticles').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputRelatedArticles.getAttribute('value');
-            else
-              item.textContent = inputRelatedArticles.textContent;
-          });
-          addGlow(document.querySelector('.AiTelemetryDeveloper_Page_relatedArticles'));
-        }
+      if(inputRelatedArticles) {
+        document.querySelectorAll('.AiTelemetryDeveloper_Page_relatedArticles').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputRelatedArticles.getAttribute('value');
+          else
+            item.textContent = inputRelatedArticles.textContent;
+        });
+        addGlow(document.querySelector('.AiTelemetryDeveloper_Page_relatedArticles'));
+      }
 
-          pageGraphAiTelemetryDeveloper();
-      });
+      await pageGraphAiTelemetryDeveloper();
     });
   }
 }
 
-function pageGraphAiTelemetryDeveloper(apiRequest) {
+async function pageGraphAiTelemetryDeveloper() {
   var r = document.querySelector('.pageForm .pageResponse')?.value;
   if(r) {
     var json = JSON.parse(r);
@@ -803,7 +802,7 @@ function pageGraphAiTelemetryDeveloper(apiRequest) {
 }
 
 function animateStats() {
-  document.querySelector('#pageSearchVal-fqAiTelemetryDeveloper_time').innerText = '';
+  document.querySelector('#pageSearchVal-fqAiTelemetryDeveloper_time').textContent = '';
   searchPage('AiTelemetryDeveloper', function() {
     let speedRate = parseFloat(document.querySelector('#animateStatsSpeed')?.value) * 1000;
     let xStep = parseFloat(document.querySelector('#animateStatsStep')?.value);
@@ -1006,7 +1005,7 @@ function suggestAiTelemetryDeveloperObjectSuggest($formFilters, $list, target) {
         var $i = document.querySelector('');
         var $span = document.createElement('span');
         $span.setAttribute('class', '');
-        $span.innerText = o['objectTitle'];
+        $span.textContent = o['objectTitle'];
         var $li = document.createElement('li');
         var $a = document.createElement('a').setAttribute('href', o['editPage']);
         $a.append($i);

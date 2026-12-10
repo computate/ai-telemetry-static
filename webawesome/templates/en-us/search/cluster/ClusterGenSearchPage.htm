@@ -1,59 +1,59 @@
 {% extends "en-us/PageLayout.htm" %}
 
-{%- block htmTitlePageLayout %}
-{%- block htmTitleClusterPage %}
+    {% block htmTitlePageLayout -%}
+    {% block htmTitleClusterPage -%}
     <title>{% if resultCount == 0 %}no OpenShift cluster found{% else %}OpenShift clusters{% endif %}</title>
-{%- endblock htmTitleClusterPage %}
-{%- endblock htmTitlePageLayout %}
+    {% endblock htmTitleClusterPage -%}
+    {% endblock htmTitlePageLayout -%}
 
-{%- block htmStylesPageLayout %}
-{{ super() }}
+    {% block htmStylesPageLayout -%}
+    {{ super() -}}
     <link rel="stylesheet" href="{{ staticBaseUrl }}/css/en-us/search/cluster/Cluster.css"/>
-{%- block htmStylesClusterPage %}
-{%- endblock htmStylesClusterPage %}
-{%- endblock htmStylesPageLayout %}
+    {% block htmStylesClusterPage -%}
+    {% endblock htmStylesClusterPage -%}
+    {% endblock htmStylesPageLayout -%}
 
-{%- block htmStylePageLayout %}
+    {% block htmStylePageLayout -%}
       :root {
-        --site-results-number-of-columns: 3;
+        --site-results-number-of-columns: 29;
       }
-{{ super() }}
-{%- block htmStyleClusterPage %}
-{%- endblock htmStyleClusterPage %}
-{%- endblock htmStylePageLayout %}
+    {{ super() -}}
+    {% block htmStyleClusterPage -%}
+    {% endblock htmStyleClusterPage -%}
+    {% endblock htmStylePageLayout -%}
 
-{%- block htmScriptsPageLayout %}
-{{ super() }}
-{%- block htmScriptsClusterPage %}
+    {% block htmScriptsPageLayout -%}
+    {{ super() -}}
+    {% block htmScriptsClusterPage -%}
     <script src="{{staticBaseUrl}}/js/en-us/search/cluster/Cluster.js"></script>
     <script type="module" src="{{staticBaseUrl}}/js/en-us/search/cluster/ClusterSearchPage.js"></script>
     <script src="{{staticBaseUrl}}/js/en-us/search/hub/Hub.js"></script>
-{%- endblock htmScriptsClusterPage %}
-{%- endblock htmScriptsPageLayout %}
+    {% endblock htmScriptsClusterPage -%}
+    {% endblock htmScriptsPageLayout -%}
 
-{%- block htmScriptPageLayout %}
-{%- block htmScriptClusterPage %}
+    {% block htmScriptPageLayout -%}
+    {% block htmScriptClusterPage -%}
     <script>
 
       function jsWebsocketCluster(clusterResource, vars, $response) {
-{%- block jsWebsocketClusterPage %}{%- endblock %}
+        {% block jsWebsocketClusterPage %}{% endblock -%}
       }
 
       function jsTooltipCluster(e, feature) {
-{%- block jsTooltipClusterPage %}{%- endblock %}
+        {% block jsTooltipClusterPage %}{% endblock -%}
       }
 
       function htmTooltipCluster(feature, layer) {
-        return `{%- block htmTooltipClusterPage %}
+        return `{% block htmTooltipClusterPage %}
 <h3><i class="{{ classIconCssClasses }}  "></i><a href="${quoteattr(feature.properties.editPage)}">${feature.properties.objectTitle}</a></h3>
-{%- endblock htmTooltipClusterPage %}`;
+        {% endblock htmTooltipClusterPage -%}{{''}}`;
       }
 
       function jsLegendCluster(map) {
-{%- block jsLegendClusterPage %}
+        {% block jsLegendClusterPage -%}
         var div = L.DomUtil.create('div', 'info legend');
         var htm = '';
-        window.listCluster.forEach((result, index) => {
+        window.listClusterPage.forEach((result, index) => {
           if(result.location) {
             var shapes = [];
             if(Array.isArray(result.location))
@@ -67,7 +67,7 @@
         });
         div.innerHTML = htm;
         return div;
-{%- endblock jsLegendClusterPage %}
+        {% endblock jsLegendClusterPage -%}{{''}}
       }
 
       function htmLegendCluster(map, shape, result, index, count) {
@@ -77,7 +77,7 @@
         var htm = '';
         htm += `<div class="cursor-pointer " style="max-width: 400px; ">
 `;
-        htm += `{%- block htmLegendClusterPage %}
+        htm += `{% block htmLegendClusterPage -%}
     <div title="${quoteattr(title)}">
     <div style="width: 20px; ">
       <i class="{{ FONTAWESOME_STYLE }} fa-circle" style="color: ${color}; "></i>
@@ -86,7 +86,7 @@
       <span class="" data-solrId="${result.solrId}" onclick="window.mapLayers[this.getAttribute('data-solrId')].openPopup(); return false;" href="">${title}</span>
     </div>
     </div>
-{%- endblock htmLegendClusterPage %}`;
+{% endblock htmLegendClusterPage -%}`;
         htm += `
 </div>
 `;
@@ -94,24 +94,15 @@
       }
 
       function jsStyleCluster(feature) {
-{%- block jsStyleClusterPage %}
+        {% block jsStyleClusterPage -%}
         if(feature.geometry.type == 'Point') {
           return {
-            radius: 8
-            , fillColor: (feature.properties.locationColors && feature.properties.locationColors[feature.index] ? feature.properties.locationColors[feature.index] : (feature.properties.color ? feature.properties.color : '#000'))
-            , color: (feature.properties.locationColors && feature.properties.locationColors[feature.index] ? feature.properties.locationColors[feature.index] : (feature.properties.color ? feature.properties.color : '#000'))
-            , weight: 1
-            , opacity: 0.7
-            , fillOpacity: 0.7
-            , contextmenu: true
-            , contextmenuItems: [
-              {
-                text: 'Show coordinates'
-                , callback: function(event) {
-                  alert(event2.target.getLatLngs());
-                }
-              }
-            ]
+            "circle-radius": 8
+            , "circle-color": (feature.properties.locationColors && feature.properties.locationColors[feature.index] ? feature.properties.locationColors[feature.index] : (feature.properties.color ? feature.properties.color : '#000'))
+            , "circle-stroke-color": (feature.properties.locationColors && feature.properties.locationColors[feature.index] ? feature.properties.locationColors[feature.index] : (feature.properties.color ? feature.properties.color : '#000'))
+            , "circle-stroke-width": 1
+            , "circle-opacity": 0.7
+            , "circle-stroke-opacity": 0.7
           };
         } else if(feature.geometry.type == 'LineString') {
           return {
@@ -128,17 +119,17 @@
             , fillOpacity: 0.7
           };
         }
-{%- endblock jsStyleClusterPage %}
+        {% endblock jsStyleClusterPage -%}{{''}}
       }
 
       function facetChangeClusterSuccess(e) {
         var l = e.querySelector('.pageForm .listCluster')?.value;
         if(l)
-          window.listCluster = JSON.parse(l);
-{% block facetChangeClusterSuccess %}{%- endblock facetClusterSuccess %}
+          window.listClusterPage = JSON.parse(l);
+        {% block facetChangeClusterSuccess %}{% endblock facetClusterSuccess -%}{{''}}
       }
       function facetChangeClusterError(e) {
-{% block facetChangeClusterError %}{%- endblock facetClusterError %}
+        {% block facetChangeClusterError %}{% endblock facetClusterError %}{{''}}
       }
 
       function facetSimpleRangeClusterSuccess(e) {
@@ -155,7 +146,7 @@
 {% block facetRangeTimeZoneClusterSuccess %}      facetChangeClusterSuccess(e);{% endblock facetRangeTimeZoneClusterSuccess %}
       }
       function facetRangeTimeZoneClusterError(e) {
-{% block facetRangeTimeZoneClusterError %}      facetChangeClusterError(e);{%- endblock facetRangeTimeZoneClusterError %}
+{% block facetRangeTimeZoneClusterError %}      facetChangeClusterError(e);{% endblock facetRangeTimeZoneClusterError %}
       }
       function facetRangeTimeZoneCluster(e) {
         facetRangeTimeZone(e, facetRangeTimeZoneClusterSuccess, facetRangeTimeZoneClusterError);
@@ -165,7 +156,7 @@
 {% block facetRangeGapChangeClusterSuccess %}      facetChangeClusterSuccess(e);{% endblock facetRangeGapChangeClusterSuccess %}
       }
       function facetRangeGapChangeClusterError(e) {
-{% block facetRangeGapChangeClusterError %}      facetChangeClusterError(e);{%- endblock facetRangeGapChangeClusterError %}
+{% block facetRangeGapChangeClusterError %}      facetChangeClusterError(e);{% endblock facetRangeGapChangeClusterError %}
       }
       function facetRangeGapChangeCluster(classSimpleName, event) {
         facetRangeGapChange(classSimpleName, event, facetRangeGapChangeClusterSuccess, facetRangeGapChangeClusterError);
@@ -175,7 +166,7 @@
 {% block facetRangeStartChangeClusterSuccess %}      facetChangeClusterSuccess(e);{% endblock facetRangeStartChangeClusterSuccess %}
       }
       function facetRangeStartChangeClusterError(e) {
-{% block facetRangeStartChangeClusterError %}      facetChangeClusterError(e);{%- endblock facetRangeStartChangeClusterError %}
+{% block facetRangeStartChangeClusterError %}      facetChangeClusterError(e);{% endblock facetRangeStartChangeClusterError %}
       }
       function facetRangeStartChangeCluster(classSimpleName, event) {
         facetRangeStartChange(classSimpleName, event, facetRangeStartChangeClusterSuccess, facetRangeStartChangeClusterError);
@@ -185,7 +176,7 @@
 {% block facetRangeEndChangeClusterSuccess %}      facetChangeClusterSuccess(e);{% endblock facetRangeEndChangeClusterSuccess %}
       }
       function facetRangeEndChangeClusterError(e) {
-{% block facetRangeEndChangeClusterError %}      facetChangeClusterError(e);{%- endblock facetRangeEndChangeClusterError %}
+{% block facetRangeEndChangeClusterError %}      facetChangeClusterError(e);{% endblock facetRangeEndChangeClusterError %}
       }
       function facetRangeEndChangeCluster(classSimpleName, event) {
         facetRangeEndChange(classSimpleName, event, facetRangeEndChangeClusterSuccess, facetRangeEndChangeClusterError);
@@ -197,10 +188,10 @@
       await customElements.whenDefined('wa-data-grid');
       await grid.updateComplete;
       var initialDeparams = deparam(window.location.search ? window.location.search.substring(1) : window.location.search);
-      grid.data = window.listCluster;
+      grid.data = window.listClusterPage;
       grid.columns = [
-        { id: 'hubId', field: 'hubId', name: 'ACM Hub', label: 'ACM Hub', sortable: true, filterable: true, filterType: 'set' },
-        { id: 'clusterName', field: 'clusterName', name: 'cluster name', label: 'cluster name', flex: 2.0, filterable: true, filterType: 'set',
+        { id: 'hubId', field: 'hubId', hidden: false, name: 'ACM Hub', label: 'ACM Hub', sortable: true, filterable: true, filterType: 'set'             },
+        { id: 'clusterName', field: 'clusterName', hidden: false, name: 'cluster name', label: 'cluster name', flex: 2.0, filterable: true, filterType: 'set',
             formatter: (_value, result) => html`
               <a
                   class="Cluster_{{classApiMethodMethod}}_clusterName classCluster inputCluster${result.clusterResource}ClusterName "
@@ -209,8 +200,42 @@
                 ${result.clusterName}
               </a>
             `
- },
-        { id: 'modified', field: 'modified', name: 'modified', label: 'modified', sortable: true, filterable: true },
+             },
+        { id: 'modified', field: 'modified', hidden: false, name: 'modified', label: 'modified', sortable: true, filterable: true             },
+        { id: 'pk', field: 'pk', hidden: true, name: 'primary key', label: 'primary key', sortable: true, filterable: true             },
+        { id: 'created', field: 'created', hidden: true, name: 'created', label: 'created', sortable: true, filterable: true             },
+        { id: 'archived', field: 'archived', hidden: true, name: 'archive', label: 'archive', sortable: true, filterable: true             },
+        { id: 'hubCluster', field: 'hubCluster', hidden: true, name: 'hub cluster', label: 'hub cluster', sortable: true, filterable: true             },
+        { id: 'clusterNameMetrics', field: 'clusterNameMetrics', hidden: true, name: 'cluster name for metrics', label: 'cluster name for metrics', sortable: true, filterable: true             },
+        { id: 'uniqueName', field: 'uniqueName', hidden: true, name: 'unique name', label: 'unique name', sortable: true, filterable: true             },
+        { id: 'description', field: 'description', hidden: true, name: 'description', label: 'description', sortable: true, filterable: true             },
+        { id: 'location', field: 'location', hidden: true, name: 'location', label: 'location', sortable: true, filterable: true             },
+        { id: 'id', field: 'id', hidden: true, name: 'entity ID', label: 'entity ID', sortable: true, filterable: true             },
+        { id: 'ngsildTenant', field: 'ngsildTenant', hidden: true, name: 'NGSILD-Tenant', label: 'NGSILD-Tenant', sortable: true, filterable: true             },
+        { id: 'ngsildPath', field: 'ngsildPath', hidden: true, name: 'NGSILD-Path', label: 'NGSILD-Path', sortable: true, filterable: true             },
+        { id: 'ngsildContext', field: 'ngsildContext', hidden: true, name: 'NGSILD context', label: 'NGSILD context', sortable: true, filterable: true             },
+        { id: 'ngsildData', field: 'ngsildData', hidden: true, name: 'NGSILD data', label: 'NGSILD data', sortable: true, filterable: true             },
+        { id: 'nodesReadyTotal', field: 'nodesReadyTotal', hidden: true, name: 'nodes ready total', label: 'nodes ready total', sortable: true, filterable: true             },
+        { id: 'nodesNotReadyTotal', field: 'nodesNotReadyTotal', hidden: true, name: 'nodes not ready total', label: 'nodes not ready total', sortable: true, filterable: true             },
+        { id: 'aiNodesTotal', field: 'aiNodesTotal', hidden: true, name: 'AI nodes total', label: 'AI nodes total', sortable: true, filterable: true             },
+        { id: 'gpuDevicesTotal', field: 'gpuDevicesTotal', hidden: true, name: 'GPU devices total', label: 'GPU devices total', sortable: true, filterable: true             },
+        { id: 'vmsTotal', field: 'vmsTotal', hidden: true, name: 'VMs total', label: 'VMs total', sortable: true, filterable: true             },
+        { id: 'cpuCoresTotal', field: 'cpuCoresTotal', hidden: true, name: 'CPU cores total', label: 'CPU cores total', sortable: true, filterable: true             },
+        { id: 'memoryBytesTotal', field: 'memoryBytesTotal', hidden: true, name: 'memory bytes total', label: 'memory bytes total', sortable: true, filterable: true             },
+        { id: 'cephUsedBytes', field: 'cephUsedBytes', hidden: true, name: 'Ceph used bytes', label: 'Ceph used bytes', sortable: true, filterable: true             },
+        { id: 'cephCapacityBytes', field: 'cephCapacityBytes', hidden: true, name: 'Ceph capacity bytes', label: 'Ceph capacity bytes', sortable: true, filterable: true             },
+        { id: 'grafanaUrl', field: 'grafanaUrl', hidden: true, name: 'Grafana GPU utilization', label: 'Grafana GPU utilization', filterable: true,
+            formatter: (_value, result) => html`
+              <a
+                  class="Cluster_{{classApiMethodMethod}}_grafanaUrl classCluster inputCluster${result.clusterResource}GrafanaUrl "
+                  href="${result.grafanaUrl}"
+                  >
+                ${result.grafanaUrl}
+              </a>
+            `
+             },
+        { id: 'statusStorage', field: 'statusStorage', hidden: true, name: 'Storage', label: 'Storage', sortable: true, filterable: true             },
+        { id: 'statusNodes', field: 'statusNodes', hidden: true, name: 'Nodes', label: 'Nodes', sortable: true, filterable: true             },
       ];
       initialDeparams.filter(q => q.name === 'q' && q.value.startsWith('objectSuggest:')).forEach(q => {
         grid.searchTerm = q.value.slice(q.value.indexOf(':') + 1);
@@ -288,17 +313,29 @@
       };
     </script>
     <script type="module">
-{% if location is defined %}
-      window.mapLocation = { type: 'Point', coordinates: [ {{ location.coordinates[0] }}, {{ location.coordinates[1] }} ]};
-{% endif %}
-{% if zoom is defined %}
-      window.mapZoom = {{ zoom }};
-{% endif %}
-{% if pitch is defined %}
-      window.mapPitch = {{ toDegree(pitch) }};
-{% endif %}
       window.STATIC_BASE_URL = '{{ STATIC_BASE_URL }}';
       window.DEFAULT_ZONE_ID = '{{ defaultZoneId }}';
+      window.DEFAULT_MAP_ZOOM = '{{ DEFAULT_MAP_ZOOM }}';
+      window.DEFAULT_MAP_PITCH = '{{ DEFAULT_MAP_PITCH }}';
+      window.DEFAULT_MAP_LOCATION = {{ DEFAULT_MAP_LOCATION }};
+      var l = document.querySelector('.pageForm .listCluster')?.value;
+      if(l)
+        window.listClusterPage = JSON.parse(l);
+      {% if location is defined -%}
+      import * as maplibregl from 'maplibre-gl';
+      window.maplibregl = maplibregl;
+      import mapboxgl from 'mapbox-gl';
+      window.mapboxgl = mapboxgl;
+      import * as THREE from 'three';
+      window.THREE = THREE;
+      import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
+      window.GLTFLoader = GLTFLoader;
+      import { ThreeDManager } from 'maplibre-gl-three';
+      window.ThreeDManager = ThreeDManager;
+      import { MaplibreTerradrawControl } from 'maplibre-gl-terradraw';
+      window.MaplibreTerradrawControl = MaplibreTerradrawControl;
+      await pageGraphCluster();
+      {% endif -%}
       Promise.all([
         customElements.whenDefined('wa-button')
         , customElements.whenDefined('wa-input')
@@ -315,7 +352,7 @@
             suggestClusterHubResource(
                 event.target.value ? [ { 'name': 'q', 'value': 'objectSuggest:' + (event.target.value ? event.target.value : '') }
                 , { 'name': 'rows', 'value': '10' }
-                , { 'name': 'fl', 'value': 'classCanonicalName,hubId,hubResource,pk,editPage,objectTitle' } ] : [{%- if result.hubResource is defined %}{'name':'fq','value':'hubResource:{{ result.hubResource }}'}{%- else %}{%- endif %}]
+                , { 'name': 'fl', 'value': 'classCanonicalName,hubId,hubResource,pk,editPage,objectTitle' } ] : [{% if result.hubResource is defined %}{'name':'fq','value':'hubResource:{{ result.hubResource }}'}{% else %}{% endif %}]
                 , document.querySelector('#' + event.target.getAttribute('data-list'))
                 , null
                 , null
@@ -347,9 +384,6 @@
         {% if result.clusterResource is defined %}
         {% endif %}
         }
-        var l = document.querySelector('.pageForm .listCluster')?.value;
-        if(l)
-          window.listCluster = JSON.parse(l);
         window.varsFq = JSON.parse('{{ toJsonObjectStringInApostrophes(varsFq) }}');
         window.varsRange = JSON.parse('{{ toJsonObjectStringInApostrophes(varsRange) }}');
         window.defaultRangeVar = '{{ defaultRangeVar }}';
@@ -358,7 +392,6 @@
         document.querySelector('#pageFacetRangeTimeZoneInput')?.addEventListener('input', facetRangeTimeZoneCluster);
         document.querySelector('#pageFacetRangeTimeZoneInput')?.addEventListener('focus', facetRangeTimeZoneCluster);
         document.querySelector('#pageFacetSimpleRangeDropdown')?.addEventListener('wa-select', facetSimpleRangeCluster);
-        pageGraphCluster();
         {% for key, value in varsQ.items() %}
 
         document.querySelector('#qCluster_{{ key }}')?.addEventListener('wa-{% if var == 'objectSuggest' %}keyup{% else %}change{% endif %}', event => {
@@ -560,25 +593,25 @@
             }
           });
         });
-{%- block htmScriptInitClusterPage %}{%- endblock htmScriptInitClusterPage %}
+        {% block htmScriptInitClusterPage %}{% endblock htmScriptInitClusterPage -%}{{''}}
       });
     </script>
-{%- endblock htmScriptClusterPage %}
-{%- endblock htmScriptPageLayout %}
+    {% endblock htmScriptClusterPage -%}
+    {% endblock htmScriptPageLayout -%}
 
-{%- block websocketPageLayout %}
-{%- block websocketClusterPage %}
-{% if resultCount > 0 %}
-        window.eventBus = new EventBus('/eventbus');
-        window.eventBus.enableReconnect(true);
-        websocketCluster(websocketClusterInner);
-{% endif %}
-{%- endblock websocketClusterPage %}
-{%- endblock websocketPageLayout %}
+      {% block websocketPageLayout -%}
+      {% block websocketClusterPage -%}
+      {% if resultCount > 0 -%}
+      window.eventBus = new EventBus('/eventbus');
+      window.eventBus.enableReconnect(true);
+      websocketCluster(websocketClusterInner);
+      {% endif -%}
+      {% endblock websocketClusterPage -%}
+      {% endblock websocketPageLayout -%}
 
-{%- block htmUrlClusterPage %}{{pageUri}}?q={{query.q}}&amp;rows={% if rows is defined %}{{rows}}{% else %}{{pagination.rows}}{% endif %}&amp;rows={% if start is defined %}{{start}}{% else %}{{pagination.start}}{% endif %}{% for item query.fq %}{% if fq == item %}{% else %}&fq={{fq}}:{{val}}{% endif %}{% endfor %}{% for item in query.sort %}{% if sort == item %}{% else %}&sort={{var}} {{order}}{% endif %}{% endfor %}{%- endblock htmUrlClusterPage %}
-{%- if pageBreadcrumb is not defined %}
-{%- set pageBreadcrumb %}
+{% block htmUrlClusterPage %}{{pageUri}}?q={{query.q}}&amp;rows={% if rows is defined %}{{rows}}{% else %}{{pagination.rows}}{% endif %}&amp;rows={% if start is defined %}{{start}}{% else %}{{pagination.start}}{% endif %}{% for item query.fq %}{% if fq == item %}{% else %}&fq={{fq}}:{{val}}{% endif %}{% endfor %}{% for item in query.sort %}{% if sort == item %}{% else %}&sort={{var}} {{order}}{% endif %}{% endfor %}{% endblock htmUrlClusterPage %}
+              {% if pageBreadcrumb is not defined -%}
+              {% set pageBreadcrumb -%}
               <wa-tooltip for="return-to-Cluster">back to all OpenShift clusters</wa-tooltip>
               <wa-breadcrumb>
                 <wa-breadcrumb-item id="return-to-Cluster" variant="brand" href="{{ SITE_BASE_URL }}{{ pageUri }}">
@@ -589,14 +622,14 @@
                   search OpenShift clusters
                 </wa-breadcrumb-item>
               </wa-breadcrumb>
-{%- endset pageBreadcrumb %}
-{%- endif  %}
+              {% endset pageBreadcrumb -%}
+              {% endif  -%}
 
-{%- block htmBodyStartPageLayout %}
-{{ super() }}
-{%- block htmBodyStartClusterPage %}
-{% include en-us/search/cluster/ClusterSidebar.htm %}
-{% if resultCount == 0 %}
+          {% block htmBodyStartPageLayout -%}
+          {{ super() -}}
+          {% block htmBodyStartClusterPage -%}
+          {% include en-us/search/cluster/ClusterSidebar.htm -%}
+          {% if resultCount == 0 -%}
         <div class="wa-stack ">
           <wa-tooltip for="return-to-Cluster">back to all OpenShift clusters</wa-tooltip></wa-tooltip>
           <wa-breadcrumb>
@@ -616,49 +649,49 @@
             <p class="wa-caption-l ">A Red Hat OpenShift cluster containing GPUs</p>
           </div>
         </div>
-{% else %}
-{% include en-us/search/cluster/ClusterSuggestedSearch.htm %}
-          <div class="pageContent ">
-            <form action="/en-us/api/cluster" id="ClusterForm" class="pageForm " onsubmit="event.preventDefault(); return false; ">
-              <input name="FONTAWESOME_STYLE" class="FONTAWESOME_STYLE" type="hidden" value="{{ FONTAWESOME_STYLE }}"/>
-              <input name="focusId" type="hidden"/>
-              <input name="pageResponse" id="pageResponse" class="pageResponse"  value='{{ toJsonObjectStringInApostrophes(pageResponse) }}' type="hidden"/>
-              <input name="listCluster" id="listCluster" class="listCluster"  value='{{ toJsonArrayStringInApostrophes(listCluster) }}' type="hidden"/>
-            </form>
-            <div id="site-calendar-box">
-              <div id="site-calendar"><!-- // --></div>
-            </div>
-            <div class="wa-stack wa-gap-m ">
-{% endif %}
-{% include en-us/search/cluster/ClusterSearchForm.htm %}
-{%- endblock htmBodyStartClusterPage %}
-{%- endblock htmBodyStartPageLayout %}
-{%- if pageSearchButtons is not defined %}
-{%- set pageSearchButtons %}
-{% include en-us/search/cluster/ClusterSearchButtons.htm %}
-{%- endset pageSearchButtons %}
-{%- endif %}
-{%- if pageSearchFormButtons is not defined %}
-{%- set pageSearchFormButtons %}
-{% include en-us/search/cluster/ClusterSearchFormButtons.htm %}
-{%- endset pageSearchFormButtons %}
-{%- endif %}
+          {% else -%}
+          {% include en-us/search/cluster/ClusterSuggestedSearch.htm %}
+        <div class="pageContent ">
+          <form action="/en-us/api/cluster" id="ClusterForm" class="pageForm " onsubmit="event.preventDefault(); return false; ">
+            <input name="FONTAWESOME_STYLE" class="FONTAWESOME_STYLE" type="hidden" value="{{ FONTAWESOME_STYLE }}"/>
+            <input name="focusId" type="hidden"/>
+            <input name="pageResponse" id="pageResponse" class="pageResponse"  value='{{ toJsonObjectStringInApostrophes(pageResponse) }}' type="hidden"/>
+            <input name="listCluster" id="listCluster" class="listCluster"  value='{{ toJsonArrayStringInApostrophes(listCluster) }}' type="hidden"/>
+          </form>
+          <div id="site-calendar-box">
+            <div id="site-calendar"><!-- // --></div>
+          </div>
+          <div class="wa-stack wa-gap-m ">
+            {% endif -%}{{''}}
+            {% include en-us/search/cluster/ClusterSearchForm.htm -%}
+            {% endblock htmBodyStartClusterPage -%}
+            {% endblock htmBodyStartPageLayout -%}
+            {% if pageSearchButtons is not defined -%}
+            {% set pageSearchButtons -%}
+            {% include en-us/search/cluster/ClusterSearchButtons.htm -%}
+            {% endset pageSearchButtons -%}
+            {% endif -%}
+            {% if pageSearchFormButtons is not defined -%}
+            {% set pageSearchFormButtons -%}
+            {% include en-us/search/cluster/ClusterSearchFormButtons.htm -%}
+            {% endset pageSearchFormButtons -%}
+            {% endif -%}
 
-{%- block htmBodyMiddlePageLayout %}
-{%- block htmBodyMiddleClusterPage %}
-{% if resultCount > 0 %}
-              <div class="wa-stack wa-gap-0 ">
-                <div class="wa-cluster" style="margin-block-end: var(--wa-space-m);">
-                  <wa-button id="grid-csv-button" appearance="filled" variant="brand">
-                    <wa-icon slot="start" name="download"></wa-icon>
-                    Export CSV
-                  </wa-button>
-                  <wa-button id="grid-copy-button" appearance="filled" variant="brand">
-                    <wa-icon slot="start" name="copy"></wa-icon>
-                    Copy Selected Rows
-                  </wa-button>
-                </div>
-                <wa-data-grid id="site-results-grid" row-key="solrId" selectable with-search with-columns-menu with-column-menu reorderable resizable paginate>
+            {% block htmBodyMiddlePageLayout -%}
+            {% block htmBodyMiddleClusterPage -%}
+            {% if resultCount > 0 -%}
+            <div class="wa-stack wa-gap-0 ">
+              <div class="wa-cluster" style="margin-block-end: var(--wa-space-m);">
+                <wa-button id="grid-csv-button" appearance="filled" variant="brand">
+                  <wa-icon slot="start" name="download"></wa-icon>
+                  Export CSV
+                </wa-button>
+                <wa-button id="grid-copy-button" appearance="filled" variant="brand">
+                  <wa-icon slot="start" name="copy"></wa-icon>
+                  Copy Selected Rows
+                </wa-button>
+              </div>
+              <wa-data-grid id="site-results-grid" row-key="solrId" selectable with-search with-columns-menu with-column-menu reorderable resizable paginate>
               {% if getColumnHubId is defined %}
                 <div>
                 </div>
@@ -671,17 +704,117 @@
                 <div>
                 </div>
               {% endif %}
-                </wa-data-grid>
-              </div>
-{% endif %}
-{%- endblock htmBodyMiddleClusterPage %}
-{%- endblock htmBodyMiddlePageLayout %}
-
-{%- block htmBodyEndPageLayout %}
-{%- block htmBodyEndClusterPage %}
-{%- include en-us/search/cluster/ClusterLocation.htm %}
+              {% if getColumnPk is defined %}
+                <div>
+                </div>
+              {% endif %}
+              {% if getColumnCreated is defined %}
+                <div>
+                </div>
+              {% endif %}
+              {% if getColumnArchived is defined %}
+                <div>
+                </div>
+              {% endif %}
+              {% if getColumnHubCluster is defined %}
+                <div>
+                </div>
+              {% endif %}
+              {% if getColumnClusterNameMetrics is defined %}
+                <div>
+                </div>
+              {% endif %}
+              {% if getColumnUniqueName is defined %}
+                <div>
+                </div>
+              {% endif %}
+              {% if getColumnDescription is defined %}
+                <div>
+                </div>
+              {% endif %}
+              {% if getColumnLocation is defined %}
+                <div>
+                </div>
+              {% endif %}
+              {% if getColumnId is defined %}
+                <div>
+                </div>
+              {% endif %}
+              {% if getColumnNgsildTenant is defined %}
+                <div>
+                </div>
+              {% endif %}
+              {% if getColumnNgsildPath is defined %}
+                <div>
+                </div>
+              {% endif %}
+              {% if getColumnNgsildContext is defined %}
+                <div>
+                </div>
+              {% endif %}
+              {% if getColumnNgsildData is defined %}
+                <div>
+                </div>
+              {% endif %}
+              {% if getColumnNodesReadyTotal is defined %}
+                <div>
+                </div>
+              {% endif %}
+              {% if getColumnNodesNotReadyTotal is defined %}
+                <div>
+                </div>
+              {% endif %}
+              {% if getColumnAiNodesTotal is defined %}
+                <div>
+                </div>
+              {% endif %}
+              {% if getColumnGpuDevicesTotal is defined %}
+                <div>
+                </div>
+              {% endif %}
+              {% if getColumnVmsTotal is defined %}
+                <div>
+                </div>
+              {% endif %}
+              {% if getColumnCpuCoresTotal is defined %}
+                <div>
+                </div>
+              {% endif %}
+              {% if getColumnMemoryBytesTotal is defined %}
+                <div>
+                </div>
+              {% endif %}
+              {% if getColumnCephUsedBytes is defined %}
+                <div>
+                </div>
+              {% endif %}
+              {% if getColumnCephCapacityBytes is defined %}
+                <div>
+                </div>
+              {% endif %}
+              {% if getColumnGrafanaUrl is defined %}
+                <div>
+                </div>
+              {% endif %}
+              {% if getColumnStatusStorage is defined %}
+                <div>
+                </div>
+              {% endif %}
+              {% if getColumnStatusNodes is defined %}
+                <div>
+                </div>
+              {% endif %}
+              </wa-data-grid>
             </div>
+            {% endif -%}
+            {% endblock htmBodyMiddleClusterPage -%}
+            {% endblock htmBodyMiddlePageLayout -%}
+
+            {% block htmBodyEndPageLayout -%}
+            {% block htmBodyEndClusterPage -%}
+            {% include en-us/search/cluster/ClusterLocation.htm -%}{{''}}
           </div>
-{%- endblock htmBodyEndClusterPage %}
-  {{ super() }}
-{%- endblock htmBodyEndPageLayout %}
+        </div>
+        {% endblock htmBodyEndClusterPage -%}
+        {{ super() -}}
+        {% endblock htmBodyEndPageLayout -%}

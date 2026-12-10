@@ -8,7 +8,20 @@ Promise.all([
     ]).then(() => {
 
           // PATCH created
+          document.querySelector('#BareMetalOrder_Page_created')?.addEventListener('wa-clear', (event) => {
+            event.currentTarget.setAttribute('data-clear', true);
+            patchBareMetalOrderVal([{ name: 'softCommit', value: 'true' }, { name: 'fq', value: 'pk:' + event.currentTarget.getAttribute('data-pk') }]
+                , 'setCreated', null
+                , event.currentTarget
+                , function(response, target) { addGlow(target); }
+                , function(response, target) { addError(target); }
+                );
+          });
           document.querySelector('#BareMetalOrder_Page_created')?.addEventListener('change', (event) => {
+            if(event.currentTarget.getAttribute('data-clear')) {
+            event.currentTarget.removeAttribute('data-clear');
+            return true;
+            }
             const form = document.querySelector('#PageForm_created');
             const valid = form.checkValidity();
             if(valid) {
@@ -62,14 +75,27 @@ Promise.all([
           });
 
           // PATCH description
+          document.querySelector('#BareMetalOrder_Page_description')?.addEventListener('wa-clear', (event) => {
+            event.currentTarget.setAttribute('data-clear', true);
+            patchBareMetalOrderVal([{ name: 'softCommit', value: 'true' }, { name: 'fq', value: 'pk:' + event.currentTarget.getAttribute('data-pk') }]
+                , 'setDescription', null
+                , event.currentTarget
+                , function(response, target) { addGlow(target); }
+                , function(response, target) { addError(target); }
+                );
+          });
           document.querySelector('#BareMetalOrder_Page_description')?.addEventListener('change', (event) => {
+            if(event.currentTarget.getAttribute('data-clear')) {
+            event.currentTarget.removeAttribute('data-clear');
+            return true;
+            }
             const form = document.querySelector('#PageForm_description');
             const valid = form.checkValidity();
             if(valid) {
               patchBareMetalOrderVal([{ name: 'softCommit', value: 'true' }, { name: 'fq', value: 'pk:' + event.currentTarget.getAttribute('data-pk') }]
                   , 'setDescription', event.currentTarget.value
                   , event.currentTarget
-                , function(response, target) { addGlow(target); }
+                  , function(response, target) { addGlow(target); }
                   , function(response, target) { addError(target); }
                   );
             }
@@ -83,14 +109,27 @@ Promise.all([
           });
 
           // PATCH numberOfFc430
+          document.querySelector('#BareMetalOrder_Page_numberOfFc430')?.addEventListener('wa-clear', (event) => {
+            event.currentTarget.setAttribute('data-clear', true);
+            patchBareMetalOrderVal([{ name: 'softCommit', value: 'true' }, { name: 'fq', value: 'pk:' + event.currentTarget.getAttribute('data-pk') }]
+                , 'setNumberOfFc430', null
+                , event.currentTarget
+                , function(response, target) { addGlow(target); }
+                , function(response, target) { addError(target); }
+                );
+          });
           document.querySelector('#BareMetalOrder_Page_numberOfFc430')?.addEventListener('change', (event) => {
+            if(event.currentTarget.getAttribute('data-clear')) {
+            event.currentTarget.removeAttribute('data-clear');
+            return true;
+            }
             const form = document.querySelector('#PageForm_numberOfFc430');
             const valid = form.checkValidity();
             if(valid) {
               patchBareMetalOrderVal([{ name: 'softCommit', value: 'true' }, { name: 'fq', value: 'pk:' + event.currentTarget.getAttribute('data-pk') }]
                   , 'setNumberOfFc430', event.currentTarget.value
                   , event.currentTarget
-                , function(response, target) { addGlow(target); }
+                  , function(response, target) { addGlow(target); }
                   , function(response, target) { addError(target); }
                   );
             }
@@ -104,14 +143,27 @@ Promise.all([
           });
 
           // PATCH numberOfFc830
+          document.querySelector('#BareMetalOrder_Page_numberOfFc830')?.addEventListener('wa-clear', (event) => {
+            event.currentTarget.setAttribute('data-clear', true);
+            patchBareMetalOrderVal([{ name: 'softCommit', value: 'true' }, { name: 'fq', value: 'pk:' + event.currentTarget.getAttribute('data-pk') }]
+                , 'setNumberOfFc830', null
+                , event.currentTarget
+                , function(response, target) { addGlow(target); }
+                , function(response, target) { addError(target); }
+                );
+          });
           document.querySelector('#BareMetalOrder_Page_numberOfFc830')?.addEventListener('change', (event) => {
+            if(event.currentTarget.getAttribute('data-clear')) {
+            event.currentTarget.removeAttribute('data-clear');
+            return true;
+            }
             const form = document.querySelector('#PageForm_numberOfFc830');
             const valid = form.checkValidity();
             if(valid) {
               patchBareMetalOrderVal([{ name: 'softCommit', value: 'true' }, { name: 'fq', value: 'pk:' + event.currentTarget.getAttribute('data-pk') }]
                   , 'setNumberOfFc830', event.currentTarget.value
                   , event.currentTarget
-                , function(response, target) { addGlow(target); }
+                  , function(response, target) { addGlow(target); }
                   , function(response, target) { addError(target); }
                   );
             }
@@ -125,14 +177,27 @@ Promise.all([
           });
 
           // PATCH numberOfR730xd
+          document.querySelector('#BareMetalOrder_Page_numberOfR730xd')?.addEventListener('wa-clear', (event) => {
+            event.currentTarget.setAttribute('data-clear', true);
+            patchBareMetalOrderVal([{ name: 'softCommit', value: 'true' }, { name: 'fq', value: 'pk:' + event.currentTarget.getAttribute('data-pk') }]
+                , 'setNumberOfR730xd', null
+                , event.currentTarget
+                , function(response, target) { addGlow(target); }
+                , function(response, target) { addError(target); }
+                );
+          });
           document.querySelector('#BareMetalOrder_Page_numberOfR730xd')?.addEventListener('change', (event) => {
+            if(event.currentTarget.getAttribute('data-clear')) {
+            event.currentTarget.removeAttribute('data-clear');
+            return true;
+            }
             const form = document.querySelector('#PageForm_numberOfR730xd');
             const valid = form.checkValidity();
             if(valid) {
               patchBareMetalOrderVal([{ name: 'softCommit', value: 'true' }, { name: 'fq', value: 'pk:' + event.currentTarget.getAttribute('data-pk') }]
                   , 'setNumberOfR730xd', event.currentTarget.value
                   , event.currentTarget
-                , function(response, target) { addGlow(target); }
+                  , function(response, target) { addGlow(target); }
                   , function(response, target) { addError(target); }
                   );
             }
@@ -146,14 +211,27 @@ Promise.all([
           });
 
           // PATCH numberOfWhiteboxFlax1
+          document.querySelector('#BareMetalOrder_Page_numberOfWhiteboxFlax1')?.addEventListener('wa-clear', (event) => {
+            event.currentTarget.setAttribute('data-clear', true);
+            patchBareMetalOrderVal([{ name: 'softCommit', value: 'true' }, { name: 'fq', value: 'pk:' + event.currentTarget.getAttribute('data-pk') }]
+                , 'setNumberOfWhiteboxFlax1', null
+                , event.currentTarget
+                , function(response, target) { addGlow(target); }
+                , function(response, target) { addError(target); }
+                );
+          });
           document.querySelector('#BareMetalOrder_Page_numberOfWhiteboxFlax1')?.addEventListener('change', (event) => {
+            if(event.currentTarget.getAttribute('data-clear')) {
+            event.currentTarget.removeAttribute('data-clear');
+            return true;
+            }
             const form = document.querySelector('#PageForm_numberOfWhiteboxFlax1');
             const valid = form.checkValidity();
             if(valid) {
               patchBareMetalOrderVal([{ name: 'softCommit', value: 'true' }, { name: 'fq', value: 'pk:' + event.currentTarget.getAttribute('data-pk') }]
                   , 'setNumberOfWhiteboxFlax1', event.currentTarget.value
                   , event.currentTarget
-                , function(response, target) { addGlow(target); }
+                  , function(response, target) { addGlow(target); }
                   , function(response, target) { addError(target); }
                   );
             }
@@ -167,14 +245,27 @@ Promise.all([
           });
 
           // PATCH numberOfLenovoSd650nv2A100
+          document.querySelector('#BareMetalOrder_Page_numberOfLenovoSd650nv2A100')?.addEventListener('wa-clear', (event) => {
+            event.currentTarget.setAttribute('data-clear', true);
+            patchBareMetalOrderVal([{ name: 'softCommit', value: 'true' }, { name: 'fq', value: 'pk:' + event.currentTarget.getAttribute('data-pk') }]
+                , 'setNumberOfLenovoSd650nv2A100', null
+                , event.currentTarget
+                , function(response, target) { addGlow(target); }
+                , function(response, target) { addError(target); }
+                );
+          });
           document.querySelector('#BareMetalOrder_Page_numberOfLenovoSd650nv2A100')?.addEventListener('change', (event) => {
+            if(event.currentTarget.getAttribute('data-clear')) {
+            event.currentTarget.removeAttribute('data-clear');
+            return true;
+            }
             const form = document.querySelector('#PageForm_numberOfLenovoSd650nv2A100');
             const valid = form.checkValidity();
             if(valid) {
               patchBareMetalOrderVal([{ name: 'softCommit', value: 'true' }, { name: 'fq', value: 'pk:' + event.currentTarget.getAttribute('data-pk') }]
                   , 'setNumberOfLenovoSd650nv2A100', event.currentTarget.value
                   , event.currentTarget
-                , function(response, target) { addGlow(target); }
+                  , function(response, target) { addGlow(target); }
                   , function(response, target) { addError(target); }
                   );
             }
@@ -188,14 +279,27 @@ Promise.all([
           });
 
           // PATCH numberOfLenovoSd665nv3H100
+          document.querySelector('#BareMetalOrder_Page_numberOfLenovoSd665nv3H100')?.addEventListener('wa-clear', (event) => {
+            event.currentTarget.setAttribute('data-clear', true);
+            patchBareMetalOrderVal([{ name: 'softCommit', value: 'true' }, { name: 'fq', value: 'pk:' + event.currentTarget.getAttribute('data-pk') }]
+                , 'setNumberOfLenovoSd665nv3H100', null
+                , event.currentTarget
+                , function(response, target) { addGlow(target); }
+                , function(response, target) { addError(target); }
+                );
+          });
           document.querySelector('#BareMetalOrder_Page_numberOfLenovoSd665nv3H100')?.addEventListener('change', (event) => {
+            if(event.currentTarget.getAttribute('data-clear')) {
+            event.currentTarget.removeAttribute('data-clear');
+            return true;
+            }
             const form = document.querySelector('#PageForm_numberOfLenovoSd665nv3H100');
             const valid = form.checkValidity();
             if(valid) {
               patchBareMetalOrderVal([{ name: 'softCommit', value: 'true' }, { name: 'fq', value: 'pk:' + event.currentTarget.getAttribute('data-pk') }]
                   , 'setNumberOfLenovoSd665nv3H100', event.currentTarget.value
                   , event.currentTarget
-                , function(response, target) { addGlow(target); }
+                  , function(response, target) { addGlow(target); }
                   , function(response, target) { addError(target); }
                   );
             }
@@ -209,14 +313,27 @@ Promise.all([
           });
 
           // PATCH image
+          document.querySelector('#BareMetalOrder_Page_image')?.addEventListener('wa-clear', (event) => {
+            event.currentTarget.setAttribute('data-clear', true);
+            patchBareMetalOrderVal([{ name: 'softCommit', value: 'true' }, { name: 'fq', value: 'pk:' + event.currentTarget.getAttribute('data-pk') }]
+                , 'setImage', null
+                , event.currentTarget
+                , function(response, target) { addGlow(target); }
+                , function(response, target) { addError(target); }
+                );
+          });
           document.querySelector('#BareMetalOrder_Page_image')?.addEventListener('change', (event) => {
+            if(event.currentTarget.getAttribute('data-clear')) {
+            event.currentTarget.removeAttribute('data-clear');
+            return true;
+            }
             const form = document.querySelector('#PageForm_image');
             const valid = form.checkValidity();
             if(valid) {
               patchBareMetalOrderVal([{ name: 'softCommit', value: 'true' }, { name: 'fq', value: 'pk:' + event.currentTarget.getAttribute('data-pk') }]
                   , 'setImage', event.currentTarget.value
                   , event.currentTarget
-                , function(response, target) { addGlow(target); }
+                  , function(response, target) { addGlow(target); }
                   , function(response, target) { addError(target); }
                   );
             }
@@ -230,14 +347,27 @@ Promise.all([
           });
 
           // PATCH sshPublicKey
+          document.querySelector('#BareMetalOrder_Page_sshPublicKey')?.addEventListener('wa-clear', (event) => {
+            event.currentTarget.setAttribute('data-clear', true);
+            patchBareMetalOrderVal([{ name: 'softCommit', value: 'true' }, { name: 'fq', value: 'pk:' + event.currentTarget.getAttribute('data-pk') }]
+                , 'setSshPublicKey', null
+                , event.currentTarget
+                , function(response, target) { addGlow(target); }
+                , function(response, target) { addError(target); }
+                );
+          });
           document.querySelector('#BareMetalOrder_Page_sshPublicKey')?.addEventListener('change', (event) => {
+            if(event.currentTarget.getAttribute('data-clear')) {
+            event.currentTarget.removeAttribute('data-clear');
+            return true;
+            }
             const form = document.querySelector('#PageForm_sshPublicKey');
             const valid = form.checkValidity();
             if(valid) {
               patchBareMetalOrderVal([{ name: 'softCommit', value: 'true' }, { name: 'fq', value: 'pk:' + event.currentTarget.getAttribute('data-pk') }]
                   , 'setSshPublicKey', event.currentTarget.value
                   , event.currentTarget
-                , function(response, target) { addGlow(target); }
+                  , function(response, target) { addGlow(target); }
                   , function(response, target) { addError(target); }
                   );
             }
@@ -251,7 +381,20 @@ Promise.all([
           });
 
           // PATCH floatingIp
+          document.querySelector('#BareMetalOrder_Page_floatingIp')?.addEventListener('wa-clear', (event) => {
+            event.currentTarget.setAttribute('data-clear', true);
+            patchBareMetalOrderVal([{ name: 'softCommit', value: 'true' }, { name: 'fq', value: 'pk:' + event.currentTarget.getAttribute('data-pk') }]
+                , 'setFloatingIp', null
+                , event.currentTarget
+                , function(response, target) { addGlow(target); }
+                , function(response, target) { addError(target); }
+                );
+          });
           document.querySelector('#BareMetalOrder_Page_floatingIp')?.addEventListener('change', (event) => {
+            if(event.currentTarget.getAttribute('data-clear')) {
+            event.currentTarget.removeAttribute('data-clear');
+            return true;
+            }
             const form = document.querySelector('#PageForm_floatingIp');
             const valid = form.checkValidity();
             if(valid) {
@@ -272,14 +415,27 @@ Promise.all([
           });
 
           // PATCH status
+          document.querySelector('#BareMetalOrder_Page_status')?.addEventListener('wa-clear', (event) => {
+            event.currentTarget.setAttribute('data-clear', true);
+            patchBareMetalOrderVal([{ name: 'softCommit', value: 'true' }, { name: 'fq', value: 'pk:' + event.currentTarget.getAttribute('data-pk') }]
+                , 'setStatus', null
+                , event.currentTarget
+                , function(response, target) { addGlow(target); }
+                , function(response, target) { addError(target); }
+                );
+          });
           document.querySelector('#BareMetalOrder_Page_status')?.addEventListener('change', (event) => {
+            if(event.currentTarget.getAttribute('data-clear')) {
+            event.currentTarget.removeAttribute('data-clear');
+            return true;
+            }
             const form = document.querySelector('#PageForm_status');
             const valid = form.checkValidity();
             if(valid) {
               patchBareMetalOrderVal([{ name: 'softCommit', value: 'true' }, { name: 'fq', value: 'pk:' + event.currentTarget.getAttribute('data-pk') }]
                   , 'setStatus', event.currentTarget.value
                   , event.currentTarget
-                , function(response, target) { addGlow(target); }
+                  , function(response, target) { addGlow(target); }
                   , function(response, target) { addError(target); }
                   );
             }
@@ -293,14 +449,27 @@ Promise.all([
           });
 
           // PATCH sessionId
+          document.querySelector('#BareMetalOrder_Page_sessionId')?.addEventListener('wa-clear', (event) => {
+            event.currentTarget.setAttribute('data-clear', true);
+            patchBareMetalOrderVal([{ name: 'softCommit', value: 'true' }, { name: 'fq', value: 'pk:' + event.currentTarget.getAttribute('data-pk') }]
+                , 'setSessionId', null
+                , event.currentTarget
+                , function(response, target) { addGlow(target); }
+                , function(response, target) { addError(target); }
+                );
+          });
           document.querySelector('#BareMetalOrder_Page_sessionId')?.addEventListener('change', (event) => {
+            if(event.currentTarget.getAttribute('data-clear')) {
+            event.currentTarget.removeAttribute('data-clear');
+            return true;
+            }
             const form = document.querySelector('#PageForm_sessionId');
             const valid = form.checkValidity();
             if(valid) {
               patchBareMetalOrderVal([{ name: 'softCommit', value: 'true' }, { name: 'fq', value: 'pk:' + event.currentTarget.getAttribute('data-pk') }]
                   , 'setSessionId', event.currentTarget.value
                   , event.currentTarget
-                , function(response, target) { addGlow(target); }
+                  , function(response, target) { addGlow(target); }
                   , function(response, target) { addError(target); }
                   );
             }
@@ -314,14 +483,27 @@ Promise.all([
           });
 
           // PATCH userKey
+          document.querySelector('#BareMetalOrder_Page_userKey')?.addEventListener('wa-clear', (event) => {
+            event.currentTarget.setAttribute('data-clear', true);
+            patchBareMetalOrderVal([{ name: 'softCommit', value: 'true' }, { name: 'fq', value: 'pk:' + event.currentTarget.getAttribute('data-pk') }]
+                , 'setUserKey', null
+                , event.currentTarget
+                , function(response, target) { addGlow(target); }
+                , function(response, target) { addError(target); }
+                );
+          });
           document.querySelector('#BareMetalOrder_Page_userKey')?.addEventListener('change', (event) => {
+            if(event.currentTarget.getAttribute('data-clear')) {
+            event.currentTarget.removeAttribute('data-clear');
+            return true;
+            }
             const form = document.querySelector('#PageForm_userKey');
             const valid = form.checkValidity();
             if(valid) {
               patchBareMetalOrderVal([{ name: 'softCommit', value: 'true' }, { name: 'fq', value: 'pk:' + event.currentTarget.getAttribute('data-pk') }]
                   , 'setUserKey', event.currentTarget.value
                   , event.currentTarget
-                , function(response, target) { addGlow(target); }
+                  , function(response, target) { addGlow(target); }
                   , function(response, target) { addError(target); }
                   );
             }
@@ -335,14 +517,27 @@ Promise.all([
           });
 
           // PATCH objectTitle
+          document.querySelector('#BareMetalOrder_Page_objectTitle')?.addEventListener('wa-clear', (event) => {
+            event.currentTarget.setAttribute('data-clear', true);
+            patchBareMetalOrderVal([{ name: 'softCommit', value: 'true' }, { name: 'fq', value: 'pk:' + event.currentTarget.getAttribute('data-pk') }]
+                , 'setObjectTitle', null
+                , event.currentTarget
+                , function(response, target) { addGlow(target); }
+                , function(response, target) { addError(target); }
+                );
+          });
           document.querySelector('#BareMetalOrder_Page_objectTitle')?.addEventListener('change', (event) => {
+            if(event.currentTarget.getAttribute('data-clear')) {
+            event.currentTarget.removeAttribute('data-clear');
+            return true;
+            }
             const form = document.querySelector('#PageForm_objectTitle');
             const valid = form.checkValidity();
             if(valid) {
               patchBareMetalOrderVal([{ name: 'softCommit', value: 'true' }, { name: 'fq', value: 'pk:' + event.currentTarget.getAttribute('data-pk') }]
                   , 'setObjectTitle', event.currentTarget.value
                   , event.currentTarget
-                , function(response, target) { addGlow(target); }
+                  , function(response, target) { addGlow(target); }
                   , function(response, target) { addError(target); }
                   );
             }
@@ -356,14 +551,27 @@ Promise.all([
           });
 
           // PATCH apiUrl
+          document.querySelector('#BareMetalOrder_Page_apiUrl')?.addEventListener('wa-clear', (event) => {
+            event.currentTarget.setAttribute('data-clear', true);
+            patchBareMetalOrderVal([{ name: 'softCommit', value: 'true' }, { name: 'fq', value: 'pk:' + event.currentTarget.getAttribute('data-pk') }]
+                , 'setApiUrl', null
+                , event.currentTarget
+                , function(response, target) { addGlow(target); }
+                , function(response, target) { addError(target); }
+                );
+          });
           document.querySelector('#BareMetalOrder_Page_apiUrl')?.addEventListener('change', (event) => {
+            if(event.currentTarget.getAttribute('data-clear')) {
+            event.currentTarget.removeAttribute('data-clear');
+            return true;
+            }
             const form = document.querySelector('#PageForm_apiUrl');
             const valid = form.checkValidity();
             if(valid) {
               patchBareMetalOrderVal([{ name: 'softCommit', value: 'true' }, { name: 'fq', value: 'pk:' + event.currentTarget.getAttribute('data-pk') }]
                   , 'setApiUrl', event.currentTarget.value
                   , event.currentTarget
-                , function(response, target) { addGlow(target); }
+                  , function(response, target) { addGlow(target); }
                   , function(response, target) { addError(target); }
                   );
             }
@@ -377,14 +585,27 @@ Promise.all([
           });
 
           // PATCH displayPage
+          document.querySelector('#BareMetalOrder_Page_displayPage')?.addEventListener('wa-clear', (event) => {
+            event.currentTarget.setAttribute('data-clear', true);
+            patchBareMetalOrderVal([{ name: 'softCommit', value: 'true' }, { name: 'fq', value: 'pk:' + event.currentTarget.getAttribute('data-pk') }]
+                , 'setDisplayPage', null
+                , event.currentTarget
+                , function(response, target) { addGlow(target); }
+                , function(response, target) { addError(target); }
+                );
+          });
           document.querySelector('#BareMetalOrder_Page_displayPage')?.addEventListener('change', (event) => {
+            if(event.currentTarget.getAttribute('data-clear')) {
+            event.currentTarget.removeAttribute('data-clear');
+            return true;
+            }
             const form = document.querySelector('#PageForm_displayPage');
             const valid = form.checkValidity();
             if(valid) {
               patchBareMetalOrderVal([{ name: 'softCommit', value: 'true' }, { name: 'fq', value: 'pk:' + event.currentTarget.getAttribute('data-pk') }]
                   , 'setDisplayPage', event.currentTarget.value
                   , event.currentTarget
-                , function(response, target) { addGlow(target); }
+                  , function(response, target) { addGlow(target); }
                   , function(response, target) { addError(target); }
                   );
             }
@@ -398,14 +619,27 @@ Promise.all([
           });
 
           // PATCH editPage
+          document.querySelector('#BareMetalOrder_Page_editPage')?.addEventListener('wa-clear', (event) => {
+            event.currentTarget.setAttribute('data-clear', true);
+            patchBareMetalOrderVal([{ name: 'softCommit', value: 'true' }, { name: 'fq', value: 'pk:' + event.currentTarget.getAttribute('data-pk') }]
+                , 'setEditPage', null
+                , event.currentTarget
+                , function(response, target) { addGlow(target); }
+                , function(response, target) { addError(target); }
+                );
+          });
           document.querySelector('#BareMetalOrder_Page_editPage')?.addEventListener('change', (event) => {
+            if(event.currentTarget.getAttribute('data-clear')) {
+            event.currentTarget.removeAttribute('data-clear');
+            return true;
+            }
             const form = document.querySelector('#PageForm_editPage');
             const valid = form.checkValidity();
             if(valid) {
               patchBareMetalOrderVal([{ name: 'softCommit', value: 'true' }, { name: 'fq', value: 'pk:' + event.currentTarget.getAttribute('data-pk') }]
                   , 'setEditPage', event.currentTarget.value
                   , event.currentTarget
-                , function(response, target) { addGlow(target); }
+                  , function(response, target) { addGlow(target); }
                   , function(response, target) { addError(target); }
                   );
             }
@@ -419,14 +653,27 @@ Promise.all([
           });
 
           // PATCH userPage
+          document.querySelector('#BareMetalOrder_Page_userPage')?.addEventListener('wa-clear', (event) => {
+            event.currentTarget.setAttribute('data-clear', true);
+            patchBareMetalOrderVal([{ name: 'softCommit', value: 'true' }, { name: 'fq', value: 'pk:' + event.currentTarget.getAttribute('data-pk') }]
+                , 'setUserPage', null
+                , event.currentTarget
+                , function(response, target) { addGlow(target); }
+                , function(response, target) { addError(target); }
+                );
+          });
           document.querySelector('#BareMetalOrder_Page_userPage')?.addEventListener('change', (event) => {
+            if(event.currentTarget.getAttribute('data-clear')) {
+            event.currentTarget.removeAttribute('data-clear');
+            return true;
+            }
             const form = document.querySelector('#PageForm_userPage');
             const valid = form.checkValidity();
             if(valid) {
               patchBareMetalOrderVal([{ name: 'softCommit', value: 'true' }, { name: 'fq', value: 'pk:' + event.currentTarget.getAttribute('data-pk') }]
                   , 'setUserPage', event.currentTarget.value
                   , event.currentTarget
-                , function(response, target) { addGlow(target); }
+                  , function(response, target) { addGlow(target); }
                   , function(response, target) { addError(target); }
                   );
             }
@@ -440,14 +687,27 @@ Promise.all([
           });
 
           // PATCH download
+          document.querySelector('#BareMetalOrder_Page_download')?.addEventListener('wa-clear', (event) => {
+            event.currentTarget.setAttribute('data-clear', true);
+            patchBareMetalOrderVal([{ name: 'softCommit', value: 'true' }, { name: 'fq', value: 'pk:' + event.currentTarget.getAttribute('data-pk') }]
+                , 'setDownload', null
+                , event.currentTarget
+                , function(response, target) { addGlow(target); }
+                , function(response, target) { addError(target); }
+                );
+          });
           document.querySelector('#BareMetalOrder_Page_download')?.addEventListener('change', (event) => {
+            if(event.currentTarget.getAttribute('data-clear')) {
+            event.currentTarget.removeAttribute('data-clear');
+            return true;
+            }
             const form = document.querySelector('#PageForm_download');
             const valid = form.checkValidity();
             if(valid) {
               patchBareMetalOrderVal([{ name: 'softCommit', value: 'true' }, { name: 'fq', value: 'pk:' + event.currentTarget.getAttribute('data-pk') }]
                   , 'setDownload', event.currentTarget.value
                   , event.currentTarget
-                , function(response, target) { addGlow(target); }
+                  , function(response, target) { addGlow(target); }
                   , function(response, target) { addError(target); }
                   );
             }

@@ -209,83 +209,6 @@ Promise.all([
     facetStatsChange('VirtualMachine', 'classCanonicalName', false);
   });
 
-  document.querySelector('#pageSelectSortVirtualMachine_classCanonicalNames')?.addEventListener('change', (event) => {
-    sort('VirtualMachine', 'classCanonicalNames', event.currentTarget.value);
-  });
-
-  document.querySelector('#pageStatsVirtualMachine_classCanonicalNames')?.addEventListener('wa-show', (event) => {
-    facetStatsChange('VirtualMachine', 'classCanonicalNames', true);
-  });
-  document.querySelector('#pageStatsVirtualMachine_classCanonicalNames')?.addEventListener('wa-hide', (event) => {
-    facetStatsChange('VirtualMachine', 'classCanonicalNames', false);
-  });
-
-  document.querySelector('#pageSelectSortVirtualMachine_objectTitle')?.addEventListener('change', (event) => {
-    sort('VirtualMachine', 'objectTitle', event.currentTarget.value);
-  });
-
-  document.querySelector('#pageStatsVirtualMachine_objectTitle')?.addEventListener('wa-show', (event) => {
-    facetStatsChange('VirtualMachine', 'objectTitle', true);
-  });
-  document.querySelector('#pageStatsVirtualMachine_objectTitle')?.addEventListener('wa-hide', (event) => {
-    facetStatsChange('VirtualMachine', 'objectTitle', false);
-  });
-
-  document.querySelector('#pageSelectSortVirtualMachine_apiUrl')?.addEventListener('change', (event) => {
-    sort('VirtualMachine', 'apiUrl', event.currentTarget.value);
-  });
-
-  document.querySelector('#pageStatsVirtualMachine_apiUrl')?.addEventListener('wa-show', (event) => {
-    facetStatsChange('VirtualMachine', 'apiUrl', true);
-  });
-  document.querySelector('#pageStatsVirtualMachine_apiUrl')?.addEventListener('wa-hide', (event) => {
-    facetStatsChange('VirtualMachine', 'apiUrl', false);
-  });
-
-  document.querySelector('#pageSelectSortVirtualMachine_displayPage')?.addEventListener('change', (event) => {
-    sort('VirtualMachine', 'displayPage', event.currentTarget.value);
-  });
-
-  document.querySelector('#pageStatsVirtualMachine_displayPage')?.addEventListener('wa-show', (event) => {
-    facetStatsChange('VirtualMachine', 'displayPage', true);
-  });
-  document.querySelector('#pageStatsVirtualMachine_displayPage')?.addEventListener('wa-hide', (event) => {
-    facetStatsChange('VirtualMachine', 'displayPage', false);
-  });
-
-  document.querySelector('#pageSelectSortVirtualMachine_download')?.addEventListener('change', (event) => {
-    sort('VirtualMachine', 'download', event.currentTarget.value);
-  });
-
-  document.querySelector('#pageStatsVirtualMachine_download')?.addEventListener('wa-show', (event) => {
-    facetStatsChange('VirtualMachine', 'download', true);
-  });
-  document.querySelector('#pageStatsVirtualMachine_download')?.addEventListener('wa-hide', (event) => {
-    facetStatsChange('VirtualMachine', 'download', false);
-  });
-
-  document.querySelector('#pageSelectSortVirtualMachine_objectSuggest')?.addEventListener('change', (event) => {
-    sort('VirtualMachine', 'objectSuggest', event.currentTarget.value);
-  });
-
-  document.querySelector('#pageStatsVirtualMachine_objectSuggest')?.addEventListener('wa-show', (event) => {
-    facetStatsChange('VirtualMachine', 'objectSuggest', true);
-  });
-  document.querySelector('#pageStatsVirtualMachine_objectSuggest')?.addEventListener('wa-hide', (event) => {
-    facetStatsChange('VirtualMachine', 'objectSuggest', false);
-  });
-
-  document.querySelector('#pageSelectSortVirtualMachine_solrId')?.addEventListener('change', (event) => {
-    sort('VirtualMachine', 'solrId', event.currentTarget.value);
-  });
-
-  document.querySelector('#pageStatsVirtualMachine_solrId')?.addEventListener('wa-show', (event) => {
-    facetStatsChange('VirtualMachine', 'solrId', true);
-  });
-  document.querySelector('#pageStatsVirtualMachine_solrId')?.addEventListener('wa-hide', (event) => {
-    facetStatsChange('VirtualMachine', 'solrId', false);
-  });
-
   document.querySelector('#pageSelectSortVirtualMachine_classSimpleName')?.addEventListener('change', (event) => {
     sort('VirtualMachine', 'classSimpleName', event.currentTarget.value);
   });
@@ -295,6 +218,17 @@ Promise.all([
   });
   document.querySelector('#pageStatsVirtualMachine_classSimpleName')?.addEventListener('wa-hide', (event) => {
     facetStatsChange('VirtualMachine', 'classSimpleName', false);
+  });
+
+  document.querySelector('#pageSelectSortVirtualMachine_classCanonicalNames')?.addEventListener('change', (event) => {
+    sort('VirtualMachine', 'classCanonicalNames', event.currentTarget.value);
+  });
+
+  document.querySelector('#pageStatsVirtualMachine_classCanonicalNames')?.addEventListener('wa-show', (event) => {
+    facetStatsChange('VirtualMachine', 'classCanonicalNames', true);
+  });
+  document.querySelector('#pageStatsVirtualMachine_classCanonicalNames')?.addEventListener('wa-hide', (event) => {
+    facetStatsChange('VirtualMachine', 'classCanonicalNames', false);
   });
 
   document.querySelector('#pageSelectSortVirtualMachine_sessionId')?.addEventListener('change', (event) => {
@@ -330,6 +264,39 @@ Promise.all([
     facetStatsChange('VirtualMachine', 'saves', false);
   });
 
+  document.querySelector('#pageSelectSortVirtualMachine_objectTitle')?.addEventListener('change', (event) => {
+    sort('VirtualMachine', 'objectTitle', event.currentTarget.value);
+  });
+
+  document.querySelector('#pageStatsVirtualMachine_objectTitle')?.addEventListener('wa-show', (event) => {
+    facetStatsChange('VirtualMachine', 'objectTitle', true);
+  });
+  document.querySelector('#pageStatsVirtualMachine_objectTitle')?.addEventListener('wa-hide', (event) => {
+    facetStatsChange('VirtualMachine', 'objectTitle', false);
+  });
+
+  document.querySelector('#pageSelectSortVirtualMachine_apiUrl')?.addEventListener('change', (event) => {
+    sort('VirtualMachine', 'apiUrl', event.currentTarget.value);
+  });
+
+  document.querySelector('#pageStatsVirtualMachine_apiUrl')?.addEventListener('wa-show', (event) => {
+    facetStatsChange('VirtualMachine', 'apiUrl', true);
+  });
+  document.querySelector('#pageStatsVirtualMachine_apiUrl')?.addEventListener('wa-hide', (event) => {
+    facetStatsChange('VirtualMachine', 'apiUrl', false);
+  });
+
+  document.querySelector('#pageSelectSortVirtualMachine_displayPage')?.addEventListener('change', (event) => {
+    sort('VirtualMachine', 'displayPage', event.currentTarget.value);
+  });
+
+  document.querySelector('#pageStatsVirtualMachine_displayPage')?.addEventListener('wa-show', (event) => {
+    facetStatsChange('VirtualMachine', 'displayPage', true);
+  });
+  document.querySelector('#pageStatsVirtualMachine_displayPage')?.addEventListener('wa-hide', (event) => {
+    facetStatsChange('VirtualMachine', 'displayPage', false);
+  });
+
   document.querySelector('#pageSelectSortVirtualMachine_editPage')?.addEventListener('change', (event) => {
     sort('VirtualMachine', 'editPage', event.currentTarget.value);
   });
@@ -352,6 +319,28 @@ Promise.all([
     facetStatsChange('VirtualMachine', 'userPage', false);
   });
 
+  document.querySelector('#pageSelectSortVirtualMachine_download')?.addEventListener('change', (event) => {
+    sort('VirtualMachine', 'download', event.currentTarget.value);
+  });
+
+  document.querySelector('#pageStatsVirtualMachine_download')?.addEventListener('wa-show', (event) => {
+    facetStatsChange('VirtualMachine', 'download', true);
+  });
+  document.querySelector('#pageStatsVirtualMachine_download')?.addEventListener('wa-hide', (event) => {
+    facetStatsChange('VirtualMachine', 'download', false);
+  });
+
+  document.querySelector('#pageSelectSortVirtualMachine_objectSuggest')?.addEventListener('change', (event) => {
+    sort('VirtualMachine', 'objectSuggest', event.currentTarget.value);
+  });
+
+  document.querySelector('#pageStatsVirtualMachine_objectSuggest')?.addEventListener('wa-show', (event) => {
+    facetStatsChange('VirtualMachine', 'objectSuggest', true);
+  });
+  document.querySelector('#pageStatsVirtualMachine_objectSuggest')?.addEventListener('wa-hide', (event) => {
+    facetStatsChange('VirtualMachine', 'objectSuggest', false);
+  });
+
   document.querySelector('#pageSelectSortVirtualMachine_objectText')?.addEventListener('change', (event) => {
     sort('VirtualMachine', 'objectText', event.currentTarget.value);
   });
@@ -361,6 +350,17 @@ Promise.all([
   });
   document.querySelector('#pageStatsVirtualMachine_objectText')?.addEventListener('wa-hide', (event) => {
     facetStatsChange('VirtualMachine', 'objectText', false);
+  });
+
+  document.querySelector('#pageSelectSortVirtualMachine_solrId')?.addEventListener('change', (event) => {
+    sort('VirtualMachine', 'solrId', event.currentTarget.value);
+  });
+
+  document.querySelector('#pageStatsVirtualMachine_solrId')?.addEventListener('wa-show', (event) => {
+    facetStatsChange('VirtualMachine', 'solrId', true);
+  });
+  document.querySelector('#pageStatsVirtualMachine_solrId')?.addEventListener('wa-hide', (event) => {
+    facetStatsChange('VirtualMachine', 'solrId', false);
   });
 
   document.querySelector('#pageSelectSortVirtualMachine_hubResource')?.addEventListener('change', (event) => {
@@ -709,24 +709,6 @@ Promise.all([
           document.querySelector('#pageFacetRangeEndVirtualMachine_displayPage')?.addEventListener('change', (event) => {
             facetRangeEndChange('VirtualMachine', event.currentTarget);
           });
-          document.querySelector('#fqVirtualMachine_download')?.addEventListener('change', (event) => {
-            fqChange('VirtualMachine', event.currentTarget, facetChangeVirtualMachineSuccess, facetChangeVirtualMachineError);
-          });
-          document.querySelector('#buttonFacetVirtualMachine_download')?.addEventListener('click', (event) => {
-            facetFieldChange('VirtualMachine', event.currentTarget);
-          });
-          document.querySelector('#pageFacetPivotVirtualMachine_download')?.addEventListener('change', (event) => {
-            facetPivotChange('VirtualMachine', event.currentTarget);
-          });
-          document.querySelector('#pageFacetRangeGapVirtualMachine_download')?.addEventListener('change', (event) => {
-            facetRangeGapChange('VirtualMachine', event.currentTarget);
-          });
-          document.querySelector('#pageFacetRangeStartVirtualMachine_download')?.addEventListener('change', (event) => {
-            facetRangeStartChange('VirtualMachine', event.currentTarget);
-          });
-          document.querySelector('#pageFacetRangeEndVirtualMachine_download')?.addEventListener('change', (event) => {
-            facetRangeEndChange('VirtualMachine', event.currentTarget);
-          });
           document.querySelector('#fqVirtualMachine_editPage')?.addEventListener('change', (event) => {
             fqChange('VirtualMachine', event.currentTarget, facetChangeVirtualMachineSuccess, facetChangeVirtualMachineError);
           });
@@ -761,6 +743,24 @@ Promise.all([
             facetRangeStartChange('VirtualMachine', event.currentTarget);
           });
           document.querySelector('#pageFacetRangeEndVirtualMachine_userPage')?.addEventListener('change', (event) => {
+            facetRangeEndChange('VirtualMachine', event.currentTarget);
+          });
+          document.querySelector('#fqVirtualMachine_download')?.addEventListener('change', (event) => {
+            fqChange('VirtualMachine', event.currentTarget, facetChangeVirtualMachineSuccess, facetChangeVirtualMachineError);
+          });
+          document.querySelector('#buttonFacetVirtualMachine_download')?.addEventListener('click', (event) => {
+            facetFieldChange('VirtualMachine', event.currentTarget);
+          });
+          document.querySelector('#pageFacetPivotVirtualMachine_download')?.addEventListener('change', (event) => {
+            facetPivotChange('VirtualMachine', event.currentTarget);
+          });
+          document.querySelector('#pageFacetRangeGapVirtualMachine_download')?.addEventListener('change', (event) => {
+            facetRangeGapChange('VirtualMachine', event.currentTarget);
+          });
+          document.querySelector('#pageFacetRangeStartVirtualMachine_download')?.addEventListener('change', (event) => {
+            facetRangeStartChange('VirtualMachine', event.currentTarget);
+          });
+          document.querySelector('#pageFacetRangeEndVirtualMachine_download')?.addEventListener('change', (event) => {
             facetRangeEndChange('VirtualMachine', event.currentTarget);
           });
           document.querySelector('#fqVirtualMachine_vmResource')?.addEventListener('change', (event) => {

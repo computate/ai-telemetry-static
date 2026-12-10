@@ -110,83 +110,6 @@ Promise.all([
     facetStatsChange('Tenant', 'classCanonicalName', false);
   });
 
-  document.querySelector('#pageSelectSortTenant_classCanonicalNames')?.addEventListener('change', (event) => {
-    sort('Tenant', 'classCanonicalNames', event.currentTarget.value);
-  });
-
-  document.querySelector('#pageStatsTenant_classCanonicalNames')?.addEventListener('wa-show', (event) => {
-    facetStatsChange('Tenant', 'classCanonicalNames', true);
-  });
-  document.querySelector('#pageStatsTenant_classCanonicalNames')?.addEventListener('wa-hide', (event) => {
-    facetStatsChange('Tenant', 'classCanonicalNames', false);
-  });
-
-  document.querySelector('#pageSelectSortTenant_objectTitle')?.addEventListener('change', (event) => {
-    sort('Tenant', 'objectTitle', event.currentTarget.value);
-  });
-
-  document.querySelector('#pageStatsTenant_objectTitle')?.addEventListener('wa-show', (event) => {
-    facetStatsChange('Tenant', 'objectTitle', true);
-  });
-  document.querySelector('#pageStatsTenant_objectTitle')?.addEventListener('wa-hide', (event) => {
-    facetStatsChange('Tenant', 'objectTitle', false);
-  });
-
-  document.querySelector('#pageSelectSortTenant_apiUrl')?.addEventListener('change', (event) => {
-    sort('Tenant', 'apiUrl', event.currentTarget.value);
-  });
-
-  document.querySelector('#pageStatsTenant_apiUrl')?.addEventListener('wa-show', (event) => {
-    facetStatsChange('Tenant', 'apiUrl', true);
-  });
-  document.querySelector('#pageStatsTenant_apiUrl')?.addEventListener('wa-hide', (event) => {
-    facetStatsChange('Tenant', 'apiUrl', false);
-  });
-
-  document.querySelector('#pageSelectSortTenant_displayPage')?.addEventListener('change', (event) => {
-    sort('Tenant', 'displayPage', event.currentTarget.value);
-  });
-
-  document.querySelector('#pageStatsTenant_displayPage')?.addEventListener('wa-show', (event) => {
-    facetStatsChange('Tenant', 'displayPage', true);
-  });
-  document.querySelector('#pageStatsTenant_displayPage')?.addEventListener('wa-hide', (event) => {
-    facetStatsChange('Tenant', 'displayPage', false);
-  });
-
-  document.querySelector('#pageSelectSortTenant_download')?.addEventListener('change', (event) => {
-    sort('Tenant', 'download', event.currentTarget.value);
-  });
-
-  document.querySelector('#pageStatsTenant_download')?.addEventListener('wa-show', (event) => {
-    facetStatsChange('Tenant', 'download', true);
-  });
-  document.querySelector('#pageStatsTenant_download')?.addEventListener('wa-hide', (event) => {
-    facetStatsChange('Tenant', 'download', false);
-  });
-
-  document.querySelector('#pageSelectSortTenant_objectSuggest')?.addEventListener('change', (event) => {
-    sort('Tenant', 'objectSuggest', event.currentTarget.value);
-  });
-
-  document.querySelector('#pageStatsTenant_objectSuggest')?.addEventListener('wa-show', (event) => {
-    facetStatsChange('Tenant', 'objectSuggest', true);
-  });
-  document.querySelector('#pageStatsTenant_objectSuggest')?.addEventListener('wa-hide', (event) => {
-    facetStatsChange('Tenant', 'objectSuggest', false);
-  });
-
-  document.querySelector('#pageSelectSortTenant_solrId')?.addEventListener('change', (event) => {
-    sort('Tenant', 'solrId', event.currentTarget.value);
-  });
-
-  document.querySelector('#pageStatsTenant_solrId')?.addEventListener('wa-show', (event) => {
-    facetStatsChange('Tenant', 'solrId', true);
-  });
-  document.querySelector('#pageStatsTenant_solrId')?.addEventListener('wa-hide', (event) => {
-    facetStatsChange('Tenant', 'solrId', false);
-  });
-
   document.querySelector('#pageSelectSortTenant_classSimpleName')?.addEventListener('change', (event) => {
     sort('Tenant', 'classSimpleName', event.currentTarget.value);
   });
@@ -196,6 +119,17 @@ Promise.all([
   });
   document.querySelector('#pageStatsTenant_classSimpleName')?.addEventListener('wa-hide', (event) => {
     facetStatsChange('Tenant', 'classSimpleName', false);
+  });
+
+  document.querySelector('#pageSelectSortTenant_classCanonicalNames')?.addEventListener('change', (event) => {
+    sort('Tenant', 'classCanonicalNames', event.currentTarget.value);
+  });
+
+  document.querySelector('#pageStatsTenant_classCanonicalNames')?.addEventListener('wa-show', (event) => {
+    facetStatsChange('Tenant', 'classCanonicalNames', true);
+  });
+  document.querySelector('#pageStatsTenant_classCanonicalNames')?.addEventListener('wa-hide', (event) => {
+    facetStatsChange('Tenant', 'classCanonicalNames', false);
   });
 
   document.querySelector('#pageSelectSortTenant_sessionId')?.addEventListener('change', (event) => {
@@ -231,6 +165,39 @@ Promise.all([
     facetStatsChange('Tenant', 'saves', false);
   });
 
+  document.querySelector('#pageSelectSortTenant_objectTitle')?.addEventListener('change', (event) => {
+    sort('Tenant', 'objectTitle', event.currentTarget.value);
+  });
+
+  document.querySelector('#pageStatsTenant_objectTitle')?.addEventListener('wa-show', (event) => {
+    facetStatsChange('Tenant', 'objectTitle', true);
+  });
+  document.querySelector('#pageStatsTenant_objectTitle')?.addEventListener('wa-hide', (event) => {
+    facetStatsChange('Tenant', 'objectTitle', false);
+  });
+
+  document.querySelector('#pageSelectSortTenant_apiUrl')?.addEventListener('change', (event) => {
+    sort('Tenant', 'apiUrl', event.currentTarget.value);
+  });
+
+  document.querySelector('#pageStatsTenant_apiUrl')?.addEventListener('wa-show', (event) => {
+    facetStatsChange('Tenant', 'apiUrl', true);
+  });
+  document.querySelector('#pageStatsTenant_apiUrl')?.addEventListener('wa-hide', (event) => {
+    facetStatsChange('Tenant', 'apiUrl', false);
+  });
+
+  document.querySelector('#pageSelectSortTenant_displayPage')?.addEventListener('change', (event) => {
+    sort('Tenant', 'displayPage', event.currentTarget.value);
+  });
+
+  document.querySelector('#pageStatsTenant_displayPage')?.addEventListener('wa-show', (event) => {
+    facetStatsChange('Tenant', 'displayPage', true);
+  });
+  document.querySelector('#pageStatsTenant_displayPage')?.addEventListener('wa-hide', (event) => {
+    facetStatsChange('Tenant', 'displayPage', false);
+  });
+
   document.querySelector('#pageSelectSortTenant_editPage')?.addEventListener('change', (event) => {
     sort('Tenant', 'editPage', event.currentTarget.value);
   });
@@ -253,6 +220,28 @@ Promise.all([
     facetStatsChange('Tenant', 'userPage', false);
   });
 
+  document.querySelector('#pageSelectSortTenant_download')?.addEventListener('change', (event) => {
+    sort('Tenant', 'download', event.currentTarget.value);
+  });
+
+  document.querySelector('#pageStatsTenant_download')?.addEventListener('wa-show', (event) => {
+    facetStatsChange('Tenant', 'download', true);
+  });
+  document.querySelector('#pageStatsTenant_download')?.addEventListener('wa-hide', (event) => {
+    facetStatsChange('Tenant', 'download', false);
+  });
+
+  document.querySelector('#pageSelectSortTenant_objectSuggest')?.addEventListener('change', (event) => {
+    sort('Tenant', 'objectSuggest', event.currentTarget.value);
+  });
+
+  document.querySelector('#pageStatsTenant_objectSuggest')?.addEventListener('wa-show', (event) => {
+    facetStatsChange('Tenant', 'objectSuggest', true);
+  });
+  document.querySelector('#pageStatsTenant_objectSuggest')?.addEventListener('wa-hide', (event) => {
+    facetStatsChange('Tenant', 'objectSuggest', false);
+  });
+
   document.querySelector('#pageSelectSortTenant_objectText')?.addEventListener('change', (event) => {
     sort('Tenant', 'objectText', event.currentTarget.value);
   });
@@ -262,6 +251,17 @@ Promise.all([
   });
   document.querySelector('#pageStatsTenant_objectText')?.addEventListener('wa-hide', (event) => {
     facetStatsChange('Tenant', 'objectText', false);
+  });
+
+  document.querySelector('#pageSelectSortTenant_solrId')?.addEventListener('change', (event) => {
+    sort('Tenant', 'solrId', event.currentTarget.value);
+  });
+
+  document.querySelector('#pageStatsTenant_solrId')?.addEventListener('wa-show', (event) => {
+    facetStatsChange('Tenant', 'solrId', true);
+  });
+  document.querySelector('#pageStatsTenant_solrId')?.addEventListener('wa-hide', (event) => {
+    facetStatsChange('Tenant', 'solrId', false);
   });
 
   document.querySelector('#pageSelectSortTenant_tenantResource')?.addEventListener('change', (event) => {
@@ -440,24 +440,6 @@ Promise.all([
           document.querySelector('#pageFacetRangeEndTenant_displayPage')?.addEventListener('change', (event) => {
             facetRangeEndChange('Tenant', event.currentTarget);
           });
-          document.querySelector('#fqTenant_download')?.addEventListener('change', (event) => {
-            fqChange('Tenant', event.currentTarget, facetChangeTenantSuccess, facetChangeTenantError);
-          });
-          document.querySelector('#buttonFacetTenant_download')?.addEventListener('click', (event) => {
-            facetFieldChange('Tenant', event.currentTarget);
-          });
-          document.querySelector('#pageFacetPivotTenant_download')?.addEventListener('change', (event) => {
-            facetPivotChange('Tenant', event.currentTarget);
-          });
-          document.querySelector('#pageFacetRangeGapTenant_download')?.addEventListener('change', (event) => {
-            facetRangeGapChange('Tenant', event.currentTarget);
-          });
-          document.querySelector('#pageFacetRangeStartTenant_download')?.addEventListener('change', (event) => {
-            facetRangeStartChange('Tenant', event.currentTarget);
-          });
-          document.querySelector('#pageFacetRangeEndTenant_download')?.addEventListener('change', (event) => {
-            facetRangeEndChange('Tenant', event.currentTarget);
-          });
           document.querySelector('#fqTenant_editPage')?.addEventListener('change', (event) => {
             fqChange('Tenant', event.currentTarget, facetChangeTenantSuccess, facetChangeTenantError);
           });
@@ -492,6 +474,24 @@ Promise.all([
             facetRangeStartChange('Tenant', event.currentTarget);
           });
           document.querySelector('#pageFacetRangeEndTenant_userPage')?.addEventListener('change', (event) => {
+            facetRangeEndChange('Tenant', event.currentTarget);
+          });
+          document.querySelector('#fqTenant_download')?.addEventListener('change', (event) => {
+            fqChange('Tenant', event.currentTarget, facetChangeTenantSuccess, facetChangeTenantError);
+          });
+          document.querySelector('#buttonFacetTenant_download')?.addEventListener('click', (event) => {
+            facetFieldChange('Tenant', event.currentTarget);
+          });
+          document.querySelector('#pageFacetPivotTenant_download')?.addEventListener('change', (event) => {
+            facetPivotChange('Tenant', event.currentTarget);
+          });
+          document.querySelector('#pageFacetRangeGapTenant_download')?.addEventListener('change', (event) => {
+            facetRangeGapChange('Tenant', event.currentTarget);
+          });
+          document.querySelector('#pageFacetRangeStartTenant_download')?.addEventListener('change', (event) => {
+            facetRangeStartChange('Tenant', event.currentTarget);
+          });
+          document.querySelector('#pageFacetRangeEndTenant_download')?.addEventListener('change', (event) => {
             facetRangeEndChange('Tenant', event.currentTarget);
           });
           document.querySelector('#fqTenant_tenantResource')?.addEventListener('change', (event) => {

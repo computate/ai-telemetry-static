@@ -8,7 +8,20 @@ Promise.all([
     ]).then(() => {
 
           // PATCH created
+          document.querySelector('#VirtualMachine_Page_created')?.addEventListener('wa-clear', (event) => {
+            event.currentTarget.setAttribute('data-clear', true);
+            patchVirtualMachineVal([{ name: 'softCommit', value: 'true' }, { name: 'fq', value: 'vmResource:' + event.currentTarget.getAttribute('data-vmResource') }]
+                , 'setCreated', null
+                , event.currentTarget
+                , function(response, target) { addGlow(target); }
+                , function(response, target) { addError(target); }
+                );
+          });
           document.querySelector('#VirtualMachine_Page_created')?.addEventListener('change', (event) => {
+            if(event.currentTarget.getAttribute('data-clear')) {
+            event.currentTarget.removeAttribute('data-clear');
+            return true;
+            }
             const form = document.querySelector('#PageForm_created');
             const valid = form.checkValidity();
             if(valid) {
@@ -62,14 +75,27 @@ Promise.all([
           });
 
           // PATCH hubId
+          document.querySelector('#VirtualMachine_Page_hubId')?.addEventListener('wa-clear', (event) => {
+            event.currentTarget.setAttribute('data-clear', true);
+            patchVirtualMachineVal([{ name: 'softCommit', value: 'true' }, { name: 'fq', value: 'vmResource:' + event.currentTarget.getAttribute('data-vmResource') }]
+                , 'setHubId', null
+                , event.currentTarget
+                , function(response, target) { addGlow(target); }
+                , function(response, target) { addError(target); }
+                );
+          });
           document.querySelector('#VirtualMachine_Page_hubId')?.addEventListener('change', (event) => {
+            if(event.currentTarget.getAttribute('data-clear')) {
+            event.currentTarget.removeAttribute('data-clear');
+            return true;
+            }
             const form = document.querySelector('#PageForm_hubId');
             const valid = form.checkValidity();
             if(valid) {
               patchVirtualMachineVal([{ name: 'softCommit', value: 'true' }, { name: 'fq', value: 'vmResource:' + event.currentTarget.getAttribute('data-vmResource') }]
                   , 'setHubId', event.currentTarget.value
                   , event.currentTarget
-                , function(response, target) { addGlow(target); }
+                  , function(response, target) { addGlow(target); }
                   , function(response, target) { addError(target); }
                   );
             }
@@ -83,14 +109,27 @@ Promise.all([
           });
 
           // PATCH clusterName
+          document.querySelector('#VirtualMachine_Page_clusterName')?.addEventListener('wa-clear', (event) => {
+            event.currentTarget.setAttribute('data-clear', true);
+            patchVirtualMachineVal([{ name: 'softCommit', value: 'true' }, { name: 'fq', value: 'vmResource:' + event.currentTarget.getAttribute('data-vmResource') }]
+                , 'setClusterName', null
+                , event.currentTarget
+                , function(response, target) { addGlow(target); }
+                , function(response, target) { addError(target); }
+                );
+          });
           document.querySelector('#VirtualMachine_Page_clusterName')?.addEventListener('change', (event) => {
+            if(event.currentTarget.getAttribute('data-clear')) {
+            event.currentTarget.removeAttribute('data-clear');
+            return true;
+            }
             const form = document.querySelector('#PageForm_clusterName');
             const valid = form.checkValidity();
             if(valid) {
               patchVirtualMachineVal([{ name: 'softCommit', value: 'true' }, { name: 'fq', value: 'vmResource:' + event.currentTarget.getAttribute('data-vmResource') }]
                   , 'setClusterName', event.currentTarget.value
                   , event.currentTarget
-                , function(response, target) { addGlow(target); }
+                  , function(response, target) { addGlow(target); }
                   , function(response, target) { addError(target); }
                   );
             }
@@ -104,14 +143,27 @@ Promise.all([
           });
 
           // PATCH vmProject
+          document.querySelector('#VirtualMachine_Page_vmProject')?.addEventListener('wa-clear', (event) => {
+            event.currentTarget.setAttribute('data-clear', true);
+            patchVirtualMachineVal([{ name: 'softCommit', value: 'true' }, { name: 'fq', value: 'vmResource:' + event.currentTarget.getAttribute('data-vmResource') }]
+                , 'setVmProject', null
+                , event.currentTarget
+                , function(response, target) { addGlow(target); }
+                , function(response, target) { addError(target); }
+                );
+          });
           document.querySelector('#VirtualMachine_Page_vmProject')?.addEventListener('change', (event) => {
+            if(event.currentTarget.getAttribute('data-clear')) {
+            event.currentTarget.removeAttribute('data-clear');
+            return true;
+            }
             const form = document.querySelector('#PageForm_vmProject');
             const valid = form.checkValidity();
             if(valid) {
               patchVirtualMachineVal([{ name: 'softCommit', value: 'true' }, { name: 'fq', value: 'vmResource:' + event.currentTarget.getAttribute('data-vmResource') }]
                   , 'setVmProject', event.currentTarget.value
                   , event.currentTarget
-                , function(response, target) { addGlow(target); }
+                  , function(response, target) { addGlow(target); }
                   , function(response, target) { addError(target); }
                   );
             }
@@ -125,14 +177,27 @@ Promise.all([
           });
 
           // PATCH description
+          document.querySelector('#VirtualMachine_Page_description')?.addEventListener('wa-clear', (event) => {
+            event.currentTarget.setAttribute('data-clear', true);
+            patchVirtualMachineVal([{ name: 'softCommit', value: 'true' }, { name: 'fq', value: 'vmResource:' + event.currentTarget.getAttribute('data-vmResource') }]
+                , 'setDescription', null
+                , event.currentTarget
+                , function(response, target) { addGlow(target); }
+                , function(response, target) { addError(target); }
+                );
+          });
           document.querySelector('#VirtualMachine_Page_description')?.addEventListener('change', (event) => {
+            if(event.currentTarget.getAttribute('data-clear')) {
+            event.currentTarget.removeAttribute('data-clear');
+            return true;
+            }
             const form = document.querySelector('#PageForm_description');
             const valid = form.checkValidity();
             if(valid) {
               patchVirtualMachineVal([{ name: 'softCommit', value: 'true' }, { name: 'fq', value: 'vmResource:' + event.currentTarget.getAttribute('data-vmResource') }]
                   , 'setDescription', event.currentTarget.value
                   , event.currentTarget
-                , function(response, target) { addGlow(target); }
+                  , function(response, target) { addGlow(target); }
                   , function(response, target) { addError(target); }
                   );
             }
@@ -146,14 +211,27 @@ Promise.all([
           });
 
           // PATCH vmName
+          document.querySelector('#VirtualMachine_Page_vmName')?.addEventListener('wa-clear', (event) => {
+            event.currentTarget.setAttribute('data-clear', true);
+            patchVirtualMachineVal([{ name: 'softCommit', value: 'true' }, { name: 'fq', value: 'vmResource:' + event.currentTarget.getAttribute('data-vmResource') }]
+                , 'setVmName', null
+                , event.currentTarget
+                , function(response, target) { addGlow(target); }
+                , function(response, target) { addError(target); }
+                );
+          });
           document.querySelector('#VirtualMachine_Page_vmName')?.addEventListener('change', (event) => {
+            if(event.currentTarget.getAttribute('data-clear')) {
+            event.currentTarget.removeAttribute('data-clear');
+            return true;
+            }
             const form = document.querySelector('#PageForm_vmName');
             const valid = form.checkValidity();
             if(valid) {
               patchVirtualMachineVal([{ name: 'softCommit', value: 'true' }, { name: 'fq', value: 'vmResource:' + event.currentTarget.getAttribute('data-vmResource') }]
                   , 'setVmName', event.currentTarget.value
                   , event.currentTarget
-                , function(response, target) { addGlow(target); }
+                  , function(response, target) { addGlow(target); }
                   , function(response, target) { addError(target); }
                   );
             }
@@ -167,14 +245,27 @@ Promise.all([
           });
 
           // PATCH os
+          document.querySelector('#VirtualMachine_Page_os')?.addEventListener('wa-clear', (event) => {
+            event.currentTarget.setAttribute('data-clear', true);
+            patchVirtualMachineVal([{ name: 'softCommit', value: 'true' }, { name: 'fq', value: 'vmResource:' + event.currentTarget.getAttribute('data-vmResource') }]
+                , 'setOs', null
+                , event.currentTarget
+                , function(response, target) { addGlow(target); }
+                , function(response, target) { addError(target); }
+                );
+          });
           document.querySelector('#VirtualMachine_Page_os')?.addEventListener('change', (event) => {
+            if(event.currentTarget.getAttribute('data-clear')) {
+            event.currentTarget.removeAttribute('data-clear');
+            return true;
+            }
             const form = document.querySelector('#PageForm_os');
             const valid = form.checkValidity();
             if(valid) {
               patchVirtualMachineVal([{ name: 'softCommit', value: 'true' }, { name: 'fq', value: 'vmResource:' + event.currentTarget.getAttribute('data-vmResource') }]
                   , 'setOs', event.currentTarget.value
                   , event.currentTarget
-                , function(response, target) { addGlow(target); }
+                  , function(response, target) { addGlow(target); }
                   , function(response, target) { addError(target); }
                   );
             }
@@ -188,14 +279,27 @@ Promise.all([
           });
 
           // PATCH id
+          document.querySelector('#VirtualMachine_Page_id')?.addEventListener('wa-clear', (event) => {
+            event.currentTarget.setAttribute('data-clear', true);
+            patchVirtualMachineVal([{ name: 'softCommit', value: 'true' }, { name: 'fq', value: 'vmResource:' + event.currentTarget.getAttribute('data-vmResource') }]
+                , 'setId', null
+                , event.currentTarget
+                , function(response, target) { addGlow(target); }
+                , function(response, target) { addError(target); }
+                );
+          });
           document.querySelector('#VirtualMachine_Page_id')?.addEventListener('change', (event) => {
+            if(event.currentTarget.getAttribute('data-clear')) {
+            event.currentTarget.removeAttribute('data-clear');
+            return true;
+            }
             const form = document.querySelector('#PageForm_id');
             const valid = form.checkValidity();
             if(valid) {
               patchVirtualMachineVal([{ name: 'softCommit', value: 'true' }, { name: 'fq', value: 'vmResource:' + event.currentTarget.getAttribute('data-vmResource') }]
                   , 'setId', event.currentTarget.value
                   , event.currentTarget
-                , function(response, target) { addGlow(target); }
+                  , function(response, target) { addGlow(target); }
                   , function(response, target) { addError(target); }
                   );
             }
@@ -209,14 +313,27 @@ Promise.all([
           });
 
           // PATCH ngsildTenant
+          document.querySelector('#VirtualMachine_Page_ngsildTenant')?.addEventListener('wa-clear', (event) => {
+            event.currentTarget.setAttribute('data-clear', true);
+            patchVirtualMachineVal([{ name: 'softCommit', value: 'true' }, { name: 'fq', value: 'vmResource:' + event.currentTarget.getAttribute('data-vmResource') }]
+                , 'setNgsildTenant', null
+                , event.currentTarget
+                , function(response, target) { addGlow(target); }
+                , function(response, target) { addError(target); }
+                );
+          });
           document.querySelector('#VirtualMachine_Page_ngsildTenant')?.addEventListener('change', (event) => {
+            if(event.currentTarget.getAttribute('data-clear')) {
+            event.currentTarget.removeAttribute('data-clear');
+            return true;
+            }
             const form = document.querySelector('#PageForm_ngsildTenant');
             const valid = form.checkValidity();
             if(valid) {
               patchVirtualMachineVal([{ name: 'softCommit', value: 'true' }, { name: 'fq', value: 'vmResource:' + event.currentTarget.getAttribute('data-vmResource') }]
                   , 'setNgsildTenant', event.currentTarget.value
                   , event.currentTarget
-                , function(response, target) { addGlow(target); }
+                  , function(response, target) { addGlow(target); }
                   , function(response, target) { addError(target); }
                   );
             }
@@ -230,14 +347,27 @@ Promise.all([
           });
 
           // PATCH ngsildPath
+          document.querySelector('#VirtualMachine_Page_ngsildPath')?.addEventListener('wa-clear', (event) => {
+            event.currentTarget.setAttribute('data-clear', true);
+            patchVirtualMachineVal([{ name: 'softCommit', value: 'true' }, { name: 'fq', value: 'vmResource:' + event.currentTarget.getAttribute('data-vmResource') }]
+                , 'setNgsildPath', null
+                , event.currentTarget
+                , function(response, target) { addGlow(target); }
+                , function(response, target) { addError(target); }
+                );
+          });
           document.querySelector('#VirtualMachine_Page_ngsildPath')?.addEventListener('change', (event) => {
+            if(event.currentTarget.getAttribute('data-clear')) {
+            event.currentTarget.removeAttribute('data-clear');
+            return true;
+            }
             const form = document.querySelector('#PageForm_ngsildPath');
             const valid = form.checkValidity();
             if(valid) {
               patchVirtualMachineVal([{ name: 'softCommit', value: 'true' }, { name: 'fq', value: 'vmResource:' + event.currentTarget.getAttribute('data-vmResource') }]
                   , 'setNgsildPath', event.currentTarget.value
                   , event.currentTarget
-                , function(response, target) { addGlow(target); }
+                  , function(response, target) { addGlow(target); }
                   , function(response, target) { addError(target); }
                   );
             }
@@ -251,14 +381,27 @@ Promise.all([
           });
 
           // PATCH ngsildContext
+          document.querySelector('#VirtualMachine_Page_ngsildContext')?.addEventListener('wa-clear', (event) => {
+            event.currentTarget.setAttribute('data-clear', true);
+            patchVirtualMachineVal([{ name: 'softCommit', value: 'true' }, { name: 'fq', value: 'vmResource:' + event.currentTarget.getAttribute('data-vmResource') }]
+                , 'setNgsildContext', null
+                , event.currentTarget
+                , function(response, target) { addGlow(target); }
+                , function(response, target) { addError(target); }
+                );
+          });
           document.querySelector('#VirtualMachine_Page_ngsildContext')?.addEventListener('change', (event) => {
+            if(event.currentTarget.getAttribute('data-clear')) {
+            event.currentTarget.removeAttribute('data-clear');
+            return true;
+            }
             const form = document.querySelector('#PageForm_ngsildContext');
             const valid = form.checkValidity();
             if(valid) {
               patchVirtualMachineVal([{ name: 'softCommit', value: 'true' }, { name: 'fq', value: 'vmResource:' + event.currentTarget.getAttribute('data-vmResource') }]
                   , 'setNgsildContext', event.currentTarget.value
                   , event.currentTarget
-                , function(response, target) { addGlow(target); }
+                  , function(response, target) { addGlow(target); }
                   , function(response, target) { addError(target); }
                   );
             }
@@ -272,7 +415,20 @@ Promise.all([
           });
 
           // PATCH ngsildData
+          document.querySelector('#VirtualMachine_Page_ngsildData')?.addEventListener('wa-clear', (event) => {
+            event.currentTarget.setAttribute('data-clear', true);
+            patchVirtualMachineVal([{ name: 'softCommit', value: 'true' }, { name: 'fq', value: 'vmResource:' + event.currentTarget.getAttribute('data-vmResource') }]
+                , 'setNgsildData', null
+                , event.currentTarget
+                , function(response, target) { addGlow(target); }
+                , function(response, target) { addError(target); }
+                );
+          });
           document.querySelector('#VirtualMachine_Page_ngsildData')?.addEventListener('change', (event) => {
+            if(event.currentTarget.getAttribute('data-clear')) {
+            event.currentTarget.removeAttribute('data-clear');
+            return true;
+            }
             const form = document.querySelector('#PageForm_ngsildData');
             const valid = form.checkValidity();
             if(valid) {
@@ -293,7 +449,20 @@ Promise.all([
           });
 
           // PATCH location
+          document.querySelector('#VirtualMachine_Page_location')?.addEventListener('wa-clear', (event) => {
+            event.currentTarget.setAttribute('data-clear', true);
+            patchVirtualMachineVal([{ name: 'softCommit', value: 'true' }, { name: 'fq', value: 'vmResource:' + event.currentTarget.getAttribute('data-vmResource') }]
+                , 'setLocation', null
+                , event.currentTarget
+                , function(response, target) { addGlow(target); }
+                , function(response, target) { addError(target); }
+                );
+          });
           document.querySelector('#VirtualMachine_Page_location')?.addEventListener('change', (event) => {
+            if(event.currentTarget.getAttribute('data-clear')) {
+            event.currentTarget.removeAttribute('data-clear');
+            return true;
+            }
             const form = document.querySelector('#PageForm_location');
             const valid = form.checkValidity();
             if(valid) {
@@ -313,99 +482,28 @@ Promise.all([
             const valid = form.reportValidity();
           });
 
-          // PATCH objectTitle
-          document.querySelector('#VirtualMachine_Page_objectTitle')?.addEventListener('change', (event) => {
-            const form = document.querySelector('#PageForm_objectTitle');
-            const valid = form.checkValidity();
-            if(valid) {
-              patchVirtualMachineVal([{ name: 'softCommit', value: 'true' }, { name: 'fq', value: 'vmResource:' + event.currentTarget.getAttribute('data-vmResource') }]
-                  , 'setObjectTitle', event.currentTarget.value
-                  , event.currentTarget
-                , function(response, target) { addGlow(target); }
-                  , function(response, target) { addError(target); }
-                  );
-            }
-          });
-          document.querySelector('#VirtualMachine_Page_objectTitle')?.addEventListener('focus', (event) => {
-            removeGlow(event.currentTarget);
-          });
-          document.querySelector('#VirtualMachine_Page_objectTitle')?.addEventListener('blur', (event) => {
-            const form = document.querySelector('#PageForm_objectTitle');
-            const valid = form.reportValidity();
-          });
-
-          // PATCH apiUrl
-          document.querySelector('#VirtualMachine_Page_apiUrl')?.addEventListener('change', (event) => {
-            const form = document.querySelector('#PageForm_apiUrl');
-            const valid = form.checkValidity();
-            if(valid) {
-              patchVirtualMachineVal([{ name: 'softCommit', value: 'true' }, { name: 'fq', value: 'vmResource:' + event.currentTarget.getAttribute('data-vmResource') }]
-                  , 'setApiUrl', event.currentTarget.value
-                  , event.currentTarget
-                , function(response, target) { addGlow(target); }
-                  , function(response, target) { addError(target); }
-                  );
-            }
-          });
-          document.querySelector('#VirtualMachine_Page_apiUrl')?.addEventListener('focus', (event) => {
-            removeGlow(event.currentTarget);
-          });
-          document.querySelector('#VirtualMachine_Page_apiUrl')?.addEventListener('blur', (event) => {
-            const form = document.querySelector('#PageForm_apiUrl');
-            const valid = form.reportValidity();
-          });
-
-          // PATCH displayPage
-          document.querySelector('#VirtualMachine_Page_displayPage')?.addEventListener('change', (event) => {
-            const form = document.querySelector('#PageForm_displayPage');
-            const valid = form.checkValidity();
-            if(valid) {
-              patchVirtualMachineVal([{ name: 'softCommit', value: 'true' }, { name: 'fq', value: 'vmResource:' + event.currentTarget.getAttribute('data-vmResource') }]
-                  , 'setDisplayPage', event.currentTarget.value
-                  , event.currentTarget
-                , function(response, target) { addGlow(target); }
-                  , function(response, target) { addError(target); }
-                  );
-            }
-          });
-          document.querySelector('#VirtualMachine_Page_displayPage')?.addEventListener('focus', (event) => {
-            removeGlow(event.currentTarget);
-          });
-          document.querySelector('#VirtualMachine_Page_displayPage')?.addEventListener('blur', (event) => {
-            const form = document.querySelector('#PageForm_displayPage');
-            const valid = form.reportValidity();
-          });
-
-          // PATCH download
-          document.querySelector('#VirtualMachine_Page_download')?.addEventListener('change', (event) => {
-            const form = document.querySelector('#PageForm_download');
-            const valid = form.checkValidity();
-            if(valid) {
-              patchVirtualMachineVal([{ name: 'softCommit', value: 'true' }, { name: 'fq', value: 'vmResource:' + event.currentTarget.getAttribute('data-vmResource') }]
-                  , 'setDownload', event.currentTarget.value
-                  , event.currentTarget
-                , function(response, target) { addGlow(target); }
-                  , function(response, target) { addError(target); }
-                  );
-            }
-          });
-          document.querySelector('#VirtualMachine_Page_download')?.addEventListener('focus', (event) => {
-            removeGlow(event.currentTarget);
-          });
-          document.querySelector('#VirtualMachine_Page_download')?.addEventListener('blur', (event) => {
-            const form = document.querySelector('#PageForm_download');
-            const valid = form.reportValidity();
-          });
-
           // PATCH sessionId
+          document.querySelector('#VirtualMachine_Page_sessionId')?.addEventListener('wa-clear', (event) => {
+            event.currentTarget.setAttribute('data-clear', true);
+            patchVirtualMachineVal([{ name: 'softCommit', value: 'true' }, { name: 'fq', value: 'vmResource:' + event.currentTarget.getAttribute('data-vmResource') }]
+                , 'setSessionId', null
+                , event.currentTarget
+                , function(response, target) { addGlow(target); }
+                , function(response, target) { addError(target); }
+                );
+          });
           document.querySelector('#VirtualMachine_Page_sessionId')?.addEventListener('change', (event) => {
+            if(event.currentTarget.getAttribute('data-clear')) {
+            event.currentTarget.removeAttribute('data-clear');
+            return true;
+            }
             const form = document.querySelector('#PageForm_sessionId');
             const valid = form.checkValidity();
             if(valid) {
               patchVirtualMachineVal([{ name: 'softCommit', value: 'true' }, { name: 'fq', value: 'vmResource:' + event.currentTarget.getAttribute('data-vmResource') }]
                   , 'setSessionId', event.currentTarget.value
                   , event.currentTarget
-                , function(response, target) { addGlow(target); }
+                  , function(response, target) { addGlow(target); }
                   , function(response, target) { addError(target); }
                   );
             }
@@ -419,14 +517,27 @@ Promise.all([
           });
 
           // PATCH userKey
+          document.querySelector('#VirtualMachine_Page_userKey')?.addEventListener('wa-clear', (event) => {
+            event.currentTarget.setAttribute('data-clear', true);
+            patchVirtualMachineVal([{ name: 'softCommit', value: 'true' }, { name: 'fq', value: 'vmResource:' + event.currentTarget.getAttribute('data-vmResource') }]
+                , 'setUserKey', null
+                , event.currentTarget
+                , function(response, target) { addGlow(target); }
+                , function(response, target) { addError(target); }
+                );
+          });
           document.querySelector('#VirtualMachine_Page_userKey')?.addEventListener('change', (event) => {
+            if(event.currentTarget.getAttribute('data-clear')) {
+            event.currentTarget.removeAttribute('data-clear');
+            return true;
+            }
             const form = document.querySelector('#PageForm_userKey');
             const valid = form.checkValidity();
             if(valid) {
               patchVirtualMachineVal([{ name: 'softCommit', value: 'true' }, { name: 'fq', value: 'vmResource:' + event.currentTarget.getAttribute('data-vmResource') }]
                   , 'setUserKey', event.currentTarget.value
                   , event.currentTarget
-                , function(response, target) { addGlow(target); }
+                  , function(response, target) { addGlow(target); }
                   , function(response, target) { addError(target); }
                   );
             }
@@ -439,15 +550,130 @@ Promise.all([
             const valid = form.reportValidity();
           });
 
+          // PATCH objectTitle
+          document.querySelector('#VirtualMachine_Page_objectTitle')?.addEventListener('wa-clear', (event) => {
+            event.currentTarget.setAttribute('data-clear', true);
+            patchVirtualMachineVal([{ name: 'softCommit', value: 'true' }, { name: 'fq', value: 'vmResource:' + event.currentTarget.getAttribute('data-vmResource') }]
+                , 'setObjectTitle', null
+                , event.currentTarget
+                , function(response, target) { addGlow(target); }
+                , function(response, target) { addError(target); }
+                );
+          });
+          document.querySelector('#VirtualMachine_Page_objectTitle')?.addEventListener('change', (event) => {
+            if(event.currentTarget.getAttribute('data-clear')) {
+            event.currentTarget.removeAttribute('data-clear');
+            return true;
+            }
+            const form = document.querySelector('#PageForm_objectTitle');
+            const valid = form.checkValidity();
+            if(valid) {
+              patchVirtualMachineVal([{ name: 'softCommit', value: 'true' }, { name: 'fq', value: 'vmResource:' + event.currentTarget.getAttribute('data-vmResource') }]
+                  , 'setObjectTitle', event.currentTarget.value
+                  , event.currentTarget
+                  , function(response, target) { addGlow(target); }
+                  , function(response, target) { addError(target); }
+                  );
+            }
+          });
+          document.querySelector('#VirtualMachine_Page_objectTitle')?.addEventListener('focus', (event) => {
+            removeGlow(event.currentTarget);
+          });
+          document.querySelector('#VirtualMachine_Page_objectTitle')?.addEventListener('blur', (event) => {
+            const form = document.querySelector('#PageForm_objectTitle');
+            const valid = form.reportValidity();
+          });
+
+          // PATCH apiUrl
+          document.querySelector('#VirtualMachine_Page_apiUrl')?.addEventListener('wa-clear', (event) => {
+            event.currentTarget.setAttribute('data-clear', true);
+            patchVirtualMachineVal([{ name: 'softCommit', value: 'true' }, { name: 'fq', value: 'vmResource:' + event.currentTarget.getAttribute('data-vmResource') }]
+                , 'setApiUrl', null
+                , event.currentTarget
+                , function(response, target) { addGlow(target); }
+                , function(response, target) { addError(target); }
+                );
+          });
+          document.querySelector('#VirtualMachine_Page_apiUrl')?.addEventListener('change', (event) => {
+            if(event.currentTarget.getAttribute('data-clear')) {
+            event.currentTarget.removeAttribute('data-clear');
+            return true;
+            }
+            const form = document.querySelector('#PageForm_apiUrl');
+            const valid = form.checkValidity();
+            if(valid) {
+              patchVirtualMachineVal([{ name: 'softCommit', value: 'true' }, { name: 'fq', value: 'vmResource:' + event.currentTarget.getAttribute('data-vmResource') }]
+                  , 'setApiUrl', event.currentTarget.value
+                  , event.currentTarget
+                  , function(response, target) { addGlow(target); }
+                  , function(response, target) { addError(target); }
+                  );
+            }
+          });
+          document.querySelector('#VirtualMachine_Page_apiUrl')?.addEventListener('focus', (event) => {
+            removeGlow(event.currentTarget);
+          });
+          document.querySelector('#VirtualMachine_Page_apiUrl')?.addEventListener('blur', (event) => {
+            const form = document.querySelector('#PageForm_apiUrl');
+            const valid = form.reportValidity();
+          });
+
+          // PATCH displayPage
+          document.querySelector('#VirtualMachine_Page_displayPage')?.addEventListener('wa-clear', (event) => {
+            event.currentTarget.setAttribute('data-clear', true);
+            patchVirtualMachineVal([{ name: 'softCommit', value: 'true' }, { name: 'fq', value: 'vmResource:' + event.currentTarget.getAttribute('data-vmResource') }]
+                , 'setDisplayPage', null
+                , event.currentTarget
+                , function(response, target) { addGlow(target); }
+                , function(response, target) { addError(target); }
+                );
+          });
+          document.querySelector('#VirtualMachine_Page_displayPage')?.addEventListener('change', (event) => {
+            if(event.currentTarget.getAttribute('data-clear')) {
+            event.currentTarget.removeAttribute('data-clear');
+            return true;
+            }
+            const form = document.querySelector('#PageForm_displayPage');
+            const valid = form.checkValidity();
+            if(valid) {
+              patchVirtualMachineVal([{ name: 'softCommit', value: 'true' }, { name: 'fq', value: 'vmResource:' + event.currentTarget.getAttribute('data-vmResource') }]
+                  , 'setDisplayPage', event.currentTarget.value
+                  , event.currentTarget
+                  , function(response, target) { addGlow(target); }
+                  , function(response, target) { addError(target); }
+                  );
+            }
+          });
+          document.querySelector('#VirtualMachine_Page_displayPage')?.addEventListener('focus', (event) => {
+            removeGlow(event.currentTarget);
+          });
+          document.querySelector('#VirtualMachine_Page_displayPage')?.addEventListener('blur', (event) => {
+            const form = document.querySelector('#PageForm_displayPage');
+            const valid = form.reportValidity();
+          });
+
           // PATCH editPage
+          document.querySelector('#VirtualMachine_Page_editPage')?.addEventListener('wa-clear', (event) => {
+            event.currentTarget.setAttribute('data-clear', true);
+            patchVirtualMachineVal([{ name: 'softCommit', value: 'true' }, { name: 'fq', value: 'vmResource:' + event.currentTarget.getAttribute('data-vmResource') }]
+                , 'setEditPage', null
+                , event.currentTarget
+                , function(response, target) { addGlow(target); }
+                , function(response, target) { addError(target); }
+                );
+          });
           document.querySelector('#VirtualMachine_Page_editPage')?.addEventListener('change', (event) => {
+            if(event.currentTarget.getAttribute('data-clear')) {
+            event.currentTarget.removeAttribute('data-clear');
+            return true;
+            }
             const form = document.querySelector('#PageForm_editPage');
             const valid = form.checkValidity();
             if(valid) {
               patchVirtualMachineVal([{ name: 'softCommit', value: 'true' }, { name: 'fq', value: 'vmResource:' + event.currentTarget.getAttribute('data-vmResource') }]
                   , 'setEditPage', event.currentTarget.value
                   , event.currentTarget
-                , function(response, target) { addGlow(target); }
+                  , function(response, target) { addGlow(target); }
                   , function(response, target) { addError(target); }
                   );
             }
@@ -461,14 +687,27 @@ Promise.all([
           });
 
           // PATCH userPage
+          document.querySelector('#VirtualMachine_Page_userPage')?.addEventListener('wa-clear', (event) => {
+            event.currentTarget.setAttribute('data-clear', true);
+            patchVirtualMachineVal([{ name: 'softCommit', value: 'true' }, { name: 'fq', value: 'vmResource:' + event.currentTarget.getAttribute('data-vmResource') }]
+                , 'setUserPage', null
+                , event.currentTarget
+                , function(response, target) { addGlow(target); }
+                , function(response, target) { addError(target); }
+                );
+          });
           document.querySelector('#VirtualMachine_Page_userPage')?.addEventListener('change', (event) => {
+            if(event.currentTarget.getAttribute('data-clear')) {
+            event.currentTarget.removeAttribute('data-clear');
+            return true;
+            }
             const form = document.querySelector('#PageForm_userPage');
             const valid = form.checkValidity();
             if(valid) {
               patchVirtualMachineVal([{ name: 'softCommit', value: 'true' }, { name: 'fq', value: 'vmResource:' + event.currentTarget.getAttribute('data-vmResource') }]
                   , 'setUserPage', event.currentTarget.value
                   , event.currentTarget
-                , function(response, target) { addGlow(target); }
+                  , function(response, target) { addGlow(target); }
                   , function(response, target) { addError(target); }
                   );
             }
@@ -481,15 +720,62 @@ Promise.all([
             const valid = form.reportValidity();
           });
 
+          // PATCH download
+          document.querySelector('#VirtualMachine_Page_download')?.addEventListener('wa-clear', (event) => {
+            event.currentTarget.setAttribute('data-clear', true);
+            patchVirtualMachineVal([{ name: 'softCommit', value: 'true' }, { name: 'fq', value: 'vmResource:' + event.currentTarget.getAttribute('data-vmResource') }]
+                , 'setDownload', null
+                , event.currentTarget
+                , function(response, target) { addGlow(target); }
+                , function(response, target) { addError(target); }
+                );
+          });
+          document.querySelector('#VirtualMachine_Page_download')?.addEventListener('change', (event) => {
+            if(event.currentTarget.getAttribute('data-clear')) {
+            event.currentTarget.removeAttribute('data-clear');
+            return true;
+            }
+            const form = document.querySelector('#PageForm_download');
+            const valid = form.checkValidity();
+            if(valid) {
+              patchVirtualMachineVal([{ name: 'softCommit', value: 'true' }, { name: 'fq', value: 'vmResource:' + event.currentTarget.getAttribute('data-vmResource') }]
+                  , 'setDownload', event.currentTarget.value
+                  , event.currentTarget
+                  , function(response, target) { addGlow(target); }
+                  , function(response, target) { addError(target); }
+                  );
+            }
+          });
+          document.querySelector('#VirtualMachine_Page_download')?.addEventListener('focus', (event) => {
+            removeGlow(event.currentTarget);
+          });
+          document.querySelector('#VirtualMachine_Page_download')?.addEventListener('blur', (event) => {
+            const form = document.querySelector('#PageForm_download');
+            const valid = form.reportValidity();
+          });
+
           // PATCH vmResource
+          document.querySelector('#VirtualMachine_Page_vmResource')?.addEventListener('wa-clear', (event) => {
+            event.currentTarget.setAttribute('data-clear', true);
+            patchVirtualMachineVal([{ name: 'softCommit', value: 'true' }, { name: 'fq', value: 'vmResource:' + event.currentTarget.getAttribute('data-vmResource') }]
+                , 'setVmResource', null
+                , event.currentTarget
+                , function(response, target) { addGlow(target); }
+                , function(response, target) { addError(target); }
+                );
+          });
           document.querySelector('#VirtualMachine_Page_vmResource')?.addEventListener('change', (event) => {
+            if(event.currentTarget.getAttribute('data-clear')) {
+            event.currentTarget.removeAttribute('data-clear');
+            return true;
+            }
             const form = document.querySelector('#PageForm_vmResource');
             const valid = form.checkValidity();
             if(valid) {
               patchVirtualMachineVal([{ name: 'softCommit', value: 'true' }, { name: 'fq', value: 'vmResource:' + event.currentTarget.getAttribute('data-vmResource') }]
                   , 'setVmResource', event.currentTarget.value
                   , event.currentTarget
-                , function(response, target) { addGlow(target); }
+                  , function(response, target) { addGlow(target); }
                   , function(response, target) { addError(target); }
                   );
             }

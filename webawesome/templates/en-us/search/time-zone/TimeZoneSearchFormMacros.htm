@@ -120,7 +120,7 @@
                 {% if 'Page' == classApiMethodMethod -%}
                 <form class="subgrid-2col " id="PageForm_abbreviation">
                   {% endif -%}
-                  <wa-input
+                  <wa-input with-clear
                       {% if authForWriteBool == true %}clearable{% else %}readonly{% endif %}
                       placeholder="[String] abbreviation"
                       label="abbreviation"
@@ -157,7 +157,7 @@
                 {% if 'Page' == classApiMethodMethod -%}
                 <form class="subgrid-2col " id="PageForm_location">
                   {% endif -%}
-                  <wa-input
+                  <wa-input with-clear
                       {% if authForWriteBool == true %}clearable{% else %}readonly{% endif %}
                       placeholder="[String] location"
                       label="location"
@@ -194,7 +194,7 @@
                 {% if 'Page' == classApiMethodMethod -%}
                 <form class="subgrid-2col " id="PageForm_name">
                   {% endif -%}
-                  <wa-input
+                  <wa-input with-clear
                       {% if authForWriteBool == true %}clearable{% else %}readonly{% endif %}
                       placeholder="[String] name"
                       label="name"
@@ -231,7 +231,7 @@
                 {% if 'Page' == classApiMethodMethod -%}
                 <form class="subgrid-2col " id="PageForm_id">
                   {% endif -%}
-                  <wa-input
+                  <wa-input with-clear
                       {% if authForWriteBool == true %}clearable{% else %}readonly{% endif %}
                       placeholder="[String] id"
                       label="id"
@@ -280,7 +280,7 @@
                   </div>
                   <div class="button-description-on-right "></div>
                   {% else -%}
-                  <wa-input
+                  <wa-input with-clear
                       {% if authForWriteBool == true %}clearable{% else %}readonly{% endif %}
                       id="TimeZone_{{classApiMethodMethod}}_displayPage"
                       {% if "Page" == classApiMethodMethod -%}

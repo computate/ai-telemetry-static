@@ -120,7 +120,7 @@
                 {% if 'Page' == classApiMethodMethod -%}
                 <form class="subgrid-2col " id="PageForm_name">
                   {% endif -%}
-                  <wa-input
+                  <wa-input with-clear
                       {% if authForWriteBool == true %}clearable{% else %}readonly{% endif %}
                       placeholder="[String] course name"
                       label="course name"
@@ -157,7 +157,7 @@
                 {% if 'Page' == classApiMethodMethod -%}
                 <form class="subgrid-2col " id="PageForm_description">
                   {% endif -%}
-                  <wa-input
+                  <wa-input with-clear
                       {% if authForWriteBool == true %}clearable{% else %}readonly{% endif %}
                       placeholder="[String] course description"
                       label="course description"
@@ -194,7 +194,7 @@
                 {% if 'Page' == classApiMethodMethod -%}
                 <form class="subgrid-2col " id="PageForm_authorName">
                   {% endif -%}
-                  <wa-input
+                  <wa-input with-clear
                       {% if authForWriteBool == true %}clearable{% else %}readonly{% endif %}
                       placeholder="[String] author name"
                       label="author name"
@@ -231,7 +231,7 @@
                 {% if 'Page' == classApiMethodMethod -%}
                 <form class="subgrid-2col " id="PageForm_authorUrl">
                   {% endif -%}
-                  <wa-input
+                  <wa-input with-clear
                       {% if authForWriteBool == true %}clearable{% else %}readonly{% endif %}
                       placeholder="[String] author URL"
                       label="author URL"
@@ -268,7 +268,7 @@
                 {% if 'Page' == classApiMethodMethod -%}
                 <form class="subgrid-2col " id="PageForm_pageImageUri">
                   {% endif -%}
-                  <wa-input
+                  <wa-input with-clear
                       {% if authForWriteBool == true %}clearable{% else %}readonly{% endif %}
                       placeholder="[String] imageUri"
                       label="imageUri"
@@ -305,7 +305,7 @@
                 {% if 'Page' == classApiMethodMethod -%}
                 <form class="subgrid-2col " id="PageForm_pageId">
                   {% endif -%}
-                  <wa-input
+                  <wa-input with-clear
                       {% if authForWriteBool == true %}clearable{% else %}readonly{% endif %}
                       placeholder="[String] page ID"
                       label="page ID"
@@ -354,7 +354,7 @@
                   </div>
                   <div class="button-description-on-right "></div>
                   {% else -%}
-                  <wa-input
+                  <wa-input with-clear
                       {% if authForWriteBool == true %}clearable{% else %}readonly{% endif %}
                       id="AiTelemetryDeveloper_{{classApiMethodMethod}}_displayPage"
                       {% if "Page" == classApiMethodMethod -%}

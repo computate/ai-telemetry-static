@@ -1,64 +1,64 @@
 {% extends "en-us/PageLayout.htm" %}
-{%- block htmTitlePageLayout %}
-{%- block htmTitleProjectPage %}
-    <title>{{ result.objectTitle }}</title>
-{%- endblock htmTitleProjectPage %}
-{%- endblock htmTitlePageLayout %}
+    {% block htmTitlePageLayout -%}
+    {% block htmTitleProjectPage -%}
+    <title>{{ result.objectTitle -}}</title>
+    {% endblock htmTitleProjectPage -%}
+    {% endblock htmTitlePageLayout -%}
 
-{%- block htmStylesPageLayout %}
-{{ super() }}
+    {% block htmStylesPageLayout -%}
+    {{ super() -}}
     <link rel="stylesheet" href="{{ staticBaseUrl }}/css/en-us/search/project/Project.css"/>
-{%- block htmStylesProjectPage %}
-{%- endblock htmStylesProjectPage %}
-{%- endblock htmStylesPageLayout %}
+    {% block htmStylesProjectPage -%}
+    {% endblock htmStylesProjectPage -%}
+    {% endblock htmStylesPageLayout -%}
 
-{%- block htmStylePageLayout %}
+    {% block htmStylePageLayout -%}
       :root {
-        --site-results-number-of-columns: 4;
+        --site-results-number-of-columns: 25;
       }
-{{ super() }}
-{%- block htmStyleProjectPage %}
-{%- endblock htmStyleProjectPage %}
-{%- endblock htmStylePageLayout %}
+    {{ super() -}}
+    {% block htmStyleProjectPage -%}
+    {% endblock htmStyleProjectPage -%}
+    {% endblock htmStylePageLayout -%}
 
-{%- block htmScriptsPageLayout %}
-{{ super() }}
-{%- block htmScriptsProjectPage %}
+    {% block htmScriptsPageLayout -%}
+    {{ super() -}}
+    {% block htmScriptsProjectPage -%}
     <script src="{{staticBaseUrl}}/js/en-us/search/project/Project.js"></script>
     <script type="module" src="{{staticBaseUrl}}/js/en-us/search/project/ProjectSearchPage.js"></script>
     <script type="module" src="{{staticBaseUrl}}/js/en-us/search/project/ProjectEditPage.js"></script>
     <script src="{{staticBaseUrl}}/js/en-us/search/tenant/Tenant.js"></script>
     <script src="{{staticBaseUrl}}/js/en-us/search/hub/Hub.js"></script>
     <script src="{{staticBaseUrl}}/js/en-us/search/cluster/Cluster.js"></script>
-{%- endblock htmScriptsProjectPage %}
-{%- endblock htmScriptsPageLayout %}
+    {% endblock htmScriptsProjectPage -%}
+    {% endblock htmScriptsPageLayout -%}
 
-{%- block htmScriptPageLayout %}
-{%- block htmScriptProjectPage %}
+    {% block htmScriptPageLayout -%}
+    {% block htmScriptProjectPage -%}
     <script>
 
       function jsWebsocketProject(projectResource, vars, $response) {
-{%- block jsWebsocketProjectPage %}{%- endblock %}
+        {% block jsWebsocketProjectPage %}{% endblock -%}
       }
 
       function jsTooltipProject(e, feature) {
-{%- block jsTooltipProjectPage %}{%- endblock %}
+        {% block jsTooltipProjectPage %}{% endblock -%}
       }
 
       function htmTooltipProject(feature, layer) {
-        return `{%- block htmTooltipProjectPage %}
+        return `{% block htmTooltipProjectPage %}
 <h3><i class="{{ classIconCssClasses }}  "></i><a href="${quoteattr(feature.properties.editPage)}">${feature.properties.objectTitle}</a></h3>
-{%- endblock htmTooltipProjectPage %}`;
+        {% endblock htmTooltipProjectPage -%}{{''}}`;
       }
 
       function facetChangeProjectSuccess(e) {
         var l = e.querySelector('.pageForm .listProject')?.value;
         if(l)
-          window.listProject = JSON.parse(l);
-{% block facetChangeProjectSuccess %}{%- endblock facetProjectSuccess %}
+          window.listProjectPage = JSON.parse(l);
+        {% block facetChangeProjectSuccess %}{% endblock facetProjectSuccess -%}{{''}}
       }
       function facetChangeProjectError(e) {
-{% block facetChangeProjectError %}{%- endblock facetProjectError %}
+        {% block facetChangeProjectError %}{% endblock facetProjectError %}{{''}}
       }
 
       function facetSimpleRangeProjectSuccess(e) {
@@ -75,7 +75,7 @@
 {% block facetRangeTimeZoneProjectSuccess %}      facetChangeProjectSuccess(e);{% endblock facetRangeTimeZoneProjectSuccess %}
       }
       function facetRangeTimeZoneProjectError(e) {
-{% block facetRangeTimeZoneProjectError %}      facetChangeProjectError(e);{%- endblock facetRangeTimeZoneProjectError %}
+{% block facetRangeTimeZoneProjectError %}      facetChangeProjectError(e);{% endblock facetRangeTimeZoneProjectError %}
       }
       function facetRangeTimeZoneProject(e) {
         facetRangeTimeZone(e, facetRangeTimeZoneProjectSuccess, facetRangeTimeZoneProjectError);
@@ -85,7 +85,7 @@
 {% block facetRangeGapChangeProjectSuccess %}      facetChangeProjectSuccess(e);{% endblock facetRangeGapChangeProjectSuccess %}
       }
       function facetRangeGapChangeProjectError(e) {
-{% block facetRangeGapChangeProjectError %}      facetChangeProjectError(e);{%- endblock facetRangeGapChangeProjectError %}
+{% block facetRangeGapChangeProjectError %}      facetChangeProjectError(e);{% endblock facetRangeGapChangeProjectError %}
       }
       function facetRangeGapChangeProject(classSimpleName, event) {
         facetRangeGapChange(classSimpleName, event, facetRangeGapChangeProjectSuccess, facetRangeGapChangeProjectError);
@@ -95,7 +95,7 @@
 {% block facetRangeStartChangeProjectSuccess %}      facetChangeProjectSuccess(e);{% endblock facetRangeStartChangeProjectSuccess %}
       }
       function facetRangeStartChangeProjectError(e) {
-{% block facetRangeStartChangeProjectError %}      facetChangeProjectError(e);{%- endblock facetRangeStartChangeProjectError %}
+{% block facetRangeStartChangeProjectError %}      facetChangeProjectError(e);{% endblock facetRangeStartChangeProjectError %}
       }
       function facetRangeStartChangeProject(classSimpleName, event) {
         facetRangeStartChange(classSimpleName, event, facetRangeStartChangeProjectSuccess, facetRangeStartChangeProjectError);
@@ -105,7 +105,7 @@
 {% block facetRangeEndChangeProjectSuccess %}      facetChangeProjectSuccess(e);{% endblock facetRangeEndChangeProjectSuccess %}
       }
       function facetRangeEndChangeProjectError(e) {
-{% block facetRangeEndChangeProjectError %}      facetChangeProjectError(e);{%- endblock facetRangeEndChangeProjectError %}
+{% block facetRangeEndChangeProjectError %}      facetChangeProjectError(e);{% endblock facetRangeEndChangeProjectError %}
       }
       function facetRangeEndChangeProject(classSimpleName, event) {
         facetRangeEndChange(classSimpleName, event, facetRangeEndChangeProjectSuccess, facetRangeEndChangeProjectError);
@@ -117,11 +117,11 @@
       await customElements.whenDefined('wa-data-grid');
       await grid.updateComplete;
       var initialDeparams = deparam(window.location.search ? window.location.search.substring(1) : window.location.search);
-      grid.data = window.listProject;
+      grid.data = window.listProjectPage;
       grid.columns = [
-        { id: 'hubId', field: 'hubId', name: 'Hub', label: 'Hub', sortable: true, filterable: true, filterType: 'set'             },
-        { id: 'clusterName', field: 'clusterName', name: 'Cluster', label: 'Cluster', sortable: true, filterable: true, filterType: 'set'             },
-        { id: 'projectName', field: 'projectName', name: 'Project', label: 'Project', flex: 2.0, filterable: true,
+        { id: 'hubId', field: 'hubId', hidden: false, name: 'Hub', label: 'Hub', sortable: true, filterable: true, filterType: 'set'             },
+        { id: 'clusterName', field: 'clusterName', hidden: false, name: 'Cluster', label: 'Cluster', sortable: true, filterable: true, filterType: 'set'             },
+        { id: 'projectName', field: 'projectName', hidden: false, name: 'Project', label: 'Project', flex: 2.0, filterable: true,
             formatter: (_value, result) => html`
               <a
                   class="Project_{{classApiMethodMethod}}_projectName classProject inputProject${result.projectResource}ProjectName "
@@ -132,7 +132,7 @@
             `
              },
         {% if 'GETManager' in scopes -%}
-        { id: 'userPage', field: 'userPage', name: 'status report', label: 'status report', filterable: true,
+        { id: 'userPage', field: 'userPage', hidden: false, name: 'status report', label: 'status report', filterable: true,
             formatter: (_value, result) => html`
               <a
                   class="Project_{{classApiMethodMethod}}_userPage classProject inputProject${result.projectResource}UserPage "
@@ -142,7 +142,28 @@
               </a>
             `
              },
-        {%- endif %}
+        {% endif -%}
+        { id: 'pk', field: 'pk', hidden: true, name: 'primary key', label: 'primary key', sortable: true, filterable: true             },
+        { id: 'created', field: 'created', hidden: true, name: 'created', label: 'created', sortable: true, filterable: true             },
+        { id: 'modified', field: 'modified', hidden: true, name: 'modified', label: 'modified', sortable: true, filterable: true             },
+        { id: 'archived', field: 'archived', hidden: true, name: 'archive', label: 'archive', sortable: true, filterable: true             },
+        { id: 'tenantResource', field: 'tenantResource', hidden: true, name: 'tenant auth resource', label: 'tenant auth resource', sortable: true, filterable: true             },
+        { id: 'projectFieldOfScience', field: 'projectFieldOfScience', hidden: true, name: 'field of science', label: 'field of science', sortable: true, filterable: true             },
+        { id: 'defaultOpsProject', field: 'defaultOpsProject', hidden: true, name: 'Ops', label: 'Ops', flex: 0.5, sortable: true, filterable: true, filterType: 'set'             },
+        { id: 'projectActive', field: 'projectActive', hidden: true, name: 'project active', label: 'project active', sortable: true, filterable: true             },
+        { id: 'gpuEnabled', field: 'gpuEnabled', hidden: true, name: 'GPU enabled', label: 'GPU enabled', sortable: true, filterable: true             },
+        { id: 'vllmEnabled', field: 'vllmEnabled', hidden: true, name: 'VLLM enabled', label: 'VLLM enabled', sortable: true, filterable: true             },
+        { id: 'projectDisplayName', field: 'projectDisplayName', hidden: true, name: 'project display name', label: 'project display name', sortable: true, filterable: true             },
+        { id: 'projectTitle', field: 'projectTitle', hidden: true, name: 'project title', label: 'project title', sortable: true, filterable: true             },
+        { id: 'description', field: 'description', hidden: true, name: 'description', label: 'description', sortable: true, filterable: true             },
+        { id: 'defaultOpenShiftProject', field: 'defaultOpenShiftProject', hidden: true, name: 'K8S', label: 'K8S', flex: 0.5, sortable: true, filterable: true, filterType: 'set'             },
+        { id: 'podRestartCount', field: 'podRestartCount', hidden: true, name: 'pod restarts', label: 'pod restarts', sortable: true, filterable: true             },
+        { id: 'podsRestarting', field: 'podsRestarting', hidden: true, name: 'pods restarting', label: 'pods restarting', sortable: true, filterable: true             },
+        { id: 'podTerminatingCount', field: 'podTerminatingCount', hidden: true, name: 'pods terminating', label: 'pods terminating', sortable: true, filterable: true             },
+        { id: 'podsTerminating', field: 'podsTerminating', hidden: true, name: 'pods terminating', label: 'pods terminating', sortable: true, filterable: true             },
+        { id: 'fullPvcsCount', field: 'fullPvcsCount', hidden: true, name: 'Full PVCs count', label: 'Full PVCs count', sortable: true, filterable: true             },
+        { id: 'fullPvcs', field: 'fullPvcs', hidden: true, name: 'pods restarting', label: 'pods restarting', sortable: true, filterable: true             },
+        { id: 'namespaceTerminating', field: 'namespaceTerminating', hidden: true, name: 'namespace terminating', label: 'namespace terminating', sortable: true, filterable: true             },
       ];
       initialDeparams.filter(q => q.name === 'q' && q.value.startsWith('objectSuggest:')).forEach(q => {
         grid.searchTerm = q.value.slice(q.value.indexOf(':') + 1);
@@ -220,17 +241,29 @@
       };
     </script>
     <script type="module">
-{% if location is defined %}
-      window.mapLocation = { type: 'Point', coordinates: [ {{ location.coordinates[0] }}, {{ location.coordinates[1] }} ]};
-{% endif %}
-{% if zoom is defined %}
-      window.mapZoom = {{ zoom }};
-{% endif %}
-{% if pitch is defined %}
-      window.mapPitch = {{ toDegree(pitch) }};
-{% endif %}
       window.STATIC_BASE_URL = '{{ STATIC_BASE_URL }}';
       window.DEFAULT_ZONE_ID = '{{ defaultZoneId }}';
+      window.DEFAULT_MAP_ZOOM = '{{ DEFAULT_MAP_ZOOM }}';
+      window.DEFAULT_MAP_PITCH = '{{ DEFAULT_MAP_PITCH }}';
+      window.DEFAULT_MAP_LOCATION = {{ DEFAULT_MAP_LOCATION }};
+      var l = document.querySelector('.pageForm .listProject')?.value;
+      if(l)
+        window.listProjectPage = JSON.parse(l);
+      {% if location is defined -%}
+      import * as maplibregl from 'maplibre-gl';
+      window.maplibregl = maplibregl;
+      import mapboxgl from 'mapbox-gl';
+      window.mapboxgl = mapboxgl;
+      import * as THREE from 'three';
+      window.THREE = THREE;
+      import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
+      window.GLTFLoader = GLTFLoader;
+      import { ThreeDManager } from 'maplibre-gl-three';
+      window.ThreeDManager = ThreeDManager;
+      import { MaplibreTerradrawControl } from 'maplibre-gl-terradraw';
+      window.MaplibreTerradrawControl = MaplibreTerradrawControl;
+      await pageGraphProject();
+      {% endif -%}
       Promise.all([
         customElements.whenDefined('wa-button')
         , customElements.whenDefined('wa-input')
@@ -378,9 +411,6 @@
           document.querySelector('#Cluster_POST_hubResource_Project_POST_clusterResource')?.addEventListener('focus', Cluster_POST_hubResource_Project_POST_clusterResource);
         {% endif %}
         }
-        var l = document.querySelector('.pageForm .listProject')?.value;
-        if(l)
-          window.listProject = JSON.parse(l);
         window.varsFq = JSON.parse('{{ toJsonObjectStringInApostrophes(varsFq) }}');
         window.varsRange = JSON.parse('{{ toJsonObjectStringInApostrophes(varsRange) }}');
         window.defaultRangeVar = '{{ defaultRangeVar }}';
@@ -389,7 +419,6 @@
         document.querySelector('#pageFacetRangeTimeZoneInput')?.addEventListener('input', facetRangeTimeZoneProject);
         document.querySelector('#pageFacetRangeTimeZoneInput')?.addEventListener('focus', facetRangeTimeZoneProject);
         document.querySelector('#pageFacetSimpleRangeDropdown')?.addEventListener('wa-select', facetSimpleRangeProject);
-        pageGraphProject();
         {% for key, value in varsQ.items() %}
 
         document.querySelector('#qProject_{{ key }}')?.addEventListener('wa-{% if var == 'objectSuggest' %}keyup{% else %}change{% endif %}', event => {
@@ -653,36 +682,36 @@
             }
           });
         });
-{%- block htmScriptInitProjectPage %}{%- endblock htmScriptInitProjectPage %}
+        {% block htmScriptInitProjectPage %}{% endblock htmScriptInitProjectPage -%}{{''}}
       });
     </script>
-{%- endblock htmScriptProjectPage %}
-{%- endblock htmScriptPageLayout %}
+    {% endblock htmScriptProjectPage -%}
+    {% endblock htmScriptPageLayout -%}
 
-{%- block websocketPageLayout %}
-{%- block websocketProjectPage %}
-{% if resultCount > 0 %}
-        window.eventBus = new EventBus('/eventbus');
-        window.eventBus.enableReconnect(true);
-        websocketProject(websocketProjectInner);
-{% endif %}
-{%- endblock websocketProjectPage %}
-{%- endblock websocketPageLayout %}
+      {% block websocketPageLayout -%}
+      {% block websocketProjectPage -%}
+      {% if resultCount > 0 -%}
+      window.eventBus = new EventBus('/eventbus');
+      window.eventBus.enableReconnect(true);
+      websocketProject(websocketProjectInner);
+      {% endif -%}
+      {% endblock websocketProjectPage -%}
+      {% endblock websocketPageLayout -%}
 
-{%- block htmUrlProjectPage %}{{pageUri}}?q={{query.q}}&amp;rows={% if rows is defined %}{{rows}}{% else %}{{pagination.rows}}{% endif %}&amp;rows={% if start is defined %}{{start}}{% else %}{{pagination.start}}{% endif %}{% for item query.fq %}{% if fq == item %}{% else %}&fq={{fq}}:{{val}}{% endif %}{% endfor %}{% for item in query.sort %}{% if sort == item %}{% else %}&sort={{var}} {{order}}{% endif %}{% endfor %}{%- endblock htmUrlProjectPage %}
+{% block htmUrlProjectPage %}{{pageUri}}?q={{query.q}}&amp;rows={% if rows is defined %}{{rows}}{% else %}{{pagination.rows}}{% endif %}&amp;rows={% if start is defined %}{{start}}{% else %}{{pagination.start}}{% endif %}{% for item query.fq %}{% if fq == item %}{% else %}&fq={{fq}}:{{val}}{% endif %}{% endfor %}{% for item in query.sort %}{% if sort == item %}{% else %}&sort={{var}} {{order}}{% endif %}{% endfor %}{% endblock htmUrlProjectPage %}
 
-{%- if pageSearchButtons is not defined %}
-{%- set pageSearchButtons %}
-{% include en-us/search/project/ProjectSearchButtons.htm %}
-{%- endset pageSearchButtons %}
-{%- endif %}
-{%- if pageSearchFormButtons is not defined %}
-{%- set pageSearchFormButtons %}
-{% include en-us/search/project/ProjectSearchFormButtons.htm %}
-{%- endset pageSearchFormButtons %}
-{%- endif %}
-{%- if pageBreadcrumb is not defined %}
-{%- set pageBreadcrumb %}
+              {% if pageSearchButtons is not defined -%}
+              {% set pageSearchButtons -%}
+              {% include en-us/search/project/ProjectSearchButtons.htm -%}
+              {% endset pageSearchButtons -%}
+              {% endif -%}
+              {% if pageSearchFormButtons is not defined -%}
+              {% set pageSearchFormButtons -%}
+              {% include en-us/search/project/ProjectSearchFormButtons.htm -%}
+              {% endset pageSearchFormButtons -%}
+              {% endif -%}
+              {% if pageBreadcrumb is not defined -%}
+              {% set pageBreadcrumb -%}
               <wa-tooltip for="return-to-Project">back to all projects</wa-tooltip>
               <wa-breadcrumb>
                 <wa-breadcrumb-item id="return-to-Project" variant="brand" href="{{ SITE_BASE_URL }}{{ pageUri }}">
@@ -693,29 +722,29 @@
                   an project
                 </wa-breadcrumb-item>
               </wa-breadcrumb>
-{%- endset pageBreadcrumb %}
-{%- endif  %}
+              {% endset pageBreadcrumb -%}
+              {% endif  -%}
 
-{%- block htmBodyStartPageLayout %}
-    {{ super() }}
-{%- block htmBodyStartProjectPage %}
-{% if resultCount > 0 %}
+              {% block htmBodyStartPageLayout -%}
+              {{ super() -}}
+              {% block htmBodyStartProjectPage -%}
+          {% if resultCount > 0 -%}
           <div class="wa-flank ">
             <h1 id="Page_objectTitle" class="Page_objectTitle">
               <i class="{{ FONTAWESOME_STYLE }} fa-people-line"></i>
                {{ result.objectTitle | e }}
             </h1>
           </div>
-{% endif %}
-{% include en-us/search/project/ProjectSearchForm.htm %}
-{%- endblock htmBodyStartProjectPage %}
-{%- endblock htmBodyStartPageLayout %}
+          {% endif -%}
+          {% include en-us/search/project/ProjectSearchForm.htm -%}
+          {% endblock htmBodyStartProjectPage -%}
+          {% endblock htmBodyStartPageLayout -%}
 
-{%- block htmBodyMiddlePageLayout %}
-{%- block htmBodyMiddleProjectPage %}
-{%- include en-us/search/project/ProjectSidebar.htm %}
+        {% block htmBodyMiddlePageLayout -%}
+        {% block htmBodyMiddleProjectPage -%}
+        {% include en-us/search/project/ProjectSidebar.htm -%}
         <div class="pageContent ">
-{% if resultCount == 0 %}
+          {% if resultCount == 0 -%}
         <div class="wa-stack ">
           <wa-tooltip for="return-to-Project">back to all projects</wa-tooltip></wa-tooltip>
           <wa-breadcrumb>
@@ -735,31 +764,31 @@
             <p class="wa-caption-l ">A research project using AI and GPUs</p>
           </div>
         </div>
-{% else %}
-{%- include en-us/search/project/ProjectSuggestedSearch.htm %}
-{% endif %}
-{%- block htmFormProjectPage %}
+          {% else -%}
+          {% include en-us/search/project/ProjectSuggestedSearch.htm -%}
+          {% endif -%}
+          {% block htmFormProjectPage -%}
           <form action="/en-us/api/project" id="ProjectForm" class="pageForm " onsubmit="event.preventDefault(); return false; ">
             <input name="FONTAWESOME_STYLE" class="FONTAWESOME_STYLE" type="hidden" value="{{ FONTAWESOME_STYLE }}"/>
-{% if result.projectResource is defined %}
+            {% if result.projectResource is defined -%}
             <input name="projectResource" class="valueProjectResource" type="hidden" value="{{ result.projectResource }}"/>
-            {% endif %}
+            {% endif -%}
             <input name="focusId" type="hidden"/>
             <input name="pageResponse" id="pageResponse" class="pageResponse"  value='{{ toJsonObjectStringInApostrophes(pageResponse) }}' type="hidden"/>
             <input name="result" id="result" class="result"  value='{{ toJsonObjectStringInApostrophes(result) }}' type="hidden"/>
             <input name="listProject" id="listProject" class="listProject"  value='{{ toJsonArrayStringInApostrophes(listProject) }}' type="hidden"/>
           </form>
-{%- if resultCount >= 1 %}
-          {{ htmForm_searchpageProject() }}
-{% endif -%}
-{%- endblock htmFormProjectPage %}
+          {% if resultCount >= 1 -%}
+          {{ htmForm_searchpageProject() -}}
+          {% endif -%}
+          {% endblock htmFormProjectPage -%}
         </div>
-{%- endblock htmBodyMiddleProjectPage %}
-{%- endblock htmBodyMiddlePageLayout %}
+        {% endblock htmBodyMiddleProjectPage -%}
+        {% endblock htmBodyMiddlePageLayout -%}
 
-{%- block htmBodyEndPageLayout %}
-{%- block htmBodyEndProjectPage %}
-{%- include en-us/search/project/ProjectLocation.htm %}
-{%- endblock htmBodyEndProjectPage %}
-      {{ super() }}
-{%- endblock htmBodyEndPageLayout %}
+        {% block htmBodyEndPageLayout -%}
+        {% block htmBodyEndProjectPage -%}
+        {% include en-us/search/project/ProjectLocation.htm %}
+        {% endblock htmBodyEndProjectPage -%}
+      {{ super() -}}
+      {% endblock htmBodyEndPageLayout -%}

@@ -8,7 +8,20 @@ Promise.all([
     ]).then(() => {
 
           // PATCH created
+          document.querySelector('#SiteUser_Page_created')?.addEventListener('wa-clear', (event) => {
+            event.currentTarget.setAttribute('data-clear', true);
+            patchSiteUserVal([{ name: 'softCommit', value: 'true' }, { name: 'fq', value: 'userId:' + event.currentTarget.getAttribute('data-userId') }]
+                , 'setCreated', null
+                , event.currentTarget
+                , function(response, target) { addGlow(target); }
+                , function(response, target) { addError(target); }
+                );
+          });
           document.querySelector('#SiteUser_Page_created')?.addEventListener('change', (event) => {
+            if(event.currentTarget.getAttribute('data-clear')) {
+            event.currentTarget.removeAttribute('data-clear');
+            return true;
+            }
             const form = document.querySelector('#PageForm_created');
             const valid = form.checkValidity();
             if(valid) {
@@ -62,10 +75,23 @@ Promise.all([
           });
 
           // PATCH seeArchived
+          document.querySelector('#SiteUser_Page_seeArchived')?.addEventListener('wa-clear', (event) => {
+            event.currentTarget.setAttribute('data-clear', true);
+            patchSiteUserVal([{ name: 'softCommit', value: 'true' }, { name: 'fq', value: 'userId:' + event.currentTarget.getAttribute('data-userId') }]
+                , 'setSeeArchived', null
+                , event.currentTarget
+                , function(response, target) { addGlow(target); }
+                , function(response, target) { addError(target); }
+                );
+          });
           document.querySelector('#SiteUser_Page_seeArchived')?.addEventListener('change', (event) => {
+            if(event.currentTarget.getAttribute('data-clear')) {
+            event.currentTarget.removeAttribute('data-clear');
+            return true;
+            }
             const form = document.querySelector('#PageForm_seeArchived');
             const valid = form.checkValidity();
-            document.cookie = "ENABLE_ARCHIVED=" + escape(event.currentTarget.checked) + "; path=/";
+            document.cookie = "SEE_ARCHIVED=" + escape(event.currentTarget.checked) + "; path=/";
             if(valid) {
               patchSiteUserVal([{ name: 'softCommit', value: 'true' }, { name: 'fq', value: 'userId:' + event.currentTarget.getAttribute('data-userId') }]
                   , 'setSeeArchived', event.currentTarget.checked
@@ -84,7 +110,20 @@ Promise.all([
           });
 
           // PATCH siteFontSize
+          document.querySelector('#SiteUser_Page_siteFontSize')?.addEventListener('wa-clear', (event) => {
+            event.currentTarget.setAttribute('data-clear', true);
+            patchSiteUserVal([{ name: 'softCommit', value: 'true' }, { name: 'fq', value: 'userId:' + event.currentTarget.getAttribute('data-userId') }]
+                , 'setSiteFontSize', null
+                , event.currentTarget
+                , function(response, target) { addGlow(target); }
+                , function(response, target) { addError(target); }
+                );
+          });
           document.querySelector('#SiteUser_Page_siteFontSize')?.addEventListener('change', (event) => {
+            if(event.currentTarget.getAttribute('data-clear')) {
+            event.currentTarget.removeAttribute('data-clear');
+            return true;
+            }
             const form = document.querySelector('#PageForm_siteFontSize');
             const valid = form.checkValidity();
             document.cookie = "SITE_FONT_SIZE=" + escape(event.currentTarget.value) + "; path=/";
@@ -92,14 +131,14 @@ Promise.all([
               patchSiteUserVal([{ name: 'softCommit', value: 'true' }, { name: 'fq', value: 'userId:' + event.currentTarget.getAttribute('data-userId') }]
                   , 'setSiteFontSize', event.currentTarget.value
                   , event.currentTarget
-                , function(response, target) {
-                  addGlow(target);
-                  fetch('/refresh').then(response => {
-                    response.text().then(text => {
-                      window.location.reload();
+                  , function(response, target) {
+                    addGlow(target);
+                    fetch('/refresh').then(response => {
+                      response.text().then(text => {
+                        window.location.reload();
+                      });
                     });
-                  });
-                }
+                  }
                   , function(response, target) { addError(target); }
                   );
             }
@@ -113,7 +152,20 @@ Promise.all([
           });
 
           // PATCH siteTheme
+          document.querySelector('#SiteUser_Page_siteTheme')?.addEventListener('wa-clear', (event) => {
+            event.currentTarget.setAttribute('data-clear', true);
+            patchSiteUserVal([{ name: 'softCommit', value: 'true' }, { name: 'fq', value: 'userId:' + event.currentTarget.getAttribute('data-userId') }]
+                , 'setSiteTheme', null
+                , event.currentTarget
+                , function(response, target) { addGlow(target); }
+                , function(response, target) { addError(target); }
+                );
+          });
           document.querySelector('#SiteUser_Page_siteTheme')?.addEventListener('change', (event) => {
+            if(event.currentTarget.getAttribute('data-clear')) {
+            event.currentTarget.removeAttribute('data-clear');
+            return true;
+            }
             const form = document.querySelector('#PageForm_siteTheme');
             const valid = form.checkValidity();
             document.cookie = "SITE_THEME=" + escape(event.currentTarget.value) + "; path=/";
@@ -121,14 +173,14 @@ Promise.all([
               patchSiteUserVal([{ name: 'softCommit', value: 'true' }, { name: 'fq', value: 'userId:' + event.currentTarget.getAttribute('data-userId') }]
                   , 'setSiteTheme', event.currentTarget.value
                   , event.currentTarget
-                , function(response, target) {
-                  addGlow(target);
-                  fetch('/refresh').then(response => {
-                    response.text().then(text => {
-                      window.location.reload();
+                  , function(response, target) {
+                    addGlow(target);
+                    fetch('/refresh').then(response => {
+                      response.text().then(text => {
+                        window.location.reload();
+                      });
                     });
-                  });
-                }
+                  }
                   , function(response, target) { addError(target); }
                   );
             }
@@ -142,14 +194,27 @@ Promise.all([
           });
 
           // PATCH userProfileUrl
+          document.querySelector('#SiteUser_Page_userProfileUrl')?.addEventListener('wa-clear', (event) => {
+            event.currentTarget.setAttribute('data-clear', true);
+            patchSiteUserVal([{ name: 'softCommit', value: 'true' }, { name: 'fq', value: 'userId:' + event.currentTarget.getAttribute('data-userId') }]
+                , 'setUserProfileUrl', null
+                , event.currentTarget
+                , function(response, target) { addGlow(target); }
+                , function(response, target) { addError(target); }
+                );
+          });
           document.querySelector('#SiteUser_Page_userProfileUrl')?.addEventListener('change', (event) => {
+            if(event.currentTarget.getAttribute('data-clear')) {
+            event.currentTarget.removeAttribute('data-clear');
+            return true;
+            }
             const form = document.querySelector('#PageForm_userProfileUrl');
             const valid = form.checkValidity();
             if(valid) {
               patchSiteUserVal([{ name: 'softCommit', value: 'true' }, { name: 'fq', value: 'userId:' + event.currentTarget.getAttribute('data-userId') }]
                   , 'setUserProfileUrl', event.currentTarget.value
                   , event.currentTarget
-                , function(response, target) { addGlow(target); }
+                  , function(response, target) { addGlow(target); }
                   , function(response, target) { addError(target); }
                   );
             }
@@ -163,14 +228,27 @@ Promise.all([
           });
 
           // PATCH sessionId
+          document.querySelector('#SiteUser_Page_sessionId')?.addEventListener('wa-clear', (event) => {
+            event.currentTarget.setAttribute('data-clear', true);
+            patchSiteUserVal([{ name: 'softCommit', value: 'true' }, { name: 'fq', value: 'userId:' + event.currentTarget.getAttribute('data-userId') }]
+                , 'setSessionId', null
+                , event.currentTarget
+                , function(response, target) { addGlow(target); }
+                , function(response, target) { addError(target); }
+                );
+          });
           document.querySelector('#SiteUser_Page_sessionId')?.addEventListener('change', (event) => {
+            if(event.currentTarget.getAttribute('data-clear')) {
+            event.currentTarget.removeAttribute('data-clear');
+            return true;
+            }
             const form = document.querySelector('#PageForm_sessionId');
             const valid = form.checkValidity();
             if(valid) {
               patchSiteUserVal([{ name: 'softCommit', value: 'true' }, { name: 'fq', value: 'userId:' + event.currentTarget.getAttribute('data-userId') }]
                   , 'setSessionId', event.currentTarget.value
                   , event.currentTarget
-                , function(response, target) { addGlow(target); }
+                  , function(response, target) { addGlow(target); }
                   , function(response, target) { addError(target); }
                   );
             }
@@ -184,14 +262,27 @@ Promise.all([
           });
 
           // PATCH userKey
+          document.querySelector('#SiteUser_Page_userKey')?.addEventListener('wa-clear', (event) => {
+            event.currentTarget.setAttribute('data-clear', true);
+            patchSiteUserVal([{ name: 'softCommit', value: 'true' }, { name: 'fq', value: 'userId:' + event.currentTarget.getAttribute('data-userId') }]
+                , 'setUserKey', null
+                , event.currentTarget
+                , function(response, target) { addGlow(target); }
+                , function(response, target) { addError(target); }
+                );
+          });
           document.querySelector('#SiteUser_Page_userKey')?.addEventListener('change', (event) => {
+            if(event.currentTarget.getAttribute('data-clear')) {
+            event.currentTarget.removeAttribute('data-clear');
+            return true;
+            }
             const form = document.querySelector('#PageForm_userKey');
             const valid = form.checkValidity();
             if(valid) {
               patchSiteUserVal([{ name: 'softCommit', value: 'true' }, { name: 'fq', value: 'userId:' + event.currentTarget.getAttribute('data-userId') }]
                   , 'setUserKey', event.currentTarget.value
                   , event.currentTarget
-                , function(response, target) { addGlow(target); }
+                  , function(response, target) { addGlow(target); }
                   , function(response, target) { addError(target); }
                   );
             }
@@ -205,14 +296,27 @@ Promise.all([
           });
 
           // PATCH objectTitle
+          document.querySelector('#SiteUser_Page_objectTitle')?.addEventListener('wa-clear', (event) => {
+            event.currentTarget.setAttribute('data-clear', true);
+            patchSiteUserVal([{ name: 'softCommit', value: 'true' }, { name: 'fq', value: 'userId:' + event.currentTarget.getAttribute('data-userId') }]
+                , 'setObjectTitle', null
+                , event.currentTarget
+                , function(response, target) { addGlow(target); }
+                , function(response, target) { addError(target); }
+                );
+          });
           document.querySelector('#SiteUser_Page_objectTitle')?.addEventListener('change', (event) => {
+            if(event.currentTarget.getAttribute('data-clear')) {
+            event.currentTarget.removeAttribute('data-clear');
+            return true;
+            }
             const form = document.querySelector('#PageForm_objectTitle');
             const valid = form.checkValidity();
             if(valid) {
               patchSiteUserVal([{ name: 'softCommit', value: 'true' }, { name: 'fq', value: 'userId:' + event.currentTarget.getAttribute('data-userId') }]
                   , 'setObjectTitle', event.currentTarget.value
                   , event.currentTarget
-                , function(response, target) { addGlow(target); }
+                  , function(response, target) { addGlow(target); }
                   , function(response, target) { addError(target); }
                   );
             }
@@ -226,14 +330,27 @@ Promise.all([
           });
 
           // PATCH apiUrl
+          document.querySelector('#SiteUser_Page_apiUrl')?.addEventListener('wa-clear', (event) => {
+            event.currentTarget.setAttribute('data-clear', true);
+            patchSiteUserVal([{ name: 'softCommit', value: 'true' }, { name: 'fq', value: 'userId:' + event.currentTarget.getAttribute('data-userId') }]
+                , 'setApiUrl', null
+                , event.currentTarget
+                , function(response, target) { addGlow(target); }
+                , function(response, target) { addError(target); }
+                );
+          });
           document.querySelector('#SiteUser_Page_apiUrl')?.addEventListener('change', (event) => {
+            if(event.currentTarget.getAttribute('data-clear')) {
+            event.currentTarget.removeAttribute('data-clear');
+            return true;
+            }
             const form = document.querySelector('#PageForm_apiUrl');
             const valid = form.checkValidity();
             if(valid) {
               patchSiteUserVal([{ name: 'softCommit', value: 'true' }, { name: 'fq', value: 'userId:' + event.currentTarget.getAttribute('data-userId') }]
                   , 'setApiUrl', event.currentTarget.value
                   , event.currentTarget
-                , function(response, target) { addGlow(target); }
+                  , function(response, target) { addGlow(target); }
                   , function(response, target) { addError(target); }
                   );
             }
@@ -247,14 +364,27 @@ Promise.all([
           });
 
           // PATCH displayPage
+          document.querySelector('#SiteUser_Page_displayPage')?.addEventListener('wa-clear', (event) => {
+            event.currentTarget.setAttribute('data-clear', true);
+            patchSiteUserVal([{ name: 'softCommit', value: 'true' }, { name: 'fq', value: 'userId:' + event.currentTarget.getAttribute('data-userId') }]
+                , 'setDisplayPage', null
+                , event.currentTarget
+                , function(response, target) { addGlow(target); }
+                , function(response, target) { addError(target); }
+                );
+          });
           document.querySelector('#SiteUser_Page_displayPage')?.addEventListener('change', (event) => {
+            if(event.currentTarget.getAttribute('data-clear')) {
+            event.currentTarget.removeAttribute('data-clear');
+            return true;
+            }
             const form = document.querySelector('#PageForm_displayPage');
             const valid = form.checkValidity();
             if(valid) {
               patchSiteUserVal([{ name: 'softCommit', value: 'true' }, { name: 'fq', value: 'userId:' + event.currentTarget.getAttribute('data-userId') }]
                   , 'setDisplayPage', event.currentTarget.value
                   , event.currentTarget
-                , function(response, target) { addGlow(target); }
+                  , function(response, target) { addGlow(target); }
                   , function(response, target) { addError(target); }
                   );
             }
@@ -268,14 +398,27 @@ Promise.all([
           });
 
           // PATCH editPage
+          document.querySelector('#SiteUser_Page_editPage')?.addEventListener('wa-clear', (event) => {
+            event.currentTarget.setAttribute('data-clear', true);
+            patchSiteUserVal([{ name: 'softCommit', value: 'true' }, { name: 'fq', value: 'userId:' + event.currentTarget.getAttribute('data-userId') }]
+                , 'setEditPage', null
+                , event.currentTarget
+                , function(response, target) { addGlow(target); }
+                , function(response, target) { addError(target); }
+                );
+          });
           document.querySelector('#SiteUser_Page_editPage')?.addEventListener('change', (event) => {
+            if(event.currentTarget.getAttribute('data-clear')) {
+            event.currentTarget.removeAttribute('data-clear');
+            return true;
+            }
             const form = document.querySelector('#PageForm_editPage');
             const valid = form.checkValidity();
             if(valid) {
               patchSiteUserVal([{ name: 'softCommit', value: 'true' }, { name: 'fq', value: 'userId:' + event.currentTarget.getAttribute('data-userId') }]
                   , 'setEditPage', event.currentTarget.value
                   , event.currentTarget
-                , function(response, target) { addGlow(target); }
+                  , function(response, target) { addGlow(target); }
                   , function(response, target) { addError(target); }
                   );
             }
@@ -289,14 +432,27 @@ Promise.all([
           });
 
           // PATCH userPage
+          document.querySelector('#SiteUser_Page_userPage')?.addEventListener('wa-clear', (event) => {
+            event.currentTarget.setAttribute('data-clear', true);
+            patchSiteUserVal([{ name: 'softCommit', value: 'true' }, { name: 'fq', value: 'userId:' + event.currentTarget.getAttribute('data-userId') }]
+                , 'setUserPage', null
+                , event.currentTarget
+                , function(response, target) { addGlow(target); }
+                , function(response, target) { addError(target); }
+                );
+          });
           document.querySelector('#SiteUser_Page_userPage')?.addEventListener('change', (event) => {
+            if(event.currentTarget.getAttribute('data-clear')) {
+            event.currentTarget.removeAttribute('data-clear');
+            return true;
+            }
             const form = document.querySelector('#PageForm_userPage');
             const valid = form.checkValidity();
             if(valid) {
               patchSiteUserVal([{ name: 'softCommit', value: 'true' }, { name: 'fq', value: 'userId:' + event.currentTarget.getAttribute('data-userId') }]
                   , 'setUserPage', event.currentTarget.value
                   , event.currentTarget
-                , function(response, target) { addGlow(target); }
+                  , function(response, target) { addGlow(target); }
                   , function(response, target) { addError(target); }
                   );
             }
@@ -310,14 +466,27 @@ Promise.all([
           });
 
           // PATCH download
+          document.querySelector('#SiteUser_Page_download')?.addEventListener('wa-clear', (event) => {
+            event.currentTarget.setAttribute('data-clear', true);
+            patchSiteUserVal([{ name: 'softCommit', value: 'true' }, { name: 'fq', value: 'userId:' + event.currentTarget.getAttribute('data-userId') }]
+                , 'setDownload', null
+                , event.currentTarget
+                , function(response, target) { addGlow(target); }
+                , function(response, target) { addError(target); }
+                );
+          });
           document.querySelector('#SiteUser_Page_download')?.addEventListener('change', (event) => {
+            if(event.currentTarget.getAttribute('data-clear')) {
+            event.currentTarget.removeAttribute('data-clear');
+            return true;
+            }
             const form = document.querySelector('#PageForm_download');
             const valid = form.checkValidity();
             if(valid) {
               patchSiteUserVal([{ name: 'softCommit', value: 'true' }, { name: 'fq', value: 'userId:' + event.currentTarget.getAttribute('data-userId') }]
                   , 'setDownload', event.currentTarget.value
                   , event.currentTarget
-                , function(response, target) { addGlow(target); }
+                  , function(response, target) { addGlow(target); }
                   , function(response, target) { addError(target); }
                   );
             }
@@ -331,14 +500,27 @@ Promise.all([
           });
 
           // PATCH userId
+          document.querySelector('#SiteUser_Page_userId')?.addEventListener('wa-clear', (event) => {
+            event.currentTarget.setAttribute('data-clear', true);
+            patchSiteUserVal([{ name: 'softCommit', value: 'true' }, { name: 'fq', value: 'userId:' + event.currentTarget.getAttribute('data-userId') }]
+                , 'setUserId', null
+                , event.currentTarget
+                , function(response, target) { addGlow(target); }
+                , function(response, target) { addError(target); }
+                );
+          });
           document.querySelector('#SiteUser_Page_userId')?.addEventListener('change', (event) => {
+            if(event.currentTarget.getAttribute('data-clear')) {
+            event.currentTarget.removeAttribute('data-clear');
+            return true;
+            }
             const form = document.querySelector('#PageForm_userId');
             const valid = form.checkValidity();
             if(valid) {
               patchSiteUserVal([{ name: 'softCommit', value: 'true' }, { name: 'fq', value: 'userId:' + event.currentTarget.getAttribute('data-userId') }]
                   , 'setUserId', event.currentTarget.value
                   , event.currentTarget
-                , function(response, target) { addGlow(target); }
+                  , function(response, target) { addGlow(target); }
                   , function(response, target) { addError(target); }
                   );
             }
@@ -352,14 +534,27 @@ Promise.all([
           });
 
           // PATCH userName
+          document.querySelector('#SiteUser_Page_userName')?.addEventListener('wa-clear', (event) => {
+            event.currentTarget.setAttribute('data-clear', true);
+            patchSiteUserVal([{ name: 'softCommit', value: 'true' }, { name: 'fq', value: 'userId:' + event.currentTarget.getAttribute('data-userId') }]
+                , 'setUserName', null
+                , event.currentTarget
+                , function(response, target) { addGlow(target); }
+                , function(response, target) { addError(target); }
+                );
+          });
           document.querySelector('#SiteUser_Page_userName')?.addEventListener('change', (event) => {
+            if(event.currentTarget.getAttribute('data-clear')) {
+            event.currentTarget.removeAttribute('data-clear');
+            return true;
+            }
             const form = document.querySelector('#PageForm_userName');
             const valid = form.checkValidity();
             if(valid) {
               patchSiteUserVal([{ name: 'softCommit', value: 'true' }, { name: 'fq', value: 'userId:' + event.currentTarget.getAttribute('data-userId') }]
                   , 'setUserName', event.currentTarget.value
                   , event.currentTarget
-                , function(response, target) { addGlow(target); }
+                  , function(response, target) { addGlow(target); }
                   , function(response, target) { addError(target); }
                   );
             }
@@ -373,14 +568,27 @@ Promise.all([
           });
 
           // PATCH userEmail
+          document.querySelector('#SiteUser_Page_userEmail')?.addEventListener('wa-clear', (event) => {
+            event.currentTarget.setAttribute('data-clear', true);
+            patchSiteUserVal([{ name: 'softCommit', value: 'true' }, { name: 'fq', value: 'userId:' + event.currentTarget.getAttribute('data-userId') }]
+                , 'setUserEmail', null
+                , event.currentTarget
+                , function(response, target) { addGlow(target); }
+                , function(response, target) { addError(target); }
+                );
+          });
           document.querySelector('#SiteUser_Page_userEmail')?.addEventListener('change', (event) => {
+            if(event.currentTarget.getAttribute('data-clear')) {
+            event.currentTarget.removeAttribute('data-clear');
+            return true;
+            }
             const form = document.querySelector('#PageForm_userEmail');
             const valid = form.checkValidity();
             if(valid) {
               patchSiteUserVal([{ name: 'softCommit', value: 'true' }, { name: 'fq', value: 'userId:' + event.currentTarget.getAttribute('data-userId') }]
                   , 'setUserEmail', event.currentTarget.value
                   , event.currentTarget
-                , function(response, target) { addGlow(target); }
+                  , function(response, target) { addGlow(target); }
                   , function(response, target) { addError(target); }
                   );
             }
@@ -394,14 +602,27 @@ Promise.all([
           });
 
           // PATCH userFirstName
+          document.querySelector('#SiteUser_Page_userFirstName')?.addEventListener('wa-clear', (event) => {
+            event.currentTarget.setAttribute('data-clear', true);
+            patchSiteUserVal([{ name: 'softCommit', value: 'true' }, { name: 'fq', value: 'userId:' + event.currentTarget.getAttribute('data-userId') }]
+                , 'setUserFirstName', null
+                , event.currentTarget
+                , function(response, target) { addGlow(target); }
+                , function(response, target) { addError(target); }
+                );
+          });
           document.querySelector('#SiteUser_Page_userFirstName')?.addEventListener('change', (event) => {
+            if(event.currentTarget.getAttribute('data-clear')) {
+            event.currentTarget.removeAttribute('data-clear');
+            return true;
+            }
             const form = document.querySelector('#PageForm_userFirstName');
             const valid = form.checkValidity();
             if(valid) {
               patchSiteUserVal([{ name: 'softCommit', value: 'true' }, { name: 'fq', value: 'userId:' + event.currentTarget.getAttribute('data-userId') }]
                   , 'setUserFirstName', event.currentTarget.value
                   , event.currentTarget
-                , function(response, target) { addGlow(target); }
+                  , function(response, target) { addGlow(target); }
                   , function(response, target) { addError(target); }
                   );
             }
@@ -415,14 +636,27 @@ Promise.all([
           });
 
           // PATCH userLastName
+          document.querySelector('#SiteUser_Page_userLastName')?.addEventListener('wa-clear', (event) => {
+            event.currentTarget.setAttribute('data-clear', true);
+            patchSiteUserVal([{ name: 'softCommit', value: 'true' }, { name: 'fq', value: 'userId:' + event.currentTarget.getAttribute('data-userId') }]
+                , 'setUserLastName', null
+                , event.currentTarget
+                , function(response, target) { addGlow(target); }
+                , function(response, target) { addError(target); }
+                );
+          });
           document.querySelector('#SiteUser_Page_userLastName')?.addEventListener('change', (event) => {
+            if(event.currentTarget.getAttribute('data-clear')) {
+            event.currentTarget.removeAttribute('data-clear');
+            return true;
+            }
             const form = document.querySelector('#PageForm_userLastName');
             const valid = form.checkValidity();
             if(valid) {
               patchSiteUserVal([{ name: 'softCommit', value: 'true' }, { name: 'fq', value: 'userId:' + event.currentTarget.getAttribute('data-userId') }]
                   , 'setUserLastName', event.currentTarget.value
                   , event.currentTarget
-                , function(response, target) { addGlow(target); }
+                  , function(response, target) { addGlow(target); }
                   , function(response, target) { addError(target); }
                   );
             }
@@ -436,14 +670,27 @@ Promise.all([
           });
 
           // PATCH userFullName
+          document.querySelector('#SiteUser_Page_userFullName')?.addEventListener('wa-clear', (event) => {
+            event.currentTarget.setAttribute('data-clear', true);
+            patchSiteUserVal([{ name: 'softCommit', value: 'true' }, { name: 'fq', value: 'userId:' + event.currentTarget.getAttribute('data-userId') }]
+                , 'setUserFullName', null
+                , event.currentTarget
+                , function(response, target) { addGlow(target); }
+                , function(response, target) { addError(target); }
+                );
+          });
           document.querySelector('#SiteUser_Page_userFullName')?.addEventListener('change', (event) => {
+            if(event.currentTarget.getAttribute('data-clear')) {
+            event.currentTarget.removeAttribute('data-clear');
+            return true;
+            }
             const form = document.querySelector('#PageForm_userFullName');
             const valid = form.checkValidity();
             if(valid) {
               patchSiteUserVal([{ name: 'softCommit', value: 'true' }, { name: 'fq', value: 'userId:' + event.currentTarget.getAttribute('data-userId') }]
                   , 'setUserFullName', event.currentTarget.value
                   , event.currentTarget
-                , function(response, target) { addGlow(target); }
+                  , function(response, target) { addGlow(target); }
                   , function(response, target) { addError(target); }
                   );
             }
@@ -457,14 +704,27 @@ Promise.all([
           });
 
           // PATCH displayName
+          document.querySelector('#SiteUser_Page_displayName')?.addEventListener('wa-clear', (event) => {
+            event.currentTarget.setAttribute('data-clear', true);
+            patchSiteUserVal([{ name: 'softCommit', value: 'true' }, { name: 'fq', value: 'userId:' + event.currentTarget.getAttribute('data-userId') }]
+                , 'setDisplayName', null
+                , event.currentTarget
+                , function(response, target) { addGlow(target); }
+                , function(response, target) { addError(target); }
+                );
+          });
           document.querySelector('#SiteUser_Page_displayName')?.addEventListener('change', (event) => {
+            if(event.currentTarget.getAttribute('data-clear')) {
+            event.currentTarget.removeAttribute('data-clear');
+            return true;
+            }
             const form = document.querySelector('#PageForm_displayName');
             const valid = form.checkValidity();
             if(valid) {
               patchSiteUserVal([{ name: 'softCommit', value: 'true' }, { name: 'fq', value: 'userId:' + event.currentTarget.getAttribute('data-userId') }]
                   , 'setDisplayName', event.currentTarget.value
                   , event.currentTarget
-                , function(response, target) { addGlow(target); }
+                  , function(response, target) { addGlow(target); }
                   , function(response, target) { addError(target); }
                   );
             }
@@ -478,14 +738,27 @@ Promise.all([
           });
 
           // PATCH customerProfileId
+          document.querySelector('#SiteUser_Page_customerProfileId')?.addEventListener('wa-clear', (event) => {
+            event.currentTarget.setAttribute('data-clear', true);
+            patchSiteUserVal([{ name: 'softCommit', value: 'true' }, { name: 'fq', value: 'userId:' + event.currentTarget.getAttribute('data-userId') }]
+                , 'setCustomerProfileId', null
+                , event.currentTarget
+                , function(response, target) { addGlow(target); }
+                , function(response, target) { addError(target); }
+                );
+          });
           document.querySelector('#SiteUser_Page_customerProfileId')?.addEventListener('change', (event) => {
+            if(event.currentTarget.getAttribute('data-clear')) {
+            event.currentTarget.removeAttribute('data-clear');
+            return true;
+            }
             const form = document.querySelector('#PageForm_customerProfileId');
             const valid = form.checkValidity();
             if(valid) {
               patchSiteUserVal([{ name: 'softCommit', value: 'true' }, { name: 'fq', value: 'userId:' + event.currentTarget.getAttribute('data-userId') }]
                   , 'setCustomerProfileId', event.currentTarget.value
                   , event.currentTarget
-                , function(response, target) { addGlow(target); }
+                  , function(response, target) { addGlow(target); }
                   , function(response, target) { addError(target); }
                   );
             }

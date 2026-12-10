@@ -2,7 +2,7 @@
                 {% if 'Page' == classApiMethodMethod -%}
                 <form class="subgrid-2col " id="PageForm_pk">
                   {% endif -%}
-                  <wa-input
+                  <wa-input with-clear
                       readonly
                       placeholder="[Long] primary key"
                       label="primary key"
@@ -309,7 +309,7 @@
                   </div>
                   <div class="button-description-on-right ">View and update your user profile in Keycloak</div>
                   {% else -%}
-                  <wa-input
+                  <wa-input with-clear
                       {% if authForWriteBool == true %}clearable{% else %}readonly{% endif %}
                       placeholder="[String] Keycloak user profile"
                       label="Keycloak user profile"

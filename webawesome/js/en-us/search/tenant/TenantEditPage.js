@@ -8,7 +8,20 @@ Promise.all([
     ]).then(() => {
 
           // PATCH created
+          document.querySelector('#Tenant_Page_created')?.addEventListener('wa-clear', (event) => {
+            event.currentTarget.setAttribute('data-clear', true);
+            patchTenantVal([{ name: 'softCommit', value: 'true' }, { name: 'fq', value: 'tenantId:' + event.currentTarget.getAttribute('data-tenantId') }]
+                , 'setCreated', null
+                , event.currentTarget
+                , function(response, target) { addGlow(target); }
+                , function(response, target) { addError(target); }
+                );
+          });
           document.querySelector('#Tenant_Page_created')?.addEventListener('change', (event) => {
+            if(event.currentTarget.getAttribute('data-clear')) {
+            event.currentTarget.removeAttribute('data-clear');
+            return true;
+            }
             const form = document.querySelector('#PageForm_created');
             const valid = form.checkValidity();
             if(valid) {
@@ -62,14 +75,27 @@ Promise.all([
           });
 
           // PATCH tenantName
+          document.querySelector('#Tenant_Page_tenantName')?.addEventListener('wa-clear', (event) => {
+            event.currentTarget.setAttribute('data-clear', true);
+            patchTenantVal([{ name: 'softCommit', value: 'true' }, { name: 'fq', value: 'tenantId:' + event.currentTarget.getAttribute('data-tenantId') }]
+                , 'setTenantName', null
+                , event.currentTarget
+                , function(response, target) { addGlow(target); }
+                , function(response, target) { addError(target); }
+                );
+          });
           document.querySelector('#Tenant_Page_tenantName')?.addEventListener('change', (event) => {
+            if(event.currentTarget.getAttribute('data-clear')) {
+            event.currentTarget.removeAttribute('data-clear');
+            return true;
+            }
             const form = document.querySelector('#PageForm_tenantName');
             const valid = form.checkValidity();
             if(valid) {
               patchTenantVal([{ name: 'softCommit', value: 'true' }, { name: 'fq', value: 'tenantId:' + event.currentTarget.getAttribute('data-tenantId') }]
                   , 'setTenantName', event.currentTarget.value
                   , event.currentTarget
-                , function(response, target) { addGlow(target); }
+                  , function(response, target) { addGlow(target); }
                   , function(response, target) { addError(target); }
                   );
             }
@@ -83,14 +109,27 @@ Promise.all([
           });
 
           // PATCH tenantId
+          document.querySelector('#Tenant_Page_tenantId')?.addEventListener('wa-clear', (event) => {
+            event.currentTarget.setAttribute('data-clear', true);
+            patchTenantVal([{ name: 'softCommit', value: 'true' }, { name: 'fq', value: 'tenantId:' + event.currentTarget.getAttribute('data-tenantId') }]
+                , 'setTenantId', null
+                , event.currentTarget
+                , function(response, target) { addGlow(target); }
+                , function(response, target) { addError(target); }
+                );
+          });
           document.querySelector('#Tenant_Page_tenantId')?.addEventListener('change', (event) => {
+            if(event.currentTarget.getAttribute('data-clear')) {
+            event.currentTarget.removeAttribute('data-clear');
+            return true;
+            }
             const form = document.querySelector('#PageForm_tenantId');
             const valid = form.checkValidity();
             if(valid) {
               patchTenantVal([{ name: 'softCommit', value: 'true' }, { name: 'fq', value: 'tenantId:' + event.currentTarget.getAttribute('data-tenantId') }]
                   , 'setTenantId', event.currentTarget.value
                   , event.currentTarget
-                , function(response, target) { addGlow(target); }
+                  , function(response, target) { addGlow(target); }
                   , function(response, target) { addError(target); }
                   );
             }
@@ -104,14 +143,27 @@ Promise.all([
           });
 
           // PATCH description
+          document.querySelector('#Tenant_Page_description')?.addEventListener('wa-clear', (event) => {
+            event.currentTarget.setAttribute('data-clear', true);
+            patchTenantVal([{ name: 'softCommit', value: 'true' }, { name: 'fq', value: 'tenantId:' + event.currentTarget.getAttribute('data-tenantId') }]
+                , 'setDescription', null
+                , event.currentTarget
+                , function(response, target) { addGlow(target); }
+                , function(response, target) { addError(target); }
+                );
+          });
           document.querySelector('#Tenant_Page_description')?.addEventListener('change', (event) => {
+            if(event.currentTarget.getAttribute('data-clear')) {
+            event.currentTarget.removeAttribute('data-clear');
+            return true;
+            }
             const form = document.querySelector('#PageForm_description');
             const valid = form.checkValidity();
             if(valid) {
               patchTenantVal([{ name: 'softCommit', value: 'true' }, { name: 'fq', value: 'tenantId:' + event.currentTarget.getAttribute('data-tenantId') }]
                   , 'setDescription', event.currentTarget.value
                   , event.currentTarget
-                , function(response, target) { addGlow(target); }
+                  , function(response, target) { addGlow(target); }
                   , function(response, target) { addError(target); }
                   );
             }
@@ -125,14 +177,27 @@ Promise.all([
           });
 
           // PATCH pageId
+          document.querySelector('#Tenant_Page_pageId')?.addEventListener('wa-clear', (event) => {
+            event.currentTarget.setAttribute('data-clear', true);
+            patchTenantVal([{ name: 'softCommit', value: 'true' }, { name: 'fq', value: 'tenantId:' + event.currentTarget.getAttribute('data-tenantId') }]
+                , 'setPageId', null
+                , event.currentTarget
+                , function(response, target) { addGlow(target); }
+                , function(response, target) { addError(target); }
+                );
+          });
           document.querySelector('#Tenant_Page_pageId')?.addEventListener('change', (event) => {
+            if(event.currentTarget.getAttribute('data-clear')) {
+            event.currentTarget.removeAttribute('data-clear');
+            return true;
+            }
             const form = document.querySelector('#PageForm_pageId');
             const valid = form.checkValidity();
             if(valid) {
               patchTenantVal([{ name: 'softCommit', value: 'true' }, { name: 'fq', value: 'tenantId:' + event.currentTarget.getAttribute('data-tenantId') }]
                   , 'setPageId', event.currentTarget.value
                   , event.currentTarget
-                , function(response, target) { addGlow(target); }
+                  , function(response, target) { addGlow(target); }
                   , function(response, target) { addError(target); }
                   );
             }
@@ -145,99 +210,28 @@ Promise.all([
             const valid = form.reportValidity();
           });
 
-          // PATCH objectTitle
-          document.querySelector('#Tenant_Page_objectTitle')?.addEventListener('change', (event) => {
-            const form = document.querySelector('#PageForm_objectTitle');
-            const valid = form.checkValidity();
-            if(valid) {
-              patchTenantVal([{ name: 'softCommit', value: 'true' }, { name: 'fq', value: 'tenantId:' + event.currentTarget.getAttribute('data-tenantId') }]
-                  , 'setObjectTitle', event.currentTarget.value
-                  , event.currentTarget
-                , function(response, target) { addGlow(target); }
-                  , function(response, target) { addError(target); }
-                  );
-            }
-          });
-          document.querySelector('#Tenant_Page_objectTitle')?.addEventListener('focus', (event) => {
-            removeGlow(event.currentTarget);
-          });
-          document.querySelector('#Tenant_Page_objectTitle')?.addEventListener('blur', (event) => {
-            const form = document.querySelector('#PageForm_objectTitle');
-            const valid = form.reportValidity();
-          });
-
-          // PATCH apiUrl
-          document.querySelector('#Tenant_Page_apiUrl')?.addEventListener('change', (event) => {
-            const form = document.querySelector('#PageForm_apiUrl');
-            const valid = form.checkValidity();
-            if(valid) {
-              patchTenantVal([{ name: 'softCommit', value: 'true' }, { name: 'fq', value: 'tenantId:' + event.currentTarget.getAttribute('data-tenantId') }]
-                  , 'setApiUrl', event.currentTarget.value
-                  , event.currentTarget
-                , function(response, target) { addGlow(target); }
-                  , function(response, target) { addError(target); }
-                  );
-            }
-          });
-          document.querySelector('#Tenant_Page_apiUrl')?.addEventListener('focus', (event) => {
-            removeGlow(event.currentTarget);
-          });
-          document.querySelector('#Tenant_Page_apiUrl')?.addEventListener('blur', (event) => {
-            const form = document.querySelector('#PageForm_apiUrl');
-            const valid = form.reportValidity();
-          });
-
-          // PATCH displayPage
-          document.querySelector('#Tenant_Page_displayPage')?.addEventListener('change', (event) => {
-            const form = document.querySelector('#PageForm_displayPage');
-            const valid = form.checkValidity();
-            if(valid) {
-              patchTenantVal([{ name: 'softCommit', value: 'true' }, { name: 'fq', value: 'tenantId:' + event.currentTarget.getAttribute('data-tenantId') }]
-                  , 'setDisplayPage', event.currentTarget.value
-                  , event.currentTarget
-                , function(response, target) { addGlow(target); }
-                  , function(response, target) { addError(target); }
-                  );
-            }
-          });
-          document.querySelector('#Tenant_Page_displayPage')?.addEventListener('focus', (event) => {
-            removeGlow(event.currentTarget);
-          });
-          document.querySelector('#Tenant_Page_displayPage')?.addEventListener('blur', (event) => {
-            const form = document.querySelector('#PageForm_displayPage');
-            const valid = form.reportValidity();
-          });
-
-          // PATCH download
-          document.querySelector('#Tenant_Page_download')?.addEventListener('change', (event) => {
-            const form = document.querySelector('#PageForm_download');
-            const valid = form.checkValidity();
-            if(valid) {
-              patchTenantVal([{ name: 'softCommit', value: 'true' }, { name: 'fq', value: 'tenantId:' + event.currentTarget.getAttribute('data-tenantId') }]
-                  , 'setDownload', event.currentTarget.value
-                  , event.currentTarget
-                , function(response, target) { addGlow(target); }
-                  , function(response, target) { addError(target); }
-                  );
-            }
-          });
-          document.querySelector('#Tenant_Page_download')?.addEventListener('focus', (event) => {
-            removeGlow(event.currentTarget);
-          });
-          document.querySelector('#Tenant_Page_download')?.addEventListener('blur', (event) => {
-            const form = document.querySelector('#PageForm_download');
-            const valid = form.reportValidity();
-          });
-
           // PATCH sessionId
+          document.querySelector('#Tenant_Page_sessionId')?.addEventListener('wa-clear', (event) => {
+            event.currentTarget.setAttribute('data-clear', true);
+            patchTenantVal([{ name: 'softCommit', value: 'true' }, { name: 'fq', value: 'tenantId:' + event.currentTarget.getAttribute('data-tenantId') }]
+                , 'setSessionId', null
+                , event.currentTarget
+                , function(response, target) { addGlow(target); }
+                , function(response, target) { addError(target); }
+                );
+          });
           document.querySelector('#Tenant_Page_sessionId')?.addEventListener('change', (event) => {
+            if(event.currentTarget.getAttribute('data-clear')) {
+            event.currentTarget.removeAttribute('data-clear');
+            return true;
+            }
             const form = document.querySelector('#PageForm_sessionId');
             const valid = form.checkValidity();
             if(valid) {
               patchTenantVal([{ name: 'softCommit', value: 'true' }, { name: 'fq', value: 'tenantId:' + event.currentTarget.getAttribute('data-tenantId') }]
                   , 'setSessionId', event.currentTarget.value
                   , event.currentTarget
-                , function(response, target) { addGlow(target); }
+                  , function(response, target) { addGlow(target); }
                   , function(response, target) { addError(target); }
                   );
             }
@@ -251,14 +245,27 @@ Promise.all([
           });
 
           // PATCH userKey
+          document.querySelector('#Tenant_Page_userKey')?.addEventListener('wa-clear', (event) => {
+            event.currentTarget.setAttribute('data-clear', true);
+            patchTenantVal([{ name: 'softCommit', value: 'true' }, { name: 'fq', value: 'tenantId:' + event.currentTarget.getAttribute('data-tenantId') }]
+                , 'setUserKey', null
+                , event.currentTarget
+                , function(response, target) { addGlow(target); }
+                , function(response, target) { addError(target); }
+                );
+          });
           document.querySelector('#Tenant_Page_userKey')?.addEventListener('change', (event) => {
+            if(event.currentTarget.getAttribute('data-clear')) {
+            event.currentTarget.removeAttribute('data-clear');
+            return true;
+            }
             const form = document.querySelector('#PageForm_userKey');
             const valid = form.checkValidity();
             if(valid) {
               patchTenantVal([{ name: 'softCommit', value: 'true' }, { name: 'fq', value: 'tenantId:' + event.currentTarget.getAttribute('data-tenantId') }]
                   , 'setUserKey', event.currentTarget.value
                   , event.currentTarget
-                , function(response, target) { addGlow(target); }
+                  , function(response, target) { addGlow(target); }
                   , function(response, target) { addError(target); }
                   );
             }
@@ -271,15 +278,130 @@ Promise.all([
             const valid = form.reportValidity();
           });
 
+          // PATCH objectTitle
+          document.querySelector('#Tenant_Page_objectTitle')?.addEventListener('wa-clear', (event) => {
+            event.currentTarget.setAttribute('data-clear', true);
+            patchTenantVal([{ name: 'softCommit', value: 'true' }, { name: 'fq', value: 'tenantId:' + event.currentTarget.getAttribute('data-tenantId') }]
+                , 'setObjectTitle', null
+                , event.currentTarget
+                , function(response, target) { addGlow(target); }
+                , function(response, target) { addError(target); }
+                );
+          });
+          document.querySelector('#Tenant_Page_objectTitle')?.addEventListener('change', (event) => {
+            if(event.currentTarget.getAttribute('data-clear')) {
+            event.currentTarget.removeAttribute('data-clear');
+            return true;
+            }
+            const form = document.querySelector('#PageForm_objectTitle');
+            const valid = form.checkValidity();
+            if(valid) {
+              patchTenantVal([{ name: 'softCommit', value: 'true' }, { name: 'fq', value: 'tenantId:' + event.currentTarget.getAttribute('data-tenantId') }]
+                  , 'setObjectTitle', event.currentTarget.value
+                  , event.currentTarget
+                  , function(response, target) { addGlow(target); }
+                  , function(response, target) { addError(target); }
+                  );
+            }
+          });
+          document.querySelector('#Tenant_Page_objectTitle')?.addEventListener('focus', (event) => {
+            removeGlow(event.currentTarget);
+          });
+          document.querySelector('#Tenant_Page_objectTitle')?.addEventListener('blur', (event) => {
+            const form = document.querySelector('#PageForm_objectTitle');
+            const valid = form.reportValidity();
+          });
+
+          // PATCH apiUrl
+          document.querySelector('#Tenant_Page_apiUrl')?.addEventListener('wa-clear', (event) => {
+            event.currentTarget.setAttribute('data-clear', true);
+            patchTenantVal([{ name: 'softCommit', value: 'true' }, { name: 'fq', value: 'tenantId:' + event.currentTarget.getAttribute('data-tenantId') }]
+                , 'setApiUrl', null
+                , event.currentTarget
+                , function(response, target) { addGlow(target); }
+                , function(response, target) { addError(target); }
+                );
+          });
+          document.querySelector('#Tenant_Page_apiUrl')?.addEventListener('change', (event) => {
+            if(event.currentTarget.getAttribute('data-clear')) {
+            event.currentTarget.removeAttribute('data-clear');
+            return true;
+            }
+            const form = document.querySelector('#PageForm_apiUrl');
+            const valid = form.checkValidity();
+            if(valid) {
+              patchTenantVal([{ name: 'softCommit', value: 'true' }, { name: 'fq', value: 'tenantId:' + event.currentTarget.getAttribute('data-tenantId') }]
+                  , 'setApiUrl', event.currentTarget.value
+                  , event.currentTarget
+                  , function(response, target) { addGlow(target); }
+                  , function(response, target) { addError(target); }
+                  );
+            }
+          });
+          document.querySelector('#Tenant_Page_apiUrl')?.addEventListener('focus', (event) => {
+            removeGlow(event.currentTarget);
+          });
+          document.querySelector('#Tenant_Page_apiUrl')?.addEventListener('blur', (event) => {
+            const form = document.querySelector('#PageForm_apiUrl');
+            const valid = form.reportValidity();
+          });
+
+          // PATCH displayPage
+          document.querySelector('#Tenant_Page_displayPage')?.addEventListener('wa-clear', (event) => {
+            event.currentTarget.setAttribute('data-clear', true);
+            patchTenantVal([{ name: 'softCommit', value: 'true' }, { name: 'fq', value: 'tenantId:' + event.currentTarget.getAttribute('data-tenantId') }]
+                , 'setDisplayPage', null
+                , event.currentTarget
+                , function(response, target) { addGlow(target); }
+                , function(response, target) { addError(target); }
+                );
+          });
+          document.querySelector('#Tenant_Page_displayPage')?.addEventListener('change', (event) => {
+            if(event.currentTarget.getAttribute('data-clear')) {
+            event.currentTarget.removeAttribute('data-clear');
+            return true;
+            }
+            const form = document.querySelector('#PageForm_displayPage');
+            const valid = form.checkValidity();
+            if(valid) {
+              patchTenantVal([{ name: 'softCommit', value: 'true' }, { name: 'fq', value: 'tenantId:' + event.currentTarget.getAttribute('data-tenantId') }]
+                  , 'setDisplayPage', event.currentTarget.value
+                  , event.currentTarget
+                  , function(response, target) { addGlow(target); }
+                  , function(response, target) { addError(target); }
+                  );
+            }
+          });
+          document.querySelector('#Tenant_Page_displayPage')?.addEventListener('focus', (event) => {
+            removeGlow(event.currentTarget);
+          });
+          document.querySelector('#Tenant_Page_displayPage')?.addEventListener('blur', (event) => {
+            const form = document.querySelector('#PageForm_displayPage');
+            const valid = form.reportValidity();
+          });
+
           // PATCH editPage
+          document.querySelector('#Tenant_Page_editPage')?.addEventListener('wa-clear', (event) => {
+            event.currentTarget.setAttribute('data-clear', true);
+            patchTenantVal([{ name: 'softCommit', value: 'true' }, { name: 'fq', value: 'tenantId:' + event.currentTarget.getAttribute('data-tenantId') }]
+                , 'setEditPage', null
+                , event.currentTarget
+                , function(response, target) { addGlow(target); }
+                , function(response, target) { addError(target); }
+                );
+          });
           document.querySelector('#Tenant_Page_editPage')?.addEventListener('change', (event) => {
+            if(event.currentTarget.getAttribute('data-clear')) {
+            event.currentTarget.removeAttribute('data-clear');
+            return true;
+            }
             const form = document.querySelector('#PageForm_editPage');
             const valid = form.checkValidity();
             if(valid) {
               patchTenantVal([{ name: 'softCommit', value: 'true' }, { name: 'fq', value: 'tenantId:' + event.currentTarget.getAttribute('data-tenantId') }]
                   , 'setEditPage', event.currentTarget.value
                   , event.currentTarget
-                , function(response, target) { addGlow(target); }
+                  , function(response, target) { addGlow(target); }
                   , function(response, target) { addError(target); }
                   );
             }
@@ -293,14 +415,27 @@ Promise.all([
           });
 
           // PATCH userPage
+          document.querySelector('#Tenant_Page_userPage')?.addEventListener('wa-clear', (event) => {
+            event.currentTarget.setAttribute('data-clear', true);
+            patchTenantVal([{ name: 'softCommit', value: 'true' }, { name: 'fq', value: 'tenantId:' + event.currentTarget.getAttribute('data-tenantId') }]
+                , 'setUserPage', null
+                , event.currentTarget
+                , function(response, target) { addGlow(target); }
+                , function(response, target) { addError(target); }
+                );
+          });
           document.querySelector('#Tenant_Page_userPage')?.addEventListener('change', (event) => {
+            if(event.currentTarget.getAttribute('data-clear')) {
+            event.currentTarget.removeAttribute('data-clear');
+            return true;
+            }
             const form = document.querySelector('#PageForm_userPage');
             const valid = form.checkValidity();
             if(valid) {
               patchTenantVal([{ name: 'softCommit', value: 'true' }, { name: 'fq', value: 'tenantId:' + event.currentTarget.getAttribute('data-tenantId') }]
                   , 'setUserPage', event.currentTarget.value
                   , event.currentTarget
-                , function(response, target) { addGlow(target); }
+                  , function(response, target) { addGlow(target); }
                   , function(response, target) { addError(target); }
                   );
             }
@@ -313,15 +448,62 @@ Promise.all([
             const valid = form.reportValidity();
           });
 
+          // PATCH download
+          document.querySelector('#Tenant_Page_download')?.addEventListener('wa-clear', (event) => {
+            event.currentTarget.setAttribute('data-clear', true);
+            patchTenantVal([{ name: 'softCommit', value: 'true' }, { name: 'fq', value: 'tenantId:' + event.currentTarget.getAttribute('data-tenantId') }]
+                , 'setDownload', null
+                , event.currentTarget
+                , function(response, target) { addGlow(target); }
+                , function(response, target) { addError(target); }
+                );
+          });
+          document.querySelector('#Tenant_Page_download')?.addEventListener('change', (event) => {
+            if(event.currentTarget.getAttribute('data-clear')) {
+            event.currentTarget.removeAttribute('data-clear');
+            return true;
+            }
+            const form = document.querySelector('#PageForm_download');
+            const valid = form.checkValidity();
+            if(valid) {
+              patchTenantVal([{ name: 'softCommit', value: 'true' }, { name: 'fq', value: 'tenantId:' + event.currentTarget.getAttribute('data-tenantId') }]
+                  , 'setDownload', event.currentTarget.value
+                  , event.currentTarget
+                  , function(response, target) { addGlow(target); }
+                  , function(response, target) { addError(target); }
+                  );
+            }
+          });
+          document.querySelector('#Tenant_Page_download')?.addEventListener('focus', (event) => {
+            removeGlow(event.currentTarget);
+          });
+          document.querySelector('#Tenant_Page_download')?.addEventListener('blur', (event) => {
+            const form = document.querySelector('#PageForm_download');
+            const valid = form.reportValidity();
+          });
+
           // PATCH tenantResource
+          document.querySelector('#Tenant_Page_tenantResource')?.addEventListener('wa-clear', (event) => {
+            event.currentTarget.setAttribute('data-clear', true);
+            patchTenantVal([{ name: 'softCommit', value: 'true' }, { name: 'fq', value: 'tenantId:' + event.currentTarget.getAttribute('data-tenantId') }]
+                , 'setTenantResource', null
+                , event.currentTarget
+                , function(response, target) { addGlow(target); }
+                , function(response, target) { addError(target); }
+                );
+          });
           document.querySelector('#Tenant_Page_tenantResource')?.addEventListener('change', (event) => {
+            if(event.currentTarget.getAttribute('data-clear')) {
+            event.currentTarget.removeAttribute('data-clear');
+            return true;
+            }
             const form = document.querySelector('#PageForm_tenantResource');
             const valid = form.checkValidity();
             if(valid) {
               patchTenantVal([{ name: 'softCommit', value: 'true' }, { name: 'fq', value: 'tenantId:' + event.currentTarget.getAttribute('data-tenantId') }]
                   , 'setTenantResource', event.currentTarget.value
                   , event.currentTarget
-                , function(response, target) { addGlow(target); }
+                  , function(response, target) { addGlow(target); }
                   , function(response, target) { addError(target); }
                   );
             }
@@ -335,14 +517,27 @@ Promise.all([
           });
 
           // PATCH hubId
+          document.querySelector('#Tenant_Page_hubId')?.addEventListener('wa-clear', (event) => {
+            event.currentTarget.setAttribute('data-clear', true);
+            patchTenantVal([{ name: 'softCommit', value: 'true' }, { name: 'fq', value: 'tenantId:' + event.currentTarget.getAttribute('data-tenantId') }]
+                , 'setHubId', null
+                , event.currentTarget
+                , function(response, target) { addGlow(target); }
+                , function(response, target) { addError(target); }
+                );
+          });
           document.querySelector('#Tenant_Page_hubId')?.addEventListener('change', (event) => {
+            if(event.currentTarget.getAttribute('data-clear')) {
+            event.currentTarget.removeAttribute('data-clear');
+            return true;
+            }
             const form = document.querySelector('#PageForm_hubId');
             const valid = form.checkValidity();
             if(valid) {
               patchTenantVal([{ name: 'softCommit', value: 'true' }, { name: 'fq', value: 'tenantId:' + event.currentTarget.getAttribute('data-tenantId') }]
                   , 'setHubId', event.currentTarget.value
                   , event.currentTarget
-                , function(response, target) { addGlow(target); }
+                  , function(response, target) { addGlow(target); }
                   , function(response, target) { addError(target); }
                   );
             }
@@ -356,14 +551,27 @@ Promise.all([
           });
 
           // PATCH clusterName
+          document.querySelector('#Tenant_Page_clusterName')?.addEventListener('wa-clear', (event) => {
+            event.currentTarget.setAttribute('data-clear', true);
+            patchTenantVal([{ name: 'softCommit', value: 'true' }, { name: 'fq', value: 'tenantId:' + event.currentTarget.getAttribute('data-tenantId') }]
+                , 'setClusterName', null
+                , event.currentTarget
+                , function(response, target) { addGlow(target); }
+                , function(response, target) { addError(target); }
+                );
+          });
           document.querySelector('#Tenant_Page_clusterName')?.addEventListener('change', (event) => {
+            if(event.currentTarget.getAttribute('data-clear')) {
+            event.currentTarget.removeAttribute('data-clear');
+            return true;
+            }
             const form = document.querySelector('#PageForm_clusterName');
             const valid = form.checkValidity();
             if(valid) {
               patchTenantVal([{ name: 'softCommit', value: 'true' }, { name: 'fq', value: 'tenantId:' + event.currentTarget.getAttribute('data-tenantId') }]
                   , 'setClusterName', event.currentTarget.value
                   , event.currentTarget
-                , function(response, target) { addGlow(target); }
+                  , function(response, target) { addGlow(target); }
                   , function(response, target) { addError(target); }
                   );
             }

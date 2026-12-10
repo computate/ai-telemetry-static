@@ -28,7 +28,7 @@ async function websocketVirtualMachine(success) {
       var $i = iTemplate.content;
       var $headerSpan = document.createElement('span');
       $headerSpan.setAttribute('class', '');
-      $headerSpan.innerText = 'modify virtual machines in ' + json.timeRemaining;
+      $headerSpan.textContent = 'modify virtual machines in ' + json.timeRemaining;
       var $x = document.createElement('span');
       $x.setAttribute('class', 'w3-button w3-display-topright ');
       $x.setAttribute('onclick', 'document.querySelector("#card-' + vmResource + '");');
@@ -44,7 +44,7 @@ async function websocketVirtualMachine(success) {
       $progress.setAttribute('class', 'w3- ');
       $progress.setAttribute('style', 'height: 24px; width: ' + percent + '; ');
       $progress.setAttribute('id', 'progress-' + vmResource);
-      $progress.innerText = numPATCH + '/' + numFound;
+      $progress.textContent = numPATCH + '/' + numFound;
       $card.append($header);
       $header.append($i);
       $header.append($headerSpan);
@@ -73,688 +73,687 @@ async function websocketVirtualMachineInner(apiRequest) {
   var empty = apiRequest['empty'];
 
   if(vmResource != null && vars.length > 0) {
-    var queryParams = "?" + Array.from(document.querySelectorAll(".pageSearchVal")).filter(elem => elem.innerText.length > 0).map(elem => elem.innerText).join("&");
+    var queryParams = "?" + Array.from(document.querySelectorAll(".pageSearchVal")).filter(elem => elem.textContent.length > 0).map(elem => elem.textContent).join("&");
     var uri = location.pathname + queryParams;
-    fetch(uri).then(response => {
-      response.text().then(text => {
-        var $response = new DOMParser().parseFromString(text, 'text/html');
-        var inputPk = null;
-        var inputCreated = null;
-        var inputModified = null;
-        var inputArchived = null;
-        var inputHubId = null;
-        var inputClusterName = null;
-        var inputClusterResource = null;
-        var inputVmProject = null;
-        var inputDescription = null;
-        var inputVmName = null;
-        var inputOs = null;
-        var inputId = null;
-        var inputNgsildTenant = null;
-        var inputNgsildPath = null;
-        var inputNgsildContext = null;
-        var inputNgsildData = null;
-        var inputLocation = null;
-        var inputClassCanonicalName = null;
-        var inputClassCanonicalNames = null;
-        var inputObjectTitle = null;
-        var inputApiUrl = null;
-        var inputDisplayPage = null;
-        var inputDownload = null;
-        var inputObjectSuggest = null;
-        var inputSolrId = null;
-        var inputClassSimpleName = null;
-        var inputSessionId = null;
-        var inputUserKey = null;
-        var inputSaves = null;
-        var inputEditPage = null;
-        var inputUserPage = null;
-        var inputObjectText = null;
-        var inputHubResource = null;
-        var inputVmResource = null;
-        var inputVmDisplayName = null;
-        var inputLocationColors = null;
-        var inputLocationTitles = null;
-        var inputLocationLinks = null;
-        var inputEntityShortId = null;
+    fetch(uri).then(async (response) => {
+      const text = await response.text();
+      var $response = new DOMParser().parseFromString(text, 'text/html');
+      var inputPk = null;
+      var inputCreated = null;
+      var inputModified = null;
+      var inputArchived = null;
+      var inputHubId = null;
+      var inputClusterName = null;
+      var inputClusterResource = null;
+      var inputVmProject = null;
+      var inputDescription = null;
+      var inputVmName = null;
+      var inputOs = null;
+      var inputId = null;
+      var inputNgsildTenant = null;
+      var inputNgsildPath = null;
+      var inputNgsildContext = null;
+      var inputNgsildData = null;
+      var inputLocation = null;
+      var inputClassCanonicalName = null;
+      var inputClassSimpleName = null;
+      var inputClassCanonicalNames = null;
+      var inputSessionId = null;
+      var inputUserKey = null;
+      var inputSaves = null;
+      var inputObjectTitle = null;
+      var inputApiUrl = null;
+      var inputDisplayPage = null;
+      var inputEditPage = null;
+      var inputUserPage = null;
+      var inputDownload = null;
+      var inputObjectSuggest = null;
+      var inputObjectText = null;
+      var inputSolrId = null;
+      var inputHubResource = null;
+      var inputVmResource = null;
+      var inputVmDisplayName = null;
+      var inputLocationColors = null;
+      var inputLocationTitles = null;
+      var inputLocationLinks = null;
+      var inputEntityShortId = null;
 
-        if(vars.includes('pk'))
-          inputPk = $response.querySelector('.VirtualMachine_Page_pk');
-        if(vars.includes('created'))
-          inputCreated = $response.querySelector('.VirtualMachine_Page_created');
-        if(vars.includes('modified'))
-          inputModified = $response.querySelector('.VirtualMachine_Page_modified');
-        if(vars.includes('archived'))
-          inputArchived = $response.querySelector('.VirtualMachine_Page_archived');
-        if(vars.includes('hubId'))
-          inputHubId = $response.querySelector('.VirtualMachine_Page_hubId');
-        if(vars.includes('clusterName'))
-          inputClusterName = $response.querySelector('.VirtualMachine_Page_clusterName');
-        if(vars.includes('clusterResource'))
-          inputClusterResource = $response.querySelector('.VirtualMachine_Page_clusterResource');
-        if(vars.includes('vmProject'))
-          inputVmProject = $response.querySelector('.VirtualMachine_Page_vmProject');
-        if(vars.includes('description'))
-          inputDescription = $response.querySelector('.VirtualMachine_Page_description');
-        if(vars.includes('vmName'))
-          inputVmName = $response.querySelector('.VirtualMachine_Page_vmName');
-        if(vars.includes('os'))
-          inputOs = $response.querySelector('.VirtualMachine_Page_os');
-        if(vars.includes('id'))
-          inputId = $response.querySelector('.VirtualMachine_Page_id');
-        if(vars.includes('ngsildTenant'))
-          inputNgsildTenant = $response.querySelector('.VirtualMachine_Page_ngsildTenant');
-        if(vars.includes('ngsildPath'))
-          inputNgsildPath = $response.querySelector('.VirtualMachine_Page_ngsildPath');
-        if(vars.includes('ngsildContext'))
-          inputNgsildContext = $response.querySelector('.VirtualMachine_Page_ngsildContext');
-        if(vars.includes('ngsildData'))
-          inputNgsildData = $response.querySelector('.VirtualMachine_Page_ngsildData');
-        if(vars.includes('location'))
-          inputLocation = $response.querySelector('.VirtualMachine_Page_location');
-        if(vars.includes('classCanonicalName'))
-          inputClassCanonicalName = $response.querySelector('.VirtualMachine_Page_classCanonicalName');
-        if(vars.includes('classCanonicalNames'))
-          inputClassCanonicalNames = $response.querySelector('.VirtualMachine_Page_classCanonicalNames');
-        if(vars.includes('objectTitle'))
-          inputObjectTitle = $response.querySelector('.VirtualMachine_Page_objectTitle');
-        if(vars.includes('apiUrl'))
-          inputApiUrl = $response.querySelector('.VirtualMachine_Page_apiUrl');
-        if(vars.includes('displayPage'))
-          inputDisplayPage = $response.querySelector('.VirtualMachine_Page_displayPage');
-        if(vars.includes('download'))
-          inputDownload = $response.querySelector('.VirtualMachine_Page_download');
-        if(vars.includes('objectSuggest'))
-          inputObjectSuggest = $response.querySelector('.VirtualMachine_Page_objectSuggest');
-        if(vars.includes('solrId'))
-          inputSolrId = $response.querySelector('.VirtualMachine_Page_solrId');
-        if(vars.includes('classSimpleName'))
-          inputClassSimpleName = $response.querySelector('.VirtualMachine_Page_classSimpleName');
-        if(vars.includes('sessionId'))
-          inputSessionId = $response.querySelector('.VirtualMachine_Page_sessionId');
-        if(vars.includes('userKey'))
-          inputUserKey = $response.querySelector('.VirtualMachine_Page_userKey');
-        if(vars.includes('saves'))
-          inputSaves = $response.querySelector('.VirtualMachine_Page_saves');
-        if(vars.includes('editPage'))
-          inputEditPage = $response.querySelector('.VirtualMachine_Page_editPage');
-        if(vars.includes('userPage'))
-          inputUserPage = $response.querySelector('.VirtualMachine_Page_userPage');
-        if(vars.includes('objectText'))
-          inputObjectText = $response.querySelector('.VirtualMachine_Page_objectText');
-        if(vars.includes('hubResource'))
-          inputHubResource = $response.querySelector('.VirtualMachine_Page_hubResource');
-        if(vars.includes('vmResource'))
-          inputVmResource = $response.querySelector('.VirtualMachine_Page_vmResource');
-        if(vars.includes('vmDisplayName'))
-          inputVmDisplayName = $response.querySelector('.VirtualMachine_Page_vmDisplayName');
-        if(vars.includes('locationColors'))
-          inputLocationColors = $response.querySelector('.VirtualMachine_Page_locationColors');
-        if(vars.includes('locationTitles'))
-          inputLocationTitles = $response.querySelector('.VirtualMachine_Page_locationTitles');
-        if(vars.includes('locationLinks'))
-          inputLocationLinks = $response.querySelector('.VirtualMachine_Page_locationLinks');
-        if(vars.includes('entityShortId'))
-          inputEntityShortId = $response.querySelector('.VirtualMachine_Page_entityShortId');
+      if(vars.includes('pk'))
+        inputPk = $response.querySelector('.VirtualMachine_Page_pk');
+      if(vars.includes('created'))
+        inputCreated = $response.querySelector('.VirtualMachine_Page_created');
+      if(vars.includes('modified'))
+        inputModified = $response.querySelector('.VirtualMachine_Page_modified');
+      if(vars.includes('archived'))
+        inputArchived = $response.querySelector('.VirtualMachine_Page_archived');
+      if(vars.includes('hubId'))
+        inputHubId = $response.querySelector('.VirtualMachine_Page_hubId');
+      if(vars.includes('clusterName'))
+        inputClusterName = $response.querySelector('.VirtualMachine_Page_clusterName');
+      if(vars.includes('clusterResource'))
+        inputClusterResource = $response.querySelector('.VirtualMachine_Page_clusterResource');
+      if(vars.includes('vmProject'))
+        inputVmProject = $response.querySelector('.VirtualMachine_Page_vmProject');
+      if(vars.includes('description'))
+        inputDescription = $response.querySelector('.VirtualMachine_Page_description');
+      if(vars.includes('vmName'))
+        inputVmName = $response.querySelector('.VirtualMachine_Page_vmName');
+      if(vars.includes('os'))
+        inputOs = $response.querySelector('.VirtualMachine_Page_os');
+      if(vars.includes('id'))
+        inputId = $response.querySelector('.VirtualMachine_Page_id');
+      if(vars.includes('ngsildTenant'))
+        inputNgsildTenant = $response.querySelector('.VirtualMachine_Page_ngsildTenant');
+      if(vars.includes('ngsildPath'))
+        inputNgsildPath = $response.querySelector('.VirtualMachine_Page_ngsildPath');
+      if(vars.includes('ngsildContext'))
+        inputNgsildContext = $response.querySelector('.VirtualMachine_Page_ngsildContext');
+      if(vars.includes('ngsildData'))
+        inputNgsildData = $response.querySelector('.VirtualMachine_Page_ngsildData');
+      if(vars.includes('location'))
+        inputLocation = $response.querySelector('.VirtualMachine_Page_location');
+      if(vars.includes('classCanonicalName'))
+        inputClassCanonicalName = $response.querySelector('.VirtualMachine_Page_classCanonicalName');
+      if(vars.includes('classSimpleName'))
+        inputClassSimpleName = $response.querySelector('.VirtualMachine_Page_classSimpleName');
+      if(vars.includes('classCanonicalNames'))
+        inputClassCanonicalNames = $response.querySelector('.VirtualMachine_Page_classCanonicalNames');
+      if(vars.includes('sessionId'))
+        inputSessionId = $response.querySelector('.VirtualMachine_Page_sessionId');
+      if(vars.includes('userKey'))
+        inputUserKey = $response.querySelector('.VirtualMachine_Page_userKey');
+      if(vars.includes('saves'))
+        inputSaves = $response.querySelector('.VirtualMachine_Page_saves');
+      if(vars.includes('objectTitle'))
+        inputObjectTitle = $response.querySelector('.VirtualMachine_Page_objectTitle');
+      if(vars.includes('apiUrl'))
+        inputApiUrl = $response.querySelector('.VirtualMachine_Page_apiUrl');
+      if(vars.includes('displayPage'))
+        inputDisplayPage = $response.querySelector('.VirtualMachine_Page_displayPage');
+      if(vars.includes('editPage'))
+        inputEditPage = $response.querySelector('.VirtualMachine_Page_editPage');
+      if(vars.includes('userPage'))
+        inputUserPage = $response.querySelector('.VirtualMachine_Page_userPage');
+      if(vars.includes('download'))
+        inputDownload = $response.querySelector('.VirtualMachine_Page_download');
+      if(vars.includes('objectSuggest'))
+        inputObjectSuggest = $response.querySelector('.VirtualMachine_Page_objectSuggest');
+      if(vars.includes('objectText'))
+        inputObjectText = $response.querySelector('.VirtualMachine_Page_objectText');
+      if(vars.includes('solrId'))
+        inputSolrId = $response.querySelector('.VirtualMachine_Page_solrId');
+      if(vars.includes('hubResource'))
+        inputHubResource = $response.querySelector('.VirtualMachine_Page_hubResource');
+      if(vars.includes('vmResource'))
+        inputVmResource = $response.querySelector('.VirtualMachine_Page_vmResource');
+      if(vars.includes('vmDisplayName'))
+        inputVmDisplayName = $response.querySelector('.VirtualMachine_Page_vmDisplayName');
+      if(vars.includes('locationColors'))
+        inputLocationColors = $response.querySelector('.VirtualMachine_Page_locationColors');
+      if(vars.includes('locationTitles'))
+        inputLocationTitles = $response.querySelector('.VirtualMachine_Page_locationTitles');
+      if(vars.includes('locationLinks'))
+        inputLocationLinks = $response.querySelector('.VirtualMachine_Page_locationLinks');
+      if(vars.includes('entityShortId'))
+        inputEntityShortId = $response.querySelector('.VirtualMachine_Page_entityShortId');
 
-        window.result = JSON.parse($response.querySelector('.pageForm .result')?.value);
-        window.listVirtualMachine = JSON.parse($response.querySelector('.pageForm .listVirtualMachine')?.value);
-        jsWebsocketVirtualMachine(vmResource, vars, $response);
+      window.result = JSON.parse($response.querySelector('.pageForm .result')?.value);
+      window.listVirtualMachine = JSON.parse($response.querySelector('.pageForm .listVirtualMachine')?.value);
+      jsWebsocketVirtualMachine(vmResource, vars, $response);
 
 
-        if(inputPk) {
-          document.querySelectorAll('.VirtualMachine_Page_pk').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputPk.getAttribute('value');
-            else
-              item.textContent = inputPk.textContent;
-          });
-          addGlow(document.querySelector('.VirtualMachine_Page_pk'));
-        }
+      if(inputPk) {
+        document.querySelectorAll('.VirtualMachine_Page_pk').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputPk.getAttribute('value');
+          else
+            item.textContent = inputPk.textContent;
+        });
+        addGlow(document.querySelector('.VirtualMachine_Page_pk'));
+      }
 
-        if(inputCreated) {
-          document.querySelectorAll('.VirtualMachine_Page_created').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputCreated.getAttribute('value');
-            else
-              item.textContent = inputCreated.textContent;
-          });
-          addGlow(document.querySelector('.VirtualMachine_Page_created'));
-        }
+      if(inputCreated) {
+        document.querySelectorAll('.VirtualMachine_Page_created').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputCreated.getAttribute('value');
+          else
+            item.textContent = inputCreated.textContent;
+        });
+        addGlow(document.querySelector('.VirtualMachine_Page_created'));
+      }
 
-        if(inputModified) {
-          document.querySelectorAll('.VirtualMachine_Page_modified').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputModified.getAttribute('value');
-            else
-              item.textContent = inputModified.textContent;
-          });
-          addGlow(document.querySelector('.VirtualMachine_Page_modified'));
-        }
+      if(inputModified) {
+        document.querySelectorAll('.VirtualMachine_Page_modified').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputModified.getAttribute('value');
+          else
+            item.textContent = inputModified.textContent;
+        });
+        addGlow(document.querySelector('.VirtualMachine_Page_modified'));
+      }
 
-        if(inputArchived) {
-          document.querySelectorAll('.VirtualMachine_Page_archived').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputArchived.getAttribute('value');
-            else
-              item.textContent = inputArchived.textContent;
-          });
-          addGlow(document.querySelector('.VirtualMachine_Page_archived'));
-        }
+      if(inputArchived) {
+        document.querySelectorAll('.VirtualMachine_Page_archived').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputArchived.getAttribute('value');
+          else
+            item.textContent = inputArchived.textContent;
+        });
+        addGlow(document.querySelector('.VirtualMachine_Page_archived'));
+      }
 
-        if(inputHubId) {
-          document.querySelectorAll('.VirtualMachine_Page_hubId').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputHubId.getAttribute('value');
-            else
-              item.textContent = inputHubId.textContent;
-          });
-          addGlow(document.querySelector('.VirtualMachine_Page_hubId'));
-        }
+      if(inputHubId) {
+        document.querySelectorAll('.VirtualMachine_Page_hubId').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputHubId.getAttribute('value');
+          else
+            item.textContent = inputHubId.textContent;
+        });
+        addGlow(document.querySelector('.VirtualMachine_Page_hubId'));
+      }
 
-        if(inputClusterName) {
-          document.querySelectorAll('.VirtualMachine_Page_clusterName').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputClusterName.getAttribute('value');
-            else
-              item.textContent = inputClusterName.textContent;
-          });
-          addGlow(document.querySelector('.VirtualMachine_Page_clusterName'));
-        }
+      if(inputClusterName) {
+        document.querySelectorAll('.VirtualMachine_Page_clusterName').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputClusterName.getAttribute('value');
+          else
+            item.textContent = inputClusterName.textContent;
+        });
+        addGlow(document.querySelector('.VirtualMachine_Page_clusterName'));
+      }
 
-        if(inputClusterResource) {
-          document.querySelectorAll('.VirtualMachine_Page_clusterResource').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputClusterResource.getAttribute('value');
-            else
-              item.textContent = inputClusterResource.textContent;
-          });
-          addGlow(document.querySelector('.VirtualMachine_Page_clusterResource'));
-        }
+      if(inputClusterResource) {
+        document.querySelectorAll('.VirtualMachine_Page_clusterResource').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputClusterResource.getAttribute('value');
+          else
+            item.textContent = inputClusterResource.textContent;
+        });
+        addGlow(document.querySelector('.VirtualMachine_Page_clusterResource'));
+      }
 
-        if(inputVmProject) {
-          document.querySelectorAll('.VirtualMachine_Page_vmProject').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputVmProject.getAttribute('value');
-            else
-              item.textContent = inputVmProject.textContent;
-          });
-          addGlow(document.querySelector('.VirtualMachine_Page_vmProject'));
-        }
+      if(inputVmProject) {
+        document.querySelectorAll('.VirtualMachine_Page_vmProject').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputVmProject.getAttribute('value');
+          else
+            item.textContent = inputVmProject.textContent;
+        });
+        addGlow(document.querySelector('.VirtualMachine_Page_vmProject'));
+      }
 
-        if(inputDescription) {
-          document.querySelectorAll('.VirtualMachine_Page_description').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputDescription.getAttribute('value');
-            else
-              item.textContent = inputDescription.textContent;
-          });
-          addGlow(document.querySelector('.VirtualMachine_Page_description'));
-        }
+      if(inputDescription) {
+        document.querySelectorAll('.VirtualMachine_Page_description').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputDescription.getAttribute('value');
+          else
+            item.textContent = inputDescription.textContent;
+        });
+        addGlow(document.querySelector('.VirtualMachine_Page_description'));
+      }
 
-        if(inputVmName) {
-          document.querySelectorAll('.VirtualMachine_Page_vmName').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputVmName.getAttribute('value');
-            else
-              item.textContent = inputVmName.textContent;
-          });
-          addGlow(document.querySelector('.VirtualMachine_Page_vmName'));
-        }
+      if(inputVmName) {
+        document.querySelectorAll('.VirtualMachine_Page_vmName').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputVmName.getAttribute('value');
+          else
+            item.textContent = inputVmName.textContent;
+        });
+        addGlow(document.querySelector('.VirtualMachine_Page_vmName'));
+      }
 
-        if(inputOs) {
-          document.querySelectorAll('.VirtualMachine_Page_os').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputOs.getAttribute('value');
-            else
-              item.textContent = inputOs.textContent;
-          });
-          addGlow(document.querySelector('.VirtualMachine_Page_os'));
-        }
+      if(inputOs) {
+        document.querySelectorAll('.VirtualMachine_Page_os').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputOs.getAttribute('value');
+          else
+            item.textContent = inputOs.textContent;
+        });
+        addGlow(document.querySelector('.VirtualMachine_Page_os'));
+      }
 
-        if(inputId) {
-          document.querySelectorAll('.VirtualMachine_Page_id').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputId.getAttribute('value');
-            else
-              item.textContent = inputId.textContent;
-          });
-          addGlow(document.querySelector('.VirtualMachine_Page_id'));
-        }
+      if(inputId) {
+        document.querySelectorAll('.VirtualMachine_Page_id').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputId.getAttribute('value');
+          else
+            item.textContent = inputId.textContent;
+        });
+        addGlow(document.querySelector('.VirtualMachine_Page_id'));
+      }
 
-        if(inputNgsildTenant) {
-          document.querySelectorAll('.VirtualMachine_Page_ngsildTenant').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputNgsildTenant.getAttribute('value');
-            else
-              item.textContent = inputNgsildTenant.textContent;
-          });
-          addGlow(document.querySelector('.VirtualMachine_Page_ngsildTenant'));
-        }
+      if(inputNgsildTenant) {
+        document.querySelectorAll('.VirtualMachine_Page_ngsildTenant').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputNgsildTenant.getAttribute('value');
+          else
+            item.textContent = inputNgsildTenant.textContent;
+        });
+        addGlow(document.querySelector('.VirtualMachine_Page_ngsildTenant'));
+      }
 
-        if(inputNgsildPath) {
-          document.querySelectorAll('.VirtualMachine_Page_ngsildPath').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputNgsildPath.getAttribute('value');
-            else
-              item.textContent = inputNgsildPath.textContent;
-          });
-          addGlow(document.querySelector('.VirtualMachine_Page_ngsildPath'));
-        }
+      if(inputNgsildPath) {
+        document.querySelectorAll('.VirtualMachine_Page_ngsildPath').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputNgsildPath.getAttribute('value');
+          else
+            item.textContent = inputNgsildPath.textContent;
+        });
+        addGlow(document.querySelector('.VirtualMachine_Page_ngsildPath'));
+      }
 
-        if(inputNgsildContext) {
-          document.querySelectorAll('.VirtualMachine_Page_ngsildContext').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputNgsildContext.getAttribute('value');
-            else
-              item.textContent = inputNgsildContext.textContent;
-          });
-          addGlow(document.querySelector('.VirtualMachine_Page_ngsildContext'));
-        }
+      if(inputNgsildContext) {
+        document.querySelectorAll('.VirtualMachine_Page_ngsildContext').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputNgsildContext.getAttribute('value');
+          else
+            item.textContent = inputNgsildContext.textContent;
+        });
+        addGlow(document.querySelector('.VirtualMachine_Page_ngsildContext'));
+      }
 
-        if(inputNgsildData) {
-          document.querySelectorAll('.VirtualMachine_Page_ngsildData').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputNgsildData.getAttribute('value');
-            else
-              item.textContent = inputNgsildData.textContent;
-          });
-          addGlow(document.querySelector('.VirtualMachine_Page_ngsildData'));
-        }
+      if(inputNgsildData) {
+        document.querySelectorAll('.VirtualMachine_Page_ngsildData').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputNgsildData.getAttribute('value');
+          else
+            item.textContent = inputNgsildData.textContent;
+        });
+        addGlow(document.querySelector('.VirtualMachine_Page_ngsildData'));
+      }
 
-        if(inputLocation) {
-          document.querySelectorAll('.VirtualMachine_Page_location').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputLocation.getAttribute('value');
-            else
-              item.textContent = inputLocation.textContent;
-          });
-          addGlow(document.querySelector('.VirtualMachine_Page_location'));
-        }
+      if(inputLocation) {
+        document.querySelectorAll('.VirtualMachine_Page_location').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputLocation.getAttribute('value');
+          else
+            item.textContent = inputLocation.textContent;
+        });
+        addGlow(document.querySelector('.VirtualMachine_Page_location'));
+      }
 
-        if(inputClassCanonicalName) {
-          document.querySelectorAll('.VirtualMachine_Page_classCanonicalName').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputClassCanonicalName.getAttribute('value');
-            else
-              item.textContent = inputClassCanonicalName.textContent;
-          });
-          addGlow(document.querySelector('.VirtualMachine_Page_classCanonicalName'));
-        }
+      if(inputClassCanonicalName) {
+        document.querySelectorAll('.VirtualMachine_Page_classCanonicalName').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputClassCanonicalName.getAttribute('value');
+          else
+            item.textContent = inputClassCanonicalName.textContent;
+        });
+        addGlow(document.querySelector('.VirtualMachine_Page_classCanonicalName'));
+      }
 
-        if(inputClassCanonicalNames) {
-          document.querySelectorAll('.VirtualMachine_Page_classCanonicalNames').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputClassCanonicalNames.getAttribute('value');
-            else
-              item.textContent = inputClassCanonicalNames.textContent;
-          });
-          addGlow(document.querySelector('.VirtualMachine_Page_classCanonicalNames'));
-        }
+      if(inputClassSimpleName) {
+        document.querySelectorAll('.VirtualMachine_Page_classSimpleName').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputClassSimpleName.getAttribute('value');
+          else
+            item.textContent = inputClassSimpleName.textContent;
+        });
+        addGlow(document.querySelector('.VirtualMachine_Page_classSimpleName'));
+      }
 
-        if(inputObjectTitle) {
-          document.querySelectorAll('.VirtualMachine_Page_objectTitle').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputObjectTitle.getAttribute('value');
-            else
-              item.textContent = inputObjectTitle.textContent;
-          });
-          addGlow(document.querySelector('.VirtualMachine_Page_objectTitle'));
-        }
+      if(inputClassCanonicalNames) {
+        document.querySelectorAll('.VirtualMachine_Page_classCanonicalNames').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputClassCanonicalNames.getAttribute('value');
+          else
+            item.textContent = inputClassCanonicalNames.textContent;
+        });
+        addGlow(document.querySelector('.VirtualMachine_Page_classCanonicalNames'));
+      }
 
-        if(inputApiUrl) {
-          document.querySelectorAll('.VirtualMachine_Page_apiUrl').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputApiUrl.getAttribute('value');
-            else
-              item.textContent = inputApiUrl.textContent;
-          });
-          addGlow(document.querySelector('.VirtualMachine_Page_apiUrl'));
-        }
+      if(inputSessionId) {
+        document.querySelectorAll('.VirtualMachine_Page_sessionId').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputSessionId.getAttribute('value');
+          else
+            item.textContent = inputSessionId.textContent;
+        });
+        addGlow(document.querySelector('.VirtualMachine_Page_sessionId'));
+      }
 
-        if(inputDisplayPage) {
-          document.querySelectorAll('.VirtualMachine_Page_displayPage').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputDisplayPage.getAttribute('value');
-            else
-              item.textContent = inputDisplayPage.textContent;
-          });
-          addGlow(document.querySelector('.VirtualMachine_Page_displayPage'));
-        }
+      if(inputUserKey) {
+        document.querySelectorAll('.VirtualMachine_Page_userKey').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputUserKey.getAttribute('value');
+          else
+            item.textContent = inputUserKey.textContent;
+        });
+        addGlow(document.querySelector('.VirtualMachine_Page_userKey'));
+      }
 
-        if(inputDownload) {
-          document.querySelectorAll('.VirtualMachine_Page_download').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputDownload.getAttribute('value');
-            else
-              item.textContent = inputDownload.textContent;
-          });
-          addGlow(document.querySelector('.VirtualMachine_Page_download'));
-        }
+      if(inputSaves) {
+        document.querySelectorAll('.VirtualMachine_Page_saves').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputSaves.getAttribute('value');
+          else
+            item.textContent = inputSaves.textContent;
+        });
+        addGlow(document.querySelector('.VirtualMachine_Page_saves'));
+      }
 
-        if(inputObjectSuggest) {
-          document.querySelectorAll('.VirtualMachine_Page_objectSuggest').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputObjectSuggest.getAttribute('value');
-            else
-              item.textContent = inputObjectSuggest.textContent;
-          });
-          addGlow(document.querySelector('.VirtualMachine_Page_objectSuggest'));
-        }
+      if(inputObjectTitle) {
+        document.querySelectorAll('.VirtualMachine_Page_objectTitle').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputObjectTitle.getAttribute('value');
+          else
+            item.textContent = inputObjectTitle.textContent;
+        });
+        addGlow(document.querySelector('.VirtualMachine_Page_objectTitle'));
+      }
 
-        if(inputSolrId) {
-          document.querySelectorAll('.VirtualMachine_Page_solrId').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputSolrId.getAttribute('value');
-            else
-              item.textContent = inputSolrId.textContent;
-          });
-          addGlow(document.querySelector('.VirtualMachine_Page_solrId'));
-        }
+      if(inputApiUrl) {
+        document.querySelectorAll('.VirtualMachine_Page_apiUrl').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputApiUrl.getAttribute('value');
+          else
+            item.textContent = inputApiUrl.textContent;
+        });
+        addGlow(document.querySelector('.VirtualMachine_Page_apiUrl'));
+      }
 
-        if(inputClassSimpleName) {
-          document.querySelectorAll('.VirtualMachine_Page_classSimpleName').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputClassSimpleName.getAttribute('value');
-            else
-              item.textContent = inputClassSimpleName.textContent;
-          });
-          addGlow(document.querySelector('.VirtualMachine_Page_classSimpleName'));
-        }
+      if(inputDisplayPage) {
+        document.querySelectorAll('.VirtualMachine_Page_displayPage').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputDisplayPage.getAttribute('value');
+          else
+            item.textContent = inputDisplayPage.textContent;
+        });
+        addGlow(document.querySelector('.VirtualMachine_Page_displayPage'));
+      }
 
-        if(inputSessionId) {
-          document.querySelectorAll('.VirtualMachine_Page_sessionId').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputSessionId.getAttribute('value');
-            else
-              item.textContent = inputSessionId.textContent;
-          });
-          addGlow(document.querySelector('.VirtualMachine_Page_sessionId'));
-        }
+      if(inputEditPage) {
+        document.querySelectorAll('.VirtualMachine_Page_editPage').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputEditPage.getAttribute('value');
+          else
+            item.textContent = inputEditPage.textContent;
+        });
+        addGlow(document.querySelector('.VirtualMachine_Page_editPage'));
+      }
 
-        if(inputUserKey) {
-          document.querySelectorAll('.VirtualMachine_Page_userKey').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputUserKey.getAttribute('value');
-            else
-              item.textContent = inputUserKey.textContent;
-          });
-          addGlow(document.querySelector('.VirtualMachine_Page_userKey'));
-        }
+      if(inputUserPage) {
+        document.querySelectorAll('.VirtualMachine_Page_userPage').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputUserPage.getAttribute('value');
+          else
+            item.textContent = inputUserPage.textContent;
+        });
+        addGlow(document.querySelector('.VirtualMachine_Page_userPage'));
+      }
 
-        if(inputSaves) {
-          document.querySelectorAll('.VirtualMachine_Page_saves').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputSaves.getAttribute('value');
-            else
-              item.textContent = inputSaves.textContent;
-          });
-          addGlow(document.querySelector('.VirtualMachine_Page_saves'));
-        }
+      if(inputDownload) {
+        document.querySelectorAll('.VirtualMachine_Page_download').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputDownload.getAttribute('value');
+          else
+            item.textContent = inputDownload.textContent;
+        });
+        addGlow(document.querySelector('.VirtualMachine_Page_download'));
+      }
 
-        if(inputEditPage) {
-          document.querySelectorAll('.VirtualMachine_Page_editPage').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputEditPage.getAttribute('value');
-            else
-              item.textContent = inputEditPage.textContent;
-          });
-          addGlow(document.querySelector('.VirtualMachine_Page_editPage'));
-        }
+      if(inputObjectSuggest) {
+        document.querySelectorAll('.VirtualMachine_Page_objectSuggest').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputObjectSuggest.getAttribute('value');
+          else
+            item.textContent = inputObjectSuggest.textContent;
+        });
+        addGlow(document.querySelector('.VirtualMachine_Page_objectSuggest'));
+      }
 
-        if(inputUserPage) {
-          document.querySelectorAll('.VirtualMachine_Page_userPage').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputUserPage.getAttribute('value');
-            else
-              item.textContent = inputUserPage.textContent;
-          });
-          addGlow(document.querySelector('.VirtualMachine_Page_userPage'));
-        }
+      if(inputObjectText) {
+        document.querySelectorAll('.VirtualMachine_Page_objectText').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputObjectText.getAttribute('value');
+          else
+            item.textContent = inputObjectText.textContent;
+        });
+        addGlow(document.querySelector('.VirtualMachine_Page_objectText'));
+      }
 
-        if(inputObjectText) {
-          document.querySelectorAll('.VirtualMachine_Page_objectText').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputObjectText.getAttribute('value');
-            else
-              item.textContent = inputObjectText.textContent;
-          });
-          addGlow(document.querySelector('.VirtualMachine_Page_objectText'));
-        }
+      if(inputSolrId) {
+        document.querySelectorAll('.VirtualMachine_Page_solrId').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputSolrId.getAttribute('value');
+          else
+            item.textContent = inputSolrId.textContent;
+        });
+        addGlow(document.querySelector('.VirtualMachine_Page_solrId'));
+      }
 
-        if(inputHubResource) {
-          document.querySelectorAll('.VirtualMachine_Page_hubResource').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputHubResource.getAttribute('value');
-            else
-              item.textContent = inputHubResource.textContent;
-          });
-          addGlow(document.querySelector('.VirtualMachine_Page_hubResource'));
-        }
+      if(inputHubResource) {
+        document.querySelectorAll('.VirtualMachine_Page_hubResource').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputHubResource.getAttribute('value');
+          else
+            item.textContent = inputHubResource.textContent;
+        });
+        addGlow(document.querySelector('.VirtualMachine_Page_hubResource'));
+      }
 
-        if(inputVmResource) {
-          document.querySelectorAll('.VirtualMachine_Page_vmResource').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputVmResource.getAttribute('value');
-            else
-              item.textContent = inputVmResource.textContent;
-          });
-          addGlow(document.querySelector('.VirtualMachine_Page_vmResource'));
-        }
+      if(inputVmResource) {
+        document.querySelectorAll('.VirtualMachine_Page_vmResource').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputVmResource.getAttribute('value');
+          else
+            item.textContent = inputVmResource.textContent;
+        });
+        addGlow(document.querySelector('.VirtualMachine_Page_vmResource'));
+      }
 
-        if(inputVmDisplayName) {
-          document.querySelectorAll('.VirtualMachine_Page_vmDisplayName').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputVmDisplayName.getAttribute('value');
-            else
-              item.textContent = inputVmDisplayName.textContent;
-          });
-          addGlow(document.querySelector('.VirtualMachine_Page_vmDisplayName'));
-        }
+      if(inputVmDisplayName) {
+        document.querySelectorAll('.VirtualMachine_Page_vmDisplayName').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputVmDisplayName.getAttribute('value');
+          else
+            item.textContent = inputVmDisplayName.textContent;
+        });
+        addGlow(document.querySelector('.VirtualMachine_Page_vmDisplayName'));
+      }
 
-        if(inputLocationColors) {
-          document.querySelectorAll('.VirtualMachine_Page_locationColors').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputLocationColors.getAttribute('value');
-            else
-              item.textContent = inputLocationColors.textContent;
-          });
-          addGlow(document.querySelector('.VirtualMachine_Page_locationColors'));
-        }
+      if(inputLocationColors) {
+        document.querySelectorAll('.VirtualMachine_Page_locationColors').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputLocationColors.getAttribute('value');
+          else
+            item.textContent = inputLocationColors.textContent;
+        });
+        addGlow(document.querySelector('.VirtualMachine_Page_locationColors'));
+      }
 
-        if(inputLocationTitles) {
-          document.querySelectorAll('.VirtualMachine_Page_locationTitles').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputLocationTitles.getAttribute('value');
-            else
-              item.textContent = inputLocationTitles.textContent;
-          });
-          addGlow(document.querySelector('.VirtualMachine_Page_locationTitles'));
-        }
+      if(inputLocationTitles) {
+        document.querySelectorAll('.VirtualMachine_Page_locationTitles').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputLocationTitles.getAttribute('value');
+          else
+            item.textContent = inputLocationTitles.textContent;
+        });
+        addGlow(document.querySelector('.VirtualMachine_Page_locationTitles'));
+      }
 
-        if(inputLocationLinks) {
-          document.querySelectorAll('.VirtualMachine_Page_locationLinks').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputLocationLinks.getAttribute('value');
-            else
-              item.textContent = inputLocationLinks.textContent;
-          });
-          addGlow(document.querySelector('.VirtualMachine_Page_locationLinks'));
-        }
+      if(inputLocationLinks) {
+        document.querySelectorAll('.VirtualMachine_Page_locationLinks').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputLocationLinks.getAttribute('value');
+          else
+            item.textContent = inputLocationLinks.textContent;
+        });
+        addGlow(document.querySelector('.VirtualMachine_Page_locationLinks'));
+      }
 
-        if(inputEntityShortId) {
-          document.querySelectorAll('.VirtualMachine_Page_entityShortId').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputEntityShortId.getAttribute('value');
-            else
-              item.textContent = inputEntityShortId.textContent;
-          });
-          addGlow(document.querySelector('.VirtualMachine_Page_entityShortId'));
-        }
+      if(inputEntityShortId) {
+        document.querySelectorAll('.VirtualMachine_Page_entityShortId').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputEntityShortId.getAttribute('value');
+          else
+            item.textContent = inputEntityShortId.textContent;
+        });
+        addGlow(document.querySelector('.VirtualMachine_Page_entityShortId'));
+      }
 
-          pageGraphVirtualMachine();
-      });
+      await pageGraphVirtualMachine();
     });
   }
 }
 
-function pageGraphVirtualMachine(apiRequest) {
+async function pageGraphVirtualMachine() {
   var r = document.querySelector('.pageForm .pageResponse')?.value;
   if(r) {
     var json = JSON.parse(r);
@@ -858,9 +857,10 @@ function pageGraphVirtualMachine(apiRequest) {
     window.mapLayers = {};
     window.bounds = null;
     if(listVirtualMachine.filter(o => o.location)) {
-      window.bounds = L.latLngBounds(listVirtualMachine.filter(o => o.location).map((c) => {
-        return [c.location.coordinates[1], c.location.coordinates[0]];
-      }));
+      const coordinates = listVirtualMachine.filter(o => o.location).map((c));
+      window.bounds = bounds.reduce((bounds, coord) => {
+        return bounds.extend(coord);
+      }, new maplibregl.LngLatBounds(coordinates[0], coordinates[0]));
     }
     function onEachFeature(feature, layer) {
       let popupContent = htmTooltipVirtualMachine(feature, layer);
@@ -1017,7 +1017,7 @@ function patchVirtualMachineLocation(target, location) {
 }
 
 function animateStats() {
-  document.querySelector('#pageSearchVal-fqVirtualMachine_time').innerText = '';
+  document.querySelector('#pageSearchVal-fqVirtualMachine_time').textContent = '';
   searchPage('VirtualMachine', function() {
     let speedRate = parseFloat(document.querySelector('#animateStatsSpeed')?.value) * 1000;
     let xStep = parseFloat(document.querySelector('#animateStatsStep')?.value);
@@ -1131,37 +1131,13 @@ function searchVirtualMachineFilters($formFilters) {
     if(filterClassCanonicalName != null && filterClassCanonicalName !== '')
       filters.push({ name: 'fq', value: 'classCanonicalName:' + filterClassCanonicalName });
 
-    var filterClassCanonicalNames = $formFilters.querySelector('.valueClassCanonicalNames')?.value;
-    if(filterClassCanonicalNames != null && filterClassCanonicalNames !== '')
-      filters.push({ name: 'fq', value: 'classCanonicalNames:' + filterClassCanonicalNames });
-
-    var filterObjectTitle = $formFilters.querySelector('.valueObjectTitle')?.value;
-    if(filterObjectTitle != null && filterObjectTitle !== '')
-      filters.push({ name: 'fq', value: 'objectTitle:' + filterObjectTitle });
-
-    var filterApiUrl = $formFilters.querySelector('.valueApiUrl')?.value;
-    if(filterApiUrl != null && filterApiUrl !== '')
-      filters.push({ name: 'fq', value: 'apiUrl:' + filterApiUrl });
-
-    var filterDisplayPage = $formFilters.querySelector('.valueDisplayPage')?.value;
-    if(filterDisplayPage != null && filterDisplayPage !== '')
-      filters.push({ name: 'fq', value: 'displayPage:' + filterDisplayPage });
-
-    var filterDownload = $formFilters.querySelector('.valueDownload')?.value;
-    if(filterDownload != null && filterDownload !== '')
-      filters.push({ name: 'fq', value: 'download:' + filterDownload });
-
-    var filterObjectSuggest = $formFilters.querySelector('.valueObjectSuggest')?.value;
-    if(filterObjectSuggest != null && filterObjectSuggest !== '')
-      filters.push({ name: 'q', value: 'objectSuggest:' + filterObjectSuggest });
-
-    var filterSolrId = $formFilters.querySelector('.valueSolrId')?.value;
-    if(filterSolrId != null && filterSolrId !== '')
-      filters.push({ name: 'fq', value: 'solrId:' + filterSolrId });
-
     var filterClassSimpleName = $formFilters.querySelector('.valueClassSimpleName')?.value;
     if(filterClassSimpleName != null && filterClassSimpleName !== '')
       filters.push({ name: 'fq', value: 'classSimpleName:' + filterClassSimpleName });
+
+    var filterClassCanonicalNames = $formFilters.querySelector('.valueClassCanonicalNames')?.value;
+    if(filterClassCanonicalNames != null && filterClassCanonicalNames !== '')
+      filters.push({ name: 'fq', value: 'classCanonicalNames:' + filterClassCanonicalNames });
 
     var filterSessionId = $formFilters.querySelector('.valueSessionId')?.value;
     if(filterSessionId != null && filterSessionId !== '')
@@ -1175,6 +1151,18 @@ function searchVirtualMachineFilters($formFilters) {
     if(filterSaves != null && filterSaves !== '')
       filters.push({ name: 'fq', value: 'saves:' + filterSaves });
 
+    var filterObjectTitle = $formFilters.querySelector('.valueObjectTitle')?.value;
+    if(filterObjectTitle != null && filterObjectTitle !== '')
+      filters.push({ name: 'fq', value: 'objectTitle:' + filterObjectTitle });
+
+    var filterApiUrl = $formFilters.querySelector('.valueApiUrl')?.value;
+    if(filterApiUrl != null && filterApiUrl !== '')
+      filters.push({ name: 'fq', value: 'apiUrl:' + filterApiUrl });
+
+    var filterDisplayPage = $formFilters.querySelector('.valueDisplayPage')?.value;
+    if(filterDisplayPage != null && filterDisplayPage !== '')
+      filters.push({ name: 'fq', value: 'displayPage:' + filterDisplayPage });
+
     var filterEditPage = $formFilters.querySelector('.valueEditPage')?.value;
     if(filterEditPage != null && filterEditPage !== '')
       filters.push({ name: 'fq', value: 'editPage:' + filterEditPage });
@@ -1183,9 +1171,21 @@ function searchVirtualMachineFilters($formFilters) {
     if(filterUserPage != null && filterUserPage !== '')
       filters.push({ name: 'fq', value: 'userPage:' + filterUserPage });
 
+    var filterDownload = $formFilters.querySelector('.valueDownload')?.value;
+    if(filterDownload != null && filterDownload !== '')
+      filters.push({ name: 'fq', value: 'download:' + filterDownload });
+
+    var filterObjectSuggest = $formFilters.querySelector('.valueObjectSuggest')?.value;
+    if(filterObjectSuggest != null && filterObjectSuggest !== '')
+      filters.push({ name: 'q', value: 'objectSuggest:' + filterObjectSuggest });
+
     var filterObjectText = $formFilters.querySelector('.valueObjectText')?.value;
     if(filterObjectText != null && filterObjectText !== '')
       filters.push({ name: 'fq', value: 'objectText:' + filterObjectText });
+
+    var filterSolrId = $formFilters.querySelector('.valueSolrId')?.value;
+    if(filterSolrId != null && filterSolrId !== '')
+      filters.push({ name: 'fq', value: 'solrId:' + filterSolrId });
 
     var filterHubResource = $formFilters.querySelector('.valueHubResource')?.value;
     if(filterHubResource != null && filterHubResource !== '')
@@ -1247,7 +1247,7 @@ function suggestVirtualMachineHubResource(filters, $list, vmResourceVirtualMachi
         var $i = iTemplate.content;
         var $span = document.createElement('span');
         $span.setAttribute('class', '');
-        $span.innerText = o['objectTitle'];
+        $span.textContent = o['objectTitle'];
         var $a = document.createElement('a');
         $a.setAttribute('class', 'wa-flank wa-gap-xs ');
         $a.setAttribute('target', '_blank');
@@ -1311,7 +1311,7 @@ function suggestVirtualMachineClusterResource(filters, $list, vmResourceVirtualM
         var $i = iTemplate.content;
         var $span = document.createElement('span');
         $span.setAttribute('class', '');
-        $span.innerText = o['objectTitle'];
+        $span.textContent = o['objectTitle'];
         var $a = document.createElement('a');
         $a.setAttribute('class', 'wa-flank wa-gap-xs ');
         $a.setAttribute('target', '_blank');
@@ -1373,7 +1373,7 @@ function suggestVirtualMachineObjectSuggest($formFilters, $list, target) {
         var $i = document.querySelector('<i class="{{ FONTAWESOME_STYLE }} fa-sidebar"></i>');
         var $span = document.createElement('span');
         $span.setAttribute('class', '');
-        $span.innerText = o['objectTitle'];
+        $span.textContent = o['objectTitle'];
         var $li = document.createElement('li');
         var $a = document.createElement('a').setAttribute('href', o['editPage']);
         $a.append($i);
@@ -1616,6 +1616,30 @@ async function patchVirtualMachine($formFilters, $formValues, target, vmResource
   if(removeLocation != null && removeLocation !== '')
     vals['removeLocation'] = removeLocation;
 
+  var valueSessionId = $formValues.querySelector('.valueSessionId')?.value;
+  var removeSessionId = $formValues.querySelector('.removeSessionId')?.value === 'true';
+  var setSessionId = removeSessionId ? null : $formValues.querySelector('.setSessionId')?.value;
+  var addSessionId = $formValues.querySelector('.addSessionId')?.value;
+  if(removeSessionId || setSessionId != null && setSessionId !== '')
+    vals['setSessionId'] = setSessionId;
+  if(addSessionId != null && addSessionId !== '')
+    vals['addSessionId'] = addSessionId;
+  var removeSessionId = $formValues.querySelector('.removeSessionId')?.value;
+  if(removeSessionId != null && removeSessionId !== '')
+    vals['removeSessionId'] = removeSessionId;
+
+  var valueUserKey = $formValues.querySelector('.valueUserKey')?.value;
+  var removeUserKey = $formValues.querySelector('.removeUserKey')?.value === 'true';
+  var setUserKey = removeUserKey ? null : $formValues.querySelector('.setUserKey')?.value;
+  var addUserKey = $formValues.querySelector('.addUserKey')?.value;
+  if(removeUserKey || setUserKey != null && setUserKey !== '')
+    vals['setUserKey'] = setUserKey;
+  if(addUserKey != null && addUserKey !== '')
+    vals['addUserKey'] = addUserKey;
+  var removeUserKey = $formValues.querySelector('.removeUserKey')?.value;
+  if(removeUserKey != null && removeUserKey !== '')
+    vals['removeUserKey'] = removeUserKey;
+
   var valueObjectTitle = $formValues.querySelector('.valueObjectTitle')?.value;
   var removeObjectTitle = $formValues.querySelector('.removeObjectTitle')?.value === 'true';
   var setObjectTitle = removeObjectTitle ? null : $formValues.querySelector('.setObjectTitle')?.value;
@@ -1652,42 +1676,6 @@ async function patchVirtualMachine($formFilters, $formValues, target, vmResource
   if(removeDisplayPage != null && removeDisplayPage !== '')
     vals['removeDisplayPage'] = removeDisplayPage;
 
-  var valueDownload = $formValues.querySelector('.valueDownload')?.value;
-  var removeDownload = $formValues.querySelector('.removeDownload')?.value === 'true';
-  var setDownload = removeDownload ? null : $formValues.querySelector('.setDownload')?.value;
-  var addDownload = $formValues.querySelector('.addDownload')?.value;
-  if(removeDownload || setDownload != null && setDownload !== '')
-    vals['setDownload'] = setDownload;
-  if(addDownload != null && addDownload !== '')
-    vals['addDownload'] = addDownload;
-  var removeDownload = $formValues.querySelector('.removeDownload')?.value;
-  if(removeDownload != null && removeDownload !== '')
-    vals['removeDownload'] = removeDownload;
-
-  var valueSessionId = $formValues.querySelector('.valueSessionId')?.value;
-  var removeSessionId = $formValues.querySelector('.removeSessionId')?.value === 'true';
-  var setSessionId = removeSessionId ? null : $formValues.querySelector('.setSessionId')?.value;
-  var addSessionId = $formValues.querySelector('.addSessionId')?.value;
-  if(removeSessionId || setSessionId != null && setSessionId !== '')
-    vals['setSessionId'] = setSessionId;
-  if(addSessionId != null && addSessionId !== '')
-    vals['addSessionId'] = addSessionId;
-  var removeSessionId = $formValues.querySelector('.removeSessionId')?.value;
-  if(removeSessionId != null && removeSessionId !== '')
-    vals['removeSessionId'] = removeSessionId;
-
-  var valueUserKey = $formValues.querySelector('.valueUserKey')?.value;
-  var removeUserKey = $formValues.querySelector('.removeUserKey')?.value === 'true';
-  var setUserKey = removeUserKey ? null : $formValues.querySelector('.setUserKey')?.value;
-  var addUserKey = $formValues.querySelector('.addUserKey')?.value;
-  if(removeUserKey || setUserKey != null && setUserKey !== '')
-    vals['setUserKey'] = setUserKey;
-  if(addUserKey != null && addUserKey !== '')
-    vals['addUserKey'] = addUserKey;
-  var removeUserKey = $formValues.querySelector('.removeUserKey')?.value;
-  if(removeUserKey != null && removeUserKey !== '')
-    vals['removeUserKey'] = removeUserKey;
-
   var valueEditPage = $formValues.querySelector('.valueEditPage')?.value;
   var removeEditPage = $formValues.querySelector('.removeEditPage')?.value === 'true';
   var setEditPage = removeEditPage ? null : $formValues.querySelector('.setEditPage')?.value;
@@ -1711,6 +1699,18 @@ async function patchVirtualMachine($formFilters, $formValues, target, vmResource
   var removeUserPage = $formValues.querySelector('.removeUserPage')?.value;
   if(removeUserPage != null && removeUserPage !== '')
     vals['removeUserPage'] = removeUserPage;
+
+  var valueDownload = $formValues.querySelector('.valueDownload')?.value;
+  var removeDownload = $formValues.querySelector('.removeDownload')?.value === 'true';
+  var setDownload = removeDownload ? null : $formValues.querySelector('.setDownload')?.value;
+  var addDownload = $formValues.querySelector('.addDownload')?.value;
+  if(removeDownload || setDownload != null && setDownload !== '')
+    vals['setDownload'] = setDownload;
+  if(addDownload != null && addDownload !== '')
+    vals['addDownload'] = addDownload;
+  var removeDownload = $formValues.querySelector('.removeDownload')?.value;
+  if(removeDownload != null && removeDownload !== '')
+    vals['removeDownload'] = removeDownload;
 
   var valueHubResource = (Array.from($formValues.querySelectorAll('.valueHubResource')).filter(e => e.checked == true).find(() => true) ?? null)?.value;
   if(valueHubResource != null && valueHubResource !== '')
@@ -1814,37 +1814,13 @@ function patchVirtualMachineFilters($formFilters) {
     if(filterClassCanonicalName != null && filterClassCanonicalName !== '')
       filters.push({ name: 'fq', value: 'classCanonicalName:' + filterClassCanonicalName });
 
-    var filterClassCanonicalNames = $formFilters.querySelector('.valueClassCanonicalNames')?.value;
-    if(filterClassCanonicalNames != null && filterClassCanonicalNames !== '')
-      filters.push({ name: 'fq', value: 'classCanonicalNames:' + filterClassCanonicalNames });
-
-    var filterObjectTitle = $formFilters.querySelector('.valueObjectTitle')?.value;
-    if(filterObjectTitle != null && filterObjectTitle !== '')
-      filters.push({ name: 'fq', value: 'objectTitle:' + filterObjectTitle });
-
-    var filterApiUrl = $formFilters.querySelector('.valueApiUrl')?.value;
-    if(filterApiUrl != null && filterApiUrl !== '')
-      filters.push({ name: 'fq', value: 'apiUrl:' + filterApiUrl });
-
-    var filterDisplayPage = $formFilters.querySelector('.valueDisplayPage')?.value;
-    if(filterDisplayPage != null && filterDisplayPage !== '')
-      filters.push({ name: 'fq', value: 'displayPage:' + filterDisplayPage });
-
-    var filterDownload = $formFilters.querySelector('.valueDownload')?.value;
-    if(filterDownload != null && filterDownload !== '')
-      filters.push({ name: 'fq', value: 'download:' + filterDownload });
-
-    var filterObjectSuggest = $formFilters.querySelector('.valueObjectSuggest')?.value;
-    if(filterObjectSuggest != null && filterObjectSuggest !== '')
-      filters.push({ name: 'q', value: 'objectSuggest:' + filterObjectSuggest });
-
-    var filterSolrId = $formFilters.querySelector('.valueSolrId')?.value;
-    if(filterSolrId != null && filterSolrId !== '')
-      filters.push({ name: 'fq', value: 'solrId:' + filterSolrId });
-
     var filterClassSimpleName = $formFilters.querySelector('.valueClassSimpleName')?.value;
     if(filterClassSimpleName != null && filterClassSimpleName !== '')
       filters.push({ name: 'fq', value: 'classSimpleName:' + filterClassSimpleName });
+
+    var filterClassCanonicalNames = $formFilters.querySelector('.valueClassCanonicalNames')?.value;
+    if(filterClassCanonicalNames != null && filterClassCanonicalNames !== '')
+      filters.push({ name: 'fq', value: 'classCanonicalNames:' + filterClassCanonicalNames });
 
     var filterSessionId = $formFilters.querySelector('.valueSessionId')?.value;
     if(filterSessionId != null && filterSessionId !== '')
@@ -1858,6 +1834,18 @@ function patchVirtualMachineFilters($formFilters) {
     if(filterSaves != null && filterSaves !== '')
       filters.push({ name: 'fq', value: 'saves:' + filterSaves });
 
+    var filterObjectTitle = $formFilters.querySelector('.valueObjectTitle')?.value;
+    if(filterObjectTitle != null && filterObjectTitle !== '')
+      filters.push({ name: 'fq', value: 'objectTitle:' + filterObjectTitle });
+
+    var filterApiUrl = $formFilters.querySelector('.valueApiUrl')?.value;
+    if(filterApiUrl != null && filterApiUrl !== '')
+      filters.push({ name: 'fq', value: 'apiUrl:' + filterApiUrl });
+
+    var filterDisplayPage = $formFilters.querySelector('.valueDisplayPage')?.value;
+    if(filterDisplayPage != null && filterDisplayPage !== '')
+      filters.push({ name: 'fq', value: 'displayPage:' + filterDisplayPage });
+
     var filterEditPage = $formFilters.querySelector('.valueEditPage')?.value;
     if(filterEditPage != null && filterEditPage !== '')
       filters.push({ name: 'fq', value: 'editPage:' + filterEditPage });
@@ -1866,9 +1854,21 @@ function patchVirtualMachineFilters($formFilters) {
     if(filterUserPage != null && filterUserPage !== '')
       filters.push({ name: 'fq', value: 'userPage:' + filterUserPage });
 
+    var filterDownload = $formFilters.querySelector('.valueDownload')?.value;
+    if(filterDownload != null && filterDownload !== '')
+      filters.push({ name: 'fq', value: 'download:' + filterDownload });
+
+    var filterObjectSuggest = $formFilters.querySelector('.valueObjectSuggest')?.value;
+    if(filterObjectSuggest != null && filterObjectSuggest !== '')
+      filters.push({ name: 'q', value: 'objectSuggest:' + filterObjectSuggest });
+
     var filterObjectText = $formFilters.querySelector('.valueObjectText')?.value;
     if(filterObjectText != null && filterObjectText !== '')
       filters.push({ name: 'fq', value: 'objectText:' + filterObjectText });
+
+    var filterSolrId = $formFilters.querySelector('.valueSolrId')?.value;
+    if(filterSolrId != null && filterSolrId !== '')
+      filters.push({ name: 'fq', value: 'solrId:' + filterSolrId });
 
     var filterHubResource = $formFilters.querySelector('.valueHubResource')?.value;
     if(filterHubResource != null && filterHubResource !== '')
@@ -2028,6 +2028,14 @@ async function postVirtualMachine($formValues, target, success, error) {
   if(valueLocation != null && valueLocation !== '')
     vals['location'] = valueLocation;
 
+  var valueSessionId = $formValues.querySelector('.valueSessionId')?.value;
+  if(valueSessionId != null && valueSessionId !== '')
+    vals['sessionId'] = valueSessionId;
+
+  var valueUserKey = $formValues.querySelector('.valueUserKey')?.value;
+  if(valueUserKey != null && valueUserKey !== '')
+    vals['userKey'] = valueUserKey;
+
   var valueObjectTitle = $formValues.querySelector('.valueObjectTitle')?.value;
   if(valueObjectTitle != null && valueObjectTitle !== '')
     vals['objectTitle'] = valueObjectTitle;
@@ -2040,18 +2048,6 @@ async function postVirtualMachine($formValues, target, success, error) {
   if(valueDisplayPage != null && valueDisplayPage !== '')
     vals['displayPage'] = valueDisplayPage;
 
-  var valueDownload = $formValues.querySelector('.valueDownload')?.value;
-  if(valueDownload != null && valueDownload !== '')
-    vals['download'] = valueDownload;
-
-  var valueSessionId = $formValues.querySelector('.valueSessionId')?.value;
-  if(valueSessionId != null && valueSessionId !== '')
-    vals['sessionId'] = valueSessionId;
-
-  var valueUserKey = $formValues.querySelector('.valueUserKey')?.value;
-  if(valueUserKey != null && valueUserKey !== '')
-    vals['userKey'] = valueUserKey;
-
   var valueEditPage = $formValues.querySelector('.valueEditPage')?.value;
   if(valueEditPage != null && valueEditPage !== '')
     vals['editPage'] = valueEditPage;
@@ -2059,6 +2055,10 @@ async function postVirtualMachine($formValues, target, success, error) {
   var valueUserPage = $formValues.querySelector('.valueUserPage')?.value;
   if(valueUserPage != null && valueUserPage !== '')
     vals['userPage'] = valueUserPage;
+
+  var valueDownload = $formValues.querySelector('.valueDownload')?.value;
+  if(valueDownload != null && valueDownload !== '')
+    vals['download'] = valueDownload;
 
   var valueHubResource = (Array.from($formValues.querySelectorAll('.valueHubResource')).filter(e => e.checked == true).find(() => true) ?? null)?.value;
   if(valueHubResource != null && valueHubResource !== '')
@@ -2311,37 +2311,13 @@ function deletefilterVirtualMachineFilters($formFilters) {
     if(filterClassCanonicalName != null && filterClassCanonicalName !== '')
       filters.push({ name: 'fq', value: 'classCanonicalName:' + filterClassCanonicalName });
 
-    var filterClassCanonicalNames = $formFilters.querySelector('.valueClassCanonicalNames')?.value;
-    if(filterClassCanonicalNames != null && filterClassCanonicalNames !== '')
-      filters.push({ name: 'fq', value: 'classCanonicalNames:' + filterClassCanonicalNames });
-
-    var filterObjectTitle = $formFilters.querySelector('.valueObjectTitle')?.value;
-    if(filterObjectTitle != null && filterObjectTitle !== '')
-      filters.push({ name: 'fq', value: 'objectTitle:' + filterObjectTitle });
-
-    var filterApiUrl = $formFilters.querySelector('.valueApiUrl')?.value;
-    if(filterApiUrl != null && filterApiUrl !== '')
-      filters.push({ name: 'fq', value: 'apiUrl:' + filterApiUrl });
-
-    var filterDisplayPage = $formFilters.querySelector('.valueDisplayPage')?.value;
-    if(filterDisplayPage != null && filterDisplayPage !== '')
-      filters.push({ name: 'fq', value: 'displayPage:' + filterDisplayPage });
-
-    var filterDownload = $formFilters.querySelector('.valueDownload')?.value;
-    if(filterDownload != null && filterDownload !== '')
-      filters.push({ name: 'fq', value: 'download:' + filterDownload });
-
-    var filterObjectSuggest = $formFilters.querySelector('.valueObjectSuggest')?.value;
-    if(filterObjectSuggest != null && filterObjectSuggest !== '')
-      filters.push({ name: 'q', value: 'objectSuggest:' + filterObjectSuggest });
-
-    var filterSolrId = $formFilters.querySelector('.valueSolrId')?.value;
-    if(filterSolrId != null && filterSolrId !== '')
-      filters.push({ name: 'fq', value: 'solrId:' + filterSolrId });
-
     var filterClassSimpleName = $formFilters.querySelector('.valueClassSimpleName')?.value;
     if(filterClassSimpleName != null && filterClassSimpleName !== '')
       filters.push({ name: 'fq', value: 'classSimpleName:' + filterClassSimpleName });
+
+    var filterClassCanonicalNames = $formFilters.querySelector('.valueClassCanonicalNames')?.value;
+    if(filterClassCanonicalNames != null && filterClassCanonicalNames !== '')
+      filters.push({ name: 'fq', value: 'classCanonicalNames:' + filterClassCanonicalNames });
 
     var filterSessionId = $formFilters.querySelector('.valueSessionId')?.value;
     if(filterSessionId != null && filterSessionId !== '')
@@ -2355,6 +2331,18 @@ function deletefilterVirtualMachineFilters($formFilters) {
     if(filterSaves != null && filterSaves !== '')
       filters.push({ name: 'fq', value: 'saves:' + filterSaves });
 
+    var filterObjectTitle = $formFilters.querySelector('.valueObjectTitle')?.value;
+    if(filterObjectTitle != null && filterObjectTitle !== '')
+      filters.push({ name: 'fq', value: 'objectTitle:' + filterObjectTitle });
+
+    var filterApiUrl = $formFilters.querySelector('.valueApiUrl')?.value;
+    if(filterApiUrl != null && filterApiUrl !== '')
+      filters.push({ name: 'fq', value: 'apiUrl:' + filterApiUrl });
+
+    var filterDisplayPage = $formFilters.querySelector('.valueDisplayPage')?.value;
+    if(filterDisplayPage != null && filterDisplayPage !== '')
+      filters.push({ name: 'fq', value: 'displayPage:' + filterDisplayPage });
+
     var filterEditPage = $formFilters.querySelector('.valueEditPage')?.value;
     if(filterEditPage != null && filterEditPage !== '')
       filters.push({ name: 'fq', value: 'editPage:' + filterEditPage });
@@ -2363,9 +2351,21 @@ function deletefilterVirtualMachineFilters($formFilters) {
     if(filterUserPage != null && filterUserPage !== '')
       filters.push({ name: 'fq', value: 'userPage:' + filterUserPage });
 
+    var filterDownload = $formFilters.querySelector('.valueDownload')?.value;
+    if(filterDownload != null && filterDownload !== '')
+      filters.push({ name: 'fq', value: 'download:' + filterDownload });
+
+    var filterObjectSuggest = $formFilters.querySelector('.valueObjectSuggest')?.value;
+    if(filterObjectSuggest != null && filterObjectSuggest !== '')
+      filters.push({ name: 'q', value: 'objectSuggest:' + filterObjectSuggest });
+
     var filterObjectText = $formFilters.querySelector('.valueObjectText')?.value;
     if(filterObjectText != null && filterObjectText !== '')
       filters.push({ name: 'fq', value: 'objectText:' + filterObjectText });
+
+    var filterSolrId = $formFilters.querySelector('.valueSolrId')?.value;
+    if(filterSolrId != null && filterSolrId !== '')
+      filters.push({ name: 'fq', value: 'solrId:' + filterSolrId });
 
     var filterHubResource = $formFilters.querySelector('.valueHubResource')?.value;
     if(filterHubResource != null && filterHubResource !== '')

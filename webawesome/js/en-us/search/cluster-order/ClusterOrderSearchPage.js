@@ -110,83 +110,6 @@ Promise.all([
     facetStatsChange('ClusterOrder', 'classCanonicalName', false);
   });
 
-  document.querySelector('#pageSelectSortClusterOrder_classCanonicalNames')?.addEventListener('change', (event) => {
-    sort('ClusterOrder', 'classCanonicalNames', event.currentTarget.value);
-  });
-
-  document.querySelector('#pageStatsClusterOrder_classCanonicalNames')?.addEventListener('wa-show', (event) => {
-    facetStatsChange('ClusterOrder', 'classCanonicalNames', true);
-  });
-  document.querySelector('#pageStatsClusterOrder_classCanonicalNames')?.addEventListener('wa-hide', (event) => {
-    facetStatsChange('ClusterOrder', 'classCanonicalNames', false);
-  });
-
-  document.querySelector('#pageSelectSortClusterOrder_objectTitle')?.addEventListener('change', (event) => {
-    sort('ClusterOrder', 'objectTitle', event.currentTarget.value);
-  });
-
-  document.querySelector('#pageStatsClusterOrder_objectTitle')?.addEventListener('wa-show', (event) => {
-    facetStatsChange('ClusterOrder', 'objectTitle', true);
-  });
-  document.querySelector('#pageStatsClusterOrder_objectTitle')?.addEventListener('wa-hide', (event) => {
-    facetStatsChange('ClusterOrder', 'objectTitle', false);
-  });
-
-  document.querySelector('#pageSelectSortClusterOrder_apiUrl')?.addEventListener('change', (event) => {
-    sort('ClusterOrder', 'apiUrl', event.currentTarget.value);
-  });
-
-  document.querySelector('#pageStatsClusterOrder_apiUrl')?.addEventListener('wa-show', (event) => {
-    facetStatsChange('ClusterOrder', 'apiUrl', true);
-  });
-  document.querySelector('#pageStatsClusterOrder_apiUrl')?.addEventListener('wa-hide', (event) => {
-    facetStatsChange('ClusterOrder', 'apiUrl', false);
-  });
-
-  document.querySelector('#pageSelectSortClusterOrder_displayPage')?.addEventListener('change', (event) => {
-    sort('ClusterOrder', 'displayPage', event.currentTarget.value);
-  });
-
-  document.querySelector('#pageStatsClusterOrder_displayPage')?.addEventListener('wa-show', (event) => {
-    facetStatsChange('ClusterOrder', 'displayPage', true);
-  });
-  document.querySelector('#pageStatsClusterOrder_displayPage')?.addEventListener('wa-hide', (event) => {
-    facetStatsChange('ClusterOrder', 'displayPage', false);
-  });
-
-  document.querySelector('#pageSelectSortClusterOrder_download')?.addEventListener('change', (event) => {
-    sort('ClusterOrder', 'download', event.currentTarget.value);
-  });
-
-  document.querySelector('#pageStatsClusterOrder_download')?.addEventListener('wa-show', (event) => {
-    facetStatsChange('ClusterOrder', 'download', true);
-  });
-  document.querySelector('#pageStatsClusterOrder_download')?.addEventListener('wa-hide', (event) => {
-    facetStatsChange('ClusterOrder', 'download', false);
-  });
-
-  document.querySelector('#pageSelectSortClusterOrder_objectSuggest')?.addEventListener('change', (event) => {
-    sort('ClusterOrder', 'objectSuggest', event.currentTarget.value);
-  });
-
-  document.querySelector('#pageStatsClusterOrder_objectSuggest')?.addEventListener('wa-show', (event) => {
-    facetStatsChange('ClusterOrder', 'objectSuggest', true);
-  });
-  document.querySelector('#pageStatsClusterOrder_objectSuggest')?.addEventListener('wa-hide', (event) => {
-    facetStatsChange('ClusterOrder', 'objectSuggest', false);
-  });
-
-  document.querySelector('#pageSelectSortClusterOrder_solrId')?.addEventListener('change', (event) => {
-    sort('ClusterOrder', 'solrId', event.currentTarget.value);
-  });
-
-  document.querySelector('#pageStatsClusterOrder_solrId')?.addEventListener('wa-show', (event) => {
-    facetStatsChange('ClusterOrder', 'solrId', true);
-  });
-  document.querySelector('#pageStatsClusterOrder_solrId')?.addEventListener('wa-hide', (event) => {
-    facetStatsChange('ClusterOrder', 'solrId', false);
-  });
-
   document.querySelector('#pageSelectSortClusterOrder_classSimpleName')?.addEventListener('change', (event) => {
     sort('ClusterOrder', 'classSimpleName', event.currentTarget.value);
   });
@@ -196,6 +119,17 @@ Promise.all([
   });
   document.querySelector('#pageStatsClusterOrder_classSimpleName')?.addEventListener('wa-hide', (event) => {
     facetStatsChange('ClusterOrder', 'classSimpleName', false);
+  });
+
+  document.querySelector('#pageSelectSortClusterOrder_classCanonicalNames')?.addEventListener('change', (event) => {
+    sort('ClusterOrder', 'classCanonicalNames', event.currentTarget.value);
+  });
+
+  document.querySelector('#pageStatsClusterOrder_classCanonicalNames')?.addEventListener('wa-show', (event) => {
+    facetStatsChange('ClusterOrder', 'classCanonicalNames', true);
+  });
+  document.querySelector('#pageStatsClusterOrder_classCanonicalNames')?.addEventListener('wa-hide', (event) => {
+    facetStatsChange('ClusterOrder', 'classCanonicalNames', false);
   });
 
   document.querySelector('#pageSelectSortClusterOrder_sessionId')?.addEventListener('change', (event) => {
@@ -231,6 +165,39 @@ Promise.all([
     facetStatsChange('ClusterOrder', 'saves', false);
   });
 
+  document.querySelector('#pageSelectSortClusterOrder_objectTitle')?.addEventListener('change', (event) => {
+    sort('ClusterOrder', 'objectTitle', event.currentTarget.value);
+  });
+
+  document.querySelector('#pageStatsClusterOrder_objectTitle')?.addEventListener('wa-show', (event) => {
+    facetStatsChange('ClusterOrder', 'objectTitle', true);
+  });
+  document.querySelector('#pageStatsClusterOrder_objectTitle')?.addEventListener('wa-hide', (event) => {
+    facetStatsChange('ClusterOrder', 'objectTitle', false);
+  });
+
+  document.querySelector('#pageSelectSortClusterOrder_apiUrl')?.addEventListener('change', (event) => {
+    sort('ClusterOrder', 'apiUrl', event.currentTarget.value);
+  });
+
+  document.querySelector('#pageStatsClusterOrder_apiUrl')?.addEventListener('wa-show', (event) => {
+    facetStatsChange('ClusterOrder', 'apiUrl', true);
+  });
+  document.querySelector('#pageStatsClusterOrder_apiUrl')?.addEventListener('wa-hide', (event) => {
+    facetStatsChange('ClusterOrder', 'apiUrl', false);
+  });
+
+  document.querySelector('#pageSelectSortClusterOrder_displayPage')?.addEventListener('change', (event) => {
+    sort('ClusterOrder', 'displayPage', event.currentTarget.value);
+  });
+
+  document.querySelector('#pageStatsClusterOrder_displayPage')?.addEventListener('wa-show', (event) => {
+    facetStatsChange('ClusterOrder', 'displayPage', true);
+  });
+  document.querySelector('#pageStatsClusterOrder_displayPage')?.addEventListener('wa-hide', (event) => {
+    facetStatsChange('ClusterOrder', 'displayPage', false);
+  });
+
   document.querySelector('#pageSelectSortClusterOrder_editPage')?.addEventListener('change', (event) => {
     sort('ClusterOrder', 'editPage', event.currentTarget.value);
   });
@@ -253,6 +220,28 @@ Promise.all([
     facetStatsChange('ClusterOrder', 'userPage', false);
   });
 
+  document.querySelector('#pageSelectSortClusterOrder_download')?.addEventListener('change', (event) => {
+    sort('ClusterOrder', 'download', event.currentTarget.value);
+  });
+
+  document.querySelector('#pageStatsClusterOrder_download')?.addEventListener('wa-show', (event) => {
+    facetStatsChange('ClusterOrder', 'download', true);
+  });
+  document.querySelector('#pageStatsClusterOrder_download')?.addEventListener('wa-hide', (event) => {
+    facetStatsChange('ClusterOrder', 'download', false);
+  });
+
+  document.querySelector('#pageSelectSortClusterOrder_objectSuggest')?.addEventListener('change', (event) => {
+    sort('ClusterOrder', 'objectSuggest', event.currentTarget.value);
+  });
+
+  document.querySelector('#pageStatsClusterOrder_objectSuggest')?.addEventListener('wa-show', (event) => {
+    facetStatsChange('ClusterOrder', 'objectSuggest', true);
+  });
+  document.querySelector('#pageStatsClusterOrder_objectSuggest')?.addEventListener('wa-hide', (event) => {
+    facetStatsChange('ClusterOrder', 'objectSuggest', false);
+  });
+
   document.querySelector('#pageSelectSortClusterOrder_objectText')?.addEventListener('change', (event) => {
     sort('ClusterOrder', 'objectText', event.currentTarget.value);
   });
@@ -262,6 +251,17 @@ Promise.all([
   });
   document.querySelector('#pageStatsClusterOrder_objectText')?.addEventListener('wa-hide', (event) => {
     facetStatsChange('ClusterOrder', 'objectText', false);
+  });
+
+  document.querySelector('#pageSelectSortClusterOrder_solrId')?.addEventListener('change', (event) => {
+    sort('ClusterOrder', 'solrId', event.currentTarget.value);
+  });
+
+  document.querySelector('#pageStatsClusterOrder_solrId')?.addEventListener('wa-show', (event) => {
+    facetStatsChange('ClusterOrder', 'solrId', true);
+  });
+  document.querySelector('#pageStatsClusterOrder_solrId')?.addEventListener('wa-hide', (event) => {
+    facetStatsChange('ClusterOrder', 'solrId', false);
   });
           document.querySelector('#fqClusterOrder_created')?.addEventListener('change', (event) => {
             fqChange('ClusterOrder', event.currentTarget, facetChangeClusterOrderSuccess, facetChangeClusterOrderError);
@@ -389,24 +389,6 @@ Promise.all([
           document.querySelector('#pageFacetRangeEndClusterOrder_displayPage')?.addEventListener('change', (event) => {
             facetRangeEndChange('ClusterOrder', event.currentTarget);
           });
-          document.querySelector('#fqClusterOrder_download')?.addEventListener('change', (event) => {
-            fqChange('ClusterOrder', event.currentTarget, facetChangeClusterOrderSuccess, facetChangeClusterOrderError);
-          });
-          document.querySelector('#buttonFacetClusterOrder_download')?.addEventListener('click', (event) => {
-            facetFieldChange('ClusterOrder', event.currentTarget);
-          });
-          document.querySelector('#pageFacetPivotClusterOrder_download')?.addEventListener('change', (event) => {
-            facetPivotChange('ClusterOrder', event.currentTarget);
-          });
-          document.querySelector('#pageFacetRangeGapClusterOrder_download')?.addEventListener('change', (event) => {
-            facetRangeGapChange('ClusterOrder', event.currentTarget);
-          });
-          document.querySelector('#pageFacetRangeStartClusterOrder_download')?.addEventListener('change', (event) => {
-            facetRangeStartChange('ClusterOrder', event.currentTarget);
-          });
-          document.querySelector('#pageFacetRangeEndClusterOrder_download')?.addEventListener('change', (event) => {
-            facetRangeEndChange('ClusterOrder', event.currentTarget);
-          });
           document.querySelector('#fqClusterOrder_editPage')?.addEventListener('change', (event) => {
             fqChange('ClusterOrder', event.currentTarget, facetChangeClusterOrderSuccess, facetChangeClusterOrderError);
           });
@@ -441,6 +423,24 @@ Promise.all([
             facetRangeStartChange('ClusterOrder', event.currentTarget);
           });
           document.querySelector('#pageFacetRangeEndClusterOrder_userPage')?.addEventListener('change', (event) => {
+            facetRangeEndChange('ClusterOrder', event.currentTarget);
+          });
+          document.querySelector('#fqClusterOrder_download')?.addEventListener('change', (event) => {
+            fqChange('ClusterOrder', event.currentTarget, facetChangeClusterOrderSuccess, facetChangeClusterOrderError);
+          });
+          document.querySelector('#buttonFacetClusterOrder_download')?.addEventListener('click', (event) => {
+            facetFieldChange('ClusterOrder', event.currentTarget);
+          });
+          document.querySelector('#pageFacetPivotClusterOrder_download')?.addEventListener('change', (event) => {
+            facetPivotChange('ClusterOrder', event.currentTarget);
+          });
+          document.querySelector('#pageFacetRangeGapClusterOrder_download')?.addEventListener('change', (event) => {
+            facetRangeGapChange('ClusterOrder', event.currentTarget);
+          });
+          document.querySelector('#pageFacetRangeStartClusterOrder_download')?.addEventListener('change', (event) => {
+            facetRangeStartChange('ClusterOrder', event.currentTarget);
+          });
+          document.querySelector('#pageFacetRangeEndClusterOrder_download')?.addEventListener('change', (event) => {
             facetRangeEndChange('ClusterOrder', event.currentTarget);
           });
 });

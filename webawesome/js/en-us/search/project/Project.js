@@ -28,7 +28,7 @@ async function websocketProject(success) {
       var $i = iTemplate.content;
       var $headerSpan = document.createElement('span');
       $headerSpan.setAttribute('class', '');
-      $headerSpan.innerText = 'modify projects in ' + json.timeRemaining;
+      $headerSpan.textContent = 'modify projects in ' + json.timeRemaining;
       var $x = document.createElement('span');
       $x.setAttribute('class', 'w3-button w3-display-topright ');
       $x.setAttribute('onclick', 'document.querySelector("#card-' + projectResource + '");');
@@ -44,7 +44,7 @@ async function websocketProject(success) {
       $progress.setAttribute('class', 'w3- ');
       $progress.setAttribute('style', 'height: 24px; width: ' + percent + '; ');
       $progress.setAttribute('id', 'progress-' + projectResource);
-      $progress.innerText = numPATCH + '/' + numFound;
+      $progress.textContent = numPATCH + '/' + numFound;
       $card.append($header);
       $header.append($i);
       $header.append($headerSpan);
@@ -73,773 +73,772 @@ async function websocketProjectInner(apiRequest) {
   var empty = apiRequest['empty'];
 
   if(projectResource != null && vars.length > 0) {
-    var queryParams = "?" + Array.from(document.querySelectorAll(".pageSearchVal")).filter(elem => elem.innerText.length > 0).map(elem => elem.innerText).join("&");
+    var queryParams = "?" + Array.from(document.querySelectorAll(".pageSearchVal")).filter(elem => elem.textContent.length > 0).map(elem => elem.textContent).join("&");
     var uri = location.pathname + queryParams;
-    fetch(uri).then(response => {
-      response.text().then(text => {
-        var $response = new DOMParser().parseFromString(text, 'text/html');
-        var inputPk = null;
-        var inputCreated = null;
-        var inputModified = null;
-        var inputArchived = null;
-        var inputTenantResource = null;
-        var inputHubId = null;
-        var inputClusterName = null;
-        var inputProjectName = null;
-        var inputProjectDisplayName = null;
-        var inputProjectTitle = null;
-        var inputDescription = null;
-        var inputProjectFieldOfScience = null;
-        var inputDefaultOpenShiftProject = null;
-        var inputDefaultOpsProject = null;
-        var inputProjectActive = null;
-        var inputGpuEnabled = null;
-        var inputVllmEnabled = null;
-        var inputPodRestartCount = null;
-        var inputPodsRestarting = null;
-        var inputPodTerminatingCount = null;
-        var inputPodsTerminating = null;
-        var inputFullPvcsCount = null;
-        var inputFullPvcs = null;
-        var inputNamespaceTerminating = null;
-        var inputClassCanonicalName = null;
-        var inputClassSimpleName = null;
-        var inputClassCanonicalNames = null;
-        var inputSessionId = null;
-        var inputUserKey = null;
-        var inputSaves = null;
-        var inputObjectTitle = null;
-        var inputApiUrl = null;
-        var inputDisplayPage = null;
-        var inputEditPage = null;
-        var inputUserPage = null;
-        var inputDownload = null;
-        var inputObjectSuggest = null;
-        var inputObjectText = null;
-        var inputSolrId = null;
-        var inputLocalClusterName = null;
-        var inputHubResource = null;
-        var inputClusterResource = null;
-        var inputProjectResource = null;
-        var inputStatusPageTemplateUri = null;
+    fetch(uri).then(async (response) => {
+      const text = await response.text();
+      var $response = new DOMParser().parseFromString(text, 'text/html');
+      var inputPk = null;
+      var inputCreated = null;
+      var inputModified = null;
+      var inputArchived = null;
+      var inputTenantResource = null;
+      var inputHubId = null;
+      var inputClusterName = null;
+      var inputProjectName = null;
+      var inputProjectDisplayName = null;
+      var inputProjectTitle = null;
+      var inputDescription = null;
+      var inputProjectFieldOfScience = null;
+      var inputDefaultOpsProject = null;
+      var inputProjectActive = null;
+      var inputDefaultOpenShiftProject = null;
+      var inputGpuEnabled = null;
+      var inputVllmEnabled = null;
+      var inputPodRestartCount = null;
+      var inputPodsRestarting = null;
+      var inputPodTerminatingCount = null;
+      var inputPodsTerminating = null;
+      var inputFullPvcsCount = null;
+      var inputFullPvcs = null;
+      var inputNamespaceTerminating = null;
+      var inputClassCanonicalName = null;
+      var inputClassSimpleName = null;
+      var inputClassCanonicalNames = null;
+      var inputSessionId = null;
+      var inputUserKey = null;
+      var inputSaves = null;
+      var inputObjectTitle = null;
+      var inputApiUrl = null;
+      var inputDisplayPage = null;
+      var inputEditPage = null;
+      var inputUserPage = null;
+      var inputDownload = null;
+      var inputObjectSuggest = null;
+      var inputObjectText = null;
+      var inputSolrId = null;
+      var inputLocalClusterName = null;
+      var inputHubResource = null;
+      var inputClusterResource = null;
+      var inputProjectResource = null;
+      var inputStatusPageTemplateUri = null;
 
-        if(vars.includes('pk'))
-          inputPk = $response.querySelector('.Project_Page_pk');
-        if(vars.includes('created'))
-          inputCreated = $response.querySelector('.Project_Page_created');
-        if(vars.includes('modified'))
-          inputModified = $response.querySelector('.Project_Page_modified');
-        if(vars.includes('archived'))
-          inputArchived = $response.querySelector('.Project_Page_archived');
-        if(vars.includes('tenantResource'))
-          inputTenantResource = $response.querySelector('.Project_Page_tenantResource');
-        if(vars.includes('hubId'))
-          inputHubId = $response.querySelector('.Project_Page_hubId');
-        if(vars.includes('clusterName'))
-          inputClusterName = $response.querySelector('.Project_Page_clusterName');
-        if(vars.includes('projectName'))
-          inputProjectName = $response.querySelector('.Project_Page_projectName');
-        if(vars.includes('projectDisplayName'))
-          inputProjectDisplayName = $response.querySelector('.Project_Page_projectDisplayName');
-        if(vars.includes('projectTitle'))
-          inputProjectTitle = $response.querySelector('.Project_Page_projectTitle');
-        if(vars.includes('description'))
-          inputDescription = $response.querySelector('.Project_Page_description');
-        if(vars.includes('projectFieldOfScience'))
-          inputProjectFieldOfScience = $response.querySelector('.Project_Page_projectFieldOfScience');
-        if(vars.includes('defaultOpenShiftProject'))
-          inputDefaultOpenShiftProject = $response.querySelector('.Project_Page_defaultOpenShiftProject');
-        if(vars.includes('defaultOpsProject'))
-          inputDefaultOpsProject = $response.querySelector('.Project_Page_defaultOpsProject');
-        if(vars.includes('projectActive'))
-          inputProjectActive = $response.querySelector('.Project_Page_projectActive');
-        if(vars.includes('gpuEnabled'))
-          inputGpuEnabled = $response.querySelector('.Project_Page_gpuEnabled');
-        if(vars.includes('vllmEnabled'))
-          inputVllmEnabled = $response.querySelector('.Project_Page_vllmEnabled');
-        if(vars.includes('podRestartCount'))
-          inputPodRestartCount = $response.querySelector('.Project_Page_podRestartCount');
-        if(vars.includes('podsRestarting'))
-          inputPodsRestarting = $response.querySelector('.Project_Page_podsRestarting');
-        if(vars.includes('podTerminatingCount'))
-          inputPodTerminatingCount = $response.querySelector('.Project_Page_podTerminatingCount');
-        if(vars.includes('podsTerminating'))
-          inputPodsTerminating = $response.querySelector('.Project_Page_podsTerminating');
-        if(vars.includes('fullPvcsCount'))
-          inputFullPvcsCount = $response.querySelector('.Project_Page_fullPvcsCount');
-        if(vars.includes('fullPvcs'))
-          inputFullPvcs = $response.querySelector('.Project_Page_fullPvcs');
-        if(vars.includes('namespaceTerminating'))
-          inputNamespaceTerminating = $response.querySelector('.Project_Page_namespaceTerminating');
-        if(vars.includes('classCanonicalName'))
-          inputClassCanonicalName = $response.querySelector('.Project_Page_classCanonicalName');
-        if(vars.includes('classSimpleName'))
-          inputClassSimpleName = $response.querySelector('.Project_Page_classSimpleName');
-        if(vars.includes('classCanonicalNames'))
-          inputClassCanonicalNames = $response.querySelector('.Project_Page_classCanonicalNames');
-        if(vars.includes('sessionId'))
-          inputSessionId = $response.querySelector('.Project_Page_sessionId');
-        if(vars.includes('userKey'))
-          inputUserKey = $response.querySelector('.Project_Page_userKey');
-        if(vars.includes('saves'))
-          inputSaves = $response.querySelector('.Project_Page_saves');
-        if(vars.includes('objectTitle'))
-          inputObjectTitle = $response.querySelector('.Project_Page_objectTitle');
-        if(vars.includes('apiUrl'))
-          inputApiUrl = $response.querySelector('.Project_Page_apiUrl');
-        if(vars.includes('displayPage'))
-          inputDisplayPage = $response.querySelector('.Project_Page_displayPage');
-        if(vars.includes('editPage'))
-          inputEditPage = $response.querySelector('.Project_Page_editPage');
-        if(vars.includes('userPage'))
-          inputUserPage = $response.querySelector('.Project_Page_userPage');
-        if(vars.includes('download'))
-          inputDownload = $response.querySelector('.Project_Page_download');
-        if(vars.includes('objectSuggest'))
-          inputObjectSuggest = $response.querySelector('.Project_Page_objectSuggest');
-        if(vars.includes('objectText'))
-          inputObjectText = $response.querySelector('.Project_Page_objectText');
-        if(vars.includes('solrId'))
-          inputSolrId = $response.querySelector('.Project_Page_solrId');
-        if(vars.includes('localClusterName'))
-          inputLocalClusterName = $response.querySelector('.Project_Page_localClusterName');
-        if(vars.includes('hubResource'))
-          inputHubResource = $response.querySelector('.Project_Page_hubResource');
-        if(vars.includes('clusterResource'))
-          inputClusterResource = $response.querySelector('.Project_Page_clusterResource');
-        if(vars.includes('projectResource'))
-          inputProjectResource = $response.querySelector('.Project_Page_projectResource');
-        if(vars.includes('statusPageTemplateUri'))
-          inputStatusPageTemplateUri = $response.querySelector('.Project_Page_statusPageTemplateUri');
+      if(vars.includes('pk'))
+        inputPk = $response.querySelector('.Project_Page_pk');
+      if(vars.includes('created'))
+        inputCreated = $response.querySelector('.Project_Page_created');
+      if(vars.includes('modified'))
+        inputModified = $response.querySelector('.Project_Page_modified');
+      if(vars.includes('archived'))
+        inputArchived = $response.querySelector('.Project_Page_archived');
+      if(vars.includes('tenantResource'))
+        inputTenantResource = $response.querySelector('.Project_Page_tenantResource');
+      if(vars.includes('hubId'))
+        inputHubId = $response.querySelector('.Project_Page_hubId');
+      if(vars.includes('clusterName'))
+        inputClusterName = $response.querySelector('.Project_Page_clusterName');
+      if(vars.includes('projectName'))
+        inputProjectName = $response.querySelector('.Project_Page_projectName');
+      if(vars.includes('projectDisplayName'))
+        inputProjectDisplayName = $response.querySelector('.Project_Page_projectDisplayName');
+      if(vars.includes('projectTitle'))
+        inputProjectTitle = $response.querySelector('.Project_Page_projectTitle');
+      if(vars.includes('description'))
+        inputDescription = $response.querySelector('.Project_Page_description');
+      if(vars.includes('projectFieldOfScience'))
+        inputProjectFieldOfScience = $response.querySelector('.Project_Page_projectFieldOfScience');
+      if(vars.includes('defaultOpsProject'))
+        inputDefaultOpsProject = $response.querySelector('.Project_Page_defaultOpsProject');
+      if(vars.includes('projectActive'))
+        inputProjectActive = $response.querySelector('.Project_Page_projectActive');
+      if(vars.includes('defaultOpenShiftProject'))
+        inputDefaultOpenShiftProject = $response.querySelector('.Project_Page_defaultOpenShiftProject');
+      if(vars.includes('gpuEnabled'))
+        inputGpuEnabled = $response.querySelector('.Project_Page_gpuEnabled');
+      if(vars.includes('vllmEnabled'))
+        inputVllmEnabled = $response.querySelector('.Project_Page_vllmEnabled');
+      if(vars.includes('podRestartCount'))
+        inputPodRestartCount = $response.querySelector('.Project_Page_podRestartCount');
+      if(vars.includes('podsRestarting'))
+        inputPodsRestarting = $response.querySelector('.Project_Page_podsRestarting');
+      if(vars.includes('podTerminatingCount'))
+        inputPodTerminatingCount = $response.querySelector('.Project_Page_podTerminatingCount');
+      if(vars.includes('podsTerminating'))
+        inputPodsTerminating = $response.querySelector('.Project_Page_podsTerminating');
+      if(vars.includes('fullPvcsCount'))
+        inputFullPvcsCount = $response.querySelector('.Project_Page_fullPvcsCount');
+      if(vars.includes('fullPvcs'))
+        inputFullPvcs = $response.querySelector('.Project_Page_fullPvcs');
+      if(vars.includes('namespaceTerminating'))
+        inputNamespaceTerminating = $response.querySelector('.Project_Page_namespaceTerminating');
+      if(vars.includes('classCanonicalName'))
+        inputClassCanonicalName = $response.querySelector('.Project_Page_classCanonicalName');
+      if(vars.includes('classSimpleName'))
+        inputClassSimpleName = $response.querySelector('.Project_Page_classSimpleName');
+      if(vars.includes('classCanonicalNames'))
+        inputClassCanonicalNames = $response.querySelector('.Project_Page_classCanonicalNames');
+      if(vars.includes('sessionId'))
+        inputSessionId = $response.querySelector('.Project_Page_sessionId');
+      if(vars.includes('userKey'))
+        inputUserKey = $response.querySelector('.Project_Page_userKey');
+      if(vars.includes('saves'))
+        inputSaves = $response.querySelector('.Project_Page_saves');
+      if(vars.includes('objectTitle'))
+        inputObjectTitle = $response.querySelector('.Project_Page_objectTitle');
+      if(vars.includes('apiUrl'))
+        inputApiUrl = $response.querySelector('.Project_Page_apiUrl');
+      if(vars.includes('displayPage'))
+        inputDisplayPage = $response.querySelector('.Project_Page_displayPage');
+      if(vars.includes('editPage'))
+        inputEditPage = $response.querySelector('.Project_Page_editPage');
+      if(vars.includes('userPage'))
+        inputUserPage = $response.querySelector('.Project_Page_userPage');
+      if(vars.includes('download'))
+        inputDownload = $response.querySelector('.Project_Page_download');
+      if(vars.includes('objectSuggest'))
+        inputObjectSuggest = $response.querySelector('.Project_Page_objectSuggest');
+      if(vars.includes('objectText'))
+        inputObjectText = $response.querySelector('.Project_Page_objectText');
+      if(vars.includes('solrId'))
+        inputSolrId = $response.querySelector('.Project_Page_solrId');
+      if(vars.includes('localClusterName'))
+        inputLocalClusterName = $response.querySelector('.Project_Page_localClusterName');
+      if(vars.includes('hubResource'))
+        inputHubResource = $response.querySelector('.Project_Page_hubResource');
+      if(vars.includes('clusterResource'))
+        inputClusterResource = $response.querySelector('.Project_Page_clusterResource');
+      if(vars.includes('projectResource'))
+        inputProjectResource = $response.querySelector('.Project_Page_projectResource');
+      if(vars.includes('statusPageTemplateUri'))
+        inputStatusPageTemplateUri = $response.querySelector('.Project_Page_statusPageTemplateUri');
 
-        window.result = JSON.parse($response.querySelector('.pageForm .result')?.value);
-        window.listProject = JSON.parse($response.querySelector('.pageForm .listProject')?.value);
-        jsWebsocketProject(projectResource, vars, $response);
+      window.result = JSON.parse($response.querySelector('.pageForm .result')?.value);
+      window.listProjectPage = JSON.parse($response.querySelector('.pageForm .listProject')?.value);
+      jsWebsocketProject(projectResource, vars, $response);
 
 
-        if(inputPk) {
-          document.querySelectorAll('.Project_Page_pk').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputPk.getAttribute('value');
-            else
-              item.textContent = inputPk.textContent;
-          });
-          addGlow(document.querySelector('.Project_Page_pk'));
-        }
+      if(inputPk) {
+        document.querySelectorAll('.Project_Page_pk').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputPk.getAttribute('value');
+          else
+            item.textContent = inputPk.textContent;
+        });
+        addGlow(document.querySelector('.Project_Page_pk'));
+      }
 
-        if(inputCreated) {
-          document.querySelectorAll('.Project_Page_created').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputCreated.getAttribute('value');
-            else
-              item.textContent = inputCreated.textContent;
-          });
-          addGlow(document.querySelector('.Project_Page_created'));
-        }
+      if(inputCreated) {
+        document.querySelectorAll('.Project_Page_created').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputCreated.getAttribute('value');
+          else
+            item.textContent = inputCreated.textContent;
+        });
+        addGlow(document.querySelector('.Project_Page_created'));
+      }
 
-        if(inputModified) {
-          document.querySelectorAll('.Project_Page_modified').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputModified.getAttribute('value');
-            else
-              item.textContent = inputModified.textContent;
-          });
-          addGlow(document.querySelector('.Project_Page_modified'));
-        }
+      if(inputModified) {
+        document.querySelectorAll('.Project_Page_modified').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputModified.getAttribute('value');
+          else
+            item.textContent = inputModified.textContent;
+        });
+        addGlow(document.querySelector('.Project_Page_modified'));
+      }
 
-        if(inputArchived) {
-          document.querySelectorAll('.Project_Page_archived').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputArchived.getAttribute('value');
-            else
-              item.textContent = inputArchived.textContent;
-          });
-          addGlow(document.querySelector('.Project_Page_archived'));
-        }
+      if(inputArchived) {
+        document.querySelectorAll('.Project_Page_archived').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputArchived.getAttribute('value');
+          else
+            item.textContent = inputArchived.textContent;
+        });
+        addGlow(document.querySelector('.Project_Page_archived'));
+      }
 
-        if(inputTenantResource) {
-          document.querySelectorAll('.Project_Page_tenantResource').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputTenantResource.getAttribute('value');
-            else
-              item.textContent = inputTenantResource.textContent;
-          });
-          addGlow(document.querySelector('.Project_Page_tenantResource'));
-        }
+      if(inputTenantResource) {
+        document.querySelectorAll('.Project_Page_tenantResource').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputTenantResource.getAttribute('value');
+          else
+            item.textContent = inputTenantResource.textContent;
+        });
+        addGlow(document.querySelector('.Project_Page_tenantResource'));
+      }
 
-        if(inputHubId) {
-          document.querySelectorAll('.Project_Page_hubId').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputHubId.getAttribute('value');
-            else
-              item.textContent = inputHubId.textContent;
-          });
-          addGlow(document.querySelector('.Project_Page_hubId'));
-        }
+      if(inputHubId) {
+        document.querySelectorAll('.Project_Page_hubId').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputHubId.getAttribute('value');
+          else
+            item.textContent = inputHubId.textContent;
+        });
+        addGlow(document.querySelector('.Project_Page_hubId'));
+      }
 
-        if(inputClusterName) {
-          document.querySelectorAll('.Project_Page_clusterName').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputClusterName.getAttribute('value');
-            else
-              item.textContent = inputClusterName.textContent;
-          });
-          addGlow(document.querySelector('.Project_Page_clusterName'));
-        }
+      if(inputClusterName) {
+        document.querySelectorAll('.Project_Page_clusterName').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputClusterName.getAttribute('value');
+          else
+            item.textContent = inputClusterName.textContent;
+        });
+        addGlow(document.querySelector('.Project_Page_clusterName'));
+      }
 
-        if(inputProjectName) {
-          document.querySelectorAll('.Project_Page_projectName').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputProjectName.getAttribute('value');
-            else
-              item.textContent = inputProjectName.textContent;
-          });
-          addGlow(document.querySelector('.Project_Page_projectName'));
-        }
+      if(inputProjectName) {
+        document.querySelectorAll('.Project_Page_projectName').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputProjectName.getAttribute('value');
+          else
+            item.textContent = inputProjectName.textContent;
+        });
+        addGlow(document.querySelector('.Project_Page_projectName'));
+      }
 
-        if(inputProjectDisplayName) {
-          document.querySelectorAll('.Project_Page_projectDisplayName').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputProjectDisplayName.getAttribute('value');
-            else
-              item.textContent = inputProjectDisplayName.textContent;
-          });
-          addGlow(document.querySelector('.Project_Page_projectDisplayName'));
-        }
+      if(inputProjectDisplayName) {
+        document.querySelectorAll('.Project_Page_projectDisplayName').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputProjectDisplayName.getAttribute('value');
+          else
+            item.textContent = inputProjectDisplayName.textContent;
+        });
+        addGlow(document.querySelector('.Project_Page_projectDisplayName'));
+      }
 
-        if(inputProjectTitle) {
-          document.querySelectorAll('.Project_Page_projectTitle').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputProjectTitle.getAttribute('value');
-            else
-              item.textContent = inputProjectTitle.textContent;
-          });
-          addGlow(document.querySelector('.Project_Page_projectTitle'));
-        }
+      if(inputProjectTitle) {
+        document.querySelectorAll('.Project_Page_projectTitle').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputProjectTitle.getAttribute('value');
+          else
+            item.textContent = inputProjectTitle.textContent;
+        });
+        addGlow(document.querySelector('.Project_Page_projectTitle'));
+      }
 
-        if(inputDescription) {
-          document.querySelectorAll('.Project_Page_description').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputDescription.getAttribute('value');
-            else
-              item.textContent = inputDescription.textContent;
-          });
-          addGlow(document.querySelector('.Project_Page_description'));
-        }
+      if(inputDescription) {
+        document.querySelectorAll('.Project_Page_description').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputDescription.getAttribute('value');
+          else
+            item.textContent = inputDescription.textContent;
+        });
+        addGlow(document.querySelector('.Project_Page_description'));
+      }
 
-        if(inputProjectFieldOfScience) {
-          document.querySelectorAll('.Project_Page_projectFieldOfScience').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputProjectFieldOfScience.getAttribute('value');
-            else
-              item.textContent = inputProjectFieldOfScience.textContent;
-          });
-          addGlow(document.querySelector('.Project_Page_projectFieldOfScience'));
-        }
+      if(inputProjectFieldOfScience) {
+        document.querySelectorAll('.Project_Page_projectFieldOfScience').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputProjectFieldOfScience.getAttribute('value');
+          else
+            item.textContent = inputProjectFieldOfScience.textContent;
+        });
+        addGlow(document.querySelector('.Project_Page_projectFieldOfScience'));
+      }
 
-        if(inputDefaultOpenShiftProject) {
-          document.querySelectorAll('.Project_Page_defaultOpenShiftProject').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputDefaultOpenShiftProject.getAttribute('value');
-            else
-              item.textContent = inputDefaultOpenShiftProject.textContent;
-          });
-          addGlow(document.querySelector('.Project_Page_defaultOpenShiftProject'));
-        }
+      if(inputDefaultOpsProject) {
+        document.querySelectorAll('.Project_Page_defaultOpsProject').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputDefaultOpsProject.getAttribute('value');
+          else
+            item.textContent = inputDefaultOpsProject.textContent;
+        });
+        addGlow(document.querySelector('.Project_Page_defaultOpsProject'));
+      }
 
-        if(inputDefaultOpsProject) {
-          document.querySelectorAll('.Project_Page_defaultOpsProject').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputDefaultOpsProject.getAttribute('value');
-            else
-              item.textContent = inputDefaultOpsProject.textContent;
-          });
-          addGlow(document.querySelector('.Project_Page_defaultOpsProject'));
-        }
+      if(inputProjectActive) {
+        document.querySelectorAll('.Project_Page_projectActive').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputProjectActive.getAttribute('value');
+          else
+            item.textContent = inputProjectActive.textContent;
+        });
+        addGlow(document.querySelector('.Project_Page_projectActive'));
+      }
 
-        if(inputProjectActive) {
-          document.querySelectorAll('.Project_Page_projectActive').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputProjectActive.getAttribute('value');
-            else
-              item.textContent = inputProjectActive.textContent;
-          });
-          addGlow(document.querySelector('.Project_Page_projectActive'));
-        }
+      if(inputDefaultOpenShiftProject) {
+        document.querySelectorAll('.Project_Page_defaultOpenShiftProject').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputDefaultOpenShiftProject.getAttribute('value');
+          else
+            item.textContent = inputDefaultOpenShiftProject.textContent;
+        });
+        addGlow(document.querySelector('.Project_Page_defaultOpenShiftProject'));
+      }
 
-        if(inputGpuEnabled) {
-          document.querySelectorAll('.Project_Page_gpuEnabled').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputGpuEnabled.getAttribute('value');
-            else
-              item.textContent = inputGpuEnabled.textContent;
-          });
-          addGlow(document.querySelector('.Project_Page_gpuEnabled'));
-        }
+      if(inputGpuEnabled) {
+        document.querySelectorAll('.Project_Page_gpuEnabled').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputGpuEnabled.getAttribute('value');
+          else
+            item.textContent = inputGpuEnabled.textContent;
+        });
+        addGlow(document.querySelector('.Project_Page_gpuEnabled'));
+      }
 
-        if(inputVllmEnabled) {
-          document.querySelectorAll('.Project_Page_vllmEnabled').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputVllmEnabled.getAttribute('value');
-            else
-              item.textContent = inputVllmEnabled.textContent;
-          });
-          addGlow(document.querySelector('.Project_Page_vllmEnabled'));
-        }
+      if(inputVllmEnabled) {
+        document.querySelectorAll('.Project_Page_vllmEnabled').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputVllmEnabled.getAttribute('value');
+          else
+            item.textContent = inputVllmEnabled.textContent;
+        });
+        addGlow(document.querySelector('.Project_Page_vllmEnabled'));
+      }
 
-        if(inputPodRestartCount) {
-          document.querySelectorAll('.Project_Page_podRestartCount').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputPodRestartCount.getAttribute('value');
-            else
-              item.textContent = inputPodRestartCount.textContent;
-          });
-          addGlow(document.querySelector('.Project_Page_podRestartCount'));
-        }
+      if(inputPodRestartCount) {
+        document.querySelectorAll('.Project_Page_podRestartCount').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputPodRestartCount.getAttribute('value');
+          else
+            item.textContent = inputPodRestartCount.textContent;
+        });
+        addGlow(document.querySelector('.Project_Page_podRestartCount'));
+      }
 
-        if(inputPodsRestarting) {
-          document.querySelectorAll('.Project_Page_podsRestarting').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputPodsRestarting.getAttribute('value');
-            else
-              item.textContent = inputPodsRestarting.textContent;
-          });
-          addGlow(document.querySelector('.Project_Page_podsRestarting'));
-        }
+      if(inputPodsRestarting) {
+        document.querySelectorAll('.Project_Page_podsRestarting').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputPodsRestarting.getAttribute('value');
+          else
+            item.textContent = inputPodsRestarting.textContent;
+        });
+        addGlow(document.querySelector('.Project_Page_podsRestarting'));
+      }
 
-        if(inputPodTerminatingCount) {
-          document.querySelectorAll('.Project_Page_podTerminatingCount').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputPodTerminatingCount.getAttribute('value');
-            else
-              item.textContent = inputPodTerminatingCount.textContent;
-          });
-          addGlow(document.querySelector('.Project_Page_podTerminatingCount'));
-        }
+      if(inputPodTerminatingCount) {
+        document.querySelectorAll('.Project_Page_podTerminatingCount').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputPodTerminatingCount.getAttribute('value');
+          else
+            item.textContent = inputPodTerminatingCount.textContent;
+        });
+        addGlow(document.querySelector('.Project_Page_podTerminatingCount'));
+      }
 
-        if(inputPodsTerminating) {
-          document.querySelectorAll('.Project_Page_podsTerminating').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputPodsTerminating.getAttribute('value');
-            else
-              item.textContent = inputPodsTerminating.textContent;
-          });
-          addGlow(document.querySelector('.Project_Page_podsTerminating'));
-        }
+      if(inputPodsTerminating) {
+        document.querySelectorAll('.Project_Page_podsTerminating').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputPodsTerminating.getAttribute('value');
+          else
+            item.textContent = inputPodsTerminating.textContent;
+        });
+        addGlow(document.querySelector('.Project_Page_podsTerminating'));
+      }
 
-        if(inputFullPvcsCount) {
-          document.querySelectorAll('.Project_Page_fullPvcsCount').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputFullPvcsCount.getAttribute('value');
-            else
-              item.textContent = inputFullPvcsCount.textContent;
-          });
-          addGlow(document.querySelector('.Project_Page_fullPvcsCount'));
-        }
+      if(inputFullPvcsCount) {
+        document.querySelectorAll('.Project_Page_fullPvcsCount').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputFullPvcsCount.getAttribute('value');
+          else
+            item.textContent = inputFullPvcsCount.textContent;
+        });
+        addGlow(document.querySelector('.Project_Page_fullPvcsCount'));
+      }
 
-        if(inputFullPvcs) {
-          document.querySelectorAll('.Project_Page_fullPvcs').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputFullPvcs.getAttribute('value');
-            else
-              item.textContent = inputFullPvcs.textContent;
-          });
-          addGlow(document.querySelector('.Project_Page_fullPvcs'));
-        }
+      if(inputFullPvcs) {
+        document.querySelectorAll('.Project_Page_fullPvcs').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputFullPvcs.getAttribute('value');
+          else
+            item.textContent = inputFullPvcs.textContent;
+        });
+        addGlow(document.querySelector('.Project_Page_fullPvcs'));
+      }
 
-        if(inputNamespaceTerminating) {
-          document.querySelectorAll('.Project_Page_namespaceTerminating').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputNamespaceTerminating.getAttribute('value');
-            else
-              item.textContent = inputNamespaceTerminating.textContent;
-          });
-          addGlow(document.querySelector('.Project_Page_namespaceTerminating'));
-        }
+      if(inputNamespaceTerminating) {
+        document.querySelectorAll('.Project_Page_namespaceTerminating').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputNamespaceTerminating.getAttribute('value');
+          else
+            item.textContent = inputNamespaceTerminating.textContent;
+        });
+        addGlow(document.querySelector('.Project_Page_namespaceTerminating'));
+      }
 
-        if(inputClassCanonicalName) {
-          document.querySelectorAll('.Project_Page_classCanonicalName').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputClassCanonicalName.getAttribute('value');
-            else
-              item.textContent = inputClassCanonicalName.textContent;
-          });
-          addGlow(document.querySelector('.Project_Page_classCanonicalName'));
-        }
+      if(inputClassCanonicalName) {
+        document.querySelectorAll('.Project_Page_classCanonicalName').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputClassCanonicalName.getAttribute('value');
+          else
+            item.textContent = inputClassCanonicalName.textContent;
+        });
+        addGlow(document.querySelector('.Project_Page_classCanonicalName'));
+      }
 
-        if(inputClassSimpleName) {
-          document.querySelectorAll('.Project_Page_classSimpleName').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputClassSimpleName.getAttribute('value');
-            else
-              item.textContent = inputClassSimpleName.textContent;
-          });
-          addGlow(document.querySelector('.Project_Page_classSimpleName'));
-        }
+      if(inputClassSimpleName) {
+        document.querySelectorAll('.Project_Page_classSimpleName').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputClassSimpleName.getAttribute('value');
+          else
+            item.textContent = inputClassSimpleName.textContent;
+        });
+        addGlow(document.querySelector('.Project_Page_classSimpleName'));
+      }
 
-        if(inputClassCanonicalNames) {
-          document.querySelectorAll('.Project_Page_classCanonicalNames').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputClassCanonicalNames.getAttribute('value');
-            else
-              item.textContent = inputClassCanonicalNames.textContent;
-          });
-          addGlow(document.querySelector('.Project_Page_classCanonicalNames'));
-        }
+      if(inputClassCanonicalNames) {
+        document.querySelectorAll('.Project_Page_classCanonicalNames').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputClassCanonicalNames.getAttribute('value');
+          else
+            item.textContent = inputClassCanonicalNames.textContent;
+        });
+        addGlow(document.querySelector('.Project_Page_classCanonicalNames'));
+      }
 
-        if(inputSessionId) {
-          document.querySelectorAll('.Project_Page_sessionId').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputSessionId.getAttribute('value');
-            else
-              item.textContent = inputSessionId.textContent;
-          });
-          addGlow(document.querySelector('.Project_Page_sessionId'));
-        }
+      if(inputSessionId) {
+        document.querySelectorAll('.Project_Page_sessionId').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputSessionId.getAttribute('value');
+          else
+            item.textContent = inputSessionId.textContent;
+        });
+        addGlow(document.querySelector('.Project_Page_sessionId'));
+      }
 
-        if(inputUserKey) {
-          document.querySelectorAll('.Project_Page_userKey').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputUserKey.getAttribute('value');
-            else
-              item.textContent = inputUserKey.textContent;
-          });
-          addGlow(document.querySelector('.Project_Page_userKey'));
-        }
+      if(inputUserKey) {
+        document.querySelectorAll('.Project_Page_userKey').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputUserKey.getAttribute('value');
+          else
+            item.textContent = inputUserKey.textContent;
+        });
+        addGlow(document.querySelector('.Project_Page_userKey'));
+      }
 
-        if(inputSaves) {
-          document.querySelectorAll('.Project_Page_saves').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputSaves.getAttribute('value');
-            else
-              item.textContent = inputSaves.textContent;
-          });
-          addGlow(document.querySelector('.Project_Page_saves'));
-        }
+      if(inputSaves) {
+        document.querySelectorAll('.Project_Page_saves').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputSaves.getAttribute('value');
+          else
+            item.textContent = inputSaves.textContent;
+        });
+        addGlow(document.querySelector('.Project_Page_saves'));
+      }
 
-        if(inputObjectTitle) {
-          document.querySelectorAll('.Project_Page_objectTitle').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputObjectTitle.getAttribute('value');
-            else
-              item.textContent = inputObjectTitle.textContent;
-          });
-          addGlow(document.querySelector('.Project_Page_objectTitle'));
-        }
+      if(inputObjectTitle) {
+        document.querySelectorAll('.Project_Page_objectTitle').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputObjectTitle.getAttribute('value');
+          else
+            item.textContent = inputObjectTitle.textContent;
+        });
+        addGlow(document.querySelector('.Project_Page_objectTitle'));
+      }
 
-        if(inputApiUrl) {
-          document.querySelectorAll('.Project_Page_apiUrl').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputApiUrl.getAttribute('value');
-            else
-              item.textContent = inputApiUrl.textContent;
-          });
-          addGlow(document.querySelector('.Project_Page_apiUrl'));
-        }
+      if(inputApiUrl) {
+        document.querySelectorAll('.Project_Page_apiUrl').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputApiUrl.getAttribute('value');
+          else
+            item.textContent = inputApiUrl.textContent;
+        });
+        addGlow(document.querySelector('.Project_Page_apiUrl'));
+      }
 
-        if(inputDisplayPage) {
-          document.querySelectorAll('.Project_Page_displayPage').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputDisplayPage.getAttribute('value');
-            else
-              item.textContent = inputDisplayPage.textContent;
-          });
-          addGlow(document.querySelector('.Project_Page_displayPage'));
-        }
+      if(inputDisplayPage) {
+        document.querySelectorAll('.Project_Page_displayPage').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputDisplayPage.getAttribute('value');
+          else
+            item.textContent = inputDisplayPage.textContent;
+        });
+        addGlow(document.querySelector('.Project_Page_displayPage'));
+      }
 
-        if(inputEditPage) {
-          document.querySelectorAll('.Project_Page_editPage').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputEditPage.getAttribute('value');
-            else
-              item.textContent = inputEditPage.textContent;
-          });
-          addGlow(document.querySelector('.Project_Page_editPage'));
-        }
+      if(inputEditPage) {
+        document.querySelectorAll('.Project_Page_editPage').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputEditPage.getAttribute('value');
+          else
+            item.textContent = inputEditPage.textContent;
+        });
+        addGlow(document.querySelector('.Project_Page_editPage'));
+      }
 
-        if(inputUserPage) {
-          document.querySelectorAll('.Project_Page_userPage').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputUserPage.getAttribute('value');
-            else
-              item.textContent = inputUserPage.textContent;
-          });
-          addGlow(document.querySelector('.Project_Page_userPage'));
-        }
+      if(inputUserPage) {
+        document.querySelectorAll('.Project_Page_userPage').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputUserPage.getAttribute('value');
+          else
+            item.textContent = inputUserPage.textContent;
+        });
+        addGlow(document.querySelector('.Project_Page_userPage'));
+      }
 
-        if(inputDownload) {
-          document.querySelectorAll('.Project_Page_download').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputDownload.getAttribute('value');
-            else
-              item.textContent = inputDownload.textContent;
-          });
-          addGlow(document.querySelector('.Project_Page_download'));
-        }
+      if(inputDownload) {
+        document.querySelectorAll('.Project_Page_download').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputDownload.getAttribute('value');
+          else
+            item.textContent = inputDownload.textContent;
+        });
+        addGlow(document.querySelector('.Project_Page_download'));
+      }
 
-        if(inputObjectSuggest) {
-          document.querySelectorAll('.Project_Page_objectSuggest').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputObjectSuggest.getAttribute('value');
-            else
-              item.textContent = inputObjectSuggest.textContent;
-          });
-          addGlow(document.querySelector('.Project_Page_objectSuggest'));
-        }
+      if(inputObjectSuggest) {
+        document.querySelectorAll('.Project_Page_objectSuggest').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputObjectSuggest.getAttribute('value');
+          else
+            item.textContent = inputObjectSuggest.textContent;
+        });
+        addGlow(document.querySelector('.Project_Page_objectSuggest'));
+      }
 
-        if(inputObjectText) {
-          document.querySelectorAll('.Project_Page_objectText').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputObjectText.getAttribute('value');
-            else
-              item.textContent = inputObjectText.textContent;
-          });
-          addGlow(document.querySelector('.Project_Page_objectText'));
-        }
+      if(inputObjectText) {
+        document.querySelectorAll('.Project_Page_objectText').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputObjectText.getAttribute('value');
+          else
+            item.textContent = inputObjectText.textContent;
+        });
+        addGlow(document.querySelector('.Project_Page_objectText'));
+      }
 
-        if(inputSolrId) {
-          document.querySelectorAll('.Project_Page_solrId').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputSolrId.getAttribute('value');
-            else
-              item.textContent = inputSolrId.textContent;
-          });
-          addGlow(document.querySelector('.Project_Page_solrId'));
-        }
+      if(inputSolrId) {
+        document.querySelectorAll('.Project_Page_solrId').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputSolrId.getAttribute('value');
+          else
+            item.textContent = inputSolrId.textContent;
+        });
+        addGlow(document.querySelector('.Project_Page_solrId'));
+      }
 
-        if(inputLocalClusterName) {
-          document.querySelectorAll('.Project_Page_localClusterName').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputLocalClusterName.getAttribute('value');
-            else
-              item.textContent = inputLocalClusterName.textContent;
-          });
-          addGlow(document.querySelector('.Project_Page_localClusterName'));
-        }
+      if(inputLocalClusterName) {
+        document.querySelectorAll('.Project_Page_localClusterName').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputLocalClusterName.getAttribute('value');
+          else
+            item.textContent = inputLocalClusterName.textContent;
+        });
+        addGlow(document.querySelector('.Project_Page_localClusterName'));
+      }
 
-        if(inputHubResource) {
-          document.querySelectorAll('.Project_Page_hubResource').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputHubResource.getAttribute('value');
-            else
-              item.textContent = inputHubResource.textContent;
-          });
-          addGlow(document.querySelector('.Project_Page_hubResource'));
-        }
+      if(inputHubResource) {
+        document.querySelectorAll('.Project_Page_hubResource').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputHubResource.getAttribute('value');
+          else
+            item.textContent = inputHubResource.textContent;
+        });
+        addGlow(document.querySelector('.Project_Page_hubResource'));
+      }
 
-        if(inputClusterResource) {
-          document.querySelectorAll('.Project_Page_clusterResource').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputClusterResource.getAttribute('value');
-            else
-              item.textContent = inputClusterResource.textContent;
-          });
-          addGlow(document.querySelector('.Project_Page_clusterResource'));
-        }
+      if(inputClusterResource) {
+        document.querySelectorAll('.Project_Page_clusterResource').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputClusterResource.getAttribute('value');
+          else
+            item.textContent = inputClusterResource.textContent;
+        });
+        addGlow(document.querySelector('.Project_Page_clusterResource'));
+      }
 
-        if(inputProjectResource) {
-          document.querySelectorAll('.Project_Page_projectResource').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputProjectResource.getAttribute('value');
-            else
-              item.textContent = inputProjectResource.textContent;
-          });
-          addGlow(document.querySelector('.Project_Page_projectResource'));
-        }
+      if(inputProjectResource) {
+        document.querySelectorAll('.Project_Page_projectResource').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputProjectResource.getAttribute('value');
+          else
+            item.textContent = inputProjectResource.textContent;
+        });
+        addGlow(document.querySelector('.Project_Page_projectResource'));
+      }
 
-        if(inputStatusPageTemplateUri) {
-          document.querySelectorAll('.Project_Page_statusPageTemplateUri').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputStatusPageTemplateUri.getAttribute('value');
-            else
-              item.textContent = inputStatusPageTemplateUri.textContent;
-          });
-          addGlow(document.querySelector('.Project_Page_statusPageTemplateUri'));
-        }
+      if(inputStatusPageTemplateUri) {
+        document.querySelectorAll('.Project_Page_statusPageTemplateUri').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputStatusPageTemplateUri.getAttribute('value');
+          else
+            item.textContent = inputStatusPageTemplateUri.textContent;
+        });
+        addGlow(document.querySelector('.Project_Page_statusPageTemplateUri'));
+      }
 
-          pageGraphProject();
-      });
+      await pageGraphProject();
     });
   }
 }
 
-function pageGraphProject(apiRequest) {
+async function pageGraphProject() {
   var r = document.querySelector('.pageForm .pageResponse')?.value;
   if(r) {
     var json = JSON.parse(r);
@@ -942,7 +941,7 @@ function pageGraphProject(apiRequest) {
 }
 
 function animateStats() {
-  document.querySelector('#pageSearchVal-fqProject_time').innerText = '';
+  document.querySelector('#pageSearchVal-fqProject_time').textContent = '';
   searchPage('Project', function() {
     let speedRate = parseFloat(document.querySelector('#animateStatsSpeed')?.value) * 1000;
     let xStep = parseFloat(document.querySelector('#animateStatsStep')?.value);
@@ -1032,16 +1031,6 @@ function searchProjectFilters($formFilters) {
     if(filterProjectFieldOfScience != null && filterProjectFieldOfScience !== '')
       filters.push({ name: 'fq', value: 'projectFieldOfScience:' + filterProjectFieldOfScience });
 
-    var $filterDefaultOpenShiftProjectCheckbox = $formFilters.querySelector('input.valueDefaultOpenShiftProject[type = "checkbox"]');
-    var $filterDefaultOpenShiftProjectSelect = $formFilters.querySelector('select.valueDefaultOpenShiftProject');
-    var filterDefaultOpenShiftProject = $filterDefaultOpenShiftProjectSelect.length ? $filterDefaultOpenShiftProjectSelect.value : $filterDefaultOpenShiftProjectCheckbox.checked;
-    var filterDefaultOpenShiftProjectSelectVal = $formFilters.querySelector('select.filterDefaultOpenShiftProject')?.value;
-    var filterDefaultOpenShiftProject = null;
-    if(filterDefaultOpenShiftProjectSelectVal !== '')
-      filterDefaultOpenShiftProject = filterDefaultOpenShiftProjectSelectVal == 'true';
-    if(filterDefaultOpenShiftProject != null && filterDefaultOpenShiftProject === true)
-      filters.push({ name: 'fq', value: 'defaultOpenShiftProject:' + filterDefaultOpenShiftProject });
-
     var $filterDefaultOpsProjectCheckbox = $formFilters.querySelector('input.valueDefaultOpsProject[type = "checkbox"]');
     var $filterDefaultOpsProjectSelect = $formFilters.querySelector('select.valueDefaultOpsProject');
     var filterDefaultOpsProject = $filterDefaultOpsProjectSelect.length ? $filterDefaultOpsProjectSelect.value : $filterDefaultOpsProjectCheckbox.checked;
@@ -1061,6 +1050,16 @@ function searchProjectFilters($formFilters) {
       filterProjectActive = filterProjectActiveSelectVal == 'true';
     if(filterProjectActive != null && filterProjectActive === true)
       filters.push({ name: 'fq', value: 'projectActive:' + filterProjectActive });
+
+    var $filterDefaultOpenShiftProjectCheckbox = $formFilters.querySelector('input.valueDefaultOpenShiftProject[type = "checkbox"]');
+    var $filterDefaultOpenShiftProjectSelect = $formFilters.querySelector('select.valueDefaultOpenShiftProject');
+    var filterDefaultOpenShiftProject = $filterDefaultOpenShiftProjectSelect.length ? $filterDefaultOpenShiftProjectSelect.value : $filterDefaultOpenShiftProjectCheckbox.checked;
+    var filterDefaultOpenShiftProjectSelectVal = $formFilters.querySelector('select.filterDefaultOpenShiftProject')?.value;
+    var filterDefaultOpenShiftProject = null;
+    if(filterDefaultOpenShiftProjectSelectVal !== '')
+      filterDefaultOpenShiftProject = filterDefaultOpenShiftProjectSelectVal == 'true';
+    if(filterDefaultOpenShiftProject != null && filterDefaultOpenShiftProject === true)
+      filters.push({ name: 'fq', value: 'defaultOpenShiftProject:' + filterDefaultOpenShiftProject });
 
     var $filterGpuEnabledCheckbox = $formFilters.querySelector('input.valueGpuEnabled[type = "checkbox"]');
     var $filterGpuEnabledSelect = $formFilters.querySelector('select.valueGpuEnabled');
@@ -1228,7 +1227,7 @@ function suggestProjectTenantResource(filters, $list, projectResourceProject = n
         var $i = iTemplate.content;
         var $span = document.createElement('span');
         $span.setAttribute('class', '');
-        $span.innerText = o['objectTitle'];
+        $span.textContent = o['objectTitle'];
         var $a = document.createElement('a');
         $a.setAttribute('class', 'wa-flank wa-gap-xs ');
         $a.setAttribute('target', '_blank');
@@ -1292,7 +1291,7 @@ function suggestProjectHubResource(filters, $list, projectResourceProject = null
         var $i = iTemplate.content;
         var $span = document.createElement('span');
         $span.setAttribute('class', '');
-        $span.innerText = o['objectTitle'];
+        $span.textContent = o['objectTitle'];
         var $a = document.createElement('a');
         $a.setAttribute('class', 'wa-flank wa-gap-xs ');
         $a.setAttribute('target', '_blank');
@@ -1356,7 +1355,7 @@ function suggestProjectClusterResource(filters, $list, projectResourceProject = 
         var $i = iTemplate.content;
         var $span = document.createElement('span');
         $span.setAttribute('class', '');
-        $span.innerText = o['objectTitle'];
+        $span.textContent = o['objectTitle'];
         var $a = document.createElement('a');
         $a.setAttribute('class', 'wa-flank wa-gap-xs ');
         $a.setAttribute('target', '_blank');
@@ -1418,7 +1417,7 @@ function suggestProjectObjectSuggest($formFilters, $list, target) {
         var $i = document.querySelector('<i class="{{ FONTAWESOME_STYLE }} fa-people-line"></i>');
         var $span = document.createElement('span');
         $span.setAttribute('class', '');
-        $span.innerText = o['objectTitle'];
+        $span.textContent = o['objectTitle'];
         var $li = document.createElement('li');
         var $a = document.createElement('a').setAttribute('href', o['editPage']);
         $a.append($i);
@@ -1601,25 +1600,6 @@ async function patchProject($formFilters, $formValues, target, projectResource, 
   if(removeProjectFieldOfScience != null && removeProjectFieldOfScience !== '')
     vals['removeProjectFieldOfScience'] = removeProjectFieldOfScience;
 
-  var valueDefaultOpenShiftProject = $formValues.querySelector('.valueDefaultOpenShiftProject')?.value;
-  var removeDefaultOpenShiftProject = $formValues.querySelector('.removeDefaultOpenShiftProject')?.value === 'true';
-  if(valueDefaultOpenShiftProject != null)
-    valueDefaultOpenShiftProject = valueDefaultOpenShiftProject === 'true';
-  var valueDefaultOpenShiftProjectSelectVal = $formValues.querySelector('select.setDefaultOpenShiftProject')?.value;
-  if(valueDefaultOpenShiftProjectSelectVal != null)
-    valueDefaultOpenShiftProjectSelectVal = valueDefaultOpenShiftProjectSelectVal === 'true';
-  if(valueDefaultOpenShiftProjectSelectVal != null && valueDefaultOpenShiftProjectSelectVal !== '')
-    valueDefaultOpenShiftProject = valueDefaultOpenShiftProjectSelectVal == 'true';
-  var setDefaultOpenShiftProject = removeDefaultOpenShiftProject ? null : valueDefaultOpenShiftProject;
-  var addDefaultOpenShiftProject = $formValues.querySelector('.addDefaultOpenShiftProject')?.checked;
-  if(removeDefaultOpenShiftProject || setDefaultOpenShiftProject != null && setDefaultOpenShiftProject !== '')
-    vals['setDefaultOpenShiftProject'] = setDefaultOpenShiftProject;
-  if(addDefaultOpenShiftProject != null && addDefaultOpenShiftProject !== '')
-    vals['addDefaultOpenShiftProject'] = addDefaultOpenShiftProject;
-  var removeDefaultOpenShiftProject = $formValues.querySelector('.removeDefaultOpenShiftProject')?.checked;
-  if(removeDefaultOpenShiftProject != null && removeDefaultOpenShiftProject !== '')
-    vals['removeDefaultOpenShiftProject'] = removeDefaultOpenShiftProject;
-
   var valueDefaultOpsProject = $formValues.querySelector('.valueDefaultOpsProject')?.value;
   var removeDefaultOpsProject = $formValues.querySelector('.removeDefaultOpsProject')?.value === 'true';
   if(valueDefaultOpsProject != null)
@@ -1657,6 +1637,25 @@ async function patchProject($formFilters, $formValues, target, projectResource, 
   var removeProjectActive = $formValues.querySelector('.removeProjectActive')?.checked;
   if(removeProjectActive != null && removeProjectActive !== '')
     vals['removeProjectActive'] = removeProjectActive;
+
+  var valueDefaultOpenShiftProject = $formValues.querySelector('.valueDefaultOpenShiftProject')?.value;
+  var removeDefaultOpenShiftProject = $formValues.querySelector('.removeDefaultOpenShiftProject')?.value === 'true';
+  if(valueDefaultOpenShiftProject != null)
+    valueDefaultOpenShiftProject = valueDefaultOpenShiftProject === 'true';
+  var valueDefaultOpenShiftProjectSelectVal = $formValues.querySelector('select.setDefaultOpenShiftProject')?.value;
+  if(valueDefaultOpenShiftProjectSelectVal != null)
+    valueDefaultOpenShiftProjectSelectVal = valueDefaultOpenShiftProjectSelectVal === 'true';
+  if(valueDefaultOpenShiftProjectSelectVal != null && valueDefaultOpenShiftProjectSelectVal !== '')
+    valueDefaultOpenShiftProject = valueDefaultOpenShiftProjectSelectVal == 'true';
+  var setDefaultOpenShiftProject = removeDefaultOpenShiftProject ? null : valueDefaultOpenShiftProject;
+  var addDefaultOpenShiftProject = $formValues.querySelector('.addDefaultOpenShiftProject')?.checked;
+  if(removeDefaultOpenShiftProject || setDefaultOpenShiftProject != null && setDefaultOpenShiftProject !== '')
+    vals['setDefaultOpenShiftProject'] = setDefaultOpenShiftProject;
+  if(addDefaultOpenShiftProject != null && addDefaultOpenShiftProject !== '')
+    vals['addDefaultOpenShiftProject'] = addDefaultOpenShiftProject;
+  var removeDefaultOpenShiftProject = $formValues.querySelector('.removeDefaultOpenShiftProject')?.checked;
+  if(removeDefaultOpenShiftProject != null && removeDefaultOpenShiftProject !== '')
+    vals['removeDefaultOpenShiftProject'] = removeDefaultOpenShiftProject;
 
   var valueGpuEnabled = $formValues.querySelector('.valueGpuEnabled')?.value;
   var removeGpuEnabled = $formValues.querySelector('.removeGpuEnabled')?.value === 'true';
@@ -1989,16 +1988,6 @@ function patchProjectFilters($formFilters) {
     if(filterProjectFieldOfScience != null && filterProjectFieldOfScience !== '')
       filters.push({ name: 'fq', value: 'projectFieldOfScience:' + filterProjectFieldOfScience });
 
-    var $filterDefaultOpenShiftProjectCheckbox = $formFilters.querySelector('input.valueDefaultOpenShiftProject[type = "checkbox"]');
-    var $filterDefaultOpenShiftProjectSelect = $formFilters.querySelector('select.valueDefaultOpenShiftProject');
-    var filterDefaultOpenShiftProject = $filterDefaultOpenShiftProjectSelect.length ? $filterDefaultOpenShiftProjectSelect.value : $filterDefaultOpenShiftProjectCheckbox.checked;
-    var filterDefaultOpenShiftProjectSelectVal = $formFilters.querySelector('select.filterDefaultOpenShiftProject')?.value;
-    var filterDefaultOpenShiftProject = null;
-    if(filterDefaultOpenShiftProjectSelectVal !== '')
-      filterDefaultOpenShiftProject = filterDefaultOpenShiftProjectSelectVal == 'true';
-    if(filterDefaultOpenShiftProject != null && filterDefaultOpenShiftProject === true)
-      filters.push({ name: 'fq', value: 'defaultOpenShiftProject:' + filterDefaultOpenShiftProject });
-
     var $filterDefaultOpsProjectCheckbox = $formFilters.querySelector('input.valueDefaultOpsProject[type = "checkbox"]');
     var $filterDefaultOpsProjectSelect = $formFilters.querySelector('select.valueDefaultOpsProject');
     var filterDefaultOpsProject = $filterDefaultOpsProjectSelect.length ? $filterDefaultOpsProjectSelect.value : $filterDefaultOpsProjectCheckbox.checked;
@@ -2018,6 +2007,16 @@ function patchProjectFilters($formFilters) {
       filterProjectActive = filterProjectActiveSelectVal == 'true';
     if(filterProjectActive != null && filterProjectActive === true)
       filters.push({ name: 'fq', value: 'projectActive:' + filterProjectActive });
+
+    var $filterDefaultOpenShiftProjectCheckbox = $formFilters.querySelector('input.valueDefaultOpenShiftProject[type = "checkbox"]');
+    var $filterDefaultOpenShiftProjectSelect = $formFilters.querySelector('select.valueDefaultOpenShiftProject');
+    var filterDefaultOpenShiftProject = $filterDefaultOpenShiftProjectSelect.length ? $filterDefaultOpenShiftProjectSelect.value : $filterDefaultOpenShiftProjectCheckbox.checked;
+    var filterDefaultOpenShiftProjectSelectVal = $formFilters.querySelector('select.filterDefaultOpenShiftProject')?.value;
+    var filterDefaultOpenShiftProject = null;
+    if(filterDefaultOpenShiftProjectSelectVal !== '')
+      filterDefaultOpenShiftProject = filterDefaultOpenShiftProjectSelectVal == 'true';
+    if(filterDefaultOpenShiftProject != null && filterDefaultOpenShiftProject === true)
+      filters.push({ name: 'fq', value: 'defaultOpenShiftProject:' + filterDefaultOpenShiftProject });
 
     var $filterGpuEnabledCheckbox = $formFilters.querySelector('input.valueGpuEnabled[type = "checkbox"]');
     var $filterGpuEnabledSelect = $formFilters.querySelector('select.valueGpuEnabled');
@@ -2263,10 +2262,6 @@ async function postProject($formValues, target, success, error) {
   if(valueProjectFieldOfScience != null && valueProjectFieldOfScience !== '')
     vals['projectFieldOfScience'] = valueProjectFieldOfScience;
 
-  var valueDefaultOpenShiftProject = $formValues.querySelector('.valueDefaultOpenShiftProject')?.value;
-  if(valueDefaultOpenShiftProject != null && valueDefaultOpenShiftProject !== '')
-    vals['defaultOpenShiftProject'] = valueDefaultOpenShiftProject == 'true';
-
   var valueDefaultOpsProject = $formValues.querySelector('.valueDefaultOpsProject')?.value;
   if(valueDefaultOpsProject != null && valueDefaultOpsProject !== '')
     vals['defaultOpsProject'] = valueDefaultOpsProject == 'true';
@@ -2274,6 +2269,10 @@ async function postProject($formValues, target, success, error) {
   var valueProjectActive = $formValues.querySelector('.valueProjectActive')?.value;
   if(valueProjectActive != null && valueProjectActive !== '')
     vals['projectActive'] = valueProjectActive == 'true';
+
+  var valueDefaultOpenShiftProject = $formValues.querySelector('.valueDefaultOpenShiftProject')?.value;
+  if(valueDefaultOpenShiftProject != null && valueDefaultOpenShiftProject !== '')
+    vals['defaultOpenShiftProject'] = valueDefaultOpenShiftProject == 'true';
 
   var valueGpuEnabled = $formValues.querySelector('.valueGpuEnabled')?.value;
   if(valueGpuEnabled != null && valueGpuEnabled !== '')
@@ -2582,16 +2581,6 @@ function deletefilterProjectFilters($formFilters) {
     if(filterProjectFieldOfScience != null && filterProjectFieldOfScience !== '')
       filters.push({ name: 'fq', value: 'projectFieldOfScience:' + filterProjectFieldOfScience });
 
-    var $filterDefaultOpenShiftProjectCheckbox = $formFilters.querySelector('input.valueDefaultOpenShiftProject[type = "checkbox"]');
-    var $filterDefaultOpenShiftProjectSelect = $formFilters.querySelector('select.valueDefaultOpenShiftProject');
-    var filterDefaultOpenShiftProject = $filterDefaultOpenShiftProjectSelect.length ? $filterDefaultOpenShiftProjectSelect.value : $filterDefaultOpenShiftProjectCheckbox.checked;
-    var filterDefaultOpenShiftProjectSelectVal = $formFilters.querySelector('select.filterDefaultOpenShiftProject')?.value;
-    var filterDefaultOpenShiftProject = null;
-    if(filterDefaultOpenShiftProjectSelectVal !== '')
-      filterDefaultOpenShiftProject = filterDefaultOpenShiftProjectSelectVal == 'true';
-    if(filterDefaultOpenShiftProject != null && filterDefaultOpenShiftProject === true)
-      filters.push({ name: 'fq', value: 'defaultOpenShiftProject:' + filterDefaultOpenShiftProject });
-
     var $filterDefaultOpsProjectCheckbox = $formFilters.querySelector('input.valueDefaultOpsProject[type = "checkbox"]');
     var $filterDefaultOpsProjectSelect = $formFilters.querySelector('select.valueDefaultOpsProject');
     var filterDefaultOpsProject = $filterDefaultOpsProjectSelect.length ? $filterDefaultOpsProjectSelect.value : $filterDefaultOpsProjectCheckbox.checked;
@@ -2611,6 +2600,16 @@ function deletefilterProjectFilters($formFilters) {
       filterProjectActive = filterProjectActiveSelectVal == 'true';
     if(filterProjectActive != null && filterProjectActive === true)
       filters.push({ name: 'fq', value: 'projectActive:' + filterProjectActive });
+
+    var $filterDefaultOpenShiftProjectCheckbox = $formFilters.querySelector('input.valueDefaultOpenShiftProject[type = "checkbox"]');
+    var $filterDefaultOpenShiftProjectSelect = $formFilters.querySelector('select.valueDefaultOpenShiftProject');
+    var filterDefaultOpenShiftProject = $filterDefaultOpenShiftProjectSelect.length ? $filterDefaultOpenShiftProjectSelect.value : $filterDefaultOpenShiftProjectCheckbox.checked;
+    var filterDefaultOpenShiftProjectSelectVal = $formFilters.querySelector('select.filterDefaultOpenShiftProject')?.value;
+    var filterDefaultOpenShiftProject = null;
+    if(filterDefaultOpenShiftProjectSelectVal !== '')
+      filterDefaultOpenShiftProject = filterDefaultOpenShiftProjectSelectVal == 'true';
+    if(filterDefaultOpenShiftProject != null && filterDefaultOpenShiftProject === true)
+      filters.push({ name: 'fq', value: 'defaultOpenShiftProject:' + filterDefaultOpenShiftProject });
 
     var $filterGpuEnabledCheckbox = $formFilters.querySelector('input.valueGpuEnabled[type = "checkbox"]');
     var $filterGpuEnabledSelect = $formFilters.querySelector('select.valueGpuEnabled');

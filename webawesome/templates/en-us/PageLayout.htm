@@ -26,16 +26,35 @@
     {% endblock htmTitlePageLayout -%}
     {% block htmStylesPageLayout -%}
     <link rel="icon" href="{{ STATIC_BASE_URL }}/favicon.svg" />
-    <link rel="stylesheet" href="{{ STATIC_BASE_URL }}/css/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
-    <link rel="stylesheet" href="{{ STATIC_BASE_URL }}/css/leaflet.draw.css" />
-    <link rel="stylesheet" href="{{ STATIC_BASE_URL }}/css/leaflet.contextmenu.css"/>
+    <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@6.20.0/dist/maplibre-gl.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@watergis/maplibre-gl-terradraw@1.17.0/dist/maplibre-gl-terradraw.css" />
     <link rel="stylesheet" href="{{ STATIC_BASE_URL }}/css/site.css"/>
+    <link rel="stylesheet" href="{{ STATIC_BASE_URL }}/css/ai-telemetry.css"/>
     {% endblock htmStylesPageLayout -%}
     <style>
       {% block htmStylePageLayout -%}
       {%- endblock htmStylePageLayout %}{{''}}
     </style>
     {% block htmScriptsPageLayout -%}
+    <script src="https://cdn.jsdelivr.net/npm/proj4@2.22.0/dist/proj4.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/geotiff@3.0.5/dist-browser/geotiff.js"></script>
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://cdn.jsdelivr.net/npm/three@0.186.1/build/three.module.js"
+          , "three/examples/jsm/": "https://cdn.jsdelivr.net/npm/three@0.186.1/examples/jsm/"
+          , "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.186.1/examples/jsm/"
+          , "3d-tiles-renderer": "https://cdn.jsdelivr.net/npm/3d-tiles-renderer@0.5.3/build/index.three.js"
+          , "3d-tiles-renderer/plugins": "https://cdn.jsdelivr.net/npm/3d-tiles-renderer@0.5.3/build/index.plugins.js"
+          , "maplibre-gl": "https://unpkg.com/maplibre-gl@6.20.0/dist/maplibre-gl.mjs"
+          , "mapbox-gl": "https://cdn.jsdelivr.net/npm/mapbox-gl@3/+esm"
+          , "proj4": "https://cdn.jsdelivr.net/npm/maplibre-gl-three@3.0.0/dist/type-wrappers/proj4-wrapper.js"
+          , "geotiff": "https://cdn.jsdelivr.net/npm/maplibre-gl-three@3.0.0/dist/type-wrappers/geotiff-wrapper.js"
+          , "maplibre-gl-three": "https://cdn.jsdelivr.net/npm/maplibre-gl-three@3.0.0/dist/maplibre-gl-three.js"
+          , "maplibre-gl-terradraw": "https://cdn.jsdelivr.net/npm/@watergis/maplibre-gl-terradraw@1.17.0/+esm"
+        }
+      }
+    </script>
     {% if FONTAWESOME_KIT is defined -%}
     {{ FONTAWESOME_KIT -}}
     {% endif -%}
@@ -121,10 +140,6 @@
     <script src="{{ STATIC_BASE_URL }}/js/site.js"></script>
     <script src="{{ STATIC_BASE_URL }}/js/sockjs.js"></script>
     <script src="{{ STATIC_BASE_URL }}/js/vertx-eventbus.js"></script>
-    <script src="{{ STATIC_BASE_URL }}/js/plotly-2.9.0.min.js"></script>
-    <script src="{{ STATIC_BASE_URL }}/js/leaflet.js"></script>
-    <script src="{{ STATIC_BASE_URL }}/js/leaflet.draw.js"></script>
-    <script src="{{ STATIC_BASE_URL }}/js/leaflet.contextmenu.js"></script>
     <script src="{{ STATIC_BASE_URL }}/js/moment.js"></script>
     {%- endblock htmScriptsPageLayout -%}
     {%- block htmScriptPageLayout -%}
@@ -135,7 +150,7 @@
       {%- endblock websocketPageLayout %}{{''}}
     </script>
   </head>
-  <body class="wa-body-{{ userFontSize[0:1] }} wa-size-{{ userFontSize[0:1] }} ">
+  <body class="wa-body-{{ userFontSize }} wa-size-{{ userFontSize }} ">
     <wa-page disable-sticky="header">
       {% if CONTENT_TYPE_PDF is not defined or not CONTENT_TYPE_PDF -%}
       <wa-toast style="--width: min(64rem, 100vw); "></wa-toast>
@@ -151,9 +166,6 @@
             <div id="siteSearchDropdownMenu" class="site-listbox">
             </div>
           </wa-popup>
-          {%- if pageSearchFormButtons is defined or pageBreadcrumb is defined -%}
-          {{- pageSearchFormButtons | default('') -}}
-          {%- endif %}{{''}}
         </div>
       </header>
       {% if pageSearchButtons is defined or pageBreadcrumb is defined -%}
@@ -165,6 +177,9 @@
           <div>
             {{ pageSearchButtons | default('') }}
           </div>
+          {%- if pageSearchFormButtons is defined or pageBreadcrumb is defined -%}
+          {{- pageSearchFormButtons | default('') -}}
+          {%- endif %}{{''}}
         </div>
       </header>
       {% endif -%}
@@ -270,7 +285,7 @@
               <div class="wa-stack ">
                 <wa-tooltip for="site-aside-left-model-button-AiTelemetryDeveloper">AI Telemetry developers</wa-tooltip>
                 <wa-button class="order-4" style="width: 100%; " variant="brand" id="site-aside-left-model-button-AiTelemetryDeveloper" href="{{ SITE_BASE_URL }}/en-us/search/ai-telemetry-developer">
-                  <i class="fa-xl fa-duotone fa-regular fa-chart-fft"></i>
+                  
                   AI Telemetry developers
                 </wa-button>
               </div>
@@ -279,7 +294,7 @@
               <div class="wa-stack ">
                 <wa-tooltip for="site-aside-left-model-button-SitePage">articles</wa-tooltip>
                 <wa-button class="order-4" style="width: 100%; " variant="brand" id="site-aside-left-model-button-SitePage" href="{{ SITE_BASE_URL }}/en-us/search/article">
-                  <i class="fa-xl fa-regular fa-newspaper"></i>
+                  <i class="fa-xl {{ FONTAWESOME_STYLE }} fa-newspaper"></i>
                   articles
                 </wa-button>
               </div>
@@ -288,7 +303,7 @@
               <div class="wa-stack ">
                 <wa-tooltip for="site-aside-left-model-button-Tenant">tenants</wa-tooltip>
                 <wa-button class="order-5" style="width: 100%; " variant="brand" id="site-aside-left-model-button-Tenant" href="{{ SITE_BASE_URL }}/en-us/search/tenant">
-                  <i class="fa-xl fa-regular fa-buildings"></i>
+                  <i class="fa-xl {{ FONTAWESOME_STYLE }} fa-buildings"></i>
                   tenants
                 </wa-button>
               </div>
@@ -298,57 +313,57 @@
               <div class="wa-stack ">
                 <wa-tooltip for="site-aside-left-model-button-Hub">ACM hubs</wa-tooltip>
                 <wa-button class="order-6" style="width: 100%; " variant="brand" id="site-aside-left-model-button-Hub" href="{{ SITE_BASE_URL }}/en-us/search/hub">
-                  <i class="fa-xl fa-regular fa-sitemap"></i>
+                  <i class="fa-xl {{ FONTAWESOME_STYLE }} fa-sitemap"></i>
                   ACM hubs
                 </wa-button>
                 <wa-tooltip for="site-aside-left-model-button-Cluster">OpenShift clusters</wa-tooltip>
                 <wa-button class="order-7" style="width: 100%; " variant="brand" id="site-aside-left-model-button-Cluster" href="{{ SITE_BASE_URL }}/en-us/search/cluster">
-                  <i class="fa-xl fa-regular fa-server"></i>
+                  <i class="fa-xl {{ FONTAWESOME_STYLE }} fa-server"></i>
                   OpenShift clusters
                 </wa-button>
                 <wa-tooltip for="site-aside-left-model-button-AiNode">AI nodes</wa-tooltip>
                 <wa-button class="order-8" style="width: 100%; " variant="brand" id="site-aside-left-model-button-AiNode" href="{{ SITE_BASE_URL }}/en-us/search/ai-node">
-                  <i class="fa-xl fa-regular fa-computer"></i>
+                  <i class="fa-xl {{ FONTAWESOME_STYLE }} fa-computer"></i>
                   AI nodes
                 </wa-button>
                 <wa-tooltip for="site-aside-left-model-button-GpuDevice">GPU devices</wa-tooltip>
                 <wa-button class="order-9" style="width: 100%; " variant="brand" id="site-aside-left-model-button-GpuDevice" href="{{ SITE_BASE_URL }}/en-us/search/gpu-device">
-                  <i class="fa-xl fa-regular fa-memory"></i>
+                  <i class="fa-xl {{ FONTAWESOME_STYLE }} fa-memory"></i>
                   GPU devices
                 </wa-button>
                 <wa-tooltip for="site-aside-left-model-button-Project">projects</wa-tooltip>
                 <wa-button class="order-10" style="width: 100%; " variant="brand" id="site-aside-left-model-button-Project" href="{{ SITE_BASE_URL }}/en-us/search/project">
-                  <i class="fa-xl fa-regular fa-people-line"></i>
+                  <i class="fa-xl {{ FONTAWESOME_STYLE }} fa-people-line"></i>
                   projects
                 </wa-button>
                 <wa-tooltip for="site-aside-left-model-button-VirtualMachine">virtual machines</wa-tooltip>
                 <wa-button class="order-11" style="width: 100%; " variant="brand" id="site-aside-left-model-button-VirtualMachine" href="{{ SITE_BASE_URL }}/en-us/search/vm">
-                  <i class="fa-xl fa-regular fa-sidebar"></i>
+                  <i class="fa-xl {{ FONTAWESOME_STYLE }} fa-sidebar"></i>
                   virtual machines
                 </wa-button>
                 <wa-tooltip for="site-aside-left-model-button-ClusterRequest">OpenShift cluster requests</wa-tooltip>
                 <wa-button class="order-12" style="width: 100%; " variant="brand" id="site-aside-left-model-button-ClusterRequest" href="{{ SITE_BASE_URL }}/en-us/search/cluster-request">
-                  <i class="fa-xl fa-regular fa-server"></i>
+                  <i class="fa-xl {{ FONTAWESOME_STYLE }} fa-server"></i>
                   OpenShift cluster requests
                 </wa-button>
                 {% if ENABLE_FEATURE_ORDER_CLUSTER or ENABLE_FEATURE_OBSERVE_CLUSTER -%}
                 <wa-tooltip for="site-aside-left-model-button-ClusterOrder">OpenShift cluster orders</wa-tooltip>
                 <wa-button class="order-13" style="width: 100%; " variant="brand" id="site-aside-left-model-button-ClusterOrder" href="{{ SITE_BASE_URL }}/en-us/search/cluster-order">
-                  <i class="fa-xl fa-regular fa-server"></i>
+                  <i class="fa-xl {{ FONTAWESOME_STYLE }} fa-server"></i>
                   OpenShift cluster orders
                 </wa-button>
                 {% endif -%}
                 {% if ENABLE_FEATURE_ORDER_CLUSTER or ENABLE_FEATURE_OBSERVE_CLUSTER -%}
                 <wa-tooltip for="site-aside-left-model-button-ClusterTemplate">OpenShift cluster templates</wa-tooltip>
                 <wa-button class="order-14" style="width: 100%; " variant="brand" id="site-aside-left-model-button-ClusterTemplate" href="{{ SITE_BASE_URL }}/en-us/search/cluster-template">
-                  <i class="fa-xl fa-regular fa-server"></i>
+                  <i class="fa-xl {{ FONTAWESOME_STYLE }} fa-server"></i>
                   OpenShift cluster templates
                 </wa-button>
                 {% endif -%}
                 {% if ENABLE_FEATURE_ORDER_CLUSTER or ENABLE_FEATURE_OBSERVE_CLUSTER -%}
                 <wa-tooltip for="site-aside-left-model-button-ManagedCluster">tenant clusters</wa-tooltip>
                 <wa-button class="order-15" style="width: 100%; " variant="brand" id="site-aside-left-model-button-ManagedCluster" href="{{ SITE_BASE_URL }}/en-us/search/managed-cluster">
-                  <i class="fa-xl fa-regular fa-server"></i>
+                  <i class="fa-xl {{ FONTAWESOME_STYLE }} fa-server"></i>
                   tenant clusters
                 </wa-button>
                 {% endif -%}
@@ -359,23 +374,23 @@
                 {% if ENABLE_FEATURE_ORDER_BARE_METAL -%}
                 <wa-tooltip for="site-aside-left-model-button-BareMetalOrder">bare metal orders</wa-tooltip>
                 <wa-button class="order-16" style="width: 100%; " variant="brand" id="site-aside-left-model-button-BareMetalOrder" href="{{ SITE_BASE_URL }}/en-us/search/bare-metal-order">
-                  <i class="fa-xl fa-regular fa-share-nodes"></i>
+                  <i class="fa-xl {{ FONTAWESOME_STYLE }} fa-share-nodes"></i>
                   bare metal orders
                 </wa-button>
                 {% endif -%}
                 <wa-tooltip for="site-aside-left-model-button-BareMetalResourceClass">bare metal resource classes</wa-tooltip>
                 <wa-button class="order-17" style="width: 100%; " variant="brand" id="site-aside-left-model-button-BareMetalResourceClass" href="{{ SITE_BASE_URL }}/en-us/search/bare-metal-resource-class">
-                  <i class="fa-xl fa-regular fa-server"></i>
+                  <i class="fa-xl {{ FONTAWESOME_STYLE }} fa-server"></i>
                   bare metal resource classes
                 </wa-button>
                 <wa-tooltip for="site-aside-left-model-button-BareMetalNetwork">bare metal networks</wa-tooltip>
                 <wa-button class="order-18" style="width: 100%; " variant="brand" id="site-aside-left-model-button-BareMetalNetwork" href="{{ SITE_BASE_URL }}/en-us/search/bare-metal-network">
-                  <i class="fa-xl fa-duotone fa-regular fa-network-wired"></i>
+                  
                   bare metal networks
                 </wa-button>
                 <wa-tooltip for="site-aside-left-model-button-BareMetalNode">bare metal nodes</wa-tooltip>
                 <wa-button class="order-19" style="width: 100%; " variant="brand" id="site-aside-left-model-button-BareMetalNode" href="{{ SITE_BASE_URL }}/en-us/search/bare-metal-node">
-                  <i class="fa-xl fa-regular fa-hexagon-nodes"></i>
+                  <i class="fa-xl {{ FONTAWESOME_STYLE }} fa-hexagon-nodes"></i>
                   bare metal nodes
                 </wa-button>
               </div>
@@ -387,9 +402,7 @@
       <main id="site-main" class="wa-stack ">
         {% endblock htmBodyStartPageLayout -%}
         {% block htmBodyMiddlePageLayout -%}
-        <main slot="main" class="pageContent wa-stack wa-gap-3xl ">
-          put stuff here
-        </main>
+        put stuff here
         {% endblock htmBodyMiddlePageLayout -%}
         {% block htmBodyEndPageLayout -%}
         {% if CONTENT_TYPE_PDF is not defined or not CONTENT_TYPE_PDF -%}

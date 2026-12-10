@@ -8,7 +8,20 @@ Promise.all([
     ]).then(() => {
 
           // PATCH created
+          document.querySelector('#AiNode_Page_created')?.addEventListener('wa-clear', (event) => {
+            event.currentTarget.setAttribute('data-clear', true);
+            patchAiNodeVal([{ name: 'softCommit', value: 'true' }, { name: 'fq', value: 'nodeResource:' + event.currentTarget.getAttribute('data-nodeResource') }]
+                , 'setCreated', null
+                , event.currentTarget
+                , function(response, target) { addGlow(target); }
+                , function(response, target) { addError(target); }
+                );
+          });
           document.querySelector('#AiNode_Page_created')?.addEventListener('change', (event) => {
+            if(event.currentTarget.getAttribute('data-clear')) {
+            event.currentTarget.removeAttribute('data-clear');
+            return true;
+            }
             const form = document.querySelector('#PageForm_created');
             const valid = form.checkValidity();
             if(valid) {
@@ -62,14 +75,27 @@ Promise.all([
           });
 
           // PATCH hubId
+          document.querySelector('#AiNode_Page_hubId')?.addEventListener('wa-clear', (event) => {
+            event.currentTarget.setAttribute('data-clear', true);
+            patchAiNodeVal([{ name: 'softCommit', value: 'true' }, { name: 'fq', value: 'nodeResource:' + event.currentTarget.getAttribute('data-nodeResource') }]
+                , 'setHubId', null
+                , event.currentTarget
+                , function(response, target) { addGlow(target); }
+                , function(response, target) { addError(target); }
+                );
+          });
           document.querySelector('#AiNode_Page_hubId')?.addEventListener('change', (event) => {
+            if(event.currentTarget.getAttribute('data-clear')) {
+            event.currentTarget.removeAttribute('data-clear');
+            return true;
+            }
             const form = document.querySelector('#PageForm_hubId');
             const valid = form.checkValidity();
             if(valid) {
               patchAiNodeVal([{ name: 'softCommit', value: 'true' }, { name: 'fq', value: 'nodeResource:' + event.currentTarget.getAttribute('data-nodeResource') }]
                   , 'setHubId', event.currentTarget.value
                   , event.currentTarget
-                , function(response, target) { addGlow(target); }
+                  , function(response, target) { addGlow(target); }
                   , function(response, target) { addError(target); }
                   );
             }
@@ -83,14 +109,27 @@ Promise.all([
           });
 
           // PATCH clusterName
+          document.querySelector('#AiNode_Page_clusterName')?.addEventListener('wa-clear', (event) => {
+            event.currentTarget.setAttribute('data-clear', true);
+            patchAiNodeVal([{ name: 'softCommit', value: 'true' }, { name: 'fq', value: 'nodeResource:' + event.currentTarget.getAttribute('data-nodeResource') }]
+                , 'setClusterName', null
+                , event.currentTarget
+                , function(response, target) { addGlow(target); }
+                , function(response, target) { addError(target); }
+                );
+          });
           document.querySelector('#AiNode_Page_clusterName')?.addEventListener('change', (event) => {
+            if(event.currentTarget.getAttribute('data-clear')) {
+            event.currentTarget.removeAttribute('data-clear');
+            return true;
+            }
             const form = document.querySelector('#PageForm_clusterName');
             const valid = form.checkValidity();
             if(valid) {
               patchAiNodeVal([{ name: 'softCommit', value: 'true' }, { name: 'fq', value: 'nodeResource:' + event.currentTarget.getAttribute('data-nodeResource') }]
                   , 'setClusterName', event.currentTarget.value
                   , event.currentTarget
-                , function(response, target) { addGlow(target); }
+                  , function(response, target) { addGlow(target); }
                   , function(response, target) { addError(target); }
                   );
             }
@@ -104,14 +143,27 @@ Promise.all([
           });
 
           // PATCH nodeName
+          document.querySelector('#AiNode_Page_nodeName')?.addEventListener('wa-clear', (event) => {
+            event.currentTarget.setAttribute('data-clear', true);
+            patchAiNodeVal([{ name: 'softCommit', value: 'true' }, { name: 'fq', value: 'nodeResource:' + event.currentTarget.getAttribute('data-nodeResource') }]
+                , 'setNodeName', null
+                , event.currentTarget
+                , function(response, target) { addGlow(target); }
+                , function(response, target) { addError(target); }
+                );
+          });
           document.querySelector('#AiNode_Page_nodeName')?.addEventListener('change', (event) => {
+            if(event.currentTarget.getAttribute('data-clear')) {
+            event.currentTarget.removeAttribute('data-clear');
+            return true;
+            }
             const form = document.querySelector('#PageForm_nodeName');
             const valid = form.checkValidity();
             if(valid) {
               patchAiNodeVal([{ name: 'softCommit', value: 'true' }, { name: 'fq', value: 'nodeResource:' + event.currentTarget.getAttribute('data-nodeResource') }]
                   , 'setNodeName', event.currentTarget.value
                   , event.currentTarget
-                , function(response, target) { addGlow(target); }
+                  , function(response, target) { addGlow(target); }
                   , function(response, target) { addError(target); }
                   );
             }
@@ -125,14 +177,27 @@ Promise.all([
           });
 
           // PATCH description
+          document.querySelector('#AiNode_Page_description')?.addEventListener('wa-clear', (event) => {
+            event.currentTarget.setAttribute('data-clear', true);
+            patchAiNodeVal([{ name: 'softCommit', value: 'true' }, { name: 'fq', value: 'nodeResource:' + event.currentTarget.getAttribute('data-nodeResource') }]
+                , 'setDescription', null
+                , event.currentTarget
+                , function(response, target) { addGlow(target); }
+                , function(response, target) { addError(target); }
+                );
+          });
           document.querySelector('#AiNode_Page_description')?.addEventListener('change', (event) => {
+            if(event.currentTarget.getAttribute('data-clear')) {
+            event.currentTarget.removeAttribute('data-clear');
+            return true;
+            }
             const form = document.querySelector('#PageForm_description');
             const valid = form.checkValidity();
             if(valid) {
               patchAiNodeVal([{ name: 'softCommit', value: 'true' }, { name: 'fq', value: 'nodeResource:' + event.currentTarget.getAttribute('data-nodeResource') }]
                   , 'setDescription', event.currentTarget.value
                   , event.currentTarget
-                , function(response, target) { addGlow(target); }
+                  , function(response, target) { addGlow(target); }
                   , function(response, target) { addError(target); }
                   );
             }
@@ -146,14 +211,27 @@ Promise.all([
           });
 
           // PATCH id
+          document.querySelector('#AiNode_Page_id')?.addEventListener('wa-clear', (event) => {
+            event.currentTarget.setAttribute('data-clear', true);
+            patchAiNodeVal([{ name: 'softCommit', value: 'true' }, { name: 'fq', value: 'nodeResource:' + event.currentTarget.getAttribute('data-nodeResource') }]
+                , 'setId', null
+                , event.currentTarget
+                , function(response, target) { addGlow(target); }
+                , function(response, target) { addError(target); }
+                );
+          });
           document.querySelector('#AiNode_Page_id')?.addEventListener('change', (event) => {
+            if(event.currentTarget.getAttribute('data-clear')) {
+            event.currentTarget.removeAttribute('data-clear');
+            return true;
+            }
             const form = document.querySelector('#PageForm_id');
             const valid = form.checkValidity();
             if(valid) {
               patchAiNodeVal([{ name: 'softCommit', value: 'true' }, { name: 'fq', value: 'nodeResource:' + event.currentTarget.getAttribute('data-nodeResource') }]
                   , 'setId', event.currentTarget.value
                   , event.currentTarget
-                , function(response, target) { addGlow(target); }
+                  , function(response, target) { addGlow(target); }
                   , function(response, target) { addError(target); }
                   );
             }
@@ -167,14 +245,27 @@ Promise.all([
           });
 
           // PATCH gpuDevicesTotal
+          document.querySelector('#AiNode_Page_gpuDevicesTotal')?.addEventListener('wa-clear', (event) => {
+            event.currentTarget.setAttribute('data-clear', true);
+            patchAiNodeVal([{ name: 'softCommit', value: 'true' }, { name: 'fq', value: 'nodeResource:' + event.currentTarget.getAttribute('data-nodeResource') }]
+                , 'setGpuDevicesTotal', null
+                , event.currentTarget
+                , function(response, target) { addGlow(target); }
+                , function(response, target) { addError(target); }
+                );
+          });
           document.querySelector('#AiNode_Page_gpuDevicesTotal')?.addEventListener('change', (event) => {
+            if(event.currentTarget.getAttribute('data-clear')) {
+            event.currentTarget.removeAttribute('data-clear');
+            return true;
+            }
             const form = document.querySelector('#PageForm_gpuDevicesTotal');
             const valid = form.checkValidity();
             if(valid) {
               patchAiNodeVal([{ name: 'softCommit', value: 'true' }, { name: 'fq', value: 'nodeResource:' + event.currentTarget.getAttribute('data-nodeResource') }]
                   , 'setGpuDevicesTotal', event.currentTarget.value
                   , event.currentTarget
-                , function(response, target) { addGlow(target); }
+                  , function(response, target) { addGlow(target); }
                   , function(response, target) { addError(target); }
                   );
             }
@@ -188,14 +279,27 @@ Promise.all([
           });
 
           // PATCH ngsildTenant
+          document.querySelector('#AiNode_Page_ngsildTenant')?.addEventListener('wa-clear', (event) => {
+            event.currentTarget.setAttribute('data-clear', true);
+            patchAiNodeVal([{ name: 'softCommit', value: 'true' }, { name: 'fq', value: 'nodeResource:' + event.currentTarget.getAttribute('data-nodeResource') }]
+                , 'setNgsildTenant', null
+                , event.currentTarget
+                , function(response, target) { addGlow(target); }
+                , function(response, target) { addError(target); }
+                );
+          });
           document.querySelector('#AiNode_Page_ngsildTenant')?.addEventListener('change', (event) => {
+            if(event.currentTarget.getAttribute('data-clear')) {
+            event.currentTarget.removeAttribute('data-clear');
+            return true;
+            }
             const form = document.querySelector('#PageForm_ngsildTenant');
             const valid = form.checkValidity();
             if(valid) {
               patchAiNodeVal([{ name: 'softCommit', value: 'true' }, { name: 'fq', value: 'nodeResource:' + event.currentTarget.getAttribute('data-nodeResource') }]
                   , 'setNgsildTenant', event.currentTarget.value
                   , event.currentTarget
-                , function(response, target) { addGlow(target); }
+                  , function(response, target) { addGlow(target); }
                   , function(response, target) { addError(target); }
                   );
             }
@@ -209,14 +313,27 @@ Promise.all([
           });
 
           // PATCH ngsildPath
+          document.querySelector('#AiNode_Page_ngsildPath')?.addEventListener('wa-clear', (event) => {
+            event.currentTarget.setAttribute('data-clear', true);
+            patchAiNodeVal([{ name: 'softCommit', value: 'true' }, { name: 'fq', value: 'nodeResource:' + event.currentTarget.getAttribute('data-nodeResource') }]
+                , 'setNgsildPath', null
+                , event.currentTarget
+                , function(response, target) { addGlow(target); }
+                , function(response, target) { addError(target); }
+                );
+          });
           document.querySelector('#AiNode_Page_ngsildPath')?.addEventListener('change', (event) => {
+            if(event.currentTarget.getAttribute('data-clear')) {
+            event.currentTarget.removeAttribute('data-clear');
+            return true;
+            }
             const form = document.querySelector('#PageForm_ngsildPath');
             const valid = form.checkValidity();
             if(valid) {
               patchAiNodeVal([{ name: 'softCommit', value: 'true' }, { name: 'fq', value: 'nodeResource:' + event.currentTarget.getAttribute('data-nodeResource') }]
                   , 'setNgsildPath', event.currentTarget.value
                   , event.currentTarget
-                , function(response, target) { addGlow(target); }
+                  , function(response, target) { addGlow(target); }
                   , function(response, target) { addError(target); }
                   );
             }
@@ -230,14 +347,27 @@ Promise.all([
           });
 
           // PATCH ngsildContext
+          document.querySelector('#AiNode_Page_ngsildContext')?.addEventListener('wa-clear', (event) => {
+            event.currentTarget.setAttribute('data-clear', true);
+            patchAiNodeVal([{ name: 'softCommit', value: 'true' }, { name: 'fq', value: 'nodeResource:' + event.currentTarget.getAttribute('data-nodeResource') }]
+                , 'setNgsildContext', null
+                , event.currentTarget
+                , function(response, target) { addGlow(target); }
+                , function(response, target) { addError(target); }
+                );
+          });
           document.querySelector('#AiNode_Page_ngsildContext')?.addEventListener('change', (event) => {
+            if(event.currentTarget.getAttribute('data-clear')) {
+            event.currentTarget.removeAttribute('data-clear');
+            return true;
+            }
             const form = document.querySelector('#PageForm_ngsildContext');
             const valid = form.checkValidity();
             if(valid) {
               patchAiNodeVal([{ name: 'softCommit', value: 'true' }, { name: 'fq', value: 'nodeResource:' + event.currentTarget.getAttribute('data-nodeResource') }]
                   , 'setNgsildContext', event.currentTarget.value
                   , event.currentTarget
-                , function(response, target) { addGlow(target); }
+                  , function(response, target) { addGlow(target); }
                   , function(response, target) { addError(target); }
                   );
             }
@@ -251,7 +381,20 @@ Promise.all([
           });
 
           // PATCH ngsildData
+          document.querySelector('#AiNode_Page_ngsildData')?.addEventListener('wa-clear', (event) => {
+            event.currentTarget.setAttribute('data-clear', true);
+            patchAiNodeVal([{ name: 'softCommit', value: 'true' }, { name: 'fq', value: 'nodeResource:' + event.currentTarget.getAttribute('data-nodeResource') }]
+                , 'setNgsildData', null
+                , event.currentTarget
+                , function(response, target) { addGlow(target); }
+                , function(response, target) { addError(target); }
+                );
+          });
           document.querySelector('#AiNode_Page_ngsildData')?.addEventListener('change', (event) => {
+            if(event.currentTarget.getAttribute('data-clear')) {
+            event.currentTarget.removeAttribute('data-clear');
+            return true;
+            }
             const form = document.querySelector('#PageForm_ngsildData');
             const valid = form.checkValidity();
             if(valid) {
@@ -272,7 +415,20 @@ Promise.all([
           });
 
           // PATCH location
+          document.querySelector('#AiNode_Page_location')?.addEventListener('wa-clear', (event) => {
+            event.currentTarget.setAttribute('data-clear', true);
+            patchAiNodeVal([{ name: 'softCommit', value: 'true' }, { name: 'fq', value: 'nodeResource:' + event.currentTarget.getAttribute('data-nodeResource') }]
+                , 'setLocation', null
+                , event.currentTarget
+                , function(response, target) { addGlow(target); }
+                , function(response, target) { addError(target); }
+                );
+          });
           document.querySelector('#AiNode_Page_location')?.addEventListener('change', (event) => {
+            if(event.currentTarget.getAttribute('data-clear')) {
+            event.currentTarget.removeAttribute('data-clear');
+            return true;
+            }
             const form = document.querySelector('#PageForm_location');
             const valid = form.checkValidity();
             if(valid) {
@@ -292,99 +448,28 @@ Promise.all([
             const valid = form.reportValidity();
           });
 
-          // PATCH objectTitle
-          document.querySelector('#AiNode_Page_objectTitle')?.addEventListener('change', (event) => {
-            const form = document.querySelector('#PageForm_objectTitle');
-            const valid = form.checkValidity();
-            if(valid) {
-              patchAiNodeVal([{ name: 'softCommit', value: 'true' }, { name: 'fq', value: 'nodeResource:' + event.currentTarget.getAttribute('data-nodeResource') }]
-                  , 'setObjectTitle', event.currentTarget.value
-                  , event.currentTarget
-                , function(response, target) { addGlow(target); }
-                  , function(response, target) { addError(target); }
-                  );
-            }
-          });
-          document.querySelector('#AiNode_Page_objectTitle')?.addEventListener('focus', (event) => {
-            removeGlow(event.currentTarget);
-          });
-          document.querySelector('#AiNode_Page_objectTitle')?.addEventListener('blur', (event) => {
-            const form = document.querySelector('#PageForm_objectTitle');
-            const valid = form.reportValidity();
-          });
-
-          // PATCH apiUrl
-          document.querySelector('#AiNode_Page_apiUrl')?.addEventListener('change', (event) => {
-            const form = document.querySelector('#PageForm_apiUrl');
-            const valid = form.checkValidity();
-            if(valid) {
-              patchAiNodeVal([{ name: 'softCommit', value: 'true' }, { name: 'fq', value: 'nodeResource:' + event.currentTarget.getAttribute('data-nodeResource') }]
-                  , 'setApiUrl', event.currentTarget.value
-                  , event.currentTarget
-                , function(response, target) { addGlow(target); }
-                  , function(response, target) { addError(target); }
-                  );
-            }
-          });
-          document.querySelector('#AiNode_Page_apiUrl')?.addEventListener('focus', (event) => {
-            removeGlow(event.currentTarget);
-          });
-          document.querySelector('#AiNode_Page_apiUrl')?.addEventListener('blur', (event) => {
-            const form = document.querySelector('#PageForm_apiUrl');
-            const valid = form.reportValidity();
-          });
-
-          // PATCH displayPage
-          document.querySelector('#AiNode_Page_displayPage')?.addEventListener('change', (event) => {
-            const form = document.querySelector('#PageForm_displayPage');
-            const valid = form.checkValidity();
-            if(valid) {
-              patchAiNodeVal([{ name: 'softCommit', value: 'true' }, { name: 'fq', value: 'nodeResource:' + event.currentTarget.getAttribute('data-nodeResource') }]
-                  , 'setDisplayPage', event.currentTarget.value
-                  , event.currentTarget
-                , function(response, target) { addGlow(target); }
-                  , function(response, target) { addError(target); }
-                  );
-            }
-          });
-          document.querySelector('#AiNode_Page_displayPage')?.addEventListener('focus', (event) => {
-            removeGlow(event.currentTarget);
-          });
-          document.querySelector('#AiNode_Page_displayPage')?.addEventListener('blur', (event) => {
-            const form = document.querySelector('#PageForm_displayPage');
-            const valid = form.reportValidity();
-          });
-
-          // PATCH download
-          document.querySelector('#AiNode_Page_download')?.addEventListener('change', (event) => {
-            const form = document.querySelector('#PageForm_download');
-            const valid = form.checkValidity();
-            if(valid) {
-              patchAiNodeVal([{ name: 'softCommit', value: 'true' }, { name: 'fq', value: 'nodeResource:' + event.currentTarget.getAttribute('data-nodeResource') }]
-                  , 'setDownload', event.currentTarget.value
-                  , event.currentTarget
-                , function(response, target) { addGlow(target); }
-                  , function(response, target) { addError(target); }
-                  );
-            }
-          });
-          document.querySelector('#AiNode_Page_download')?.addEventListener('focus', (event) => {
-            removeGlow(event.currentTarget);
-          });
-          document.querySelector('#AiNode_Page_download')?.addEventListener('blur', (event) => {
-            const form = document.querySelector('#PageForm_download');
-            const valid = form.reportValidity();
-          });
-
           // PATCH sessionId
+          document.querySelector('#AiNode_Page_sessionId')?.addEventListener('wa-clear', (event) => {
+            event.currentTarget.setAttribute('data-clear', true);
+            patchAiNodeVal([{ name: 'softCommit', value: 'true' }, { name: 'fq', value: 'nodeResource:' + event.currentTarget.getAttribute('data-nodeResource') }]
+                , 'setSessionId', null
+                , event.currentTarget
+                , function(response, target) { addGlow(target); }
+                , function(response, target) { addError(target); }
+                );
+          });
           document.querySelector('#AiNode_Page_sessionId')?.addEventListener('change', (event) => {
+            if(event.currentTarget.getAttribute('data-clear')) {
+            event.currentTarget.removeAttribute('data-clear');
+            return true;
+            }
             const form = document.querySelector('#PageForm_sessionId');
             const valid = form.checkValidity();
             if(valid) {
               patchAiNodeVal([{ name: 'softCommit', value: 'true' }, { name: 'fq', value: 'nodeResource:' + event.currentTarget.getAttribute('data-nodeResource') }]
                   , 'setSessionId', event.currentTarget.value
                   , event.currentTarget
-                , function(response, target) { addGlow(target); }
+                  , function(response, target) { addGlow(target); }
                   , function(response, target) { addError(target); }
                   );
             }
@@ -398,14 +483,27 @@ Promise.all([
           });
 
           // PATCH userKey
+          document.querySelector('#AiNode_Page_userKey')?.addEventListener('wa-clear', (event) => {
+            event.currentTarget.setAttribute('data-clear', true);
+            patchAiNodeVal([{ name: 'softCommit', value: 'true' }, { name: 'fq', value: 'nodeResource:' + event.currentTarget.getAttribute('data-nodeResource') }]
+                , 'setUserKey', null
+                , event.currentTarget
+                , function(response, target) { addGlow(target); }
+                , function(response, target) { addError(target); }
+                );
+          });
           document.querySelector('#AiNode_Page_userKey')?.addEventListener('change', (event) => {
+            if(event.currentTarget.getAttribute('data-clear')) {
+            event.currentTarget.removeAttribute('data-clear');
+            return true;
+            }
             const form = document.querySelector('#PageForm_userKey');
             const valid = form.checkValidity();
             if(valid) {
               patchAiNodeVal([{ name: 'softCommit', value: 'true' }, { name: 'fq', value: 'nodeResource:' + event.currentTarget.getAttribute('data-nodeResource') }]
                   , 'setUserKey', event.currentTarget.value
                   , event.currentTarget
-                , function(response, target) { addGlow(target); }
+                  , function(response, target) { addGlow(target); }
                   , function(response, target) { addError(target); }
                   );
             }
@@ -418,15 +516,130 @@ Promise.all([
             const valid = form.reportValidity();
           });
 
+          // PATCH objectTitle
+          document.querySelector('#AiNode_Page_objectTitle')?.addEventListener('wa-clear', (event) => {
+            event.currentTarget.setAttribute('data-clear', true);
+            patchAiNodeVal([{ name: 'softCommit', value: 'true' }, { name: 'fq', value: 'nodeResource:' + event.currentTarget.getAttribute('data-nodeResource') }]
+                , 'setObjectTitle', null
+                , event.currentTarget
+                , function(response, target) { addGlow(target); }
+                , function(response, target) { addError(target); }
+                );
+          });
+          document.querySelector('#AiNode_Page_objectTitle')?.addEventListener('change', (event) => {
+            if(event.currentTarget.getAttribute('data-clear')) {
+            event.currentTarget.removeAttribute('data-clear');
+            return true;
+            }
+            const form = document.querySelector('#PageForm_objectTitle');
+            const valid = form.checkValidity();
+            if(valid) {
+              patchAiNodeVal([{ name: 'softCommit', value: 'true' }, { name: 'fq', value: 'nodeResource:' + event.currentTarget.getAttribute('data-nodeResource') }]
+                  , 'setObjectTitle', event.currentTarget.value
+                  , event.currentTarget
+                  , function(response, target) { addGlow(target); }
+                  , function(response, target) { addError(target); }
+                  );
+            }
+          });
+          document.querySelector('#AiNode_Page_objectTitle')?.addEventListener('focus', (event) => {
+            removeGlow(event.currentTarget);
+          });
+          document.querySelector('#AiNode_Page_objectTitle')?.addEventListener('blur', (event) => {
+            const form = document.querySelector('#PageForm_objectTitle');
+            const valid = form.reportValidity();
+          });
+
+          // PATCH apiUrl
+          document.querySelector('#AiNode_Page_apiUrl')?.addEventListener('wa-clear', (event) => {
+            event.currentTarget.setAttribute('data-clear', true);
+            patchAiNodeVal([{ name: 'softCommit', value: 'true' }, { name: 'fq', value: 'nodeResource:' + event.currentTarget.getAttribute('data-nodeResource') }]
+                , 'setApiUrl', null
+                , event.currentTarget
+                , function(response, target) { addGlow(target); }
+                , function(response, target) { addError(target); }
+                );
+          });
+          document.querySelector('#AiNode_Page_apiUrl')?.addEventListener('change', (event) => {
+            if(event.currentTarget.getAttribute('data-clear')) {
+            event.currentTarget.removeAttribute('data-clear');
+            return true;
+            }
+            const form = document.querySelector('#PageForm_apiUrl');
+            const valid = form.checkValidity();
+            if(valid) {
+              patchAiNodeVal([{ name: 'softCommit', value: 'true' }, { name: 'fq', value: 'nodeResource:' + event.currentTarget.getAttribute('data-nodeResource') }]
+                  , 'setApiUrl', event.currentTarget.value
+                  , event.currentTarget
+                  , function(response, target) { addGlow(target); }
+                  , function(response, target) { addError(target); }
+                  );
+            }
+          });
+          document.querySelector('#AiNode_Page_apiUrl')?.addEventListener('focus', (event) => {
+            removeGlow(event.currentTarget);
+          });
+          document.querySelector('#AiNode_Page_apiUrl')?.addEventListener('blur', (event) => {
+            const form = document.querySelector('#PageForm_apiUrl');
+            const valid = form.reportValidity();
+          });
+
+          // PATCH displayPage
+          document.querySelector('#AiNode_Page_displayPage')?.addEventListener('wa-clear', (event) => {
+            event.currentTarget.setAttribute('data-clear', true);
+            patchAiNodeVal([{ name: 'softCommit', value: 'true' }, { name: 'fq', value: 'nodeResource:' + event.currentTarget.getAttribute('data-nodeResource') }]
+                , 'setDisplayPage', null
+                , event.currentTarget
+                , function(response, target) { addGlow(target); }
+                , function(response, target) { addError(target); }
+                );
+          });
+          document.querySelector('#AiNode_Page_displayPage')?.addEventListener('change', (event) => {
+            if(event.currentTarget.getAttribute('data-clear')) {
+            event.currentTarget.removeAttribute('data-clear');
+            return true;
+            }
+            const form = document.querySelector('#PageForm_displayPage');
+            const valid = form.checkValidity();
+            if(valid) {
+              patchAiNodeVal([{ name: 'softCommit', value: 'true' }, { name: 'fq', value: 'nodeResource:' + event.currentTarget.getAttribute('data-nodeResource') }]
+                  , 'setDisplayPage', event.currentTarget.value
+                  , event.currentTarget
+                  , function(response, target) { addGlow(target); }
+                  , function(response, target) { addError(target); }
+                  );
+            }
+          });
+          document.querySelector('#AiNode_Page_displayPage')?.addEventListener('focus', (event) => {
+            removeGlow(event.currentTarget);
+          });
+          document.querySelector('#AiNode_Page_displayPage')?.addEventListener('blur', (event) => {
+            const form = document.querySelector('#PageForm_displayPage');
+            const valid = form.reportValidity();
+          });
+
           // PATCH editPage
+          document.querySelector('#AiNode_Page_editPage')?.addEventListener('wa-clear', (event) => {
+            event.currentTarget.setAttribute('data-clear', true);
+            patchAiNodeVal([{ name: 'softCommit', value: 'true' }, { name: 'fq', value: 'nodeResource:' + event.currentTarget.getAttribute('data-nodeResource') }]
+                , 'setEditPage', null
+                , event.currentTarget
+                , function(response, target) { addGlow(target); }
+                , function(response, target) { addError(target); }
+                );
+          });
           document.querySelector('#AiNode_Page_editPage')?.addEventListener('change', (event) => {
+            if(event.currentTarget.getAttribute('data-clear')) {
+            event.currentTarget.removeAttribute('data-clear');
+            return true;
+            }
             const form = document.querySelector('#PageForm_editPage');
             const valid = form.checkValidity();
             if(valid) {
               patchAiNodeVal([{ name: 'softCommit', value: 'true' }, { name: 'fq', value: 'nodeResource:' + event.currentTarget.getAttribute('data-nodeResource') }]
                   , 'setEditPage', event.currentTarget.value
                   , event.currentTarget
-                , function(response, target) { addGlow(target); }
+                  , function(response, target) { addGlow(target); }
                   , function(response, target) { addError(target); }
                   );
             }
@@ -440,14 +653,27 @@ Promise.all([
           });
 
           // PATCH userPage
+          document.querySelector('#AiNode_Page_userPage')?.addEventListener('wa-clear', (event) => {
+            event.currentTarget.setAttribute('data-clear', true);
+            patchAiNodeVal([{ name: 'softCommit', value: 'true' }, { name: 'fq', value: 'nodeResource:' + event.currentTarget.getAttribute('data-nodeResource') }]
+                , 'setUserPage', null
+                , event.currentTarget
+                , function(response, target) { addGlow(target); }
+                , function(response, target) { addError(target); }
+                );
+          });
           document.querySelector('#AiNode_Page_userPage')?.addEventListener('change', (event) => {
+            if(event.currentTarget.getAttribute('data-clear')) {
+            event.currentTarget.removeAttribute('data-clear');
+            return true;
+            }
             const form = document.querySelector('#PageForm_userPage');
             const valid = form.checkValidity();
             if(valid) {
               patchAiNodeVal([{ name: 'softCommit', value: 'true' }, { name: 'fq', value: 'nodeResource:' + event.currentTarget.getAttribute('data-nodeResource') }]
                   , 'setUserPage', event.currentTarget.value
                   , event.currentTarget
-                , function(response, target) { addGlow(target); }
+                  , function(response, target) { addGlow(target); }
                   , function(response, target) { addError(target); }
                   );
             }
@@ -460,15 +686,62 @@ Promise.all([
             const valid = form.reportValidity();
           });
 
+          // PATCH download
+          document.querySelector('#AiNode_Page_download')?.addEventListener('wa-clear', (event) => {
+            event.currentTarget.setAttribute('data-clear', true);
+            patchAiNodeVal([{ name: 'softCommit', value: 'true' }, { name: 'fq', value: 'nodeResource:' + event.currentTarget.getAttribute('data-nodeResource') }]
+                , 'setDownload', null
+                , event.currentTarget
+                , function(response, target) { addGlow(target); }
+                , function(response, target) { addError(target); }
+                );
+          });
+          document.querySelector('#AiNode_Page_download')?.addEventListener('change', (event) => {
+            if(event.currentTarget.getAttribute('data-clear')) {
+            event.currentTarget.removeAttribute('data-clear');
+            return true;
+            }
+            const form = document.querySelector('#PageForm_download');
+            const valid = form.checkValidity();
+            if(valid) {
+              patchAiNodeVal([{ name: 'softCommit', value: 'true' }, { name: 'fq', value: 'nodeResource:' + event.currentTarget.getAttribute('data-nodeResource') }]
+                  , 'setDownload', event.currentTarget.value
+                  , event.currentTarget
+                  , function(response, target) { addGlow(target); }
+                  , function(response, target) { addError(target); }
+                  );
+            }
+          });
+          document.querySelector('#AiNode_Page_download')?.addEventListener('focus', (event) => {
+            removeGlow(event.currentTarget);
+          });
+          document.querySelector('#AiNode_Page_download')?.addEventListener('blur', (event) => {
+            const form = document.querySelector('#PageForm_download');
+            const valid = form.reportValidity();
+          });
+
           // PATCH nodeResource
+          document.querySelector('#AiNode_Page_nodeResource')?.addEventListener('wa-clear', (event) => {
+            event.currentTarget.setAttribute('data-clear', true);
+            patchAiNodeVal([{ name: 'softCommit', value: 'true' }, { name: 'fq', value: 'nodeResource:' + event.currentTarget.getAttribute('data-nodeResource') }]
+                , 'setNodeResource', null
+                , event.currentTarget
+                , function(response, target) { addGlow(target); }
+                , function(response, target) { addError(target); }
+                );
+          });
           document.querySelector('#AiNode_Page_nodeResource')?.addEventListener('change', (event) => {
+            if(event.currentTarget.getAttribute('data-clear')) {
+            event.currentTarget.removeAttribute('data-clear');
+            return true;
+            }
             const form = document.querySelector('#PageForm_nodeResource');
             const valid = form.checkValidity();
             if(valid) {
               patchAiNodeVal([{ name: 'softCommit', value: 'true' }, { name: 'fq', value: 'nodeResource:' + event.currentTarget.getAttribute('data-nodeResource') }]
                   , 'setNodeResource', event.currentTarget.value
                   , event.currentTarget
-                , function(response, target) { addGlow(target); }
+                  , function(response, target) { addGlow(target); }
                   , function(response, target) { addError(target); }
                   );
             }

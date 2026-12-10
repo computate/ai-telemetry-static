@@ -2,7 +2,7 @@
                 {% if 'Page' == classApiMethodMethod -%}
                 <form class="subgrid-2col " id="PageForm_pk">
                   {% endif -%}
-                  <wa-input
+                  <wa-input with-clear
                       readonly
                       placeholder="[Long] primary key"
                       label="primary key"
@@ -159,7 +159,7 @@
                 {% if 'Page' == classApiMethodMethod -%}
                 <form class="subgrid-2col " id="PageForm_leaseInfo">
                   {% endif -%}
-                  <wa-input
+                  <wa-input with-clear
                       {% if authForWriteBool == true %}clearable{% else %}readonly{% endif %}
                       placeholder="[JsonArray] lease info"
                       label="lease info"
@@ -231,7 +231,7 @@
                 {% if 'Page' == classApiMethodMethod -%}
                 <form class="subgrid-2col " id="PageForm_nodeId">
                   {% endif -%}
-                  <wa-input
+                  <wa-input with-clear
                       {% if authForWriteBool == true %}clearable{% else %}readonly{% endif %}
                       placeholder="[String] id"
                       label="id"
@@ -267,7 +267,7 @@
                 {% if 'Page' == classApiMethodMethod -%}
                 <form class="subgrid-2col " id="PageForm_nodeIsMaintenance">
                   {% endif -%}
-                  <wa-input
+                  <wa-input with-clear
                       {% if authForWriteBool == true %}clearable{% else %}readonly{% endif %}
                       placeholder="[Integer] is maintenance"
                       label="is maintenance"
@@ -305,7 +305,7 @@
                 {% if 'Page' == classApiMethodMethod -%}
                 <form class="subgrid-2col " id="PageForm_nodeLinks">
                   {% endif -%}
-                  <wa-input
+                  <wa-input with-clear
                       {% if authForWriteBool == true %}clearable{% else %}readonly{% endif %}
                       placeholder="[JsonArray] links"
                       label="links"
@@ -341,7 +341,7 @@
                 {% if 'Page' == classApiMethodMethod -%}
                 <form class="subgrid-2col " id="PageForm_nodeName">
                   {% endif -%}
-                  <wa-input
+                  <wa-input with-clear
                       {% if authForWriteBool == true %}clearable{% else %}readonly{% endif %}
                       placeholder="[String] name"
                       label="name"
@@ -377,7 +377,7 @@
                 {% if 'Page' == classApiMethodMethod -%}
                 <form class="subgrid-2col " id="PageForm_nodePowerState">
                   {% endif -%}
-                  <wa-input
+                  <wa-input with-clear
                       {% if authForWriteBool == true %}clearable{% else %}readonly{% endif %}
                       placeholder="[String] power state"
                       label="power state"
@@ -413,7 +413,7 @@
                 {% if 'Page' == classApiMethodMethod -%}
                 <form class="subgrid-2col " id="PageForm_nodeProvisionState">
                   {% endif -%}
-                  <wa-input
+                  <wa-input with-clear
                       {% if authForWriteBool == true %}clearable{% else %}readonly{% endif %}
                       placeholder="[String] provision state"
                       label="provision state"
@@ -449,7 +449,7 @@
                 {% if 'Page' == classApiMethodMethod -%}
                 <form class="subgrid-2col " id="PageForm_nodeResourceClass">
                   {% endif -%}
-                  <wa-input
+                  <wa-input with-clear
                       {% if authForWriteBool == true %}clearable{% else %}readonly{% endif %}
                       placeholder="[String] resource class"
                       label="resource class"

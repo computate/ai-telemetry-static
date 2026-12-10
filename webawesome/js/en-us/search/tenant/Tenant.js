@@ -28,7 +28,7 @@ async function websocketTenant(success) {
       var $i = iTemplate.content;
       var $headerSpan = document.createElement('span');
       $headerSpan.setAttribute('class', '');
-      $headerSpan.innerText = 'modify tenants in ' + json.timeRemaining;
+      $headerSpan.textContent = 'modify tenants in ' + json.timeRemaining;
       var $x = document.createElement('span');
       $x.setAttribute('class', 'w3-button w3-display-topright ');
       $x.setAttribute('onclick', 'document.querySelector("#card-' + tenantId + '");');
@@ -44,7 +44,7 @@ async function websocketTenant(success) {
       $progress.setAttribute('class', 'w3- ');
       $progress.setAttribute('style', 'height: 24px; width: ' + percent + '; ');
       $progress.setAttribute('id', 'progress-' + tenantId);
-      $progress.innerText = numPATCH + '/' + numFound;
+      $progress.textContent = numPATCH + '/' + numFound;
       $card.append($header);
       $header.append($i);
       $header.append($headerSpan);
@@ -73,467 +73,466 @@ async function websocketTenantInner(apiRequest) {
   var empty = apiRequest['empty'];
 
   if(tenantId != null && vars.length > 0) {
-    var queryParams = "?" + Array.from(document.querySelectorAll(".pageSearchVal")).filter(elem => elem.innerText.length > 0).map(elem => elem.innerText).join("&");
+    var queryParams = "?" + Array.from(document.querySelectorAll(".pageSearchVal")).filter(elem => elem.textContent.length > 0).map(elem => elem.textContent).join("&");
     var uri = location.pathname + queryParams;
-    fetch(uri).then(response => {
-      response.text().then(text => {
-        var $response = new DOMParser().parseFromString(text, 'text/html');
-        var inputPk = null;
-        var inputCreated = null;
-        var inputModified = null;
-        var inputArchived = null;
-        var inputTenantName = null;
-        var inputTenantId = null;
-        var inputDescription = null;
-        var inputPageId = null;
-        var inputClassCanonicalName = null;
-        var inputClassCanonicalNames = null;
-        var inputObjectTitle = null;
-        var inputApiUrl = null;
-        var inputDisplayPage = null;
-        var inputDownload = null;
-        var inputObjectSuggest = null;
-        var inputSolrId = null;
-        var inputClassSimpleName = null;
-        var inputSessionId = null;
-        var inputUserKey = null;
-        var inputSaves = null;
-        var inputEditPage = null;
-        var inputUserPage = null;
-        var inputObjectText = null;
-        var inputTenantResource = null;
-        var inputHubId = null;
-        var inputClusterName = null;
+    fetch(uri).then(async (response) => {
+      const text = await response.text();
+      var $response = new DOMParser().parseFromString(text, 'text/html');
+      var inputPk = null;
+      var inputCreated = null;
+      var inputModified = null;
+      var inputArchived = null;
+      var inputTenantName = null;
+      var inputTenantId = null;
+      var inputDescription = null;
+      var inputPageId = null;
+      var inputClassCanonicalName = null;
+      var inputClassSimpleName = null;
+      var inputClassCanonicalNames = null;
+      var inputSessionId = null;
+      var inputUserKey = null;
+      var inputSaves = null;
+      var inputObjectTitle = null;
+      var inputApiUrl = null;
+      var inputDisplayPage = null;
+      var inputEditPage = null;
+      var inputUserPage = null;
+      var inputDownload = null;
+      var inputObjectSuggest = null;
+      var inputObjectText = null;
+      var inputSolrId = null;
+      var inputTenantResource = null;
+      var inputHubId = null;
+      var inputClusterName = null;
 
-        if(vars.includes('pk'))
-          inputPk = $response.querySelector('.Tenant_Page_pk');
-        if(vars.includes('created'))
-          inputCreated = $response.querySelector('.Tenant_Page_created');
-        if(vars.includes('modified'))
-          inputModified = $response.querySelector('.Tenant_Page_modified');
-        if(vars.includes('archived'))
-          inputArchived = $response.querySelector('.Tenant_Page_archived');
-        if(vars.includes('tenantName'))
-          inputTenantName = $response.querySelector('.Tenant_Page_tenantName');
-        if(vars.includes('tenantId'))
-          inputTenantId = $response.querySelector('.Tenant_Page_tenantId');
-        if(vars.includes('description'))
-          inputDescription = $response.querySelector('.Tenant_Page_description');
-        if(vars.includes('pageId'))
-          inputPageId = $response.querySelector('.Tenant_Page_pageId');
-        if(vars.includes('classCanonicalName'))
-          inputClassCanonicalName = $response.querySelector('.Tenant_Page_classCanonicalName');
-        if(vars.includes('classCanonicalNames'))
-          inputClassCanonicalNames = $response.querySelector('.Tenant_Page_classCanonicalNames');
-        if(vars.includes('objectTitle'))
-          inputObjectTitle = $response.querySelector('.Tenant_Page_objectTitle');
-        if(vars.includes('apiUrl'))
-          inputApiUrl = $response.querySelector('.Tenant_Page_apiUrl');
-        if(vars.includes('displayPage'))
-          inputDisplayPage = $response.querySelector('.Tenant_Page_displayPage');
-        if(vars.includes('download'))
-          inputDownload = $response.querySelector('.Tenant_Page_download');
-        if(vars.includes('objectSuggest'))
-          inputObjectSuggest = $response.querySelector('.Tenant_Page_objectSuggest');
-        if(vars.includes('solrId'))
-          inputSolrId = $response.querySelector('.Tenant_Page_solrId');
-        if(vars.includes('classSimpleName'))
-          inputClassSimpleName = $response.querySelector('.Tenant_Page_classSimpleName');
-        if(vars.includes('sessionId'))
-          inputSessionId = $response.querySelector('.Tenant_Page_sessionId');
-        if(vars.includes('userKey'))
-          inputUserKey = $response.querySelector('.Tenant_Page_userKey');
-        if(vars.includes('saves'))
-          inputSaves = $response.querySelector('.Tenant_Page_saves');
-        if(vars.includes('editPage'))
-          inputEditPage = $response.querySelector('.Tenant_Page_editPage');
-        if(vars.includes('userPage'))
-          inputUserPage = $response.querySelector('.Tenant_Page_userPage');
-        if(vars.includes('objectText'))
-          inputObjectText = $response.querySelector('.Tenant_Page_objectText');
-        if(vars.includes('tenantResource'))
-          inputTenantResource = $response.querySelector('.Tenant_Page_tenantResource');
-        if(vars.includes('hubId'))
-          inputHubId = $response.querySelector('.Tenant_Page_hubId');
-        if(vars.includes('clusterName'))
-          inputClusterName = $response.querySelector('.Tenant_Page_clusterName');
+      if(vars.includes('pk'))
+        inputPk = $response.querySelector('.Tenant_Page_pk');
+      if(vars.includes('created'))
+        inputCreated = $response.querySelector('.Tenant_Page_created');
+      if(vars.includes('modified'))
+        inputModified = $response.querySelector('.Tenant_Page_modified');
+      if(vars.includes('archived'))
+        inputArchived = $response.querySelector('.Tenant_Page_archived');
+      if(vars.includes('tenantName'))
+        inputTenantName = $response.querySelector('.Tenant_Page_tenantName');
+      if(vars.includes('tenantId'))
+        inputTenantId = $response.querySelector('.Tenant_Page_tenantId');
+      if(vars.includes('description'))
+        inputDescription = $response.querySelector('.Tenant_Page_description');
+      if(vars.includes('pageId'))
+        inputPageId = $response.querySelector('.Tenant_Page_pageId');
+      if(vars.includes('classCanonicalName'))
+        inputClassCanonicalName = $response.querySelector('.Tenant_Page_classCanonicalName');
+      if(vars.includes('classSimpleName'))
+        inputClassSimpleName = $response.querySelector('.Tenant_Page_classSimpleName');
+      if(vars.includes('classCanonicalNames'))
+        inputClassCanonicalNames = $response.querySelector('.Tenant_Page_classCanonicalNames');
+      if(vars.includes('sessionId'))
+        inputSessionId = $response.querySelector('.Tenant_Page_sessionId');
+      if(vars.includes('userKey'))
+        inputUserKey = $response.querySelector('.Tenant_Page_userKey');
+      if(vars.includes('saves'))
+        inputSaves = $response.querySelector('.Tenant_Page_saves');
+      if(vars.includes('objectTitle'))
+        inputObjectTitle = $response.querySelector('.Tenant_Page_objectTitle');
+      if(vars.includes('apiUrl'))
+        inputApiUrl = $response.querySelector('.Tenant_Page_apiUrl');
+      if(vars.includes('displayPage'))
+        inputDisplayPage = $response.querySelector('.Tenant_Page_displayPage');
+      if(vars.includes('editPage'))
+        inputEditPage = $response.querySelector('.Tenant_Page_editPage');
+      if(vars.includes('userPage'))
+        inputUserPage = $response.querySelector('.Tenant_Page_userPage');
+      if(vars.includes('download'))
+        inputDownload = $response.querySelector('.Tenant_Page_download');
+      if(vars.includes('objectSuggest'))
+        inputObjectSuggest = $response.querySelector('.Tenant_Page_objectSuggest');
+      if(vars.includes('objectText'))
+        inputObjectText = $response.querySelector('.Tenant_Page_objectText');
+      if(vars.includes('solrId'))
+        inputSolrId = $response.querySelector('.Tenant_Page_solrId');
+      if(vars.includes('tenantResource'))
+        inputTenantResource = $response.querySelector('.Tenant_Page_tenantResource');
+      if(vars.includes('hubId'))
+        inputHubId = $response.querySelector('.Tenant_Page_hubId');
+      if(vars.includes('clusterName'))
+        inputClusterName = $response.querySelector('.Tenant_Page_clusterName');
 
-        window.result = JSON.parse($response.querySelector('.pageForm .result')?.value);
-        window.listTenant = JSON.parse($response.querySelector('.pageForm .listTenant')?.value);
-        jsWebsocketTenant(tenantId, vars, $response);
+      window.result = JSON.parse($response.querySelector('.pageForm .result')?.value);
+      window.listTenant = JSON.parse($response.querySelector('.pageForm .listTenant')?.value);
+      jsWebsocketTenant(tenantId, vars, $response);
 
 
-        if(inputPk) {
-          document.querySelectorAll('.Tenant_Page_pk').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputPk.getAttribute('value');
-            else
-              item.textContent = inputPk.textContent;
-          });
-          addGlow(document.querySelector('.Tenant_Page_pk'));
-        }
+      if(inputPk) {
+        document.querySelectorAll('.Tenant_Page_pk').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputPk.getAttribute('value');
+          else
+            item.textContent = inputPk.textContent;
+        });
+        addGlow(document.querySelector('.Tenant_Page_pk'));
+      }
 
-        if(inputCreated) {
-          document.querySelectorAll('.Tenant_Page_created').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputCreated.getAttribute('value');
-            else
-              item.textContent = inputCreated.textContent;
-          });
-          addGlow(document.querySelector('.Tenant_Page_created'));
-        }
+      if(inputCreated) {
+        document.querySelectorAll('.Tenant_Page_created').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputCreated.getAttribute('value');
+          else
+            item.textContent = inputCreated.textContent;
+        });
+        addGlow(document.querySelector('.Tenant_Page_created'));
+      }
 
-        if(inputModified) {
-          document.querySelectorAll('.Tenant_Page_modified').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputModified.getAttribute('value');
-            else
-              item.textContent = inputModified.textContent;
-          });
-          addGlow(document.querySelector('.Tenant_Page_modified'));
-        }
+      if(inputModified) {
+        document.querySelectorAll('.Tenant_Page_modified').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputModified.getAttribute('value');
+          else
+            item.textContent = inputModified.textContent;
+        });
+        addGlow(document.querySelector('.Tenant_Page_modified'));
+      }
 
-        if(inputArchived) {
-          document.querySelectorAll('.Tenant_Page_archived').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputArchived.getAttribute('value');
-            else
-              item.textContent = inputArchived.textContent;
-          });
-          addGlow(document.querySelector('.Tenant_Page_archived'));
-        }
+      if(inputArchived) {
+        document.querySelectorAll('.Tenant_Page_archived').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputArchived.getAttribute('value');
+          else
+            item.textContent = inputArchived.textContent;
+        });
+        addGlow(document.querySelector('.Tenant_Page_archived'));
+      }
 
-        if(inputTenantName) {
-          document.querySelectorAll('.Tenant_Page_tenantName').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputTenantName.getAttribute('value');
-            else
-              item.textContent = inputTenantName.textContent;
-          });
-          addGlow(document.querySelector('.Tenant_Page_tenantName'));
-        }
+      if(inputTenantName) {
+        document.querySelectorAll('.Tenant_Page_tenantName').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputTenantName.getAttribute('value');
+          else
+            item.textContent = inputTenantName.textContent;
+        });
+        addGlow(document.querySelector('.Tenant_Page_tenantName'));
+      }
 
-        if(inputTenantId) {
-          document.querySelectorAll('.Tenant_Page_tenantId').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputTenantId.getAttribute('value');
-            else
-              item.textContent = inputTenantId.textContent;
-          });
-          addGlow(document.querySelector('.Tenant_Page_tenantId'));
-        }
+      if(inputTenantId) {
+        document.querySelectorAll('.Tenant_Page_tenantId').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputTenantId.getAttribute('value');
+          else
+            item.textContent = inputTenantId.textContent;
+        });
+        addGlow(document.querySelector('.Tenant_Page_tenantId'));
+      }
 
-        if(inputDescription) {
-          document.querySelectorAll('.Tenant_Page_description').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputDescription.getAttribute('value');
-            else
-              item.textContent = inputDescription.textContent;
-          });
-          addGlow(document.querySelector('.Tenant_Page_description'));
-        }
+      if(inputDescription) {
+        document.querySelectorAll('.Tenant_Page_description').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputDescription.getAttribute('value');
+          else
+            item.textContent = inputDescription.textContent;
+        });
+        addGlow(document.querySelector('.Tenant_Page_description'));
+      }
 
-        if(inputPageId) {
-          document.querySelectorAll('.Tenant_Page_pageId').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputPageId.getAttribute('value');
-            else
-              item.textContent = inputPageId.textContent;
-          });
-          addGlow(document.querySelector('.Tenant_Page_pageId'));
-        }
+      if(inputPageId) {
+        document.querySelectorAll('.Tenant_Page_pageId').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputPageId.getAttribute('value');
+          else
+            item.textContent = inputPageId.textContent;
+        });
+        addGlow(document.querySelector('.Tenant_Page_pageId'));
+      }
 
-        if(inputClassCanonicalName) {
-          document.querySelectorAll('.Tenant_Page_classCanonicalName').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputClassCanonicalName.getAttribute('value');
-            else
-              item.textContent = inputClassCanonicalName.textContent;
-          });
-          addGlow(document.querySelector('.Tenant_Page_classCanonicalName'));
-        }
+      if(inputClassCanonicalName) {
+        document.querySelectorAll('.Tenant_Page_classCanonicalName').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputClassCanonicalName.getAttribute('value');
+          else
+            item.textContent = inputClassCanonicalName.textContent;
+        });
+        addGlow(document.querySelector('.Tenant_Page_classCanonicalName'));
+      }
 
-        if(inputClassCanonicalNames) {
-          document.querySelectorAll('.Tenant_Page_classCanonicalNames').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputClassCanonicalNames.getAttribute('value');
-            else
-              item.textContent = inputClassCanonicalNames.textContent;
-          });
-          addGlow(document.querySelector('.Tenant_Page_classCanonicalNames'));
-        }
+      if(inputClassSimpleName) {
+        document.querySelectorAll('.Tenant_Page_classSimpleName').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputClassSimpleName.getAttribute('value');
+          else
+            item.textContent = inputClassSimpleName.textContent;
+        });
+        addGlow(document.querySelector('.Tenant_Page_classSimpleName'));
+      }
 
-        if(inputObjectTitle) {
-          document.querySelectorAll('.Tenant_Page_objectTitle').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputObjectTitle.getAttribute('value');
-            else
-              item.textContent = inputObjectTitle.textContent;
-          });
-          addGlow(document.querySelector('.Tenant_Page_objectTitle'));
-        }
+      if(inputClassCanonicalNames) {
+        document.querySelectorAll('.Tenant_Page_classCanonicalNames').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputClassCanonicalNames.getAttribute('value');
+          else
+            item.textContent = inputClassCanonicalNames.textContent;
+        });
+        addGlow(document.querySelector('.Tenant_Page_classCanonicalNames'));
+      }
 
-        if(inputApiUrl) {
-          document.querySelectorAll('.Tenant_Page_apiUrl').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputApiUrl.getAttribute('value');
-            else
-              item.textContent = inputApiUrl.textContent;
-          });
-          addGlow(document.querySelector('.Tenant_Page_apiUrl'));
-        }
+      if(inputSessionId) {
+        document.querySelectorAll('.Tenant_Page_sessionId').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputSessionId.getAttribute('value');
+          else
+            item.textContent = inputSessionId.textContent;
+        });
+        addGlow(document.querySelector('.Tenant_Page_sessionId'));
+      }
 
-        if(inputDisplayPage) {
-          document.querySelectorAll('.Tenant_Page_displayPage').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputDisplayPage.getAttribute('value');
-            else
-              item.textContent = inputDisplayPage.textContent;
-          });
-          addGlow(document.querySelector('.Tenant_Page_displayPage'));
-        }
+      if(inputUserKey) {
+        document.querySelectorAll('.Tenant_Page_userKey').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputUserKey.getAttribute('value');
+          else
+            item.textContent = inputUserKey.textContent;
+        });
+        addGlow(document.querySelector('.Tenant_Page_userKey'));
+      }
 
-        if(inputDownload) {
-          document.querySelectorAll('.Tenant_Page_download').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputDownload.getAttribute('value');
-            else
-              item.textContent = inputDownload.textContent;
-          });
-          addGlow(document.querySelector('.Tenant_Page_download'));
-        }
+      if(inputSaves) {
+        document.querySelectorAll('.Tenant_Page_saves').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputSaves.getAttribute('value');
+          else
+            item.textContent = inputSaves.textContent;
+        });
+        addGlow(document.querySelector('.Tenant_Page_saves'));
+      }
 
-        if(inputObjectSuggest) {
-          document.querySelectorAll('.Tenant_Page_objectSuggest').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputObjectSuggest.getAttribute('value');
-            else
-              item.textContent = inputObjectSuggest.textContent;
-          });
-          addGlow(document.querySelector('.Tenant_Page_objectSuggest'));
-        }
+      if(inputObjectTitle) {
+        document.querySelectorAll('.Tenant_Page_objectTitle').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputObjectTitle.getAttribute('value');
+          else
+            item.textContent = inputObjectTitle.textContent;
+        });
+        addGlow(document.querySelector('.Tenant_Page_objectTitle'));
+      }
 
-        if(inputSolrId) {
-          document.querySelectorAll('.Tenant_Page_solrId').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputSolrId.getAttribute('value');
-            else
-              item.textContent = inputSolrId.textContent;
-          });
-          addGlow(document.querySelector('.Tenant_Page_solrId'));
-        }
+      if(inputApiUrl) {
+        document.querySelectorAll('.Tenant_Page_apiUrl').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputApiUrl.getAttribute('value');
+          else
+            item.textContent = inputApiUrl.textContent;
+        });
+        addGlow(document.querySelector('.Tenant_Page_apiUrl'));
+      }
 
-        if(inputClassSimpleName) {
-          document.querySelectorAll('.Tenant_Page_classSimpleName').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputClassSimpleName.getAttribute('value');
-            else
-              item.textContent = inputClassSimpleName.textContent;
-          });
-          addGlow(document.querySelector('.Tenant_Page_classSimpleName'));
-        }
+      if(inputDisplayPage) {
+        document.querySelectorAll('.Tenant_Page_displayPage').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputDisplayPage.getAttribute('value');
+          else
+            item.textContent = inputDisplayPage.textContent;
+        });
+        addGlow(document.querySelector('.Tenant_Page_displayPage'));
+      }
 
-        if(inputSessionId) {
-          document.querySelectorAll('.Tenant_Page_sessionId').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputSessionId.getAttribute('value');
-            else
-              item.textContent = inputSessionId.textContent;
-          });
-          addGlow(document.querySelector('.Tenant_Page_sessionId'));
-        }
+      if(inputEditPage) {
+        document.querySelectorAll('.Tenant_Page_editPage').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputEditPage.getAttribute('value');
+          else
+            item.textContent = inputEditPage.textContent;
+        });
+        addGlow(document.querySelector('.Tenant_Page_editPage'));
+      }
 
-        if(inputUserKey) {
-          document.querySelectorAll('.Tenant_Page_userKey').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputUserKey.getAttribute('value');
-            else
-              item.textContent = inputUserKey.textContent;
-          });
-          addGlow(document.querySelector('.Tenant_Page_userKey'));
-        }
+      if(inputUserPage) {
+        document.querySelectorAll('.Tenant_Page_userPage').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputUserPage.getAttribute('value');
+          else
+            item.textContent = inputUserPage.textContent;
+        });
+        addGlow(document.querySelector('.Tenant_Page_userPage'));
+      }
 
-        if(inputSaves) {
-          document.querySelectorAll('.Tenant_Page_saves').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputSaves.getAttribute('value');
-            else
-              item.textContent = inputSaves.textContent;
-          });
-          addGlow(document.querySelector('.Tenant_Page_saves'));
-        }
+      if(inputDownload) {
+        document.querySelectorAll('.Tenant_Page_download').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputDownload.getAttribute('value');
+          else
+            item.textContent = inputDownload.textContent;
+        });
+        addGlow(document.querySelector('.Tenant_Page_download'));
+      }
 
-        if(inputEditPage) {
-          document.querySelectorAll('.Tenant_Page_editPage').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputEditPage.getAttribute('value');
-            else
-              item.textContent = inputEditPage.textContent;
-          });
-          addGlow(document.querySelector('.Tenant_Page_editPage'));
-        }
+      if(inputObjectSuggest) {
+        document.querySelectorAll('.Tenant_Page_objectSuggest').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputObjectSuggest.getAttribute('value');
+          else
+            item.textContent = inputObjectSuggest.textContent;
+        });
+        addGlow(document.querySelector('.Tenant_Page_objectSuggest'));
+      }
 
-        if(inputUserPage) {
-          document.querySelectorAll('.Tenant_Page_userPage').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputUserPage.getAttribute('value');
-            else
-              item.textContent = inputUserPage.textContent;
-          });
-          addGlow(document.querySelector('.Tenant_Page_userPage'));
-        }
+      if(inputObjectText) {
+        document.querySelectorAll('.Tenant_Page_objectText').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputObjectText.getAttribute('value');
+          else
+            item.textContent = inputObjectText.textContent;
+        });
+        addGlow(document.querySelector('.Tenant_Page_objectText'));
+      }
 
-        if(inputObjectText) {
-          document.querySelectorAll('.Tenant_Page_objectText').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputObjectText.getAttribute('value');
-            else
-              item.textContent = inputObjectText.textContent;
-          });
-          addGlow(document.querySelector('.Tenant_Page_objectText'));
-        }
+      if(inputSolrId) {
+        document.querySelectorAll('.Tenant_Page_solrId').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputSolrId.getAttribute('value');
+          else
+            item.textContent = inputSolrId.textContent;
+        });
+        addGlow(document.querySelector('.Tenant_Page_solrId'));
+      }
 
-        if(inputTenantResource) {
-          document.querySelectorAll('.Tenant_Page_tenantResource').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputTenantResource.getAttribute('value');
-            else
-              item.textContent = inputTenantResource.textContent;
-          });
-          addGlow(document.querySelector('.Tenant_Page_tenantResource'));
-        }
+      if(inputTenantResource) {
+        document.querySelectorAll('.Tenant_Page_tenantResource').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputTenantResource.getAttribute('value');
+          else
+            item.textContent = inputTenantResource.textContent;
+        });
+        addGlow(document.querySelector('.Tenant_Page_tenantResource'));
+      }
 
-        if(inputHubId) {
-          document.querySelectorAll('.Tenant_Page_hubId').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputHubId.getAttribute('value');
-            else
-              item.textContent = inputHubId.textContent;
-          });
-          addGlow(document.querySelector('.Tenant_Page_hubId'));
-        }
+      if(inputHubId) {
+        document.querySelectorAll('.Tenant_Page_hubId').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputHubId.getAttribute('value');
+          else
+            item.textContent = inputHubId.textContent;
+        });
+        addGlow(document.querySelector('.Tenant_Page_hubId'));
+      }
 
-        if(inputClusterName) {
-          document.querySelectorAll('.Tenant_Page_clusterName').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputClusterName.getAttribute('value');
-            else
-              item.textContent = inputClusterName.textContent;
-          });
-          addGlow(document.querySelector('.Tenant_Page_clusterName'));
-        }
+      if(inputClusterName) {
+        document.querySelectorAll('.Tenant_Page_clusterName').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputClusterName.getAttribute('value');
+          else
+            item.textContent = inputClusterName.textContent;
+        });
+        addGlow(document.querySelector('.Tenant_Page_clusterName'));
+      }
 
-          pageGraphTenant();
-      });
+      await pageGraphTenant();
     });
   }
 }
 
-function pageGraphTenant(apiRequest) {
+async function pageGraphTenant() {
   var r = document.querySelector('.pageForm .pageResponse')?.value;
   if(r) {
     var json = JSON.parse(r);
@@ -636,7 +635,7 @@ function pageGraphTenant(apiRequest) {
 }
 
 function animateStats() {
-  document.querySelector('#pageSearchVal-fqTenant_time').innerText = '';
+  document.querySelector('#pageSearchVal-fqTenant_time').textContent = '';
   searchPage('Tenant', function() {
     let speedRate = parseFloat(document.querySelector('#animateStatsSpeed')?.value) * 1000;
     let xStep = parseFloat(document.querySelector('#animateStatsStep')?.value);
@@ -714,37 +713,13 @@ function searchTenantFilters($formFilters) {
     if(filterClassCanonicalName != null && filterClassCanonicalName !== '')
       filters.push({ name: 'fq', value: 'classCanonicalName:' + filterClassCanonicalName });
 
-    var filterClassCanonicalNames = $formFilters.querySelector('.valueClassCanonicalNames')?.value;
-    if(filterClassCanonicalNames != null && filterClassCanonicalNames !== '')
-      filters.push({ name: 'fq', value: 'classCanonicalNames:' + filterClassCanonicalNames });
-
-    var filterObjectTitle = $formFilters.querySelector('.valueObjectTitle')?.value;
-    if(filterObjectTitle != null && filterObjectTitle !== '')
-      filters.push({ name: 'fq', value: 'objectTitle:' + filterObjectTitle });
-
-    var filterApiUrl = $formFilters.querySelector('.valueApiUrl')?.value;
-    if(filterApiUrl != null && filterApiUrl !== '')
-      filters.push({ name: 'fq', value: 'apiUrl:' + filterApiUrl });
-
-    var filterDisplayPage = $formFilters.querySelector('.valueDisplayPage')?.value;
-    if(filterDisplayPage != null && filterDisplayPage !== '')
-      filters.push({ name: 'fq', value: 'displayPage:' + filterDisplayPage });
-
-    var filterDownload = $formFilters.querySelector('.valueDownload')?.value;
-    if(filterDownload != null && filterDownload !== '')
-      filters.push({ name: 'fq', value: 'download:' + filterDownload });
-
-    var filterObjectSuggest = $formFilters.querySelector('.valueObjectSuggest')?.value;
-    if(filterObjectSuggest != null && filterObjectSuggest !== '')
-      filters.push({ name: 'q', value: 'objectSuggest:' + filterObjectSuggest });
-
-    var filterSolrId = $formFilters.querySelector('.valueSolrId')?.value;
-    if(filterSolrId != null && filterSolrId !== '')
-      filters.push({ name: 'fq', value: 'solrId:' + filterSolrId });
-
     var filterClassSimpleName = $formFilters.querySelector('.valueClassSimpleName')?.value;
     if(filterClassSimpleName != null && filterClassSimpleName !== '')
       filters.push({ name: 'fq', value: 'classSimpleName:' + filterClassSimpleName });
+
+    var filterClassCanonicalNames = $formFilters.querySelector('.valueClassCanonicalNames')?.value;
+    if(filterClassCanonicalNames != null && filterClassCanonicalNames !== '')
+      filters.push({ name: 'fq', value: 'classCanonicalNames:' + filterClassCanonicalNames });
 
     var filterSessionId = $formFilters.querySelector('.valueSessionId')?.value;
     if(filterSessionId != null && filterSessionId !== '')
@@ -758,6 +733,18 @@ function searchTenantFilters($formFilters) {
     if(filterSaves != null && filterSaves !== '')
       filters.push({ name: 'fq', value: 'saves:' + filterSaves });
 
+    var filterObjectTitle = $formFilters.querySelector('.valueObjectTitle')?.value;
+    if(filterObjectTitle != null && filterObjectTitle !== '')
+      filters.push({ name: 'fq', value: 'objectTitle:' + filterObjectTitle });
+
+    var filterApiUrl = $formFilters.querySelector('.valueApiUrl')?.value;
+    if(filterApiUrl != null && filterApiUrl !== '')
+      filters.push({ name: 'fq', value: 'apiUrl:' + filterApiUrl });
+
+    var filterDisplayPage = $formFilters.querySelector('.valueDisplayPage')?.value;
+    if(filterDisplayPage != null && filterDisplayPage !== '')
+      filters.push({ name: 'fq', value: 'displayPage:' + filterDisplayPage });
+
     var filterEditPage = $formFilters.querySelector('.valueEditPage')?.value;
     if(filterEditPage != null && filterEditPage !== '')
       filters.push({ name: 'fq', value: 'editPage:' + filterEditPage });
@@ -766,9 +753,21 @@ function searchTenantFilters($formFilters) {
     if(filterUserPage != null && filterUserPage !== '')
       filters.push({ name: 'fq', value: 'userPage:' + filterUserPage });
 
+    var filterDownload = $formFilters.querySelector('.valueDownload')?.value;
+    if(filterDownload != null && filterDownload !== '')
+      filters.push({ name: 'fq', value: 'download:' + filterDownload });
+
+    var filterObjectSuggest = $formFilters.querySelector('.valueObjectSuggest')?.value;
+    if(filterObjectSuggest != null && filterObjectSuggest !== '')
+      filters.push({ name: 'q', value: 'objectSuggest:' + filterObjectSuggest });
+
     var filterObjectText = $formFilters.querySelector('.valueObjectText')?.value;
     if(filterObjectText != null && filterObjectText !== '')
       filters.push({ name: 'fq', value: 'objectText:' + filterObjectText });
+
+    var filterSolrId = $formFilters.querySelector('.valueSolrId')?.value;
+    if(filterSolrId != null && filterSolrId !== '')
+      filters.push({ name: 'fq', value: 'solrId:' + filterSolrId });
 
     var filterTenantResource = $formFilters.querySelector('.valueTenantResource')?.value;
     if(filterTenantResource != null && filterTenantResource !== '')
@@ -811,7 +810,7 @@ function suggestTenantObjectSuggest($formFilters, $list, target) {
         var $i = document.querySelector('<i class="{{ FONTAWESOME_STYLE }} fa-buildings"></i>');
         var $span = document.createElement('span');
         $span.setAttribute('class', '');
-        $span.innerText = o['objectTitle'];
+        $span.textContent = o['objectTitle'];
         var $li = document.createElement('li');
         var $a = document.createElement('a').setAttribute('href', o['editPage']);
         $a.append($i);
@@ -954,6 +953,30 @@ async function patchTenant($formFilters, $formValues, target, tenantId, success,
   if(removePageId != null && removePageId !== '')
     vals['removePageId'] = removePageId;
 
+  var valueSessionId = $formValues.querySelector('.valueSessionId')?.value;
+  var removeSessionId = $formValues.querySelector('.removeSessionId')?.value === 'true';
+  var setSessionId = removeSessionId ? null : $formValues.querySelector('.setSessionId')?.value;
+  var addSessionId = $formValues.querySelector('.addSessionId')?.value;
+  if(removeSessionId || setSessionId != null && setSessionId !== '')
+    vals['setSessionId'] = setSessionId;
+  if(addSessionId != null && addSessionId !== '')
+    vals['addSessionId'] = addSessionId;
+  var removeSessionId = $formValues.querySelector('.removeSessionId')?.value;
+  if(removeSessionId != null && removeSessionId !== '')
+    vals['removeSessionId'] = removeSessionId;
+
+  var valueUserKey = $formValues.querySelector('.valueUserKey')?.value;
+  var removeUserKey = $formValues.querySelector('.removeUserKey')?.value === 'true';
+  var setUserKey = removeUserKey ? null : $formValues.querySelector('.setUserKey')?.value;
+  var addUserKey = $formValues.querySelector('.addUserKey')?.value;
+  if(removeUserKey || setUserKey != null && setUserKey !== '')
+    vals['setUserKey'] = setUserKey;
+  if(addUserKey != null && addUserKey !== '')
+    vals['addUserKey'] = addUserKey;
+  var removeUserKey = $formValues.querySelector('.removeUserKey')?.value;
+  if(removeUserKey != null && removeUserKey !== '')
+    vals['removeUserKey'] = removeUserKey;
+
   var valueObjectTitle = $formValues.querySelector('.valueObjectTitle')?.value;
   var removeObjectTitle = $formValues.querySelector('.removeObjectTitle')?.value === 'true';
   var setObjectTitle = removeObjectTitle ? null : $formValues.querySelector('.setObjectTitle')?.value;
@@ -990,42 +1013,6 @@ async function patchTenant($formFilters, $formValues, target, tenantId, success,
   if(removeDisplayPage != null && removeDisplayPage !== '')
     vals['removeDisplayPage'] = removeDisplayPage;
 
-  var valueDownload = $formValues.querySelector('.valueDownload')?.value;
-  var removeDownload = $formValues.querySelector('.removeDownload')?.value === 'true';
-  var setDownload = removeDownload ? null : $formValues.querySelector('.setDownload')?.value;
-  var addDownload = $formValues.querySelector('.addDownload')?.value;
-  if(removeDownload || setDownload != null && setDownload !== '')
-    vals['setDownload'] = setDownload;
-  if(addDownload != null && addDownload !== '')
-    vals['addDownload'] = addDownload;
-  var removeDownload = $formValues.querySelector('.removeDownload')?.value;
-  if(removeDownload != null && removeDownload !== '')
-    vals['removeDownload'] = removeDownload;
-
-  var valueSessionId = $formValues.querySelector('.valueSessionId')?.value;
-  var removeSessionId = $formValues.querySelector('.removeSessionId')?.value === 'true';
-  var setSessionId = removeSessionId ? null : $formValues.querySelector('.setSessionId')?.value;
-  var addSessionId = $formValues.querySelector('.addSessionId')?.value;
-  if(removeSessionId || setSessionId != null && setSessionId !== '')
-    vals['setSessionId'] = setSessionId;
-  if(addSessionId != null && addSessionId !== '')
-    vals['addSessionId'] = addSessionId;
-  var removeSessionId = $formValues.querySelector('.removeSessionId')?.value;
-  if(removeSessionId != null && removeSessionId !== '')
-    vals['removeSessionId'] = removeSessionId;
-
-  var valueUserKey = $formValues.querySelector('.valueUserKey')?.value;
-  var removeUserKey = $formValues.querySelector('.removeUserKey')?.value === 'true';
-  var setUserKey = removeUserKey ? null : $formValues.querySelector('.setUserKey')?.value;
-  var addUserKey = $formValues.querySelector('.addUserKey')?.value;
-  if(removeUserKey || setUserKey != null && setUserKey !== '')
-    vals['setUserKey'] = setUserKey;
-  if(addUserKey != null && addUserKey !== '')
-    vals['addUserKey'] = addUserKey;
-  var removeUserKey = $formValues.querySelector('.removeUserKey')?.value;
-  if(removeUserKey != null && removeUserKey !== '')
-    vals['removeUserKey'] = removeUserKey;
-
   var valueEditPage = $formValues.querySelector('.valueEditPage')?.value;
   var removeEditPage = $formValues.querySelector('.removeEditPage')?.value === 'true';
   var setEditPage = removeEditPage ? null : $formValues.querySelector('.setEditPage')?.value;
@@ -1049,6 +1036,18 @@ async function patchTenant($formFilters, $formValues, target, tenantId, success,
   var removeUserPage = $formValues.querySelector('.removeUserPage')?.value;
   if(removeUserPage != null && removeUserPage !== '')
     vals['removeUserPage'] = removeUserPage;
+
+  var valueDownload = $formValues.querySelector('.valueDownload')?.value;
+  var removeDownload = $formValues.querySelector('.removeDownload')?.value === 'true';
+  var setDownload = removeDownload ? null : $formValues.querySelector('.setDownload')?.value;
+  var addDownload = $formValues.querySelector('.addDownload')?.value;
+  if(removeDownload || setDownload != null && setDownload !== '')
+    vals['setDownload'] = setDownload;
+  if(addDownload != null && addDownload !== '')
+    vals['addDownload'] = addDownload;
+  var removeDownload = $formValues.querySelector('.removeDownload')?.value;
+  if(removeDownload != null && removeDownload !== '')
+    vals['removeDownload'] = removeDownload;
 
   var valueTenantResource = $formValues.querySelector('.valueTenantResource')?.value;
   var removeTenantResource = $formValues.querySelector('.removeTenantResource')?.value === 'true';
@@ -1136,37 +1135,13 @@ function patchTenantFilters($formFilters) {
     if(filterClassCanonicalName != null && filterClassCanonicalName !== '')
       filters.push({ name: 'fq', value: 'classCanonicalName:' + filterClassCanonicalName });
 
-    var filterClassCanonicalNames = $formFilters.querySelector('.valueClassCanonicalNames')?.value;
-    if(filterClassCanonicalNames != null && filterClassCanonicalNames !== '')
-      filters.push({ name: 'fq', value: 'classCanonicalNames:' + filterClassCanonicalNames });
-
-    var filterObjectTitle = $formFilters.querySelector('.valueObjectTitle')?.value;
-    if(filterObjectTitle != null && filterObjectTitle !== '')
-      filters.push({ name: 'fq', value: 'objectTitle:' + filterObjectTitle });
-
-    var filterApiUrl = $formFilters.querySelector('.valueApiUrl')?.value;
-    if(filterApiUrl != null && filterApiUrl !== '')
-      filters.push({ name: 'fq', value: 'apiUrl:' + filterApiUrl });
-
-    var filterDisplayPage = $formFilters.querySelector('.valueDisplayPage')?.value;
-    if(filterDisplayPage != null && filterDisplayPage !== '')
-      filters.push({ name: 'fq', value: 'displayPage:' + filterDisplayPage });
-
-    var filterDownload = $formFilters.querySelector('.valueDownload')?.value;
-    if(filterDownload != null && filterDownload !== '')
-      filters.push({ name: 'fq', value: 'download:' + filterDownload });
-
-    var filterObjectSuggest = $formFilters.querySelector('.valueObjectSuggest')?.value;
-    if(filterObjectSuggest != null && filterObjectSuggest !== '')
-      filters.push({ name: 'q', value: 'objectSuggest:' + filterObjectSuggest });
-
-    var filterSolrId = $formFilters.querySelector('.valueSolrId')?.value;
-    if(filterSolrId != null && filterSolrId !== '')
-      filters.push({ name: 'fq', value: 'solrId:' + filterSolrId });
-
     var filterClassSimpleName = $formFilters.querySelector('.valueClassSimpleName')?.value;
     if(filterClassSimpleName != null && filterClassSimpleName !== '')
       filters.push({ name: 'fq', value: 'classSimpleName:' + filterClassSimpleName });
+
+    var filterClassCanonicalNames = $formFilters.querySelector('.valueClassCanonicalNames')?.value;
+    if(filterClassCanonicalNames != null && filterClassCanonicalNames !== '')
+      filters.push({ name: 'fq', value: 'classCanonicalNames:' + filterClassCanonicalNames });
 
     var filterSessionId = $formFilters.querySelector('.valueSessionId')?.value;
     if(filterSessionId != null && filterSessionId !== '')
@@ -1180,6 +1155,18 @@ function patchTenantFilters($formFilters) {
     if(filterSaves != null && filterSaves !== '')
       filters.push({ name: 'fq', value: 'saves:' + filterSaves });
 
+    var filterObjectTitle = $formFilters.querySelector('.valueObjectTitle')?.value;
+    if(filterObjectTitle != null && filterObjectTitle !== '')
+      filters.push({ name: 'fq', value: 'objectTitle:' + filterObjectTitle });
+
+    var filterApiUrl = $formFilters.querySelector('.valueApiUrl')?.value;
+    if(filterApiUrl != null && filterApiUrl !== '')
+      filters.push({ name: 'fq', value: 'apiUrl:' + filterApiUrl });
+
+    var filterDisplayPage = $formFilters.querySelector('.valueDisplayPage')?.value;
+    if(filterDisplayPage != null && filterDisplayPage !== '')
+      filters.push({ name: 'fq', value: 'displayPage:' + filterDisplayPage });
+
     var filterEditPage = $formFilters.querySelector('.valueEditPage')?.value;
     if(filterEditPage != null && filterEditPage !== '')
       filters.push({ name: 'fq', value: 'editPage:' + filterEditPage });
@@ -1188,9 +1175,21 @@ function patchTenantFilters($formFilters) {
     if(filterUserPage != null && filterUserPage !== '')
       filters.push({ name: 'fq', value: 'userPage:' + filterUserPage });
 
+    var filterDownload = $formFilters.querySelector('.valueDownload')?.value;
+    if(filterDownload != null && filterDownload !== '')
+      filters.push({ name: 'fq', value: 'download:' + filterDownload });
+
+    var filterObjectSuggest = $formFilters.querySelector('.valueObjectSuggest')?.value;
+    if(filterObjectSuggest != null && filterObjectSuggest !== '')
+      filters.push({ name: 'q', value: 'objectSuggest:' + filterObjectSuggest });
+
     var filterObjectText = $formFilters.querySelector('.valueObjectText')?.value;
     if(filterObjectText != null && filterObjectText !== '')
       filters.push({ name: 'fq', value: 'objectText:' + filterObjectText });
+
+    var filterSolrId = $formFilters.querySelector('.valueSolrId')?.value;
+    if(filterSolrId != null && filterSolrId !== '')
+      filters.push({ name: 'fq', value: 'solrId:' + filterSolrId });
 
     var filterTenantResource = $formFilters.querySelector('.valueTenantResource')?.value;
     if(filterTenantResource != null && filterTenantResource !== '')
@@ -1298,6 +1297,14 @@ async function postTenant($formValues, target, success, error) {
   if(valuePageId != null && valuePageId !== '')
     vals['pageId'] = valuePageId;
 
+  var valueSessionId = $formValues.querySelector('.valueSessionId')?.value;
+  if(valueSessionId != null && valueSessionId !== '')
+    vals['sessionId'] = valueSessionId;
+
+  var valueUserKey = $formValues.querySelector('.valueUserKey')?.value;
+  if(valueUserKey != null && valueUserKey !== '')
+    vals['userKey'] = valueUserKey;
+
   var valueObjectTitle = $formValues.querySelector('.valueObjectTitle')?.value;
   if(valueObjectTitle != null && valueObjectTitle !== '')
     vals['objectTitle'] = valueObjectTitle;
@@ -1310,18 +1317,6 @@ async function postTenant($formValues, target, success, error) {
   if(valueDisplayPage != null && valueDisplayPage !== '')
     vals['displayPage'] = valueDisplayPage;
 
-  var valueDownload = $formValues.querySelector('.valueDownload')?.value;
-  if(valueDownload != null && valueDownload !== '')
-    vals['download'] = valueDownload;
-
-  var valueSessionId = $formValues.querySelector('.valueSessionId')?.value;
-  if(valueSessionId != null && valueSessionId !== '')
-    vals['sessionId'] = valueSessionId;
-
-  var valueUserKey = $formValues.querySelector('.valueUserKey')?.value;
-  if(valueUserKey != null && valueUserKey !== '')
-    vals['userKey'] = valueUserKey;
-
   var valueEditPage = $formValues.querySelector('.valueEditPage')?.value;
   if(valueEditPage != null && valueEditPage !== '')
     vals['editPage'] = valueEditPage;
@@ -1329,6 +1324,10 @@ async function postTenant($formValues, target, success, error) {
   var valueUserPage = $formValues.querySelector('.valueUserPage')?.value;
   if(valueUserPage != null && valueUserPage !== '')
     vals['userPage'] = valueUserPage;
+
+  var valueDownload = $formValues.querySelector('.valueDownload')?.value;
+  if(valueDownload != null && valueDownload !== '')
+    vals['download'] = valueDownload;
 
   var valueTenantResource = $formValues.querySelector('.valueTenantResource')?.value;
   if(valueTenantResource != null && valueTenantResource !== '')
@@ -1549,37 +1548,13 @@ function deletefilterTenantFilters($formFilters) {
     if(filterClassCanonicalName != null && filterClassCanonicalName !== '')
       filters.push({ name: 'fq', value: 'classCanonicalName:' + filterClassCanonicalName });
 
-    var filterClassCanonicalNames = $formFilters.querySelector('.valueClassCanonicalNames')?.value;
-    if(filterClassCanonicalNames != null && filterClassCanonicalNames !== '')
-      filters.push({ name: 'fq', value: 'classCanonicalNames:' + filterClassCanonicalNames });
-
-    var filterObjectTitle = $formFilters.querySelector('.valueObjectTitle')?.value;
-    if(filterObjectTitle != null && filterObjectTitle !== '')
-      filters.push({ name: 'fq', value: 'objectTitle:' + filterObjectTitle });
-
-    var filterApiUrl = $formFilters.querySelector('.valueApiUrl')?.value;
-    if(filterApiUrl != null && filterApiUrl !== '')
-      filters.push({ name: 'fq', value: 'apiUrl:' + filterApiUrl });
-
-    var filterDisplayPage = $formFilters.querySelector('.valueDisplayPage')?.value;
-    if(filterDisplayPage != null && filterDisplayPage !== '')
-      filters.push({ name: 'fq', value: 'displayPage:' + filterDisplayPage });
-
-    var filterDownload = $formFilters.querySelector('.valueDownload')?.value;
-    if(filterDownload != null && filterDownload !== '')
-      filters.push({ name: 'fq', value: 'download:' + filterDownload });
-
-    var filterObjectSuggest = $formFilters.querySelector('.valueObjectSuggest')?.value;
-    if(filterObjectSuggest != null && filterObjectSuggest !== '')
-      filters.push({ name: 'q', value: 'objectSuggest:' + filterObjectSuggest });
-
-    var filterSolrId = $formFilters.querySelector('.valueSolrId')?.value;
-    if(filterSolrId != null && filterSolrId !== '')
-      filters.push({ name: 'fq', value: 'solrId:' + filterSolrId });
-
     var filterClassSimpleName = $formFilters.querySelector('.valueClassSimpleName')?.value;
     if(filterClassSimpleName != null && filterClassSimpleName !== '')
       filters.push({ name: 'fq', value: 'classSimpleName:' + filterClassSimpleName });
+
+    var filterClassCanonicalNames = $formFilters.querySelector('.valueClassCanonicalNames')?.value;
+    if(filterClassCanonicalNames != null && filterClassCanonicalNames !== '')
+      filters.push({ name: 'fq', value: 'classCanonicalNames:' + filterClassCanonicalNames });
 
     var filterSessionId = $formFilters.querySelector('.valueSessionId')?.value;
     if(filterSessionId != null && filterSessionId !== '')
@@ -1593,6 +1568,18 @@ function deletefilterTenantFilters($formFilters) {
     if(filterSaves != null && filterSaves !== '')
       filters.push({ name: 'fq', value: 'saves:' + filterSaves });
 
+    var filterObjectTitle = $formFilters.querySelector('.valueObjectTitle')?.value;
+    if(filterObjectTitle != null && filterObjectTitle !== '')
+      filters.push({ name: 'fq', value: 'objectTitle:' + filterObjectTitle });
+
+    var filterApiUrl = $formFilters.querySelector('.valueApiUrl')?.value;
+    if(filterApiUrl != null && filterApiUrl !== '')
+      filters.push({ name: 'fq', value: 'apiUrl:' + filterApiUrl });
+
+    var filterDisplayPage = $formFilters.querySelector('.valueDisplayPage')?.value;
+    if(filterDisplayPage != null && filterDisplayPage !== '')
+      filters.push({ name: 'fq', value: 'displayPage:' + filterDisplayPage });
+
     var filterEditPage = $formFilters.querySelector('.valueEditPage')?.value;
     if(filterEditPage != null && filterEditPage !== '')
       filters.push({ name: 'fq', value: 'editPage:' + filterEditPage });
@@ -1601,9 +1588,21 @@ function deletefilterTenantFilters($formFilters) {
     if(filterUserPage != null && filterUserPage !== '')
       filters.push({ name: 'fq', value: 'userPage:' + filterUserPage });
 
+    var filterDownload = $formFilters.querySelector('.valueDownload')?.value;
+    if(filterDownload != null && filterDownload !== '')
+      filters.push({ name: 'fq', value: 'download:' + filterDownload });
+
+    var filterObjectSuggest = $formFilters.querySelector('.valueObjectSuggest')?.value;
+    if(filterObjectSuggest != null && filterObjectSuggest !== '')
+      filters.push({ name: 'q', value: 'objectSuggest:' + filterObjectSuggest });
+
     var filterObjectText = $formFilters.querySelector('.valueObjectText')?.value;
     if(filterObjectText != null && filterObjectText !== '')
       filters.push({ name: 'fq', value: 'objectText:' + filterObjectText });
+
+    var filterSolrId = $formFilters.querySelector('.valueSolrId')?.value;
+    if(filterSolrId != null && filterSolrId !== '')
+      filters.push({ name: 'fq', value: 'solrId:' + filterSolrId });
 
     var filterTenantResource = $formFilters.querySelector('.valueTenantResource')?.value;
     if(filterTenantResource != null && filterTenantResource !== '')

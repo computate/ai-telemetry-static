@@ -88,83 +88,6 @@ Promise.all([
     facetStatsChange('BareMetalResourceClass', 'classCanonicalName', false);
   });
 
-  document.querySelector('#pageSelectSortBareMetalResourceClass_classCanonicalNames')?.addEventListener('change', (event) => {
-    sort('BareMetalResourceClass', 'classCanonicalNames', event.currentTarget.value);
-  });
-
-  document.querySelector('#pageStatsBareMetalResourceClass_classCanonicalNames')?.addEventListener('wa-show', (event) => {
-    facetStatsChange('BareMetalResourceClass', 'classCanonicalNames', true);
-  });
-  document.querySelector('#pageStatsBareMetalResourceClass_classCanonicalNames')?.addEventListener('wa-hide', (event) => {
-    facetStatsChange('BareMetalResourceClass', 'classCanonicalNames', false);
-  });
-
-  document.querySelector('#pageSelectSortBareMetalResourceClass_objectTitle')?.addEventListener('change', (event) => {
-    sort('BareMetalResourceClass', 'objectTitle', event.currentTarget.value);
-  });
-
-  document.querySelector('#pageStatsBareMetalResourceClass_objectTitle')?.addEventListener('wa-show', (event) => {
-    facetStatsChange('BareMetalResourceClass', 'objectTitle', true);
-  });
-  document.querySelector('#pageStatsBareMetalResourceClass_objectTitle')?.addEventListener('wa-hide', (event) => {
-    facetStatsChange('BareMetalResourceClass', 'objectTitle', false);
-  });
-
-  document.querySelector('#pageSelectSortBareMetalResourceClass_apiUrl')?.addEventListener('change', (event) => {
-    sort('BareMetalResourceClass', 'apiUrl', event.currentTarget.value);
-  });
-
-  document.querySelector('#pageStatsBareMetalResourceClass_apiUrl')?.addEventListener('wa-show', (event) => {
-    facetStatsChange('BareMetalResourceClass', 'apiUrl', true);
-  });
-  document.querySelector('#pageStatsBareMetalResourceClass_apiUrl')?.addEventListener('wa-hide', (event) => {
-    facetStatsChange('BareMetalResourceClass', 'apiUrl', false);
-  });
-
-  document.querySelector('#pageSelectSortBareMetalResourceClass_displayPage')?.addEventListener('change', (event) => {
-    sort('BareMetalResourceClass', 'displayPage', event.currentTarget.value);
-  });
-
-  document.querySelector('#pageStatsBareMetalResourceClass_displayPage')?.addEventListener('wa-show', (event) => {
-    facetStatsChange('BareMetalResourceClass', 'displayPage', true);
-  });
-  document.querySelector('#pageStatsBareMetalResourceClass_displayPage')?.addEventListener('wa-hide', (event) => {
-    facetStatsChange('BareMetalResourceClass', 'displayPage', false);
-  });
-
-  document.querySelector('#pageSelectSortBareMetalResourceClass_download')?.addEventListener('change', (event) => {
-    sort('BareMetalResourceClass', 'download', event.currentTarget.value);
-  });
-
-  document.querySelector('#pageStatsBareMetalResourceClass_download')?.addEventListener('wa-show', (event) => {
-    facetStatsChange('BareMetalResourceClass', 'download', true);
-  });
-  document.querySelector('#pageStatsBareMetalResourceClass_download')?.addEventListener('wa-hide', (event) => {
-    facetStatsChange('BareMetalResourceClass', 'download', false);
-  });
-
-  document.querySelector('#pageSelectSortBareMetalResourceClass_objectSuggest')?.addEventListener('change', (event) => {
-    sort('BareMetalResourceClass', 'objectSuggest', event.currentTarget.value);
-  });
-
-  document.querySelector('#pageStatsBareMetalResourceClass_objectSuggest')?.addEventListener('wa-show', (event) => {
-    facetStatsChange('BareMetalResourceClass', 'objectSuggest', true);
-  });
-  document.querySelector('#pageStatsBareMetalResourceClass_objectSuggest')?.addEventListener('wa-hide', (event) => {
-    facetStatsChange('BareMetalResourceClass', 'objectSuggest', false);
-  });
-
-  document.querySelector('#pageSelectSortBareMetalResourceClass_solrId')?.addEventListener('change', (event) => {
-    sort('BareMetalResourceClass', 'solrId', event.currentTarget.value);
-  });
-
-  document.querySelector('#pageStatsBareMetalResourceClass_solrId')?.addEventListener('wa-show', (event) => {
-    facetStatsChange('BareMetalResourceClass', 'solrId', true);
-  });
-  document.querySelector('#pageStatsBareMetalResourceClass_solrId')?.addEventListener('wa-hide', (event) => {
-    facetStatsChange('BareMetalResourceClass', 'solrId', false);
-  });
-
   document.querySelector('#pageSelectSortBareMetalResourceClass_classSimpleName')?.addEventListener('change', (event) => {
     sort('BareMetalResourceClass', 'classSimpleName', event.currentTarget.value);
   });
@@ -174,6 +97,17 @@ Promise.all([
   });
   document.querySelector('#pageStatsBareMetalResourceClass_classSimpleName')?.addEventListener('wa-hide', (event) => {
     facetStatsChange('BareMetalResourceClass', 'classSimpleName', false);
+  });
+
+  document.querySelector('#pageSelectSortBareMetalResourceClass_classCanonicalNames')?.addEventListener('change', (event) => {
+    sort('BareMetalResourceClass', 'classCanonicalNames', event.currentTarget.value);
+  });
+
+  document.querySelector('#pageStatsBareMetalResourceClass_classCanonicalNames')?.addEventListener('wa-show', (event) => {
+    facetStatsChange('BareMetalResourceClass', 'classCanonicalNames', true);
+  });
+  document.querySelector('#pageStatsBareMetalResourceClass_classCanonicalNames')?.addEventListener('wa-hide', (event) => {
+    facetStatsChange('BareMetalResourceClass', 'classCanonicalNames', false);
   });
 
   document.querySelector('#pageSelectSortBareMetalResourceClass_sessionId')?.addEventListener('change', (event) => {
@@ -209,6 +143,39 @@ Promise.all([
     facetStatsChange('BareMetalResourceClass', 'saves', false);
   });
 
+  document.querySelector('#pageSelectSortBareMetalResourceClass_objectTitle')?.addEventListener('change', (event) => {
+    sort('BareMetalResourceClass', 'objectTitle', event.currentTarget.value);
+  });
+
+  document.querySelector('#pageStatsBareMetalResourceClass_objectTitle')?.addEventListener('wa-show', (event) => {
+    facetStatsChange('BareMetalResourceClass', 'objectTitle', true);
+  });
+  document.querySelector('#pageStatsBareMetalResourceClass_objectTitle')?.addEventListener('wa-hide', (event) => {
+    facetStatsChange('BareMetalResourceClass', 'objectTitle', false);
+  });
+
+  document.querySelector('#pageSelectSortBareMetalResourceClass_apiUrl')?.addEventListener('change', (event) => {
+    sort('BareMetalResourceClass', 'apiUrl', event.currentTarget.value);
+  });
+
+  document.querySelector('#pageStatsBareMetalResourceClass_apiUrl')?.addEventListener('wa-show', (event) => {
+    facetStatsChange('BareMetalResourceClass', 'apiUrl', true);
+  });
+  document.querySelector('#pageStatsBareMetalResourceClass_apiUrl')?.addEventListener('wa-hide', (event) => {
+    facetStatsChange('BareMetalResourceClass', 'apiUrl', false);
+  });
+
+  document.querySelector('#pageSelectSortBareMetalResourceClass_displayPage')?.addEventListener('change', (event) => {
+    sort('BareMetalResourceClass', 'displayPage', event.currentTarget.value);
+  });
+
+  document.querySelector('#pageStatsBareMetalResourceClass_displayPage')?.addEventListener('wa-show', (event) => {
+    facetStatsChange('BareMetalResourceClass', 'displayPage', true);
+  });
+  document.querySelector('#pageStatsBareMetalResourceClass_displayPage')?.addEventListener('wa-hide', (event) => {
+    facetStatsChange('BareMetalResourceClass', 'displayPage', false);
+  });
+
   document.querySelector('#pageSelectSortBareMetalResourceClass_editPage')?.addEventListener('change', (event) => {
     sort('BareMetalResourceClass', 'editPage', event.currentTarget.value);
   });
@@ -231,6 +198,28 @@ Promise.all([
     facetStatsChange('BareMetalResourceClass', 'userPage', false);
   });
 
+  document.querySelector('#pageSelectSortBareMetalResourceClass_download')?.addEventListener('change', (event) => {
+    sort('BareMetalResourceClass', 'download', event.currentTarget.value);
+  });
+
+  document.querySelector('#pageStatsBareMetalResourceClass_download')?.addEventListener('wa-show', (event) => {
+    facetStatsChange('BareMetalResourceClass', 'download', true);
+  });
+  document.querySelector('#pageStatsBareMetalResourceClass_download')?.addEventListener('wa-hide', (event) => {
+    facetStatsChange('BareMetalResourceClass', 'download', false);
+  });
+
+  document.querySelector('#pageSelectSortBareMetalResourceClass_objectSuggest')?.addEventListener('change', (event) => {
+    sort('BareMetalResourceClass', 'objectSuggest', event.currentTarget.value);
+  });
+
+  document.querySelector('#pageStatsBareMetalResourceClass_objectSuggest')?.addEventListener('wa-show', (event) => {
+    facetStatsChange('BareMetalResourceClass', 'objectSuggest', true);
+  });
+  document.querySelector('#pageStatsBareMetalResourceClass_objectSuggest')?.addEventListener('wa-hide', (event) => {
+    facetStatsChange('BareMetalResourceClass', 'objectSuggest', false);
+  });
+
   document.querySelector('#pageSelectSortBareMetalResourceClass_objectText')?.addEventListener('change', (event) => {
     sort('BareMetalResourceClass', 'objectText', event.currentTarget.value);
   });
@@ -240,6 +229,17 @@ Promise.all([
   });
   document.querySelector('#pageStatsBareMetalResourceClass_objectText')?.addEventListener('wa-hide', (event) => {
     facetStatsChange('BareMetalResourceClass', 'objectText', false);
+  });
+
+  document.querySelector('#pageSelectSortBareMetalResourceClass_solrId')?.addEventListener('change', (event) => {
+    sort('BareMetalResourceClass', 'solrId', event.currentTarget.value);
+  });
+
+  document.querySelector('#pageStatsBareMetalResourceClass_solrId')?.addEventListener('wa-show', (event) => {
+    facetStatsChange('BareMetalResourceClass', 'solrId', true);
+  });
+  document.querySelector('#pageStatsBareMetalResourceClass_solrId')?.addEventListener('wa-hide', (event) => {
+    facetStatsChange('BareMetalResourceClass', 'solrId', false);
   });
           document.querySelector('#fqBareMetalResourceClass_created')?.addEventListener('change', (event) => {
             fqChange('BareMetalResourceClass', event.currentTarget, facetChangeBareMetalResourceClassSuccess, facetChangeBareMetalResourceClassError);
@@ -349,24 +349,6 @@ Promise.all([
           document.querySelector('#pageFacetRangeEndBareMetalResourceClass_displayPage')?.addEventListener('change', (event) => {
             facetRangeEndChange('BareMetalResourceClass', event.currentTarget);
           });
-          document.querySelector('#fqBareMetalResourceClass_download')?.addEventListener('change', (event) => {
-            fqChange('BareMetalResourceClass', event.currentTarget, facetChangeBareMetalResourceClassSuccess, facetChangeBareMetalResourceClassError);
-          });
-          document.querySelector('#buttonFacetBareMetalResourceClass_download')?.addEventListener('click', (event) => {
-            facetFieldChange('BareMetalResourceClass', event.currentTarget);
-          });
-          document.querySelector('#pageFacetPivotBareMetalResourceClass_download')?.addEventListener('change', (event) => {
-            facetPivotChange('BareMetalResourceClass', event.currentTarget);
-          });
-          document.querySelector('#pageFacetRangeGapBareMetalResourceClass_download')?.addEventListener('change', (event) => {
-            facetRangeGapChange('BareMetalResourceClass', event.currentTarget);
-          });
-          document.querySelector('#pageFacetRangeStartBareMetalResourceClass_download')?.addEventListener('change', (event) => {
-            facetRangeStartChange('BareMetalResourceClass', event.currentTarget);
-          });
-          document.querySelector('#pageFacetRangeEndBareMetalResourceClass_download')?.addEventListener('change', (event) => {
-            facetRangeEndChange('BareMetalResourceClass', event.currentTarget);
-          });
           document.querySelector('#fqBareMetalResourceClass_editPage')?.addEventListener('change', (event) => {
             fqChange('BareMetalResourceClass', event.currentTarget, facetChangeBareMetalResourceClassSuccess, facetChangeBareMetalResourceClassError);
           });
@@ -401,6 +383,24 @@ Promise.all([
             facetRangeStartChange('BareMetalResourceClass', event.currentTarget);
           });
           document.querySelector('#pageFacetRangeEndBareMetalResourceClass_userPage')?.addEventListener('change', (event) => {
+            facetRangeEndChange('BareMetalResourceClass', event.currentTarget);
+          });
+          document.querySelector('#fqBareMetalResourceClass_download')?.addEventListener('change', (event) => {
+            fqChange('BareMetalResourceClass', event.currentTarget, facetChangeBareMetalResourceClassSuccess, facetChangeBareMetalResourceClassError);
+          });
+          document.querySelector('#buttonFacetBareMetalResourceClass_download')?.addEventListener('click', (event) => {
+            facetFieldChange('BareMetalResourceClass', event.currentTarget);
+          });
+          document.querySelector('#pageFacetPivotBareMetalResourceClass_download')?.addEventListener('change', (event) => {
+            facetPivotChange('BareMetalResourceClass', event.currentTarget);
+          });
+          document.querySelector('#pageFacetRangeGapBareMetalResourceClass_download')?.addEventListener('change', (event) => {
+            facetRangeGapChange('BareMetalResourceClass', event.currentTarget);
+          });
+          document.querySelector('#pageFacetRangeStartBareMetalResourceClass_download')?.addEventListener('change', (event) => {
+            facetRangeStartChange('BareMetalResourceClass', event.currentTarget);
+          });
+          document.querySelector('#pageFacetRangeEndBareMetalResourceClass_download')?.addEventListener('change', (event) => {
             facetRangeEndChange('BareMetalResourceClass', event.currentTarget);
           });
 });

@@ -28,7 +28,7 @@ async function websocketCluster(success) {
       var $i = iTemplate.content;
       var $headerSpan = document.createElement('span');
       $headerSpan.setAttribute('class', '');
-      $headerSpan.innerText = 'modify OpenShift clusters in ' + json.timeRemaining;
+      $headerSpan.textContent = 'modify OpenShift clusters in ' + json.timeRemaining;
       var $x = document.createElement('span');
       $x.setAttribute('class', 'w3-button w3-display-topright ');
       $x.setAttribute('onclick', 'document.querySelector("#card-' + clusterResource + '");');
@@ -44,7 +44,7 @@ async function websocketCluster(success) {
       $progress.setAttribute('class', 'w3- ');
       $progress.setAttribute('style', 'height: 24px; width: ' + percent + '; ');
       $progress.setAttribute('id', 'progress-' + clusterResource);
-      $progress.innerText = numPATCH + '/' + numFound;
+      $progress.textContent = numPATCH + '/' + numFound;
       $card.append($header);
       $header.append($i);
       $header.append($headerSpan);
@@ -73,852 +73,851 @@ async function websocketClusterInner(apiRequest) {
   var empty = apiRequest['empty'];
 
   if(clusterResource != null && vars.length > 0) {
-    var queryParams = "?" + Array.from(document.querySelectorAll(".pageSearchVal")).filter(elem => elem.innerText.length > 0).map(elem => elem.innerText).join("&");
+    var queryParams = "?" + Array.from(document.querySelectorAll(".pageSearchVal")).filter(elem => elem.textContent.length > 0).map(elem => elem.textContent).join("&");
     var uri = location.pathname + queryParams;
-    fetch(uri).then(response => {
-      response.text().then(text => {
-        var $response = new DOMParser().parseFromString(text, 'text/html');
-        var inputPk = null;
-        var inputCreated = null;
-        var inputModified = null;
-        var inputArchived = null;
-        var inputStatusStorage = null;
-        var inputStatusNodes = null;
-        var inputHubId = null;
-        var inputClusterName = null;
-        var inputHubCluster = null;
-        var inputClusterNameMetrics = null;
-        var inputUniqueName = null;
-        var inputDescription = null;
-        var inputLocation = null;
-        var inputNodesReadyTotal = null;
-        var inputNodesNotReadyTotal = null;
-        var inputAiNodesTotal = null;
-        var inputGpuDevicesTotal = null;
-        var inputVmsTotal = null;
-        var inputGrafanaUrl = null;
-        var inputCpuCoresTotal = null;
-        var inputMemoryBytesTotal = null;
-        var inputCephUsedBytes = null;
-        var inputCephCapacityBytes = null;
-        var inputId = null;
-        var inputNgsildTenant = null;
-        var inputNgsildPath = null;
-        var inputNgsildContext = null;
-        var inputNgsildData = null;
-        var inputClassCanonicalName = null;
-        var inputClassSimpleName = null;
-        var inputClassCanonicalNames = null;
-        var inputSessionId = null;
-        var inputUserKey = null;
-        var inputSaves = null;
-        var inputObjectTitle = null;
-        var inputApiUrl = null;
-        var inputDisplayPage = null;
-        var inputEditPage = null;
-        var inputUserPage = null;
-        var inputDownload = null;
-        var inputObjectSuggest = null;
-        var inputObjectText = null;
-        var inputSolrId = null;
-        var inputHubResource = null;
-        var inputClusterResource = null;
-        var inputLocationColors = null;
-        var inputLocationTitles = null;
-        var inputLocationLinks = null;
-        var inputEntityShortId = null;
+    fetch(uri).then(async (response) => {
+      const text = await response.text();
+      var $response = new DOMParser().parseFromString(text, 'text/html');
+      var inputPk = null;
+      var inputCreated = null;
+      var inputModified = null;
+      var inputArchived = null;
+      var inputStatusStorage = null;
+      var inputStatusNodes = null;
+      var inputHubId = null;
+      var inputClusterName = null;
+      var inputHubCluster = null;
+      var inputClusterNameMetrics = null;
+      var inputUniqueName = null;
+      var inputDescription = null;
+      var inputLocation = null;
+      var inputNodesReadyTotal = null;
+      var inputNodesNotReadyTotal = null;
+      var inputAiNodesTotal = null;
+      var inputGpuDevicesTotal = null;
+      var inputVmsTotal = null;
+      var inputGrafanaUrl = null;
+      var inputCpuCoresTotal = null;
+      var inputMemoryBytesTotal = null;
+      var inputCephUsedBytes = null;
+      var inputCephCapacityBytes = null;
+      var inputId = null;
+      var inputNgsildTenant = null;
+      var inputNgsildPath = null;
+      var inputNgsildContext = null;
+      var inputNgsildData = null;
+      var inputClassCanonicalName = null;
+      var inputClassSimpleName = null;
+      var inputClassCanonicalNames = null;
+      var inputSessionId = null;
+      var inputUserKey = null;
+      var inputSaves = null;
+      var inputObjectTitle = null;
+      var inputApiUrl = null;
+      var inputDisplayPage = null;
+      var inputEditPage = null;
+      var inputUserPage = null;
+      var inputDownload = null;
+      var inputObjectSuggest = null;
+      var inputObjectText = null;
+      var inputSolrId = null;
+      var inputHubResource = null;
+      var inputClusterResource = null;
+      var inputLocationColors = null;
+      var inputLocationTitles = null;
+      var inputLocationLinks = null;
+      var inputEntityShortId = null;
 
-        if(vars.includes('pk'))
-          inputPk = $response.querySelector('.Cluster_Page_pk');
-        if(vars.includes('created'))
-          inputCreated = $response.querySelector('.Cluster_Page_created');
-        if(vars.includes('modified'))
-          inputModified = $response.querySelector('.Cluster_Page_modified');
-        if(vars.includes('archived'))
-          inputArchived = $response.querySelector('.Cluster_Page_archived');
-        if(vars.includes('statusStorage'))
-          inputStatusStorage = $response.querySelector('.Cluster_Page_statusStorage');
-        if(vars.includes('statusNodes'))
-          inputStatusNodes = $response.querySelector('.Cluster_Page_statusNodes');
-        if(vars.includes('hubId'))
-          inputHubId = $response.querySelector('.Cluster_Page_hubId');
-        if(vars.includes('clusterName'))
-          inputClusterName = $response.querySelector('.Cluster_Page_clusterName');
-        if(vars.includes('hubCluster'))
-          inputHubCluster = $response.querySelector('.Cluster_Page_hubCluster');
-        if(vars.includes('clusterNameMetrics'))
-          inputClusterNameMetrics = $response.querySelector('.Cluster_Page_clusterNameMetrics');
-        if(vars.includes('uniqueName'))
-          inputUniqueName = $response.querySelector('.Cluster_Page_uniqueName');
-        if(vars.includes('description'))
-          inputDescription = $response.querySelector('.Cluster_Page_description');
-        if(vars.includes('location'))
-          inputLocation = $response.querySelector('.Cluster_Page_location');
-        if(vars.includes('nodesReadyTotal'))
-          inputNodesReadyTotal = $response.querySelector('.Cluster_Page_nodesReadyTotal');
-        if(vars.includes('nodesNotReadyTotal'))
-          inputNodesNotReadyTotal = $response.querySelector('.Cluster_Page_nodesNotReadyTotal');
-        if(vars.includes('aiNodesTotal'))
-          inputAiNodesTotal = $response.querySelector('.Cluster_Page_aiNodesTotal');
-        if(vars.includes('gpuDevicesTotal'))
-          inputGpuDevicesTotal = $response.querySelector('.Cluster_Page_gpuDevicesTotal');
-        if(vars.includes('vmsTotal'))
-          inputVmsTotal = $response.querySelector('.Cluster_Page_vmsTotal');
-        if(vars.includes('grafanaUrl'))
-          inputGrafanaUrl = $response.querySelector('.Cluster_Page_grafanaUrl');
-        if(vars.includes('cpuCoresTotal'))
-          inputCpuCoresTotal = $response.querySelector('.Cluster_Page_cpuCoresTotal');
-        if(vars.includes('memoryBytesTotal'))
-          inputMemoryBytesTotal = $response.querySelector('.Cluster_Page_memoryBytesTotal');
-        if(vars.includes('cephUsedBytes'))
-          inputCephUsedBytes = $response.querySelector('.Cluster_Page_cephUsedBytes');
-        if(vars.includes('cephCapacityBytes'))
-          inputCephCapacityBytes = $response.querySelector('.Cluster_Page_cephCapacityBytes');
-        if(vars.includes('id'))
-          inputId = $response.querySelector('.Cluster_Page_id');
-        if(vars.includes('ngsildTenant'))
-          inputNgsildTenant = $response.querySelector('.Cluster_Page_ngsildTenant');
-        if(vars.includes('ngsildPath'))
-          inputNgsildPath = $response.querySelector('.Cluster_Page_ngsildPath');
-        if(vars.includes('ngsildContext'))
-          inputNgsildContext = $response.querySelector('.Cluster_Page_ngsildContext');
-        if(vars.includes('ngsildData'))
-          inputNgsildData = $response.querySelector('.Cluster_Page_ngsildData');
-        if(vars.includes('classCanonicalName'))
-          inputClassCanonicalName = $response.querySelector('.Cluster_Page_classCanonicalName');
-        if(vars.includes('classSimpleName'))
-          inputClassSimpleName = $response.querySelector('.Cluster_Page_classSimpleName');
-        if(vars.includes('classCanonicalNames'))
-          inputClassCanonicalNames = $response.querySelector('.Cluster_Page_classCanonicalNames');
-        if(vars.includes('sessionId'))
-          inputSessionId = $response.querySelector('.Cluster_Page_sessionId');
-        if(vars.includes('userKey'))
-          inputUserKey = $response.querySelector('.Cluster_Page_userKey');
-        if(vars.includes('saves'))
-          inputSaves = $response.querySelector('.Cluster_Page_saves');
-        if(vars.includes('objectTitle'))
-          inputObjectTitle = $response.querySelector('.Cluster_Page_objectTitle');
-        if(vars.includes('apiUrl'))
-          inputApiUrl = $response.querySelector('.Cluster_Page_apiUrl');
-        if(vars.includes('displayPage'))
-          inputDisplayPage = $response.querySelector('.Cluster_Page_displayPage');
-        if(vars.includes('editPage'))
-          inputEditPage = $response.querySelector('.Cluster_Page_editPage');
-        if(vars.includes('userPage'))
-          inputUserPage = $response.querySelector('.Cluster_Page_userPage');
-        if(vars.includes('download'))
-          inputDownload = $response.querySelector('.Cluster_Page_download');
-        if(vars.includes('objectSuggest'))
-          inputObjectSuggest = $response.querySelector('.Cluster_Page_objectSuggest');
-        if(vars.includes('objectText'))
-          inputObjectText = $response.querySelector('.Cluster_Page_objectText');
-        if(vars.includes('solrId'))
-          inputSolrId = $response.querySelector('.Cluster_Page_solrId');
-        if(vars.includes('hubResource'))
-          inputHubResource = $response.querySelector('.Cluster_Page_hubResource');
-        if(vars.includes('clusterResource'))
-          inputClusterResource = $response.querySelector('.Cluster_Page_clusterResource');
-        if(vars.includes('locationColors'))
-          inputLocationColors = $response.querySelector('.Cluster_Page_locationColors');
-        if(vars.includes('locationTitles'))
-          inputLocationTitles = $response.querySelector('.Cluster_Page_locationTitles');
-        if(vars.includes('locationLinks'))
-          inputLocationLinks = $response.querySelector('.Cluster_Page_locationLinks');
-        if(vars.includes('entityShortId'))
-          inputEntityShortId = $response.querySelector('.Cluster_Page_entityShortId');
+      if(vars.includes('pk'))
+        inputPk = $response.querySelector('.Cluster_Page_pk');
+      if(vars.includes('created'))
+        inputCreated = $response.querySelector('.Cluster_Page_created');
+      if(vars.includes('modified'))
+        inputModified = $response.querySelector('.Cluster_Page_modified');
+      if(vars.includes('archived'))
+        inputArchived = $response.querySelector('.Cluster_Page_archived');
+      if(vars.includes('statusStorage'))
+        inputStatusStorage = $response.querySelector('.Cluster_Page_statusStorage');
+      if(vars.includes('statusNodes'))
+        inputStatusNodes = $response.querySelector('.Cluster_Page_statusNodes');
+      if(vars.includes('hubId'))
+        inputHubId = $response.querySelector('.Cluster_Page_hubId');
+      if(vars.includes('clusterName'))
+        inputClusterName = $response.querySelector('.Cluster_Page_clusterName');
+      if(vars.includes('hubCluster'))
+        inputHubCluster = $response.querySelector('.Cluster_Page_hubCluster');
+      if(vars.includes('clusterNameMetrics'))
+        inputClusterNameMetrics = $response.querySelector('.Cluster_Page_clusterNameMetrics');
+      if(vars.includes('uniqueName'))
+        inputUniqueName = $response.querySelector('.Cluster_Page_uniqueName');
+      if(vars.includes('description'))
+        inputDescription = $response.querySelector('.Cluster_Page_description');
+      if(vars.includes('location'))
+        inputLocation = $response.querySelector('.Cluster_Page_location');
+      if(vars.includes('nodesReadyTotal'))
+        inputNodesReadyTotal = $response.querySelector('.Cluster_Page_nodesReadyTotal');
+      if(vars.includes('nodesNotReadyTotal'))
+        inputNodesNotReadyTotal = $response.querySelector('.Cluster_Page_nodesNotReadyTotal');
+      if(vars.includes('aiNodesTotal'))
+        inputAiNodesTotal = $response.querySelector('.Cluster_Page_aiNodesTotal');
+      if(vars.includes('gpuDevicesTotal'))
+        inputGpuDevicesTotal = $response.querySelector('.Cluster_Page_gpuDevicesTotal');
+      if(vars.includes('vmsTotal'))
+        inputVmsTotal = $response.querySelector('.Cluster_Page_vmsTotal');
+      if(vars.includes('grafanaUrl'))
+        inputGrafanaUrl = $response.querySelector('.Cluster_Page_grafanaUrl');
+      if(vars.includes('cpuCoresTotal'))
+        inputCpuCoresTotal = $response.querySelector('.Cluster_Page_cpuCoresTotal');
+      if(vars.includes('memoryBytesTotal'))
+        inputMemoryBytesTotal = $response.querySelector('.Cluster_Page_memoryBytesTotal');
+      if(vars.includes('cephUsedBytes'))
+        inputCephUsedBytes = $response.querySelector('.Cluster_Page_cephUsedBytes');
+      if(vars.includes('cephCapacityBytes'))
+        inputCephCapacityBytes = $response.querySelector('.Cluster_Page_cephCapacityBytes');
+      if(vars.includes('id'))
+        inputId = $response.querySelector('.Cluster_Page_id');
+      if(vars.includes('ngsildTenant'))
+        inputNgsildTenant = $response.querySelector('.Cluster_Page_ngsildTenant');
+      if(vars.includes('ngsildPath'))
+        inputNgsildPath = $response.querySelector('.Cluster_Page_ngsildPath');
+      if(vars.includes('ngsildContext'))
+        inputNgsildContext = $response.querySelector('.Cluster_Page_ngsildContext');
+      if(vars.includes('ngsildData'))
+        inputNgsildData = $response.querySelector('.Cluster_Page_ngsildData');
+      if(vars.includes('classCanonicalName'))
+        inputClassCanonicalName = $response.querySelector('.Cluster_Page_classCanonicalName');
+      if(vars.includes('classSimpleName'))
+        inputClassSimpleName = $response.querySelector('.Cluster_Page_classSimpleName');
+      if(vars.includes('classCanonicalNames'))
+        inputClassCanonicalNames = $response.querySelector('.Cluster_Page_classCanonicalNames');
+      if(vars.includes('sessionId'))
+        inputSessionId = $response.querySelector('.Cluster_Page_sessionId');
+      if(vars.includes('userKey'))
+        inputUserKey = $response.querySelector('.Cluster_Page_userKey');
+      if(vars.includes('saves'))
+        inputSaves = $response.querySelector('.Cluster_Page_saves');
+      if(vars.includes('objectTitle'))
+        inputObjectTitle = $response.querySelector('.Cluster_Page_objectTitle');
+      if(vars.includes('apiUrl'))
+        inputApiUrl = $response.querySelector('.Cluster_Page_apiUrl');
+      if(vars.includes('displayPage'))
+        inputDisplayPage = $response.querySelector('.Cluster_Page_displayPage');
+      if(vars.includes('editPage'))
+        inputEditPage = $response.querySelector('.Cluster_Page_editPage');
+      if(vars.includes('userPage'))
+        inputUserPage = $response.querySelector('.Cluster_Page_userPage');
+      if(vars.includes('download'))
+        inputDownload = $response.querySelector('.Cluster_Page_download');
+      if(vars.includes('objectSuggest'))
+        inputObjectSuggest = $response.querySelector('.Cluster_Page_objectSuggest');
+      if(vars.includes('objectText'))
+        inputObjectText = $response.querySelector('.Cluster_Page_objectText');
+      if(vars.includes('solrId'))
+        inputSolrId = $response.querySelector('.Cluster_Page_solrId');
+      if(vars.includes('hubResource'))
+        inputHubResource = $response.querySelector('.Cluster_Page_hubResource');
+      if(vars.includes('clusterResource'))
+        inputClusterResource = $response.querySelector('.Cluster_Page_clusterResource');
+      if(vars.includes('locationColors'))
+        inputLocationColors = $response.querySelector('.Cluster_Page_locationColors');
+      if(vars.includes('locationTitles'))
+        inputLocationTitles = $response.querySelector('.Cluster_Page_locationTitles');
+      if(vars.includes('locationLinks'))
+        inputLocationLinks = $response.querySelector('.Cluster_Page_locationLinks');
+      if(vars.includes('entityShortId'))
+        inputEntityShortId = $response.querySelector('.Cluster_Page_entityShortId');
 
-        window.result = JSON.parse($response.querySelector('.pageForm .result')?.value);
-        window.listCluster = JSON.parse($response.querySelector('.pageForm .listCluster')?.value);
-        jsWebsocketCluster(clusterResource, vars, $response);
+      window.result = JSON.parse($response.querySelector('.pageForm .result')?.value);
+      window.listClusterPage = JSON.parse($response.querySelector('.pageForm .listCluster')?.value);
+      jsWebsocketCluster(clusterResource, vars, $response);
 
 
-        if(inputPk) {
-          document.querySelectorAll('.Cluster_Page_pk').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputPk.getAttribute('value');
-            else
-              item.textContent = inputPk.textContent;
-          });
-          addGlow(document.querySelector('.Cluster_Page_pk'));
-        }
+      if(inputPk) {
+        document.querySelectorAll('.Cluster_Page_pk').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputPk.getAttribute('value');
+          else
+            item.textContent = inputPk.textContent;
+        });
+        addGlow(document.querySelector('.Cluster_Page_pk'));
+      }
 
-        if(inputCreated) {
-          document.querySelectorAll('.Cluster_Page_created').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputCreated.getAttribute('value');
-            else
-              item.textContent = inputCreated.textContent;
-          });
-          addGlow(document.querySelector('.Cluster_Page_created'));
-        }
+      if(inputCreated) {
+        document.querySelectorAll('.Cluster_Page_created').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputCreated.getAttribute('value');
+          else
+            item.textContent = inputCreated.textContent;
+        });
+        addGlow(document.querySelector('.Cluster_Page_created'));
+      }
 
-        if(inputModified) {
-          document.querySelectorAll('.Cluster_Page_modified').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputModified.getAttribute('value');
-            else
-              item.textContent = inputModified.textContent;
-          });
-          addGlow(document.querySelector('.Cluster_Page_modified'));
-        }
+      if(inputModified) {
+        document.querySelectorAll('.Cluster_Page_modified').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputModified.getAttribute('value');
+          else
+            item.textContent = inputModified.textContent;
+        });
+        addGlow(document.querySelector('.Cluster_Page_modified'));
+      }
 
-        if(inputArchived) {
-          document.querySelectorAll('.Cluster_Page_archived').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputArchived.getAttribute('value');
-            else
-              item.textContent = inputArchived.textContent;
-          });
-          addGlow(document.querySelector('.Cluster_Page_archived'));
-        }
+      if(inputArchived) {
+        document.querySelectorAll('.Cluster_Page_archived').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputArchived.getAttribute('value');
+          else
+            item.textContent = inputArchived.textContent;
+        });
+        addGlow(document.querySelector('.Cluster_Page_archived'));
+      }
 
-        if(inputStatusStorage) {
-          document.querySelectorAll('.Cluster_Page_statusStorage').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            item.replaceWith(inputStatusStorage);
-          });
-          addGlow(document.querySelector('.Cluster_Page_statusStorage'));
-        }
+      if(inputStatusStorage) {
+        document.querySelectorAll('.Cluster_Page_statusStorage').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          item.replaceWith(inputStatusStorage);
+        });
+        addGlow(document.querySelector('.Cluster_Page_statusStorage'));
+      }
 
-        if(inputStatusNodes) {
-          document.querySelectorAll('.Cluster_Page_statusNodes').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            item.replaceWith(inputStatusNodes);
-          });
-          addGlow(document.querySelector('.Cluster_Page_statusNodes'));
-        }
+      if(inputStatusNodes) {
+        document.querySelectorAll('.Cluster_Page_statusNodes').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          item.replaceWith(inputStatusNodes);
+        });
+        addGlow(document.querySelector('.Cluster_Page_statusNodes'));
+      }
 
-        if(inputHubId) {
-          document.querySelectorAll('.Cluster_Page_hubId').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputHubId.getAttribute('value');
-            else
-              item.textContent = inputHubId.textContent;
-          });
-          addGlow(document.querySelector('.Cluster_Page_hubId'));
-        }
+      if(inputHubId) {
+        document.querySelectorAll('.Cluster_Page_hubId').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputHubId.getAttribute('value');
+          else
+            item.textContent = inputHubId.textContent;
+        });
+        addGlow(document.querySelector('.Cluster_Page_hubId'));
+      }
 
-        if(inputClusterName) {
-          document.querySelectorAll('.Cluster_Page_clusterName').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputClusterName.getAttribute('value');
-            else
-              item.textContent = inputClusterName.textContent;
-          });
-          addGlow(document.querySelector('.Cluster_Page_clusterName'));
-        }
+      if(inputClusterName) {
+        document.querySelectorAll('.Cluster_Page_clusterName').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputClusterName.getAttribute('value');
+          else
+            item.textContent = inputClusterName.textContent;
+        });
+        addGlow(document.querySelector('.Cluster_Page_clusterName'));
+      }
 
-        if(inputHubCluster) {
-          document.querySelectorAll('.Cluster_Page_hubCluster').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputHubCluster.getAttribute('value');
-            else
-              item.textContent = inputHubCluster.textContent;
-          });
-          addGlow(document.querySelector('.Cluster_Page_hubCluster'));
-        }
+      if(inputHubCluster) {
+        document.querySelectorAll('.Cluster_Page_hubCluster').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputHubCluster.getAttribute('value');
+          else
+            item.textContent = inputHubCluster.textContent;
+        });
+        addGlow(document.querySelector('.Cluster_Page_hubCluster'));
+      }
 
-        if(inputClusterNameMetrics) {
-          document.querySelectorAll('.Cluster_Page_clusterNameMetrics').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputClusterNameMetrics.getAttribute('value');
-            else
-              item.textContent = inputClusterNameMetrics.textContent;
-          });
-          addGlow(document.querySelector('.Cluster_Page_clusterNameMetrics'));
-        }
+      if(inputClusterNameMetrics) {
+        document.querySelectorAll('.Cluster_Page_clusterNameMetrics').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputClusterNameMetrics.getAttribute('value');
+          else
+            item.textContent = inputClusterNameMetrics.textContent;
+        });
+        addGlow(document.querySelector('.Cluster_Page_clusterNameMetrics'));
+      }
 
-        if(inputUniqueName) {
-          document.querySelectorAll('.Cluster_Page_uniqueName').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputUniqueName.getAttribute('value');
-            else
-              item.textContent = inputUniqueName.textContent;
-          });
-          addGlow(document.querySelector('.Cluster_Page_uniqueName'));
-        }
+      if(inputUniqueName) {
+        document.querySelectorAll('.Cluster_Page_uniqueName').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputUniqueName.getAttribute('value');
+          else
+            item.textContent = inputUniqueName.textContent;
+        });
+        addGlow(document.querySelector('.Cluster_Page_uniqueName'));
+      }
 
-        if(inputDescription) {
-          document.querySelectorAll('.Cluster_Page_description').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputDescription.getAttribute('value');
-            else
-              item.textContent = inputDescription.textContent;
-          });
-          addGlow(document.querySelector('.Cluster_Page_description'));
-        }
+      if(inputDescription) {
+        document.querySelectorAll('.Cluster_Page_description').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputDescription.getAttribute('value');
+          else
+            item.textContent = inputDescription.textContent;
+        });
+        addGlow(document.querySelector('.Cluster_Page_description'));
+      }
 
-        if(inputLocation) {
-          document.querySelectorAll('.Cluster_Page_location').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputLocation.getAttribute('value');
-            else
-              item.textContent = inputLocation.textContent;
-          });
-          addGlow(document.querySelector('.Cluster_Page_location'));
-        }
+      if(inputLocation) {
+        document.querySelectorAll('.Cluster_Page_location').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputLocation.getAttribute('value');
+          else
+            item.textContent = inputLocation.textContent;
+        });
+        addGlow(document.querySelector('.Cluster_Page_location'));
+      }
 
-        if(inputNodesReadyTotal) {
-          document.querySelectorAll('.Cluster_Page_nodesReadyTotal').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputNodesReadyTotal.getAttribute('value');
-            else
-              item.textContent = inputNodesReadyTotal.textContent;
-          });
-          addGlow(document.querySelector('.Cluster_Page_nodesReadyTotal'));
-        }
+      if(inputNodesReadyTotal) {
+        document.querySelectorAll('.Cluster_Page_nodesReadyTotal').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputNodesReadyTotal.getAttribute('value');
+          else
+            item.textContent = inputNodesReadyTotal.textContent;
+        });
+        addGlow(document.querySelector('.Cluster_Page_nodesReadyTotal'));
+      }
 
-        if(inputNodesNotReadyTotal) {
-          document.querySelectorAll('.Cluster_Page_nodesNotReadyTotal').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputNodesNotReadyTotal.getAttribute('value');
-            else
-              item.textContent = inputNodesNotReadyTotal.textContent;
-          });
-          addGlow(document.querySelector('.Cluster_Page_nodesNotReadyTotal'));
-        }
+      if(inputNodesNotReadyTotal) {
+        document.querySelectorAll('.Cluster_Page_nodesNotReadyTotal').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputNodesNotReadyTotal.getAttribute('value');
+          else
+            item.textContent = inputNodesNotReadyTotal.textContent;
+        });
+        addGlow(document.querySelector('.Cluster_Page_nodesNotReadyTotal'));
+      }
 
-        if(inputAiNodesTotal) {
-          document.querySelectorAll('.Cluster_Page_aiNodesTotal').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputAiNodesTotal.getAttribute('value');
-            else
-              item.textContent = inputAiNodesTotal.textContent;
-          });
-          addGlow(document.querySelector('.Cluster_Page_aiNodesTotal'));
-        }
+      if(inputAiNodesTotal) {
+        document.querySelectorAll('.Cluster_Page_aiNodesTotal').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputAiNodesTotal.getAttribute('value');
+          else
+            item.textContent = inputAiNodesTotal.textContent;
+        });
+        addGlow(document.querySelector('.Cluster_Page_aiNodesTotal'));
+      }
 
-        if(inputGpuDevicesTotal) {
-          document.querySelectorAll('.Cluster_Page_gpuDevicesTotal').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputGpuDevicesTotal.getAttribute('value');
-            else
-              item.textContent = inputGpuDevicesTotal.textContent;
-          });
-          addGlow(document.querySelector('.Cluster_Page_gpuDevicesTotal'));
-        }
+      if(inputGpuDevicesTotal) {
+        document.querySelectorAll('.Cluster_Page_gpuDevicesTotal').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputGpuDevicesTotal.getAttribute('value');
+          else
+            item.textContent = inputGpuDevicesTotal.textContent;
+        });
+        addGlow(document.querySelector('.Cluster_Page_gpuDevicesTotal'));
+      }
 
-        if(inputVmsTotal) {
-          document.querySelectorAll('.Cluster_Page_vmsTotal').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputVmsTotal.getAttribute('value');
-            else
-              item.textContent = inputVmsTotal.textContent;
-          });
-          addGlow(document.querySelector('.Cluster_Page_vmsTotal'));
-        }
+      if(inputVmsTotal) {
+        document.querySelectorAll('.Cluster_Page_vmsTotal').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputVmsTotal.getAttribute('value');
+          else
+            item.textContent = inputVmsTotal.textContent;
+        });
+        addGlow(document.querySelector('.Cluster_Page_vmsTotal'));
+      }
 
-        if(inputGrafanaUrl) {
-          document.querySelectorAll('.Cluster_Page_grafanaUrl').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputGrafanaUrl.getAttribute('value');
-            else
-              item.textContent = inputGrafanaUrl.textContent;
-          });
-          addGlow(document.querySelector('.Cluster_Page_grafanaUrl'));
-        }
+      if(inputGrafanaUrl) {
+        document.querySelectorAll('.Cluster_Page_grafanaUrl').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputGrafanaUrl.getAttribute('value');
+          else
+            item.textContent = inputGrafanaUrl.textContent;
+        });
+        addGlow(document.querySelector('.Cluster_Page_grafanaUrl'));
+      }
 
-        if(inputCpuCoresTotal) {
-          document.querySelectorAll('.Cluster_Page_cpuCoresTotal').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputCpuCoresTotal.getAttribute('value');
-            else
-              item.textContent = inputCpuCoresTotal.textContent;
-          });
-          addGlow(document.querySelector('.Cluster_Page_cpuCoresTotal'));
-        }
+      if(inputCpuCoresTotal) {
+        document.querySelectorAll('.Cluster_Page_cpuCoresTotal').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputCpuCoresTotal.getAttribute('value');
+          else
+            item.textContent = inputCpuCoresTotal.textContent;
+        });
+        addGlow(document.querySelector('.Cluster_Page_cpuCoresTotal'));
+      }
 
-        if(inputMemoryBytesTotal) {
-          document.querySelectorAll('.Cluster_Page_memoryBytesTotal').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputMemoryBytesTotal.getAttribute('value');
-            else
-              item.textContent = inputMemoryBytesTotal.textContent;
-          });
-          addGlow(document.querySelector('.Cluster_Page_memoryBytesTotal'));
-        }
+      if(inputMemoryBytesTotal) {
+        document.querySelectorAll('.Cluster_Page_memoryBytesTotal').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputMemoryBytesTotal.getAttribute('value');
+          else
+            item.textContent = inputMemoryBytesTotal.textContent;
+        });
+        addGlow(document.querySelector('.Cluster_Page_memoryBytesTotal'));
+      }
 
-        if(inputCephUsedBytes) {
-          document.querySelectorAll('.Cluster_Page_cephUsedBytes').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputCephUsedBytes.getAttribute('value');
-            else
-              item.textContent = inputCephUsedBytes.textContent;
-          });
-          addGlow(document.querySelector('.Cluster_Page_cephUsedBytes'));
-        }
+      if(inputCephUsedBytes) {
+        document.querySelectorAll('.Cluster_Page_cephUsedBytes').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputCephUsedBytes.getAttribute('value');
+          else
+            item.textContent = inputCephUsedBytes.textContent;
+        });
+        addGlow(document.querySelector('.Cluster_Page_cephUsedBytes'));
+      }
 
-        if(inputCephCapacityBytes) {
-          document.querySelectorAll('.Cluster_Page_cephCapacityBytes').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputCephCapacityBytes.getAttribute('value');
-            else
-              item.textContent = inputCephCapacityBytes.textContent;
-          });
-          addGlow(document.querySelector('.Cluster_Page_cephCapacityBytes'));
-        }
+      if(inputCephCapacityBytes) {
+        document.querySelectorAll('.Cluster_Page_cephCapacityBytes').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputCephCapacityBytes.getAttribute('value');
+          else
+            item.textContent = inputCephCapacityBytes.textContent;
+        });
+        addGlow(document.querySelector('.Cluster_Page_cephCapacityBytes'));
+      }
 
-        if(inputId) {
-          document.querySelectorAll('.Cluster_Page_id').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputId.getAttribute('value');
-            else
-              item.textContent = inputId.textContent;
-          });
-          addGlow(document.querySelector('.Cluster_Page_id'));
-        }
+      if(inputId) {
+        document.querySelectorAll('.Cluster_Page_id').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputId.getAttribute('value');
+          else
+            item.textContent = inputId.textContent;
+        });
+        addGlow(document.querySelector('.Cluster_Page_id'));
+      }
 
-        if(inputNgsildTenant) {
-          document.querySelectorAll('.Cluster_Page_ngsildTenant').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputNgsildTenant.getAttribute('value');
-            else
-              item.textContent = inputNgsildTenant.textContent;
-          });
-          addGlow(document.querySelector('.Cluster_Page_ngsildTenant'));
-        }
+      if(inputNgsildTenant) {
+        document.querySelectorAll('.Cluster_Page_ngsildTenant').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputNgsildTenant.getAttribute('value');
+          else
+            item.textContent = inputNgsildTenant.textContent;
+        });
+        addGlow(document.querySelector('.Cluster_Page_ngsildTenant'));
+      }
 
-        if(inputNgsildPath) {
-          document.querySelectorAll('.Cluster_Page_ngsildPath').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputNgsildPath.getAttribute('value');
-            else
-              item.textContent = inputNgsildPath.textContent;
-          });
-          addGlow(document.querySelector('.Cluster_Page_ngsildPath'));
-        }
+      if(inputNgsildPath) {
+        document.querySelectorAll('.Cluster_Page_ngsildPath').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputNgsildPath.getAttribute('value');
+          else
+            item.textContent = inputNgsildPath.textContent;
+        });
+        addGlow(document.querySelector('.Cluster_Page_ngsildPath'));
+      }
 
-        if(inputNgsildContext) {
-          document.querySelectorAll('.Cluster_Page_ngsildContext').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputNgsildContext.getAttribute('value');
-            else
-              item.textContent = inputNgsildContext.textContent;
-          });
-          addGlow(document.querySelector('.Cluster_Page_ngsildContext'));
-        }
+      if(inputNgsildContext) {
+        document.querySelectorAll('.Cluster_Page_ngsildContext').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputNgsildContext.getAttribute('value');
+          else
+            item.textContent = inputNgsildContext.textContent;
+        });
+        addGlow(document.querySelector('.Cluster_Page_ngsildContext'));
+      }
 
-        if(inputNgsildData) {
-          document.querySelectorAll('.Cluster_Page_ngsildData').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputNgsildData.getAttribute('value');
-            else
-              item.textContent = inputNgsildData.textContent;
-          });
-          addGlow(document.querySelector('.Cluster_Page_ngsildData'));
-        }
+      if(inputNgsildData) {
+        document.querySelectorAll('.Cluster_Page_ngsildData').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputNgsildData.getAttribute('value');
+          else
+            item.textContent = inputNgsildData.textContent;
+        });
+        addGlow(document.querySelector('.Cluster_Page_ngsildData'));
+      }
 
-        if(inputClassCanonicalName) {
-          document.querySelectorAll('.Cluster_Page_classCanonicalName').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputClassCanonicalName.getAttribute('value');
-            else
-              item.textContent = inputClassCanonicalName.textContent;
-          });
-          addGlow(document.querySelector('.Cluster_Page_classCanonicalName'));
-        }
+      if(inputClassCanonicalName) {
+        document.querySelectorAll('.Cluster_Page_classCanonicalName').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputClassCanonicalName.getAttribute('value');
+          else
+            item.textContent = inputClassCanonicalName.textContent;
+        });
+        addGlow(document.querySelector('.Cluster_Page_classCanonicalName'));
+      }
 
-        if(inputClassSimpleName) {
-          document.querySelectorAll('.Cluster_Page_classSimpleName').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputClassSimpleName.getAttribute('value');
-            else
-              item.textContent = inputClassSimpleName.textContent;
-          });
-          addGlow(document.querySelector('.Cluster_Page_classSimpleName'));
-        }
+      if(inputClassSimpleName) {
+        document.querySelectorAll('.Cluster_Page_classSimpleName').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputClassSimpleName.getAttribute('value');
+          else
+            item.textContent = inputClassSimpleName.textContent;
+        });
+        addGlow(document.querySelector('.Cluster_Page_classSimpleName'));
+      }
 
-        if(inputClassCanonicalNames) {
-          document.querySelectorAll('.Cluster_Page_classCanonicalNames').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputClassCanonicalNames.getAttribute('value');
-            else
-              item.textContent = inputClassCanonicalNames.textContent;
-          });
-          addGlow(document.querySelector('.Cluster_Page_classCanonicalNames'));
-        }
+      if(inputClassCanonicalNames) {
+        document.querySelectorAll('.Cluster_Page_classCanonicalNames').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputClassCanonicalNames.getAttribute('value');
+          else
+            item.textContent = inputClassCanonicalNames.textContent;
+        });
+        addGlow(document.querySelector('.Cluster_Page_classCanonicalNames'));
+      }
 
-        if(inputSessionId) {
-          document.querySelectorAll('.Cluster_Page_sessionId').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputSessionId.getAttribute('value');
-            else
-              item.textContent = inputSessionId.textContent;
-          });
-          addGlow(document.querySelector('.Cluster_Page_sessionId'));
-        }
+      if(inputSessionId) {
+        document.querySelectorAll('.Cluster_Page_sessionId').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputSessionId.getAttribute('value');
+          else
+            item.textContent = inputSessionId.textContent;
+        });
+        addGlow(document.querySelector('.Cluster_Page_sessionId'));
+      }
 
-        if(inputUserKey) {
-          document.querySelectorAll('.Cluster_Page_userKey').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputUserKey.getAttribute('value');
-            else
-              item.textContent = inputUserKey.textContent;
-          });
-          addGlow(document.querySelector('.Cluster_Page_userKey'));
-        }
+      if(inputUserKey) {
+        document.querySelectorAll('.Cluster_Page_userKey').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputUserKey.getAttribute('value');
+          else
+            item.textContent = inputUserKey.textContent;
+        });
+        addGlow(document.querySelector('.Cluster_Page_userKey'));
+      }
 
-        if(inputSaves) {
-          document.querySelectorAll('.Cluster_Page_saves').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputSaves.getAttribute('value');
-            else
-              item.textContent = inputSaves.textContent;
-          });
-          addGlow(document.querySelector('.Cluster_Page_saves'));
-        }
+      if(inputSaves) {
+        document.querySelectorAll('.Cluster_Page_saves').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputSaves.getAttribute('value');
+          else
+            item.textContent = inputSaves.textContent;
+        });
+        addGlow(document.querySelector('.Cluster_Page_saves'));
+      }
 
-        if(inputObjectTitle) {
-          document.querySelectorAll('.Cluster_Page_objectTitle').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputObjectTitle.getAttribute('value');
-            else
-              item.textContent = inputObjectTitle.textContent;
-          });
-          addGlow(document.querySelector('.Cluster_Page_objectTitle'));
-        }
+      if(inputObjectTitle) {
+        document.querySelectorAll('.Cluster_Page_objectTitle').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputObjectTitle.getAttribute('value');
+          else
+            item.textContent = inputObjectTitle.textContent;
+        });
+        addGlow(document.querySelector('.Cluster_Page_objectTitle'));
+      }
 
-        if(inputApiUrl) {
-          document.querySelectorAll('.Cluster_Page_apiUrl').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputApiUrl.getAttribute('value');
-            else
-              item.textContent = inputApiUrl.textContent;
-          });
-          addGlow(document.querySelector('.Cluster_Page_apiUrl'));
-        }
+      if(inputApiUrl) {
+        document.querySelectorAll('.Cluster_Page_apiUrl').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputApiUrl.getAttribute('value');
+          else
+            item.textContent = inputApiUrl.textContent;
+        });
+        addGlow(document.querySelector('.Cluster_Page_apiUrl'));
+      }
 
-        if(inputDisplayPage) {
-          document.querySelectorAll('.Cluster_Page_displayPage').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputDisplayPage.getAttribute('value');
-            else
-              item.textContent = inputDisplayPage.textContent;
-          });
-          addGlow(document.querySelector('.Cluster_Page_displayPage'));
-        }
+      if(inputDisplayPage) {
+        document.querySelectorAll('.Cluster_Page_displayPage').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputDisplayPage.getAttribute('value');
+          else
+            item.textContent = inputDisplayPage.textContent;
+        });
+        addGlow(document.querySelector('.Cluster_Page_displayPage'));
+      }
 
-        if(inputEditPage) {
-          document.querySelectorAll('.Cluster_Page_editPage').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputEditPage.getAttribute('value');
-            else
-              item.textContent = inputEditPage.textContent;
-          });
-          addGlow(document.querySelector('.Cluster_Page_editPage'));
-        }
+      if(inputEditPage) {
+        document.querySelectorAll('.Cluster_Page_editPage').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputEditPage.getAttribute('value');
+          else
+            item.textContent = inputEditPage.textContent;
+        });
+        addGlow(document.querySelector('.Cluster_Page_editPage'));
+      }
 
-        if(inputUserPage) {
-          document.querySelectorAll('.Cluster_Page_userPage').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputUserPage.getAttribute('value');
-            else
-              item.textContent = inputUserPage.textContent;
-          });
-          addGlow(document.querySelector('.Cluster_Page_userPage'));
-        }
+      if(inputUserPage) {
+        document.querySelectorAll('.Cluster_Page_userPage').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputUserPage.getAttribute('value');
+          else
+            item.textContent = inputUserPage.textContent;
+        });
+        addGlow(document.querySelector('.Cluster_Page_userPage'));
+      }
 
-        if(inputDownload) {
-          document.querySelectorAll('.Cluster_Page_download').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputDownload.getAttribute('value');
-            else
-              item.textContent = inputDownload.textContent;
-          });
-          addGlow(document.querySelector('.Cluster_Page_download'));
-        }
+      if(inputDownload) {
+        document.querySelectorAll('.Cluster_Page_download').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputDownload.getAttribute('value');
+          else
+            item.textContent = inputDownload.textContent;
+        });
+        addGlow(document.querySelector('.Cluster_Page_download'));
+      }
 
-        if(inputObjectSuggest) {
-          document.querySelectorAll('.Cluster_Page_objectSuggest').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputObjectSuggest.getAttribute('value');
-            else
-              item.textContent = inputObjectSuggest.textContent;
-          });
-          addGlow(document.querySelector('.Cluster_Page_objectSuggest'));
-        }
+      if(inputObjectSuggest) {
+        document.querySelectorAll('.Cluster_Page_objectSuggest').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputObjectSuggest.getAttribute('value');
+          else
+            item.textContent = inputObjectSuggest.textContent;
+        });
+        addGlow(document.querySelector('.Cluster_Page_objectSuggest'));
+      }
 
-        if(inputObjectText) {
-          document.querySelectorAll('.Cluster_Page_objectText').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputObjectText.getAttribute('value');
-            else
-              item.textContent = inputObjectText.textContent;
-          });
-          addGlow(document.querySelector('.Cluster_Page_objectText'));
-        }
+      if(inputObjectText) {
+        document.querySelectorAll('.Cluster_Page_objectText').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputObjectText.getAttribute('value');
+          else
+            item.textContent = inputObjectText.textContent;
+        });
+        addGlow(document.querySelector('.Cluster_Page_objectText'));
+      }
 
-        if(inputSolrId) {
-          document.querySelectorAll('.Cluster_Page_solrId').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputSolrId.getAttribute('value');
-            else
-              item.textContent = inputSolrId.textContent;
-          });
-          addGlow(document.querySelector('.Cluster_Page_solrId'));
-        }
+      if(inputSolrId) {
+        document.querySelectorAll('.Cluster_Page_solrId').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputSolrId.getAttribute('value');
+          else
+            item.textContent = inputSolrId.textContent;
+        });
+        addGlow(document.querySelector('.Cluster_Page_solrId'));
+      }
 
-        if(inputHubResource) {
-          document.querySelectorAll('.Cluster_Page_hubResource').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputHubResource.getAttribute('value');
-            else
-              item.textContent = inputHubResource.textContent;
-          });
-          addGlow(document.querySelector('.Cluster_Page_hubResource'));
-        }
+      if(inputHubResource) {
+        document.querySelectorAll('.Cluster_Page_hubResource').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputHubResource.getAttribute('value');
+          else
+            item.textContent = inputHubResource.textContent;
+        });
+        addGlow(document.querySelector('.Cluster_Page_hubResource'));
+      }
 
-        if(inputClusterResource) {
-          document.querySelectorAll('.Cluster_Page_clusterResource').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputClusterResource.getAttribute('value');
-            else
-              item.textContent = inputClusterResource.textContent;
-          });
-          addGlow(document.querySelector('.Cluster_Page_clusterResource'));
-        }
+      if(inputClusterResource) {
+        document.querySelectorAll('.Cluster_Page_clusterResource').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputClusterResource.getAttribute('value');
+          else
+            item.textContent = inputClusterResource.textContent;
+        });
+        addGlow(document.querySelector('.Cluster_Page_clusterResource'));
+      }
 
-        if(inputLocationColors) {
-          document.querySelectorAll('.Cluster_Page_locationColors').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputLocationColors.getAttribute('value');
-            else
-              item.textContent = inputLocationColors.textContent;
-          });
-          addGlow(document.querySelector('.Cluster_Page_locationColors'));
-        }
+      if(inputLocationColors) {
+        document.querySelectorAll('.Cluster_Page_locationColors').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputLocationColors.getAttribute('value');
+          else
+            item.textContent = inputLocationColors.textContent;
+        });
+        addGlow(document.querySelector('.Cluster_Page_locationColors'));
+      }
 
-        if(inputLocationTitles) {
-          document.querySelectorAll('.Cluster_Page_locationTitles').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputLocationTitles.getAttribute('value');
-            else
-              item.textContent = inputLocationTitles.textContent;
-          });
-          addGlow(document.querySelector('.Cluster_Page_locationTitles'));
-        }
+      if(inputLocationTitles) {
+        document.querySelectorAll('.Cluster_Page_locationTitles').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputLocationTitles.getAttribute('value');
+          else
+            item.textContent = inputLocationTitles.textContent;
+        });
+        addGlow(document.querySelector('.Cluster_Page_locationTitles'));
+      }
 
-        if(inputLocationLinks) {
-          document.querySelectorAll('.Cluster_Page_locationLinks').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputLocationLinks.getAttribute('value');
-            else
-              item.textContent = inputLocationLinks.textContent;
-          });
-          addGlow(document.querySelector('.Cluster_Page_locationLinks'));
-        }
+      if(inputLocationLinks) {
+        document.querySelectorAll('.Cluster_Page_locationLinks').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputLocationLinks.getAttribute('value');
+          else
+            item.textContent = inputLocationLinks.textContent;
+        });
+        addGlow(document.querySelector('.Cluster_Page_locationLinks'));
+      }
 
-        if(inputEntityShortId) {
-          document.querySelectorAll('.Cluster_Page_entityShortId').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputEntityShortId.getAttribute('value');
-            else
-              item.textContent = inputEntityShortId.textContent;
-          });
-          addGlow(document.querySelector('.Cluster_Page_entityShortId'));
-        }
+      if(inputEntityShortId) {
+        document.querySelectorAll('.Cluster_Page_entityShortId').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputEntityShortId.getAttribute('value');
+          else
+            item.textContent = inputEntityShortId.textContent;
+        });
+        addGlow(document.querySelector('.Cluster_Page_entityShortId'));
+      }
 
-          pageGraphCluster();
-      });
+      await pageGraphCluster();
     });
   }
 }
 
-function pageGraphCluster(apiRequest) {
+async function pageGraphCluster() {
   var r = document.querySelector('.pageForm .pageResponse')?.value;
   if(r) {
     var json = JSON.parse(r);
@@ -1021,152 +1020,122 @@ function pageGraphCluster(apiRequest) {
     // Graph Location
     window.mapLayers = {};
     window.bounds = null;
-    if(listCluster.filter(o => o.location)) {
-      window.bounds = L.latLngBounds(listCluster.filter(o => o.location).map((c) => {
-        return [c.location.coordinates[1], c.location.coordinates[0]];
-      }));
+    if(window.listClusterPage.filter(o => o.location)) {
+      const coordinates = window.listClusterPage.filter(o => o.location).map((c) => {
+        return [c.location.coordinates[0], c.location.coordinates[1]];
+      });
+      window.bounds = coordinates.reduce((bounds, coord) => {
+        return bounds.extend(coord);
+      }, new window.maplibregl.LngLatBounds(coordinates[0], coordinates[0]));
+      window.center = window.bounds.getCenter().toArray();
+    } else {
+      const coordinates = [window.DEFAULT_MAP_LOCATION];
+      window.bounds = coordinates.reduce((bounds, coord) => {
+        return bounds.extend(coord);
+      }, new window.maplibregl.LngLatBounds(coordinates[0], coordinates[0]));
+      window.center = window.bounds.getCenter().toArray();
     }
     function onEachFeature(feature, layer) {
       let popupContent = htmTooltipCluster(feature, layer);
       layer.bindPopup(popupContent);
       window.mapLayers[feature.properties.id] = layer;
     };
-    if(window.mapCluster) {
-      window.geoJSONCluster.clearLayers();
-      window.listCluster.forEach((result, index) => {
+    if(!window.mapCluster && document.getElementById('htmBodyGraphLocationClusterPage')) {
+      window.mapCluster = new maplibregl.Map({
+        style: 'https://tiles.openfreemap.org/styles/liberty'
+        , terrainSkirtLength: 'none'
+        , container: 'htmBodyGraphLocationClusterPage'
+        , zoom: window.DEFAULT_MAP_ZOOM
+        , center: window.center
+        , pitch: window.DEFAULT_MAP_PITCH ? window.DEFAULT_MAP_PITCH : 45
+        , bearing: 0
+        , maxPitch: 90
+        , canvasContextAttributes: { antialias: true }
+      });
+
+      window.mapCluster.addControl(new window.MaplibreTerradrawControl({modes: ['polygon', 'select', 'delete-selection', 'delete'], open: true}));
+      window.mapCluster.addControl(new maplibregl.NavigationControl({ visualizePitch: true }));
+      window.mapCluster.on('load', async () => {
+        window.threeDManager = new window.ThreeDManager();
+        await window.threeDManager.init();
+        window.mapCluster.on('remove', () => window.threeDManager.destroy());
+
+        const layer = window.threeDManager.createLayer();
+        window.mapCluster.addLayer(layer);
+
+        await pageGraphCluster();
+      });
+    } else if(window.mapCluster) {
+      window.listClusterPage.forEach((result, index) => {
         if(result.location) {
           var shapes = [];
           if(Array.isArray(result.location))
             shapes = shapes.concat(result.location);
           else
             shapes.push(result.location);
+          var features = [];
           shapes.forEach(function(shape, index) {
-            var features = [{
+            features.push({
               "type": "Feature"
               , "properties": result
               , "geometry": shape
               , "index": index
-            }];
-            var layerGeoJson = L.geoJSON(features, {
-              onEachFeature: onEachFeature
-              , style: jsStyleCluster
-              , pointToLayer: function(feature, latlng) {
-                return L.circleMarker(latlng, jsStyleCluster(feature));
-              }
             });
-            window.geoJSONCluster.addLayer(layerGeoJson);
           });
-        }
-      });
-    } else if(document.getElementById('htmBodyGraphLocationClusterPage')) {
-      window.mapCluster = L.map('htmBodyGraphLocationClusterPage', {
-        position: 'topright'
-        , zoomControl: true
-        , scrollWheelZoom: true
-        , closePopupOnClick: false
-        , contextmenu: true
-        , contextmenuWidth: 140
-        , contextmenuItems: [
-          {
-            text: 'Show coordinates'
-            , callback: function(event) {
-              alert(event.latlng);
-            }
+          const featureCollection = { type: 'FeatureCollection', features: features };
+          const sourceId = result.clusterResource;
+          const paint = jsStyleCluster(features[0]);
+          if(window.mapCluster.getSource(sourceId)) {
+            window.mapCluster.getSource(sourceId).setData(featureCollection);
+          } else {
+            window.mapCluster.addSource(sourceId, {
+              type: 'geojson'
+              , data: featureCollection
+            });
+            window.mapCluster.addLayer({ id: sourceId, type: 'circle', source: sourceId, paint: paint});
           }
-          ]
-      });
-      window.mapCluster.zoomControl.setPosition('topright');
-      var data = [];
-      var layout = {};
-      layout['showlegend'] = true;
-      layout['dragmode'] = 'zoom';
-      layout['uirevision'] = 'true';
-      var legend = L.control({position: 'bottomright'});
-      legend.onAdd = jsLegendCluster;
-      L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-        maxZoom: 19,
-        attribution: '&copy; <a href="http://www.openstreetmap.org/copyright">OpenStreetMap</a>'
-      }).addTo(window.mapCluster);
-
-      if(window.bounds && window['DEFAULT_MAP_ZOOM'] && window.bounds.getNorthEast()) {
-        if(listCluster.length == 1) {
-          window.mapCluster.setView(window.bounds.getNorthEast(), window['DEFAULT_MAP_ZOOM']);
-        } else {
-          window.mapCluster.fitBounds(window.bounds);
-        }
-      } else {
-        if(window['DEFAULT_MAP_LOCATION'] && window['DEFAULT_MAP_ZOOM'])
-          window.mapCluster.setView([window['DEFAULT_MAP_LOCATION']['coordinates'][1], window['DEFAULT_MAP_LOCATION']['coordinates'][0]], window['DEFAULT_MAP_ZOOM']);
-        else if(window['DEFAULT_MAP_ZOOM'])
-          window.mapCluster.setView(null, window['DEFAULT_MAP_ZOOM']);
-        else if(window['DEFAULT_MAP_LOCATION'])
-          window.mapCluster.setView([window['DEFAULT_MAP_LOCATION']['coordinates'][1], window['DEFAULT_MAP_LOCATION']['coordinates'][0]]);
-      }
-
-      layout['margin'] = { r: 0, t: 0, b: 0, l: 0 };
-      window.geoJSONCluster = L.geoJSON().addTo(window.mapCluster);
-      window.listCluster.forEach((result, index) => {
-        if(result.location) {
-          var shapes = [];
-          if(Array.isArray(result.location))
-            shapes = shapes.concat(result.location);
-          else
-            shapes.push(result.location);
-          shapes.forEach(shape => {
-            var features = [{
-              "type": "Feature"
-              , "properties": result
-              , "geometry": shape
-              , "index": index
-            }];
-            var layerGeoJson = L.geoJSON(features, {
-              onEachFeature: onEachFeature
-              , style: jsStyleCluster
-              , pointToLayer: function(feature, latlng) {
-                return L.circleMarker(latlng, jsStyleCluster(feature));
-              }
-            });
-            window.geoJSONCluster.addLayer(layerGeoJson);
-          });
-        }
-      });
-      window.mapCluster.on('popupopen', function(e) {
-        if(e.popup._source) {
-          var feature = e.popup._source.feature;
-          jsTooltipCluster(e, feature);
-        }
-      });
-      const drawnItems = new L.FeatureGroup();
-      window.mapCluster.addLayer(drawnItems);
-      const drawControl = new L.Control.Draw({
-        position: 'topright'
-        , edit: {
-          featureGroup: drawnItems
-        }
-        , draw: {
-          polygon: true
-          , polyline: true
-          , rectangle: true
-          , circle: true
-          , marker: true
-        }
-      });
-      window.mapCluster.addControl(drawControl);
-      window.mapCluster.on(L.Draw.Event.CREATED, function (event) {
-        drawnItems.addLayer(event.layer);
-        var contextmenuItems = [];
+          window.mapCluster.on('contextmenu', sourceId, (e) => {
+            e.preventDefault();
+            if(window.pointMenuPopup)
+              window.pointMenuPopup.remove();
+            const feature = e.features[0];
+            const props = feature.properties;
+            const coordinates = feature.geometry.coordinates.slice();
+            const menu = document.createElement('div');
+            menu.style.cssText = 'display:flex; flex-direction:column; min-width:140px; font-family:sans-serif;';
+            const title = document.createElement('div');
+            title.textContent = props.name || `Point #${props.index}`;
+            title.style.cssText = 'font-weight:bold; padding:6px 10px; border-bottom:1px solid #eee; font-size:12px; color:#555;';
+            menu.appendChild(title);
+            const actionBtn = document.createElement('button');
+            actionBtn.textContent = 'Set location of ' + result.objectTitle;
+            actionBtn.style.cssText = 'background:none; border:none; padding:8px 10px; text-align:left; cursor:pointer; font-size:13px;';
+            actionBtn.onmouseover = () => (actionBtn.style.background = '#f0f0f0');
+            actionBtn.onmouseout = () => (actionBtn.style.background = 'none');
+            actionBtn.onclick = () => {
+              patchClusterLocation(event.layer, { coordinates: [event.layer.getLatLng()['lng'], event.layer.getLatLng()['lat']], type: "Point" });
+            pointMenuPopup.remove();
+            };
+            menu.appendChild(actionBtn);
+            pointMenuPopup = new maplibregl.Popup({ closeButton: false, offset: 10 })
+                .setLngLat(coordinates)
+                .setDOMContent(menu)
+                .addTo(window.mapCluster);
         if(event.layerType == 'marker') {
           contextmenuItems.push({
             text: 'Set location of ' + result.objectTitle
             , callback: function(event2) {
-              patchClusterLocation(event.layer, { coordinates: [event.layer.getLatLng()['lng'], event.layer.getLatLng()['lat']], type: "Point" });
             }
           });
         }
-        event.layer.bindContextMenu({
-          contextmenu: true
-          , contextmenuItems: contextmenuItems
-        });
+          });
+          window.mapCluster.on('mouseenter', sourceId, () => {
+            window.mapCluster.getCanvas().style.cursor = 'pointer';
+          });
+          window.mapCluster.on('mouseleave', sourceId, () => {
+            window.mapCluster.getCanvas().style.cursor = '';
+          });
+        }
       });
     }
   }
@@ -1181,7 +1150,7 @@ function patchClusterLocation(target, location) {
 }
 
 function animateStats() {
-  document.querySelector('#pageSearchVal-fqCluster_time').innerText = '';
+  document.querySelector('#pageSearchVal-fqCluster_time').textContent = '';
   searchPage('Cluster', function() {
     let speedRate = parseFloat(document.querySelector('#animateStatsSpeed')?.value) * 1000;
     let xStep = parseFloat(document.querySelector('#animateStatsStep')?.value);
@@ -1457,7 +1426,7 @@ function suggestClusterHubResource(filters, $list, clusterResourceCluster = null
         var $i = iTemplate.content;
         var $span = document.createElement('span');
         $span.setAttribute('class', '');
-        $span.innerText = o['objectTitle'];
+        $span.textContent = o['objectTitle'];
         var $a = document.createElement('a');
         $a.setAttribute('class', 'wa-flank wa-gap-xs ');
         $a.setAttribute('target', '_blank');
@@ -1519,7 +1488,7 @@ function suggestClusterObjectSuggest($formFilters, $list, target) {
         var $i = document.querySelector('<i class="{{ FONTAWESOME_STYLE }} fa-server"></i>');
         var $span = document.createElement('span');
         $span.setAttribute('class', '');
-        $span.innerText = o['objectTitle'];
+        $span.textContent = o['objectTitle'];
         var $li = document.createElement('li');
         var $a = document.createElement('a').setAttribute('href', o['editPage']);
         $a.append($i);

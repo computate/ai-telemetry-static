@@ -28,7 +28,7 @@ async function websocketSitePage(success) {
       var $i = iTemplate.content;
       var $headerSpan = document.createElement('span');
       $headerSpan.setAttribute('class', '');
-      $headerSpan.innerText = 'modify articles in ' + json.timeRemaining;
+      $headerSpan.textContent = 'modify articles in ' + json.timeRemaining;
       var $x = document.createElement('span');
       $x.setAttribute('class', 'w3-button w3-display-topright ');
       $x.setAttribute('onclick', 'document.querySelector("#card-' + pageId + '");');
@@ -44,7 +44,7 @@ async function websocketSitePage(success) {
       $progress.setAttribute('class', 'w3- ');
       $progress.setAttribute('style', 'height: 24px; width: ' + percent + '; ');
       $progress.setAttribute('id', 'progress-' + pageId);
-      $progress.innerText = numPATCH + '/' + numFound;
+      $progress.textContent = numPATCH + '/' + numFound;
       $card.append($header);
       $header.append($i);
       $header.append($headerSpan);
@@ -73,654 +73,670 @@ async function websocketSitePageInner(apiRequest) {
   var empty = apiRequest['empty'];
 
   if(pageId != null && vars.length > 0) {
-    var queryParams = "?" + Array.from(document.querySelectorAll(".pageSearchVal")).filter(elem => elem.innerText.length > 0).map(elem => elem.innerText).join("&");
+    var queryParams = "?" + Array.from(document.querySelectorAll(".pageSearchVal")).filter(elem => elem.textContent.length > 0).map(elem => elem.textContent).join("&");
     var uri = location.pathname + queryParams;
-    fetch(uri).then(response => {
-      response.text().then(text => {
-        var $response = new DOMParser().parseFromString(text, 'text/html');
-        var inputCreated = null;
-        var inputModified = null;
-        var inputArchived = null;
-        var inputAuthorName = null;
-        var inputAuthorUrl = null;
-        var inputPageImageUri = null;
-        var inputPageId = null;
-        var inputDisplayPage = null;
-        var inputClassCanonicalName = null;
-        var inputClassSimpleName = null;
-        var inputClassCanonicalNames = null;
-        var inputSaves = null;
-        var inputObjectTitle = null;
-        var inputApiUrl = null;
-        var inputEditPage = null;
-        var inputUserPage = null;
-        var inputDownload = null;
-        var inputObjectSuggest = null;
-        var inputObjectText = null;
-        var inputSolrId = null;
-        var inputCourseNum = null;
-        var inputLessonNum = null;
-        var inputName = null;
-        var inputDescription = null;
-        var inputPageImageWidth = null;
-        var inputPageImageHeight = null;
-        var inputPageImageType = null;
-        var inputPageImageAlt = null;
-        var inputPageTemplate = null;
-        var inputPrerequisiteArticleIds = null;
-        var inputPrerequisiteArticles = null;
-        var inputNextArticleIds = null;
-        var inputNextArticles = null;
-        var inputLabelsString = null;
-        var inputLabels = null;
-        var inputRelatedArticleIds = null;
-        var inputRelatedArticles = null;
+    fetch(uri).then(async (response) => {
+      const text = await response.text();
+      var $response = new DOMParser().parseFromString(text, 'text/html');
+      var inputCreated = null;
+      var inputModified = null;
+      var inputArchived = null;
+      var inputAuthorName = null;
+      var inputAuthorUrl = null;
+      var inputPageImageUri = null;
+      var inputPageId = null;
+      var inputDisplayPage = null;
+      var inputClassCanonicalName = null;
+      var inputClassSimpleName = null;
+      var inputClassCanonicalNames = null;
+      var inputSaves = null;
+      var inputObjectTitle = null;
+      var inputApiUrl = null;
+      var inputEditPage = null;
+      var inputUserPage = null;
+      var inputDownload = null;
+      var inputObjectSuggest = null;
+      var inputObjectText = null;
+      var inputSolrId = null;
+      var inputDisplayPageTemplateUri = null;
+      var inputCourseNum = null;
+      var inputLessonNum = null;
+      var inputName = null;
+      var inputDescription = null;
+      var inputPageImageWidth = null;
+      var inputPageImageHeight = null;
+      var inputPageImageType = null;
+      var inputPageImageAlt = null;
+      var inputPageTemplate = null;
+      var inputPrerequisiteArticleIds = null;
+      var inputPrerequisiteArticles = null;
+      var inputNextArticleIds = null;
+      var inputNextArticles = null;
+      var inputLabelsString = null;
+      var inputLabels = null;
+      var inputRelatedArticleIds = null;
+      var inputRelatedArticles = null;
 
-        if(vars.includes('created'))
-          inputCreated = $response.querySelector('.SitePage_Page_created');
-        if(vars.includes('modified'))
-          inputModified = $response.querySelector('.SitePage_Page_modified');
-        if(vars.includes('archived'))
-          inputArchived = $response.querySelector('.SitePage_Page_archived');
-        if(vars.includes('authorName'))
-          inputAuthorName = $response.querySelector('.SitePage_Page_authorName');
-        if(vars.includes('authorUrl'))
-          inputAuthorUrl = $response.querySelector('.SitePage_Page_authorUrl');
-        if(vars.includes('pageImageUri'))
-          inputPageImageUri = $response.querySelector('.SitePage_Page_pageImageUri');
-        if(vars.includes('pageId'))
-          inputPageId = $response.querySelector('.SitePage_Page_pageId');
-        if(vars.includes('displayPage'))
-          inputDisplayPage = $response.querySelector('.SitePage_Page_displayPage');
-        if(vars.includes('classCanonicalName'))
-          inputClassCanonicalName = $response.querySelector('.SitePage_Page_classCanonicalName');
-        if(vars.includes('classSimpleName'))
-          inputClassSimpleName = $response.querySelector('.SitePage_Page_classSimpleName');
-        if(vars.includes('classCanonicalNames'))
-          inputClassCanonicalNames = $response.querySelector('.SitePage_Page_classCanonicalNames');
-        if(vars.includes('saves'))
-          inputSaves = $response.querySelector('.SitePage_Page_saves');
-        if(vars.includes('objectTitle'))
-          inputObjectTitle = $response.querySelector('.SitePage_Page_objectTitle');
-        if(vars.includes('apiUrl'))
-          inputApiUrl = $response.querySelector('.SitePage_Page_apiUrl');
-        if(vars.includes('editPage'))
-          inputEditPage = $response.querySelector('.SitePage_Page_editPage');
-        if(vars.includes('userPage'))
-          inputUserPage = $response.querySelector('.SitePage_Page_userPage');
-        if(vars.includes('download'))
-          inputDownload = $response.querySelector('.SitePage_Page_download');
-        if(vars.includes('objectSuggest'))
-          inputObjectSuggest = $response.querySelector('.SitePage_Page_objectSuggest');
-        if(vars.includes('objectText'))
-          inputObjectText = $response.querySelector('.SitePage_Page_objectText');
-        if(vars.includes('solrId'))
-          inputSolrId = $response.querySelector('.SitePage_Page_solrId');
-        if(vars.includes('courseNum'))
-          inputCourseNum = $response.querySelector('.SitePage_Page_courseNum');
-        if(vars.includes('lessonNum'))
-          inputLessonNum = $response.querySelector('.SitePage_Page_lessonNum');
-        if(vars.includes('name'))
-          inputName = $response.querySelector('.SitePage_Page_name');
-        if(vars.includes('description'))
-          inputDescription = $response.querySelector('.SitePage_Page_description');
-        if(vars.includes('pageImageWidth'))
-          inputPageImageWidth = $response.querySelector('.SitePage_Page_pageImageWidth');
-        if(vars.includes('pageImageHeight'))
-          inputPageImageHeight = $response.querySelector('.SitePage_Page_pageImageHeight');
-        if(vars.includes('pageImageType'))
-          inputPageImageType = $response.querySelector('.SitePage_Page_pageImageType');
-        if(vars.includes('pageImageAlt'))
-          inputPageImageAlt = $response.querySelector('.SitePage_Page_pageImageAlt');
-        if(vars.includes('pageTemplate'))
-          inputPageTemplate = $response.querySelector('.SitePage_Page_pageTemplate');
-        if(vars.includes('prerequisiteArticleIds'))
-          inputPrerequisiteArticleIds = $response.querySelector('.SitePage_Page_prerequisiteArticleIds');
-        if(vars.includes('prerequisiteArticles'))
-          inputPrerequisiteArticles = $response.querySelector('.SitePage_Page_prerequisiteArticles');
-        if(vars.includes('nextArticleIds'))
-          inputNextArticleIds = $response.querySelector('.SitePage_Page_nextArticleIds');
-        if(vars.includes('nextArticles'))
-          inputNextArticles = $response.querySelector('.SitePage_Page_nextArticles');
-        if(vars.includes('labelsString'))
-          inputLabelsString = $response.querySelector('.SitePage_Page_labelsString');
-        if(vars.includes('labels'))
-          inputLabels = $response.querySelector('.SitePage_Page_labels');
-        if(vars.includes('relatedArticleIds'))
-          inputRelatedArticleIds = $response.querySelector('.SitePage_Page_relatedArticleIds');
-        if(vars.includes('relatedArticles'))
-          inputRelatedArticles = $response.querySelector('.SitePage_Page_relatedArticles');
+      if(vars.includes('created'))
+        inputCreated = $response.querySelector('.SitePage_Page_created');
+      if(vars.includes('modified'))
+        inputModified = $response.querySelector('.SitePage_Page_modified');
+      if(vars.includes('archived'))
+        inputArchived = $response.querySelector('.SitePage_Page_archived');
+      if(vars.includes('authorName'))
+        inputAuthorName = $response.querySelector('.SitePage_Page_authorName');
+      if(vars.includes('authorUrl'))
+        inputAuthorUrl = $response.querySelector('.SitePage_Page_authorUrl');
+      if(vars.includes('pageImageUri'))
+        inputPageImageUri = $response.querySelector('.SitePage_Page_pageImageUri');
+      if(vars.includes('pageId'))
+        inputPageId = $response.querySelector('.SitePage_Page_pageId');
+      if(vars.includes('displayPage'))
+        inputDisplayPage = $response.querySelector('.SitePage_Page_displayPage');
+      if(vars.includes('classCanonicalName'))
+        inputClassCanonicalName = $response.querySelector('.SitePage_Page_classCanonicalName');
+      if(vars.includes('classSimpleName'))
+        inputClassSimpleName = $response.querySelector('.SitePage_Page_classSimpleName');
+      if(vars.includes('classCanonicalNames'))
+        inputClassCanonicalNames = $response.querySelector('.SitePage_Page_classCanonicalNames');
+      if(vars.includes('saves'))
+        inputSaves = $response.querySelector('.SitePage_Page_saves');
+      if(vars.includes('objectTitle'))
+        inputObjectTitle = $response.querySelector('.SitePage_Page_objectTitle');
+      if(vars.includes('apiUrl'))
+        inputApiUrl = $response.querySelector('.SitePage_Page_apiUrl');
+      if(vars.includes('editPage'))
+        inputEditPage = $response.querySelector('.SitePage_Page_editPage');
+      if(vars.includes('userPage'))
+        inputUserPage = $response.querySelector('.SitePage_Page_userPage');
+      if(vars.includes('download'))
+        inputDownload = $response.querySelector('.SitePage_Page_download');
+      if(vars.includes('objectSuggest'))
+        inputObjectSuggest = $response.querySelector('.SitePage_Page_objectSuggest');
+      if(vars.includes('objectText'))
+        inputObjectText = $response.querySelector('.SitePage_Page_objectText');
+      if(vars.includes('solrId'))
+        inputSolrId = $response.querySelector('.SitePage_Page_solrId');
+      if(vars.includes('displayPageTemplateUri'))
+        inputDisplayPageTemplateUri = $response.querySelector('.SitePage_Page_displayPageTemplateUri');
+      if(vars.includes('courseNum'))
+        inputCourseNum = $response.querySelector('.SitePage_Page_courseNum');
+      if(vars.includes('lessonNum'))
+        inputLessonNum = $response.querySelector('.SitePage_Page_lessonNum');
+      if(vars.includes('name'))
+        inputName = $response.querySelector('.SitePage_Page_name');
+      if(vars.includes('description'))
+        inputDescription = $response.querySelector('.SitePage_Page_description');
+      if(vars.includes('pageImageWidth'))
+        inputPageImageWidth = $response.querySelector('.SitePage_Page_pageImageWidth');
+      if(vars.includes('pageImageHeight'))
+        inputPageImageHeight = $response.querySelector('.SitePage_Page_pageImageHeight');
+      if(vars.includes('pageImageType'))
+        inputPageImageType = $response.querySelector('.SitePage_Page_pageImageType');
+      if(vars.includes('pageImageAlt'))
+        inputPageImageAlt = $response.querySelector('.SitePage_Page_pageImageAlt');
+      if(vars.includes('pageTemplate'))
+        inputPageTemplate = $response.querySelector('.SitePage_Page_pageTemplate');
+      if(vars.includes('prerequisiteArticleIds'))
+        inputPrerequisiteArticleIds = $response.querySelector('.SitePage_Page_prerequisiteArticleIds');
+      if(vars.includes('prerequisiteArticles'))
+        inputPrerequisiteArticles = $response.querySelector('.SitePage_Page_prerequisiteArticles');
+      if(vars.includes('nextArticleIds'))
+        inputNextArticleIds = $response.querySelector('.SitePage_Page_nextArticleIds');
+      if(vars.includes('nextArticles'))
+        inputNextArticles = $response.querySelector('.SitePage_Page_nextArticles');
+      if(vars.includes('labelsString'))
+        inputLabelsString = $response.querySelector('.SitePage_Page_labelsString');
+      if(vars.includes('labels'))
+        inputLabels = $response.querySelector('.SitePage_Page_labels');
+      if(vars.includes('relatedArticleIds'))
+        inputRelatedArticleIds = $response.querySelector('.SitePage_Page_relatedArticleIds');
+      if(vars.includes('relatedArticles'))
+        inputRelatedArticles = $response.querySelector('.SitePage_Page_relatedArticles');
 
-        window.result = JSON.parse($response.querySelector('.pageForm .result')?.value);
-        window.listSitePage = JSON.parse($response.querySelector('.pageForm .listSitePage')?.value);
-        jsWebsocketSitePage(pageId, vars, $response);
+      window.result = JSON.parse($response.querySelector('.pageForm .result')?.value);
+      window.listSitePage = JSON.parse($response.querySelector('.pageForm .listSitePage')?.value);
+      jsWebsocketSitePage(pageId, vars, $response);
 
 
-        if(inputCreated) {
-          document.querySelectorAll('.SitePage_Page_created').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputCreated.getAttribute('value');
-            else
-              item.textContent = inputCreated.textContent;
-          });
-          addGlow(document.querySelector('.SitePage_Page_created'));
-        }
+      if(inputCreated) {
+        document.querySelectorAll('.SitePage_Page_created').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputCreated.getAttribute('value');
+          else
+            item.textContent = inputCreated.textContent;
+        });
+        addGlow(document.querySelector('.SitePage_Page_created'));
+      }
 
-        if(inputModified) {
-          document.querySelectorAll('.SitePage_Page_modified').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputModified.getAttribute('value');
-            else
-              item.textContent = inputModified.textContent;
-          });
-          addGlow(document.querySelector('.SitePage_Page_modified'));
-        }
+      if(inputModified) {
+        document.querySelectorAll('.SitePage_Page_modified').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputModified.getAttribute('value');
+          else
+            item.textContent = inputModified.textContent;
+        });
+        addGlow(document.querySelector('.SitePage_Page_modified'));
+      }
 
-        if(inputArchived) {
-          document.querySelectorAll('.SitePage_Page_archived').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputArchived.getAttribute('value');
-            else
-              item.textContent = inputArchived.textContent;
-          });
-          addGlow(document.querySelector('.SitePage_Page_archived'));
-        }
+      if(inputArchived) {
+        document.querySelectorAll('.SitePage_Page_archived').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputArchived.getAttribute('value');
+          else
+            item.textContent = inputArchived.textContent;
+        });
+        addGlow(document.querySelector('.SitePage_Page_archived'));
+      }
 
-        if(inputAuthorName) {
-          document.querySelectorAll('.SitePage_Page_authorName').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputAuthorName.getAttribute('value');
-            else
-              item.textContent = inputAuthorName.textContent;
-          });
-          addGlow(document.querySelector('.SitePage_Page_authorName'));
-        }
+      if(inputAuthorName) {
+        document.querySelectorAll('.SitePage_Page_authorName').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputAuthorName.getAttribute('value');
+          else
+            item.textContent = inputAuthorName.textContent;
+        });
+        addGlow(document.querySelector('.SitePage_Page_authorName'));
+      }
 
-        if(inputAuthorUrl) {
-          document.querySelectorAll('.SitePage_Page_authorUrl').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputAuthorUrl.getAttribute('value');
-            else
-              item.textContent = inputAuthorUrl.textContent;
-          });
-          addGlow(document.querySelector('.SitePage_Page_authorUrl'));
-        }
+      if(inputAuthorUrl) {
+        document.querySelectorAll('.SitePage_Page_authorUrl').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputAuthorUrl.getAttribute('value');
+          else
+            item.textContent = inputAuthorUrl.textContent;
+        });
+        addGlow(document.querySelector('.SitePage_Page_authorUrl'));
+      }
 
-        if(inputPageImageUri) {
-          document.querySelectorAll('.SitePage_Page_pageImageUri').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputPageImageUri.getAttribute('value');
-            else
-              item.textContent = inputPageImageUri.textContent;
-          });
-          addGlow(document.querySelector('.SitePage_Page_pageImageUri'));
-        }
+      if(inputPageImageUri) {
+        document.querySelectorAll('.SitePage_Page_pageImageUri').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputPageImageUri.getAttribute('value');
+          else
+            item.textContent = inputPageImageUri.textContent;
+        });
+        addGlow(document.querySelector('.SitePage_Page_pageImageUri'));
+      }
 
-        if(inputPageId) {
-          document.querySelectorAll('.SitePage_Page_pageId').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputPageId.getAttribute('value');
-            else
-              item.textContent = inputPageId.textContent;
-          });
-          addGlow(document.querySelector('.SitePage_Page_pageId'));
-        }
+      if(inputPageId) {
+        document.querySelectorAll('.SitePage_Page_pageId').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputPageId.getAttribute('value');
+          else
+            item.textContent = inputPageId.textContent;
+        });
+        addGlow(document.querySelector('.SitePage_Page_pageId'));
+      }
 
-        if(inputDisplayPage) {
-          document.querySelectorAll('.SitePage_Page_displayPage').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputDisplayPage.getAttribute('value');
-            else
-              item.textContent = inputDisplayPage.textContent;
-          });
-          addGlow(document.querySelector('.SitePage_Page_displayPage'));
-        }
+      if(inputDisplayPage) {
+        document.querySelectorAll('.SitePage_Page_displayPage').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputDisplayPage.getAttribute('value');
+          else
+            item.textContent = inputDisplayPage.textContent;
+        });
+        addGlow(document.querySelector('.SitePage_Page_displayPage'));
+      }
 
-        if(inputClassCanonicalName) {
-          document.querySelectorAll('.SitePage_Page_classCanonicalName').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputClassCanonicalName.getAttribute('value');
-            else
-              item.textContent = inputClassCanonicalName.textContent;
-          });
-          addGlow(document.querySelector('.SitePage_Page_classCanonicalName'));
-        }
+      if(inputClassCanonicalName) {
+        document.querySelectorAll('.SitePage_Page_classCanonicalName').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputClassCanonicalName.getAttribute('value');
+          else
+            item.textContent = inputClassCanonicalName.textContent;
+        });
+        addGlow(document.querySelector('.SitePage_Page_classCanonicalName'));
+      }
 
-        if(inputClassSimpleName) {
-          document.querySelectorAll('.SitePage_Page_classSimpleName').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputClassSimpleName.getAttribute('value');
-            else
-              item.textContent = inputClassSimpleName.textContent;
-          });
-          addGlow(document.querySelector('.SitePage_Page_classSimpleName'));
-        }
+      if(inputClassSimpleName) {
+        document.querySelectorAll('.SitePage_Page_classSimpleName').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputClassSimpleName.getAttribute('value');
+          else
+            item.textContent = inputClassSimpleName.textContent;
+        });
+        addGlow(document.querySelector('.SitePage_Page_classSimpleName'));
+      }
 
-        if(inputClassCanonicalNames) {
-          document.querySelectorAll('.SitePage_Page_classCanonicalNames').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputClassCanonicalNames.getAttribute('value');
-            else
-              item.textContent = inputClassCanonicalNames.textContent;
-          });
-          addGlow(document.querySelector('.SitePage_Page_classCanonicalNames'));
-        }
+      if(inputClassCanonicalNames) {
+        document.querySelectorAll('.SitePage_Page_classCanonicalNames').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputClassCanonicalNames.getAttribute('value');
+          else
+            item.textContent = inputClassCanonicalNames.textContent;
+        });
+        addGlow(document.querySelector('.SitePage_Page_classCanonicalNames'));
+      }
 
-        if(inputSaves) {
-          document.querySelectorAll('.SitePage_Page_saves').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputSaves.getAttribute('value');
-            else
-              item.textContent = inputSaves.textContent;
-          });
-          addGlow(document.querySelector('.SitePage_Page_saves'));
-        }
+      if(inputSaves) {
+        document.querySelectorAll('.SitePage_Page_saves').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputSaves.getAttribute('value');
+          else
+            item.textContent = inputSaves.textContent;
+        });
+        addGlow(document.querySelector('.SitePage_Page_saves'));
+      }
 
-        if(inputObjectTitle) {
-          document.querySelectorAll('.SitePage_Page_objectTitle').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputObjectTitle.getAttribute('value');
-            else
-              item.textContent = inputObjectTitle.textContent;
-          });
-          addGlow(document.querySelector('.SitePage_Page_objectTitle'));
-        }
+      if(inputObjectTitle) {
+        document.querySelectorAll('.SitePage_Page_objectTitle').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputObjectTitle.getAttribute('value');
+          else
+            item.textContent = inputObjectTitle.textContent;
+        });
+        addGlow(document.querySelector('.SitePage_Page_objectTitle'));
+      }
 
-        if(inputApiUrl) {
-          document.querySelectorAll('.SitePage_Page_apiUrl').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputApiUrl.getAttribute('value');
-            else
-              item.textContent = inputApiUrl.textContent;
-          });
-          addGlow(document.querySelector('.SitePage_Page_apiUrl'));
-        }
+      if(inputApiUrl) {
+        document.querySelectorAll('.SitePage_Page_apiUrl').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputApiUrl.getAttribute('value');
+          else
+            item.textContent = inputApiUrl.textContent;
+        });
+        addGlow(document.querySelector('.SitePage_Page_apiUrl'));
+      }
 
-        if(inputEditPage) {
-          document.querySelectorAll('.SitePage_Page_editPage').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputEditPage.getAttribute('value');
-            else
-              item.textContent = inputEditPage.textContent;
-          });
-          addGlow(document.querySelector('.SitePage_Page_editPage'));
-        }
+      if(inputEditPage) {
+        document.querySelectorAll('.SitePage_Page_editPage').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputEditPage.getAttribute('value');
+          else
+            item.textContent = inputEditPage.textContent;
+        });
+        addGlow(document.querySelector('.SitePage_Page_editPage'));
+      }
 
-        if(inputUserPage) {
-          document.querySelectorAll('.SitePage_Page_userPage').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputUserPage.getAttribute('value');
-            else
-              item.textContent = inputUserPage.textContent;
-          });
-          addGlow(document.querySelector('.SitePage_Page_userPage'));
-        }
+      if(inputUserPage) {
+        document.querySelectorAll('.SitePage_Page_userPage').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputUserPage.getAttribute('value');
+          else
+            item.textContent = inputUserPage.textContent;
+        });
+        addGlow(document.querySelector('.SitePage_Page_userPage'));
+      }
 
-        if(inputDownload) {
-          document.querySelectorAll('.SitePage_Page_download').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputDownload.getAttribute('value');
-            else
-              item.textContent = inputDownload.textContent;
-          });
-          addGlow(document.querySelector('.SitePage_Page_download'));
-        }
+      if(inputDownload) {
+        document.querySelectorAll('.SitePage_Page_download').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputDownload.getAttribute('value');
+          else
+            item.textContent = inputDownload.textContent;
+        });
+        addGlow(document.querySelector('.SitePage_Page_download'));
+      }
 
-        if(inputObjectSuggest) {
-          document.querySelectorAll('.SitePage_Page_objectSuggest').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputObjectSuggest.getAttribute('value');
-            else
-              item.textContent = inputObjectSuggest.textContent;
-          });
-          addGlow(document.querySelector('.SitePage_Page_objectSuggest'));
-        }
+      if(inputObjectSuggest) {
+        document.querySelectorAll('.SitePage_Page_objectSuggest').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputObjectSuggest.getAttribute('value');
+          else
+            item.textContent = inputObjectSuggest.textContent;
+        });
+        addGlow(document.querySelector('.SitePage_Page_objectSuggest'));
+      }
 
-        if(inputObjectText) {
-          document.querySelectorAll('.SitePage_Page_objectText').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputObjectText.getAttribute('value');
-            else
-              item.textContent = inputObjectText.textContent;
-          });
-          addGlow(document.querySelector('.SitePage_Page_objectText'));
-        }
+      if(inputObjectText) {
+        document.querySelectorAll('.SitePage_Page_objectText').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputObjectText.getAttribute('value');
+          else
+            item.textContent = inputObjectText.textContent;
+        });
+        addGlow(document.querySelector('.SitePage_Page_objectText'));
+      }
 
-        if(inputSolrId) {
-          document.querySelectorAll('.SitePage_Page_solrId').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputSolrId.getAttribute('value');
-            else
-              item.textContent = inputSolrId.textContent;
-          });
-          addGlow(document.querySelector('.SitePage_Page_solrId'));
-        }
+      if(inputSolrId) {
+        document.querySelectorAll('.SitePage_Page_solrId').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputSolrId.getAttribute('value');
+          else
+            item.textContent = inputSolrId.textContent;
+        });
+        addGlow(document.querySelector('.SitePage_Page_solrId'));
+      }
 
-        if(inputCourseNum) {
-          document.querySelectorAll('.SitePage_Page_courseNum').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputCourseNum.getAttribute('value');
-            else
-              item.textContent = inputCourseNum.textContent;
-          });
-          addGlow(document.querySelector('.SitePage_Page_courseNum'));
-        }
+      if(inputDisplayPageTemplateUri) {
+        document.querySelectorAll('.SitePage_Page_displayPageTemplateUri').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputDisplayPageTemplateUri.getAttribute('value');
+          else
+            item.textContent = inputDisplayPageTemplateUri.textContent;
+        });
+        addGlow(document.querySelector('.SitePage_Page_displayPageTemplateUri'));
+      }
 
-        if(inputLessonNum) {
-          document.querySelectorAll('.SitePage_Page_lessonNum').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputLessonNum.getAttribute('value');
-            else
-              item.textContent = inputLessonNum.textContent;
-          });
-          addGlow(document.querySelector('.SitePage_Page_lessonNum'));
-        }
+      if(inputCourseNum) {
+        document.querySelectorAll('.SitePage_Page_courseNum').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputCourseNum.getAttribute('value');
+          else
+            item.textContent = inputCourseNum.textContent;
+        });
+        addGlow(document.querySelector('.SitePage_Page_courseNum'));
+      }
 
-        if(inputName) {
-          document.querySelectorAll('.SitePage_Page_name').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputName.getAttribute('value');
-            else
-              item.textContent = inputName.textContent;
-          });
-          addGlow(document.querySelector('.SitePage_Page_name'));
-        }
+      if(inputLessonNum) {
+        document.querySelectorAll('.SitePage_Page_lessonNum').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputLessonNum.getAttribute('value');
+          else
+            item.textContent = inputLessonNum.textContent;
+        });
+        addGlow(document.querySelector('.SitePage_Page_lessonNum'));
+      }
 
-        if(inputDescription) {
-          document.querySelectorAll('.SitePage_Page_description').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputDescription.getAttribute('value');
-            else
-              item.textContent = inputDescription.textContent;
-          });
-          addGlow(document.querySelector('.SitePage_Page_description'));
-        }
+      if(inputName) {
+        document.querySelectorAll('.SitePage_Page_name').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputName.getAttribute('value');
+          else
+            item.textContent = inputName.textContent;
+        });
+        addGlow(document.querySelector('.SitePage_Page_name'));
+      }
 
-        if(inputPageImageWidth) {
-          document.querySelectorAll('.SitePage_Page_pageImageWidth').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputPageImageWidth.getAttribute('value');
-            else
-              item.textContent = inputPageImageWidth.textContent;
-          });
-          addGlow(document.querySelector('.SitePage_Page_pageImageWidth'));
-        }
+      if(inputDescription) {
+        document.querySelectorAll('.SitePage_Page_description').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputDescription.getAttribute('value');
+          else
+            item.textContent = inputDescription.textContent;
+        });
+        addGlow(document.querySelector('.SitePage_Page_description'));
+      }
 
-        if(inputPageImageHeight) {
-          document.querySelectorAll('.SitePage_Page_pageImageHeight').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputPageImageHeight.getAttribute('value');
-            else
-              item.textContent = inputPageImageHeight.textContent;
-          });
-          addGlow(document.querySelector('.SitePage_Page_pageImageHeight'));
-        }
+      if(inputPageImageWidth) {
+        document.querySelectorAll('.SitePage_Page_pageImageWidth').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputPageImageWidth.getAttribute('value');
+          else
+            item.textContent = inputPageImageWidth.textContent;
+        });
+        addGlow(document.querySelector('.SitePage_Page_pageImageWidth'));
+      }
 
-        if(inputPageImageType) {
-          document.querySelectorAll('.SitePage_Page_pageImageType').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputPageImageType.getAttribute('value');
-            else
-              item.textContent = inputPageImageType.textContent;
-          });
-          addGlow(document.querySelector('.SitePage_Page_pageImageType'));
-        }
+      if(inputPageImageHeight) {
+        document.querySelectorAll('.SitePage_Page_pageImageHeight').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputPageImageHeight.getAttribute('value');
+          else
+            item.textContent = inputPageImageHeight.textContent;
+        });
+        addGlow(document.querySelector('.SitePage_Page_pageImageHeight'));
+      }
 
-        if(inputPageImageAlt) {
-          document.querySelectorAll('.SitePage_Page_pageImageAlt').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputPageImageAlt.getAttribute('value');
-            else
-              item.textContent = inputPageImageAlt.textContent;
-          });
-          addGlow(document.querySelector('.SitePage_Page_pageImageAlt'));
-        }
+      if(inputPageImageType) {
+        document.querySelectorAll('.SitePage_Page_pageImageType').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputPageImageType.getAttribute('value');
+          else
+            item.textContent = inputPageImageType.textContent;
+        });
+        addGlow(document.querySelector('.SitePage_Page_pageImageType'));
+      }
 
-        if(inputPageTemplate) {
-          document.querySelectorAll('.SitePage_Page_pageTemplate').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputPageTemplate.getAttribute('value');
-            else
-              item.textContent = inputPageTemplate.textContent;
-          });
-          addGlow(document.querySelector('.SitePage_Page_pageTemplate'));
-        }
+      if(inputPageImageAlt) {
+        document.querySelectorAll('.SitePage_Page_pageImageAlt').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputPageImageAlt.getAttribute('value');
+          else
+            item.textContent = inputPageImageAlt.textContent;
+        });
+        addGlow(document.querySelector('.SitePage_Page_pageImageAlt'));
+      }
 
-        if(inputPrerequisiteArticleIds) {
-          document.querySelectorAll('.SitePage_Page_prerequisiteArticleIds').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputPrerequisiteArticleIds.getAttribute('value');
-            else
-              item.textContent = inputPrerequisiteArticleIds.textContent;
-          });
-          addGlow(document.querySelector('.SitePage_Page_prerequisiteArticleIds'));
-        }
+      if(inputPageTemplate) {
+        document.querySelectorAll('.SitePage_Page_pageTemplate').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputPageTemplate.getAttribute('value');
+          else
+            item.textContent = inputPageTemplate.textContent;
+        });
+        addGlow(document.querySelector('.SitePage_Page_pageTemplate'));
+      }
 
-        if(inputPrerequisiteArticles) {
-          document.querySelectorAll('.SitePage_Page_prerequisiteArticles').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputPrerequisiteArticles.getAttribute('value');
-            else
-              item.textContent = inputPrerequisiteArticles.textContent;
-          });
-          addGlow(document.querySelector('.SitePage_Page_prerequisiteArticles'));
-        }
+      if(inputPrerequisiteArticleIds) {
+        document.querySelectorAll('.SitePage_Page_prerequisiteArticleIds').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputPrerequisiteArticleIds.getAttribute('value');
+          else
+            item.textContent = inputPrerequisiteArticleIds.textContent;
+        });
+        addGlow(document.querySelector('.SitePage_Page_prerequisiteArticleIds'));
+      }
 
-        if(inputNextArticleIds) {
-          document.querySelectorAll('.SitePage_Page_nextArticleIds').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputNextArticleIds.getAttribute('value');
-            else
-              item.textContent = inputNextArticleIds.textContent;
-          });
-          addGlow(document.querySelector('.SitePage_Page_nextArticleIds'));
-        }
+      if(inputPrerequisiteArticles) {
+        document.querySelectorAll('.SitePage_Page_prerequisiteArticles').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputPrerequisiteArticles.getAttribute('value');
+          else
+            item.textContent = inputPrerequisiteArticles.textContent;
+        });
+        addGlow(document.querySelector('.SitePage_Page_prerequisiteArticles'));
+      }
 
-        if(inputNextArticles) {
-          document.querySelectorAll('.SitePage_Page_nextArticles').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputNextArticles.getAttribute('value');
-            else
-              item.textContent = inputNextArticles.textContent;
-          });
-          addGlow(document.querySelector('.SitePage_Page_nextArticles'));
-        }
+      if(inputNextArticleIds) {
+        document.querySelectorAll('.SitePage_Page_nextArticleIds').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputNextArticleIds.getAttribute('value');
+          else
+            item.textContent = inputNextArticleIds.textContent;
+        });
+        addGlow(document.querySelector('.SitePage_Page_nextArticleIds'));
+      }
 
-        if(inputLabelsString) {
-          document.querySelectorAll('.SitePage_Page_labelsString').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputLabelsString.getAttribute('value');
-            else
-              item.textContent = inputLabelsString.textContent;
-          });
-          addGlow(document.querySelector('.SitePage_Page_labelsString'));
-        }
+      if(inputNextArticles) {
+        document.querySelectorAll('.SitePage_Page_nextArticles').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputNextArticles.getAttribute('value');
+          else
+            item.textContent = inputNextArticles.textContent;
+        });
+        addGlow(document.querySelector('.SitePage_Page_nextArticles'));
+      }
 
-        if(inputLabels) {
-          document.querySelectorAll('.SitePage_Page_labels').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputLabels.getAttribute('value');
-            else
-              item.textContent = inputLabels.textContent;
-          });
-          addGlow(document.querySelector('.SitePage_Page_labels'));
-        }
+      if(inputLabelsString) {
+        document.querySelectorAll('.SitePage_Page_labelsString').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputLabelsString.getAttribute('value');
+          else
+            item.textContent = inputLabelsString.textContent;
+        });
+        addGlow(document.querySelector('.SitePage_Page_labelsString'));
+      }
 
-        if(inputRelatedArticleIds) {
-          document.querySelectorAll('.SitePage_Page_relatedArticleIds').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputRelatedArticleIds.getAttribute('value');
-            else
-              item.textContent = inputRelatedArticleIds.textContent;
-          });
-          addGlow(document.querySelector('.SitePage_Page_relatedArticleIds'));
-        }
+      if(inputLabels) {
+        document.querySelectorAll('.SitePage_Page_labels').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputLabels.getAttribute('value');
+          else
+            item.textContent = inputLabels.textContent;
+        });
+        addGlow(document.querySelector('.SitePage_Page_labels'));
+      }
 
-        if(inputRelatedArticles) {
-          document.querySelectorAll('.SitePage_Page_relatedArticles').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputRelatedArticles.getAttribute('value');
-            else
-              item.textContent = inputRelatedArticles.textContent;
-          });
-          addGlow(document.querySelector('.SitePage_Page_relatedArticles'));
-        }
+      if(inputRelatedArticleIds) {
+        document.querySelectorAll('.SitePage_Page_relatedArticleIds').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputRelatedArticleIds.getAttribute('value');
+          else
+            item.textContent = inputRelatedArticleIds.textContent;
+        });
+        addGlow(document.querySelector('.SitePage_Page_relatedArticleIds'));
+      }
 
-          pageGraphSitePage();
-      });
+      if(inputRelatedArticles) {
+        document.querySelectorAll('.SitePage_Page_relatedArticles').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputRelatedArticles.getAttribute('value');
+          else
+            item.textContent = inputRelatedArticles.textContent;
+        });
+        addGlow(document.querySelector('.SitePage_Page_relatedArticles'));
+      }
+
+      await pageGraphSitePage();
     });
   }
 }
 
-function pageGraphSitePage(apiRequest) {
+async function pageGraphSitePage() {
   var r = document.querySelector('.pageForm .pageResponse')?.value;
   if(r) {
     var json = JSON.parse(r);
@@ -823,7 +839,7 @@ function pageGraphSitePage(apiRequest) {
 }
 
 function animateStats() {
-  document.querySelector('#pageSearchVal-fqSitePage_time').innerText = '';
+  document.querySelector('#pageSearchVal-fqSitePage_time').textContent = '';
   searchPage('SitePage', function() {
     let speedRate = parseFloat(document.querySelector('#animateStatsSpeed')?.value) * 1000;
     let xStep = parseFloat(document.querySelector('#animateStatsStep')?.value);
@@ -945,6 +961,10 @@ function searchSitePageFilters($formFilters) {
     if(filterSolrId != null && filterSolrId !== '')
       filters.push({ name: 'fq', value: 'solrId:' + filterSolrId });
 
+    var filterDisplayPageTemplateUri = $formFilters.querySelector('.valueDisplayPageTemplateUri')?.value;
+    if(filterDisplayPageTemplateUri != null && filterDisplayPageTemplateUri !== '')
+      filters.push({ name: 'fq', value: 'displayPageTemplateUri:' + filterDisplayPageTemplateUri });
+
     var filterCourseNum = $formFilters.querySelector('.valueCourseNum')?.value;
     if(filterCourseNum != null && filterCourseNum !== '')
       filters.push({ name: 'fq', value: 'courseNum:' + filterCourseNum });
@@ -1027,7 +1047,7 @@ function suggestSitePageObjectSuggest($formFilters, $list, target) {
         var $i = document.querySelector('<i class="{{ FONTAWESOME_STYLE }} fa-newspaper"></i>');
         var $span = document.createElement('span');
         $span.setAttribute('class', '');
-        $span.innerText = o['objectTitle'];
+        $span.textContent = o['objectTitle'];
         var $li = document.createElement('li');
         var $a = document.createElement('a').setAttribute('href', o['editPage']);
         $a.append($i);
@@ -1241,6 +1261,18 @@ async function patchSitePage($formFilters, $formValues, target, pageId, success,
   var removeSolrId = $formValues.querySelector('.removeSolrId')?.value;
   if(removeSolrId != null && removeSolrId !== '')
     vals['removeSolrId'] = removeSolrId;
+
+  var valueDisplayPageTemplateUri = $formValues.querySelector('.valueDisplayPageTemplateUri')?.value;
+  var removeDisplayPageTemplateUri = $formValues.querySelector('.removeDisplayPageTemplateUri')?.value === 'true';
+  var setDisplayPageTemplateUri = removeDisplayPageTemplateUri ? null : $formValues.querySelector('.setDisplayPageTemplateUri')?.value;
+  var addDisplayPageTemplateUri = $formValues.querySelector('.addDisplayPageTemplateUri')?.value;
+  if(removeDisplayPageTemplateUri || setDisplayPageTemplateUri != null && setDisplayPageTemplateUri !== '')
+    vals['setDisplayPageTemplateUri'] = setDisplayPageTemplateUri;
+  if(addDisplayPageTemplateUri != null && addDisplayPageTemplateUri !== '')
+    vals['addDisplayPageTemplateUri'] = addDisplayPageTemplateUri;
+  var removeDisplayPageTemplateUri = $formValues.querySelector('.removeDisplayPageTemplateUri')?.value;
+  if(removeDisplayPageTemplateUri != null && removeDisplayPageTemplateUri !== '')
+    vals['removeDisplayPageTemplateUri'] = removeDisplayPageTemplateUri;
 
   var valueCourseNum = $formValues.querySelector('.valueCourseNum')?.value;
   var removeCourseNum = $formValues.querySelector('.removeCourseNum')?.value === 'true';
@@ -1468,6 +1500,10 @@ function patchSitePageFilters($formFilters) {
     if(filterSolrId != null && filterSolrId !== '')
       filters.push({ name: 'fq', value: 'solrId:' + filterSolrId });
 
+    var filterDisplayPageTemplateUri = $formFilters.querySelector('.valueDisplayPageTemplateUri')?.value;
+    if(filterDisplayPageTemplateUri != null && filterDisplayPageTemplateUri !== '')
+      filters.push({ name: 'fq', value: 'displayPageTemplateUri:' + filterDisplayPageTemplateUri });
+
     var filterCourseNum = $formFilters.querySelector('.valueCourseNum')?.value;
     if(filterCourseNum != null && filterCourseNum !== '')
       filters.push({ name: 'fq', value: 'courseNum:' + filterCourseNum });
@@ -1637,6 +1673,10 @@ async function postSitePage($formValues, target, success, error) {
   var valueSolrId = $formValues.querySelector('.valueSolrId')?.value;
   if(valueSolrId != null && valueSolrId !== '')
     vals['solrId'] = valueSolrId;
+
+  var valueDisplayPageTemplateUri = $formValues.querySelector('.valueDisplayPageTemplateUri')?.value;
+  if(valueDisplayPageTemplateUri != null && valueDisplayPageTemplateUri !== '')
+    vals['displayPageTemplateUri'] = valueDisplayPageTemplateUri;
 
   var valueCourseNum = $formValues.querySelector('.valueCourseNum')?.value;
   if(valueCourseNum != null && valueCourseNum !== '')
@@ -1932,6 +1972,10 @@ function deletefilterSitePageFilters($formFilters) {
     var filterSolrId = $formFilters.querySelector('.valueSolrId')?.value;
     if(filterSolrId != null && filterSolrId !== '')
       filters.push({ name: 'fq', value: 'solrId:' + filterSolrId });
+
+    var filterDisplayPageTemplateUri = $formFilters.querySelector('.valueDisplayPageTemplateUri')?.value;
+    if(filterDisplayPageTemplateUri != null && filterDisplayPageTemplateUri !== '')
+      filters.push({ name: 'fq', value: 'displayPageTemplateUri:' + filterDisplayPageTemplateUri });
 
     var filterCourseNum = $formFilters.querySelector('.valueCourseNum')?.value;
     if(filterCourseNum != null && filterCourseNum !== '')

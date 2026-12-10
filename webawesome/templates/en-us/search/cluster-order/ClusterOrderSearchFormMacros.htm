@@ -2,7 +2,7 @@
                 {% if 'Page' == classApiMethodMethod -%}
                 <form class="subgrid-2col " id="PageForm_pk">
                   {% endif -%}
-                  <wa-input
+                  <wa-input with-clear
                       readonly
                       placeholder="[Long] primary key"
                       label="primary key"
@@ -159,7 +159,7 @@
                 {% if 'Page' == classApiMethodMethod -%}
                 <form class="subgrid-2col " id="PageForm_id">
                   {% endif -%}
-                  <wa-input
+                  <wa-input with-clear
                       {% if authForWriteBool == true %}clearable{% else %}readonly{% endif %}
                       placeholder="[String] order ID"
                       label="order ID"
@@ -253,7 +253,7 @@
                 {% if 'Page' == classApiMethodMethod -%}
                 <form class="subgrid-2col " id="PageForm_state">
                   {% endif -%}
-                  <wa-input
+                  <wa-input with-clear
                       {% if authForWriteBool == true %}clearable{% else %}readonly{% endif %}
                       placeholder="[String] order state"
                       label="order state"
@@ -290,7 +290,7 @@
                 {% if 'Page' == classApiMethodMethod -%}
                 <form class="subgrid-2col " id="PageForm_clusterId">
                   {% endif -%}
-                  <wa-input
+                  <wa-input with-clear
                       {% if authForWriteBool == true %}clearable{% else %}readonly{% endif %}
                       placeholder="[String] order cluster id"
                       label="order cluster id"

@@ -28,7 +28,7 @@ async function websocketBareMetalOrder(success) {
       var $i = iTemplate.content;
       var $headerSpan = document.createElement('span');
       $headerSpan.setAttribute('class', '');
-      $headerSpan.innerText = 'modify bare metal orders in ' + json.timeRemaining;
+      $headerSpan.textContent = 'modify bare metal orders in ' + json.timeRemaining;
       var $x = document.createElement('span');
       $x.setAttribute('class', 'w3-button w3-display-topright ');
       $x.setAttribute('onclick', 'document.querySelector("#card-' + pk + '");');
@@ -44,7 +44,7 @@ async function websocketBareMetalOrder(success) {
       $progress.setAttribute('class', 'w3- ');
       $progress.setAttribute('style', 'height: 24px; width: ' + percent + '; ');
       $progress.setAttribute('id', 'progress-' + pk);
-      $progress.innerText = numPATCH + '/' + numFound;
+      $progress.textContent = numPATCH + '/' + numFound;
       $card.append($header);
       $header.append($i);
       $header.append($headerSpan);
@@ -73,569 +73,568 @@ async function websocketBareMetalOrderInner(apiRequest) {
   var empty = apiRequest['empty'];
 
   if(pk != null && vars.length > 0) {
-    var queryParams = "?" + Array.from(document.querySelectorAll(".pageSearchVal")).filter(elem => elem.innerText.length > 0).map(elem => elem.innerText).join("&");
+    var queryParams = "?" + Array.from(document.querySelectorAll(".pageSearchVal")).filter(elem => elem.textContent.length > 0).map(elem => elem.textContent).join("&");
     var uri = location.pathname + queryParams;
-    fetch(uri).then(response => {
-      response.text().then(text => {
-        var $response = new DOMParser().parseFromString(text, 'text/html');
-        var inputPk = null;
-        var inputCreated = null;
-        var inputModified = null;
-        var inputArchived = null;
-        var inputDescription = null;
-        var inputNetworkId = null;
-        var inputNumberOfFc430 = null;
-        var inputNumberOfFc830 = null;
-        var inputNumberOfR730xd = null;
-        var inputNumberOfWhiteboxFlax1 = null;
-        var inputNumberOfLenovoSd650nv2A100 = null;
-        var inputNumberOfLenovoSd665nv3H100 = null;
-        var inputImage = null;
-        var inputSshPublicKey = null;
-        var inputFloatingIp = null;
-        var inputStatus = null;
-        var inputClassCanonicalName = null;
-        var inputClassSimpleName = null;
-        var inputClassCanonicalNames = null;
-        var inputSessionId = null;
-        var inputUserKey = null;
-        var inputSaves = null;
-        var inputObjectTitle = null;
-        var inputApiUrl = null;
-        var inputDisplayPage = null;
-        var inputEditPage = null;
-        var inputUserPage = null;
-        var inputDownload = null;
-        var inputObjectSuggest = null;
-        var inputObjectText = null;
-        var inputSolrId = null;
-        var inputNetworkName = null;
+    fetch(uri).then(async (response) => {
+      const text = await response.text();
+      var $response = new DOMParser().parseFromString(text, 'text/html');
+      var inputPk = null;
+      var inputCreated = null;
+      var inputModified = null;
+      var inputArchived = null;
+      var inputDescription = null;
+      var inputNetworkId = null;
+      var inputNumberOfFc430 = null;
+      var inputNumberOfFc830 = null;
+      var inputNumberOfR730xd = null;
+      var inputNumberOfWhiteboxFlax1 = null;
+      var inputNumberOfLenovoSd650nv2A100 = null;
+      var inputNumberOfLenovoSd665nv3H100 = null;
+      var inputImage = null;
+      var inputSshPublicKey = null;
+      var inputFloatingIp = null;
+      var inputStatus = null;
+      var inputClassCanonicalName = null;
+      var inputClassSimpleName = null;
+      var inputClassCanonicalNames = null;
+      var inputSessionId = null;
+      var inputUserKey = null;
+      var inputSaves = null;
+      var inputObjectTitle = null;
+      var inputApiUrl = null;
+      var inputDisplayPage = null;
+      var inputEditPage = null;
+      var inputUserPage = null;
+      var inputDownload = null;
+      var inputObjectSuggest = null;
+      var inputObjectText = null;
+      var inputSolrId = null;
+      var inputNetworkName = null;
 
-        if(vars.includes('pk'))
-          inputPk = $response.querySelector('.BareMetalOrder_Page_pk');
-        if(vars.includes('created'))
-          inputCreated = $response.querySelector('.BareMetalOrder_Page_created');
-        if(vars.includes('modified'))
-          inputModified = $response.querySelector('.BareMetalOrder_Page_modified');
-        if(vars.includes('archived'))
-          inputArchived = $response.querySelector('.BareMetalOrder_Page_archived');
-        if(vars.includes('description'))
-          inputDescription = $response.querySelector('.BareMetalOrder_Page_description');
-        if(vars.includes('networkId'))
-          inputNetworkId = $response.querySelector('.BareMetalOrder_Page_networkId');
-        if(vars.includes('numberOfFc430'))
-          inputNumberOfFc430 = $response.querySelector('.BareMetalOrder_Page_numberOfFc430');
-        if(vars.includes('numberOfFc830'))
-          inputNumberOfFc830 = $response.querySelector('.BareMetalOrder_Page_numberOfFc830');
-        if(vars.includes('numberOfR730xd'))
-          inputNumberOfR730xd = $response.querySelector('.BareMetalOrder_Page_numberOfR730xd');
-        if(vars.includes('numberOfWhiteboxFlax1'))
-          inputNumberOfWhiteboxFlax1 = $response.querySelector('.BareMetalOrder_Page_numberOfWhiteboxFlax1');
-        if(vars.includes('numberOfLenovoSd650nv2A100'))
-          inputNumberOfLenovoSd650nv2A100 = $response.querySelector('.BareMetalOrder_Page_numberOfLenovoSd650nv2A100');
-        if(vars.includes('numberOfLenovoSd665nv3H100'))
-          inputNumberOfLenovoSd665nv3H100 = $response.querySelector('.BareMetalOrder_Page_numberOfLenovoSd665nv3H100');
-        if(vars.includes('image'))
-          inputImage = $response.querySelector('.BareMetalOrder_Page_image');
-        if(vars.includes('sshPublicKey'))
-          inputSshPublicKey = $response.querySelector('.BareMetalOrder_Page_sshPublicKey');
-        if(vars.includes('floatingIp'))
-          inputFloatingIp = $response.querySelector('.BareMetalOrder_Page_floatingIp');
-        if(vars.includes('status'))
-          inputStatus = $response.querySelector('.BareMetalOrder_Page_status');
-        if(vars.includes('classCanonicalName'))
-          inputClassCanonicalName = $response.querySelector('.BareMetalOrder_Page_classCanonicalName');
-        if(vars.includes('classSimpleName'))
-          inputClassSimpleName = $response.querySelector('.BareMetalOrder_Page_classSimpleName');
-        if(vars.includes('classCanonicalNames'))
-          inputClassCanonicalNames = $response.querySelector('.BareMetalOrder_Page_classCanonicalNames');
-        if(vars.includes('sessionId'))
-          inputSessionId = $response.querySelector('.BareMetalOrder_Page_sessionId');
-        if(vars.includes('userKey'))
-          inputUserKey = $response.querySelector('.BareMetalOrder_Page_userKey');
-        if(vars.includes('saves'))
-          inputSaves = $response.querySelector('.BareMetalOrder_Page_saves');
-        if(vars.includes('objectTitle'))
-          inputObjectTitle = $response.querySelector('.BareMetalOrder_Page_objectTitle');
-        if(vars.includes('apiUrl'))
-          inputApiUrl = $response.querySelector('.BareMetalOrder_Page_apiUrl');
-        if(vars.includes('displayPage'))
-          inputDisplayPage = $response.querySelector('.BareMetalOrder_Page_displayPage');
-        if(vars.includes('editPage'))
-          inputEditPage = $response.querySelector('.BareMetalOrder_Page_editPage');
-        if(vars.includes('userPage'))
-          inputUserPage = $response.querySelector('.BareMetalOrder_Page_userPage');
-        if(vars.includes('download'))
-          inputDownload = $response.querySelector('.BareMetalOrder_Page_download');
-        if(vars.includes('objectSuggest'))
-          inputObjectSuggest = $response.querySelector('.BareMetalOrder_Page_objectSuggest');
-        if(vars.includes('objectText'))
-          inputObjectText = $response.querySelector('.BareMetalOrder_Page_objectText');
-        if(vars.includes('solrId'))
-          inputSolrId = $response.querySelector('.BareMetalOrder_Page_solrId');
-        if(vars.includes('networkName'))
-          inputNetworkName = $response.querySelector('.BareMetalOrder_Page_networkName');
+      if(vars.includes('pk'))
+        inputPk = $response.querySelector('.BareMetalOrder_Page_pk');
+      if(vars.includes('created'))
+        inputCreated = $response.querySelector('.BareMetalOrder_Page_created');
+      if(vars.includes('modified'))
+        inputModified = $response.querySelector('.BareMetalOrder_Page_modified');
+      if(vars.includes('archived'))
+        inputArchived = $response.querySelector('.BareMetalOrder_Page_archived');
+      if(vars.includes('description'))
+        inputDescription = $response.querySelector('.BareMetalOrder_Page_description');
+      if(vars.includes('networkId'))
+        inputNetworkId = $response.querySelector('.BareMetalOrder_Page_networkId');
+      if(vars.includes('numberOfFc430'))
+        inputNumberOfFc430 = $response.querySelector('.BareMetalOrder_Page_numberOfFc430');
+      if(vars.includes('numberOfFc830'))
+        inputNumberOfFc830 = $response.querySelector('.BareMetalOrder_Page_numberOfFc830');
+      if(vars.includes('numberOfR730xd'))
+        inputNumberOfR730xd = $response.querySelector('.BareMetalOrder_Page_numberOfR730xd');
+      if(vars.includes('numberOfWhiteboxFlax1'))
+        inputNumberOfWhiteboxFlax1 = $response.querySelector('.BareMetalOrder_Page_numberOfWhiteboxFlax1');
+      if(vars.includes('numberOfLenovoSd650nv2A100'))
+        inputNumberOfLenovoSd650nv2A100 = $response.querySelector('.BareMetalOrder_Page_numberOfLenovoSd650nv2A100');
+      if(vars.includes('numberOfLenovoSd665nv3H100'))
+        inputNumberOfLenovoSd665nv3H100 = $response.querySelector('.BareMetalOrder_Page_numberOfLenovoSd665nv3H100');
+      if(vars.includes('image'))
+        inputImage = $response.querySelector('.BareMetalOrder_Page_image');
+      if(vars.includes('sshPublicKey'))
+        inputSshPublicKey = $response.querySelector('.BareMetalOrder_Page_sshPublicKey');
+      if(vars.includes('floatingIp'))
+        inputFloatingIp = $response.querySelector('.BareMetalOrder_Page_floatingIp');
+      if(vars.includes('status'))
+        inputStatus = $response.querySelector('.BareMetalOrder_Page_status');
+      if(vars.includes('classCanonicalName'))
+        inputClassCanonicalName = $response.querySelector('.BareMetalOrder_Page_classCanonicalName');
+      if(vars.includes('classSimpleName'))
+        inputClassSimpleName = $response.querySelector('.BareMetalOrder_Page_classSimpleName');
+      if(vars.includes('classCanonicalNames'))
+        inputClassCanonicalNames = $response.querySelector('.BareMetalOrder_Page_classCanonicalNames');
+      if(vars.includes('sessionId'))
+        inputSessionId = $response.querySelector('.BareMetalOrder_Page_sessionId');
+      if(vars.includes('userKey'))
+        inputUserKey = $response.querySelector('.BareMetalOrder_Page_userKey');
+      if(vars.includes('saves'))
+        inputSaves = $response.querySelector('.BareMetalOrder_Page_saves');
+      if(vars.includes('objectTitle'))
+        inputObjectTitle = $response.querySelector('.BareMetalOrder_Page_objectTitle');
+      if(vars.includes('apiUrl'))
+        inputApiUrl = $response.querySelector('.BareMetalOrder_Page_apiUrl');
+      if(vars.includes('displayPage'))
+        inputDisplayPage = $response.querySelector('.BareMetalOrder_Page_displayPage');
+      if(vars.includes('editPage'))
+        inputEditPage = $response.querySelector('.BareMetalOrder_Page_editPage');
+      if(vars.includes('userPage'))
+        inputUserPage = $response.querySelector('.BareMetalOrder_Page_userPage');
+      if(vars.includes('download'))
+        inputDownload = $response.querySelector('.BareMetalOrder_Page_download');
+      if(vars.includes('objectSuggest'))
+        inputObjectSuggest = $response.querySelector('.BareMetalOrder_Page_objectSuggest');
+      if(vars.includes('objectText'))
+        inputObjectText = $response.querySelector('.BareMetalOrder_Page_objectText');
+      if(vars.includes('solrId'))
+        inputSolrId = $response.querySelector('.BareMetalOrder_Page_solrId');
+      if(vars.includes('networkName'))
+        inputNetworkName = $response.querySelector('.BareMetalOrder_Page_networkName');
 
-        window.result = JSON.parse($response.querySelector('.pageForm .result')?.value);
-        window.listBareMetalOrder = JSON.parse($response.querySelector('.pageForm .listBareMetalOrder')?.value);
-        jsWebsocketBareMetalOrder(pk, vars, $response);
+      window.result = JSON.parse($response.querySelector('.pageForm .result')?.value);
+      window.listBareMetalOrder = JSON.parse($response.querySelector('.pageForm .listBareMetalOrder')?.value);
+      jsWebsocketBareMetalOrder(pk, vars, $response);
 
 
-        if(inputPk) {
-          document.querySelectorAll('.BareMetalOrder_Page_pk').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputPk.getAttribute('value');
-            else
-              item.textContent = inputPk.textContent;
-          });
-          addGlow(document.querySelector('.BareMetalOrder_Page_pk'));
-        }
+      if(inputPk) {
+        document.querySelectorAll('.BareMetalOrder_Page_pk').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputPk.getAttribute('value');
+          else
+            item.textContent = inputPk.textContent;
+        });
+        addGlow(document.querySelector('.BareMetalOrder_Page_pk'));
+      }
 
-        if(inputCreated) {
-          document.querySelectorAll('.BareMetalOrder_Page_created').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputCreated.getAttribute('value');
-            else
-              item.textContent = inputCreated.textContent;
-          });
-          addGlow(document.querySelector('.BareMetalOrder_Page_created'));
-        }
+      if(inputCreated) {
+        document.querySelectorAll('.BareMetalOrder_Page_created').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputCreated.getAttribute('value');
+          else
+            item.textContent = inputCreated.textContent;
+        });
+        addGlow(document.querySelector('.BareMetalOrder_Page_created'));
+      }
 
-        if(inputModified) {
-          document.querySelectorAll('.BareMetalOrder_Page_modified').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputModified.getAttribute('value');
-            else
-              item.textContent = inputModified.textContent;
-          });
-          addGlow(document.querySelector('.BareMetalOrder_Page_modified'));
-        }
+      if(inputModified) {
+        document.querySelectorAll('.BareMetalOrder_Page_modified').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputModified.getAttribute('value');
+          else
+            item.textContent = inputModified.textContent;
+        });
+        addGlow(document.querySelector('.BareMetalOrder_Page_modified'));
+      }
 
-        if(inputArchived) {
-          document.querySelectorAll('.BareMetalOrder_Page_archived').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputArchived.getAttribute('value');
-            else
-              item.textContent = inputArchived.textContent;
-          });
-          addGlow(document.querySelector('.BareMetalOrder_Page_archived'));
-        }
+      if(inputArchived) {
+        document.querySelectorAll('.BareMetalOrder_Page_archived').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputArchived.getAttribute('value');
+          else
+            item.textContent = inputArchived.textContent;
+        });
+        addGlow(document.querySelector('.BareMetalOrder_Page_archived'));
+      }
 
-        if(inputDescription) {
-          document.querySelectorAll('.BareMetalOrder_Page_description').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputDescription.getAttribute('value');
-            else
-              item.textContent = inputDescription.textContent;
-          });
-          addGlow(document.querySelector('.BareMetalOrder_Page_description'));
-        }
+      if(inputDescription) {
+        document.querySelectorAll('.BareMetalOrder_Page_description').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputDescription.getAttribute('value');
+          else
+            item.textContent = inputDescription.textContent;
+        });
+        addGlow(document.querySelector('.BareMetalOrder_Page_description'));
+      }
 
-        if(inputNetworkId) {
-          document.querySelectorAll('.BareMetalOrder_Page_networkId').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputNetworkId.getAttribute('value');
-            else
-              item.textContent = inputNetworkId.textContent;
-          });
-          addGlow(document.querySelector('.BareMetalOrder_Page_networkId'));
-        }
+      if(inputNetworkId) {
+        document.querySelectorAll('.BareMetalOrder_Page_networkId').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputNetworkId.getAttribute('value');
+          else
+            item.textContent = inputNetworkId.textContent;
+        });
+        addGlow(document.querySelector('.BareMetalOrder_Page_networkId'));
+      }
 
-        if(inputNumberOfFc430) {
-          document.querySelectorAll('.BareMetalOrder_Page_numberOfFc430').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputNumberOfFc430.getAttribute('value');
-            else
-              item.textContent = inputNumberOfFc430.textContent;
-          });
-          addGlow(document.querySelector('.BareMetalOrder_Page_numberOfFc430'));
-        }
+      if(inputNumberOfFc430) {
+        document.querySelectorAll('.BareMetalOrder_Page_numberOfFc430').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputNumberOfFc430.getAttribute('value');
+          else
+            item.textContent = inputNumberOfFc430.textContent;
+        });
+        addGlow(document.querySelector('.BareMetalOrder_Page_numberOfFc430'));
+      }
 
-        if(inputNumberOfFc830) {
-          document.querySelectorAll('.BareMetalOrder_Page_numberOfFc830').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputNumberOfFc830.getAttribute('value');
-            else
-              item.textContent = inputNumberOfFc830.textContent;
-          });
-          addGlow(document.querySelector('.BareMetalOrder_Page_numberOfFc830'));
-        }
+      if(inputNumberOfFc830) {
+        document.querySelectorAll('.BareMetalOrder_Page_numberOfFc830').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputNumberOfFc830.getAttribute('value');
+          else
+            item.textContent = inputNumberOfFc830.textContent;
+        });
+        addGlow(document.querySelector('.BareMetalOrder_Page_numberOfFc830'));
+      }
 
-        if(inputNumberOfR730xd) {
-          document.querySelectorAll('.BareMetalOrder_Page_numberOfR730xd').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputNumberOfR730xd.getAttribute('value');
-            else
-              item.textContent = inputNumberOfR730xd.textContent;
-          });
-          addGlow(document.querySelector('.BareMetalOrder_Page_numberOfR730xd'));
-        }
+      if(inputNumberOfR730xd) {
+        document.querySelectorAll('.BareMetalOrder_Page_numberOfR730xd').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputNumberOfR730xd.getAttribute('value');
+          else
+            item.textContent = inputNumberOfR730xd.textContent;
+        });
+        addGlow(document.querySelector('.BareMetalOrder_Page_numberOfR730xd'));
+      }
 
-        if(inputNumberOfWhiteboxFlax1) {
-          document.querySelectorAll('.BareMetalOrder_Page_numberOfWhiteboxFlax1').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputNumberOfWhiteboxFlax1.getAttribute('value');
-            else
-              item.textContent = inputNumberOfWhiteboxFlax1.textContent;
-          });
-          addGlow(document.querySelector('.BareMetalOrder_Page_numberOfWhiteboxFlax1'));
-        }
+      if(inputNumberOfWhiteboxFlax1) {
+        document.querySelectorAll('.BareMetalOrder_Page_numberOfWhiteboxFlax1').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputNumberOfWhiteboxFlax1.getAttribute('value');
+          else
+            item.textContent = inputNumberOfWhiteboxFlax1.textContent;
+        });
+        addGlow(document.querySelector('.BareMetalOrder_Page_numberOfWhiteboxFlax1'));
+      }
 
-        if(inputNumberOfLenovoSd650nv2A100) {
-          document.querySelectorAll('.BareMetalOrder_Page_numberOfLenovoSd650nv2A100').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputNumberOfLenovoSd650nv2A100.getAttribute('value');
-            else
-              item.textContent = inputNumberOfLenovoSd650nv2A100.textContent;
-          });
-          addGlow(document.querySelector('.BareMetalOrder_Page_numberOfLenovoSd650nv2A100'));
-        }
+      if(inputNumberOfLenovoSd650nv2A100) {
+        document.querySelectorAll('.BareMetalOrder_Page_numberOfLenovoSd650nv2A100').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputNumberOfLenovoSd650nv2A100.getAttribute('value');
+          else
+            item.textContent = inputNumberOfLenovoSd650nv2A100.textContent;
+        });
+        addGlow(document.querySelector('.BareMetalOrder_Page_numberOfLenovoSd650nv2A100'));
+      }
 
-        if(inputNumberOfLenovoSd665nv3H100) {
-          document.querySelectorAll('.BareMetalOrder_Page_numberOfLenovoSd665nv3H100').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputNumberOfLenovoSd665nv3H100.getAttribute('value');
-            else
-              item.textContent = inputNumberOfLenovoSd665nv3H100.textContent;
-          });
-          addGlow(document.querySelector('.BareMetalOrder_Page_numberOfLenovoSd665nv3H100'));
-        }
+      if(inputNumberOfLenovoSd665nv3H100) {
+        document.querySelectorAll('.BareMetalOrder_Page_numberOfLenovoSd665nv3H100').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputNumberOfLenovoSd665nv3H100.getAttribute('value');
+          else
+            item.textContent = inputNumberOfLenovoSd665nv3H100.textContent;
+        });
+        addGlow(document.querySelector('.BareMetalOrder_Page_numberOfLenovoSd665nv3H100'));
+      }
 
-        if(inputImage) {
-          document.querySelectorAll('.BareMetalOrder_Page_image').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputImage.getAttribute('value');
-            else
-              item.textContent = inputImage.textContent;
-          });
-          addGlow(document.querySelector('.BareMetalOrder_Page_image'));
-        }
+      if(inputImage) {
+        document.querySelectorAll('.BareMetalOrder_Page_image').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputImage.getAttribute('value');
+          else
+            item.textContent = inputImage.textContent;
+        });
+        addGlow(document.querySelector('.BareMetalOrder_Page_image'));
+      }
 
-        if(inputSshPublicKey) {
-          document.querySelectorAll('.BareMetalOrder_Page_sshPublicKey').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputSshPublicKey.getAttribute('value');
-            else
-              item.textContent = inputSshPublicKey.textContent;
-          });
-          addGlow(document.querySelector('.BareMetalOrder_Page_sshPublicKey'));
-        }
+      if(inputSshPublicKey) {
+        document.querySelectorAll('.BareMetalOrder_Page_sshPublicKey').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputSshPublicKey.getAttribute('value');
+          else
+            item.textContent = inputSshPublicKey.textContent;
+        });
+        addGlow(document.querySelector('.BareMetalOrder_Page_sshPublicKey'));
+      }
 
-        if(inputFloatingIp) {
-          document.querySelectorAll('.BareMetalOrder_Page_floatingIp').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputFloatingIp.getAttribute('value');
-            else
-              item.textContent = inputFloatingIp.textContent;
-          });
-          addGlow(document.querySelector('.BareMetalOrder_Page_floatingIp'));
-        }
+      if(inputFloatingIp) {
+        document.querySelectorAll('.BareMetalOrder_Page_floatingIp').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputFloatingIp.getAttribute('value');
+          else
+            item.textContent = inputFloatingIp.textContent;
+        });
+        addGlow(document.querySelector('.BareMetalOrder_Page_floatingIp'));
+      }
 
-        if(inputStatus) {
-          document.querySelectorAll('.BareMetalOrder_Page_status').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputStatus.getAttribute('value');
-            else
-              item.textContent = inputStatus.textContent;
-          });
-          addGlow(document.querySelector('.BareMetalOrder_Page_status'));
-        }
+      if(inputStatus) {
+        document.querySelectorAll('.BareMetalOrder_Page_status').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputStatus.getAttribute('value');
+          else
+            item.textContent = inputStatus.textContent;
+        });
+        addGlow(document.querySelector('.BareMetalOrder_Page_status'));
+      }
 
-        if(inputClassCanonicalName) {
-          document.querySelectorAll('.BareMetalOrder_Page_classCanonicalName').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputClassCanonicalName.getAttribute('value');
-            else
-              item.textContent = inputClassCanonicalName.textContent;
-          });
-          addGlow(document.querySelector('.BareMetalOrder_Page_classCanonicalName'));
-        }
+      if(inputClassCanonicalName) {
+        document.querySelectorAll('.BareMetalOrder_Page_classCanonicalName').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputClassCanonicalName.getAttribute('value');
+          else
+            item.textContent = inputClassCanonicalName.textContent;
+        });
+        addGlow(document.querySelector('.BareMetalOrder_Page_classCanonicalName'));
+      }
 
-        if(inputClassSimpleName) {
-          document.querySelectorAll('.BareMetalOrder_Page_classSimpleName').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputClassSimpleName.getAttribute('value');
-            else
-              item.textContent = inputClassSimpleName.textContent;
-          });
-          addGlow(document.querySelector('.BareMetalOrder_Page_classSimpleName'));
-        }
+      if(inputClassSimpleName) {
+        document.querySelectorAll('.BareMetalOrder_Page_classSimpleName').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputClassSimpleName.getAttribute('value');
+          else
+            item.textContent = inputClassSimpleName.textContent;
+        });
+        addGlow(document.querySelector('.BareMetalOrder_Page_classSimpleName'));
+      }
 
-        if(inputClassCanonicalNames) {
-          document.querySelectorAll('.BareMetalOrder_Page_classCanonicalNames').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputClassCanonicalNames.getAttribute('value');
-            else
-              item.textContent = inputClassCanonicalNames.textContent;
-          });
-          addGlow(document.querySelector('.BareMetalOrder_Page_classCanonicalNames'));
-        }
+      if(inputClassCanonicalNames) {
+        document.querySelectorAll('.BareMetalOrder_Page_classCanonicalNames').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputClassCanonicalNames.getAttribute('value');
+          else
+            item.textContent = inputClassCanonicalNames.textContent;
+        });
+        addGlow(document.querySelector('.BareMetalOrder_Page_classCanonicalNames'));
+      }
 
-        if(inputSessionId) {
-          document.querySelectorAll('.BareMetalOrder_Page_sessionId').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputSessionId.getAttribute('value');
-            else
-              item.textContent = inputSessionId.textContent;
-          });
-          addGlow(document.querySelector('.BareMetalOrder_Page_sessionId'));
-        }
+      if(inputSessionId) {
+        document.querySelectorAll('.BareMetalOrder_Page_sessionId').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputSessionId.getAttribute('value');
+          else
+            item.textContent = inputSessionId.textContent;
+        });
+        addGlow(document.querySelector('.BareMetalOrder_Page_sessionId'));
+      }
 
-        if(inputUserKey) {
-          document.querySelectorAll('.BareMetalOrder_Page_userKey').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputUserKey.getAttribute('value');
-            else
-              item.textContent = inputUserKey.textContent;
-          });
-          addGlow(document.querySelector('.BareMetalOrder_Page_userKey'));
-        }
+      if(inputUserKey) {
+        document.querySelectorAll('.BareMetalOrder_Page_userKey').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputUserKey.getAttribute('value');
+          else
+            item.textContent = inputUserKey.textContent;
+        });
+        addGlow(document.querySelector('.BareMetalOrder_Page_userKey'));
+      }
 
-        if(inputSaves) {
-          document.querySelectorAll('.BareMetalOrder_Page_saves').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputSaves.getAttribute('value');
-            else
-              item.textContent = inputSaves.textContent;
-          });
-          addGlow(document.querySelector('.BareMetalOrder_Page_saves'));
-        }
+      if(inputSaves) {
+        document.querySelectorAll('.BareMetalOrder_Page_saves').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputSaves.getAttribute('value');
+          else
+            item.textContent = inputSaves.textContent;
+        });
+        addGlow(document.querySelector('.BareMetalOrder_Page_saves'));
+      }
 
-        if(inputObjectTitle) {
-          document.querySelectorAll('.BareMetalOrder_Page_objectTitle').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputObjectTitle.getAttribute('value');
-            else
-              item.textContent = inputObjectTitle.textContent;
-          });
-          addGlow(document.querySelector('.BareMetalOrder_Page_objectTitle'));
-        }
+      if(inputObjectTitle) {
+        document.querySelectorAll('.BareMetalOrder_Page_objectTitle').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputObjectTitle.getAttribute('value');
+          else
+            item.textContent = inputObjectTitle.textContent;
+        });
+        addGlow(document.querySelector('.BareMetalOrder_Page_objectTitle'));
+      }
 
-        if(inputApiUrl) {
-          document.querySelectorAll('.BareMetalOrder_Page_apiUrl').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputApiUrl.getAttribute('value');
-            else
-              item.textContent = inputApiUrl.textContent;
-          });
-          addGlow(document.querySelector('.BareMetalOrder_Page_apiUrl'));
-        }
+      if(inputApiUrl) {
+        document.querySelectorAll('.BareMetalOrder_Page_apiUrl').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputApiUrl.getAttribute('value');
+          else
+            item.textContent = inputApiUrl.textContent;
+        });
+        addGlow(document.querySelector('.BareMetalOrder_Page_apiUrl'));
+      }
 
-        if(inputDisplayPage) {
-          document.querySelectorAll('.BareMetalOrder_Page_displayPage').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputDisplayPage.getAttribute('value');
-            else
-              item.textContent = inputDisplayPage.textContent;
-          });
-          addGlow(document.querySelector('.BareMetalOrder_Page_displayPage'));
-        }
+      if(inputDisplayPage) {
+        document.querySelectorAll('.BareMetalOrder_Page_displayPage').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputDisplayPage.getAttribute('value');
+          else
+            item.textContent = inputDisplayPage.textContent;
+        });
+        addGlow(document.querySelector('.BareMetalOrder_Page_displayPage'));
+      }
 
-        if(inputEditPage) {
-          document.querySelectorAll('.BareMetalOrder_Page_editPage').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputEditPage.getAttribute('value');
-            else
-              item.textContent = inputEditPage.textContent;
-          });
-          addGlow(document.querySelector('.BareMetalOrder_Page_editPage'));
-        }
+      if(inputEditPage) {
+        document.querySelectorAll('.BareMetalOrder_Page_editPage').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputEditPage.getAttribute('value');
+          else
+            item.textContent = inputEditPage.textContent;
+        });
+        addGlow(document.querySelector('.BareMetalOrder_Page_editPage'));
+      }
 
-        if(inputUserPage) {
-          document.querySelectorAll('.BareMetalOrder_Page_userPage').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputUserPage.getAttribute('value');
-            else
-              item.textContent = inputUserPage.textContent;
-          });
-          addGlow(document.querySelector('.BareMetalOrder_Page_userPage'));
-        }
+      if(inputUserPage) {
+        document.querySelectorAll('.BareMetalOrder_Page_userPage').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputUserPage.getAttribute('value');
+          else
+            item.textContent = inputUserPage.textContent;
+        });
+        addGlow(document.querySelector('.BareMetalOrder_Page_userPage'));
+      }
 
-        if(inputDownload) {
-          document.querySelectorAll('.BareMetalOrder_Page_download').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputDownload.getAttribute('value');
-            else
-              item.textContent = inputDownload.textContent;
-          });
-          addGlow(document.querySelector('.BareMetalOrder_Page_download'));
-        }
+      if(inputDownload) {
+        document.querySelectorAll('.BareMetalOrder_Page_download').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputDownload.getAttribute('value');
+          else
+            item.textContent = inputDownload.textContent;
+        });
+        addGlow(document.querySelector('.BareMetalOrder_Page_download'));
+      }
 
-        if(inputObjectSuggest) {
-          document.querySelectorAll('.BareMetalOrder_Page_objectSuggest').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputObjectSuggest.getAttribute('value');
-            else
-              item.textContent = inputObjectSuggest.textContent;
-          });
-          addGlow(document.querySelector('.BareMetalOrder_Page_objectSuggest'));
-        }
+      if(inputObjectSuggest) {
+        document.querySelectorAll('.BareMetalOrder_Page_objectSuggest').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputObjectSuggest.getAttribute('value');
+          else
+            item.textContent = inputObjectSuggest.textContent;
+        });
+        addGlow(document.querySelector('.BareMetalOrder_Page_objectSuggest'));
+      }
 
-        if(inputObjectText) {
-          document.querySelectorAll('.BareMetalOrder_Page_objectText').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputObjectText.getAttribute('value');
-            else
-              item.textContent = inputObjectText.textContent;
-          });
-          addGlow(document.querySelector('.BareMetalOrder_Page_objectText'));
-        }
+      if(inputObjectText) {
+        document.querySelectorAll('.BareMetalOrder_Page_objectText').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputObjectText.getAttribute('value');
+          else
+            item.textContent = inputObjectText.textContent;
+        });
+        addGlow(document.querySelector('.BareMetalOrder_Page_objectText'));
+      }
 
-        if(inputSolrId) {
-          document.querySelectorAll('.BareMetalOrder_Page_solrId').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputSolrId.getAttribute('value');
-            else
-              item.textContent = inputSolrId.textContent;
-          });
-          addGlow(document.querySelector('.BareMetalOrder_Page_solrId'));
-        }
+      if(inputSolrId) {
+        document.querySelectorAll('.BareMetalOrder_Page_solrId').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputSolrId.getAttribute('value');
+          else
+            item.textContent = inputSolrId.textContent;
+        });
+        addGlow(document.querySelector('.BareMetalOrder_Page_solrId'));
+      }
 
-        if(inputNetworkName) {
-          document.querySelectorAll('.BareMetalOrder_Page_networkName').forEach((item, index) => {
-            if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-              item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-              item.removeAttribute('readonly');
-            }
-            if(typeof item.value !== 'undefined')
-              item.value = inputNetworkName.getAttribute('value');
-            else
-              item.textContent = inputNetworkName.textContent;
-          });
-          addGlow(document.querySelector('.BareMetalOrder_Page_networkName'));
-        }
+      if(inputNetworkName) {
+        document.querySelectorAll('.BareMetalOrder_Page_networkName').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputNetworkName.getAttribute('value');
+          else
+            item.textContent = inputNetworkName.textContent;
+        });
+        addGlow(document.querySelector('.BareMetalOrder_Page_networkName'));
+      }
 
-          pageGraphBareMetalOrder();
-      });
+      await pageGraphBareMetalOrder();
     });
   }
 }
 
-function pageGraphBareMetalOrder(apiRequest) {
+async function pageGraphBareMetalOrder() {
   var r = document.querySelector('.pageForm .pageResponse')?.value;
   if(r) {
     var json = JSON.parse(r);
@@ -738,7 +737,7 @@ function pageGraphBareMetalOrder(apiRequest) {
 }
 
 function animateStats() {
-  document.querySelector('#pageSearchVal-fqBareMetalOrder_time').innerText = '';
+  document.querySelector('#pageSearchVal-fqBareMetalOrder_time').textContent = '';
   searchPage('BareMetalOrder', function() {
     let speedRate = parseFloat(document.querySelector('#animateStatsSpeed')?.value) * 1000;
     let xStep = parseFloat(document.querySelector('#animateStatsStep')?.value);
@@ -945,7 +944,7 @@ function suggestBareMetalOrderNetworkId(filters, $list, pkBareMetalOrder = null,
         var $i = iTemplate.content;
         var $span = document.createElement('span');
         $span.setAttribute('class', '');
-        $span.innerText = o['objectTitle'];
+        $span.textContent = o['objectTitle'];
         var $a = document.createElement('a');
         $a.setAttribute('class', 'wa-flank wa-gap-xs ');
         $a.setAttribute('target', '_blank');
@@ -1007,7 +1006,7 @@ function suggestBareMetalOrderObjectSuggest($formFilters, $list, target) {
         var $i = document.querySelector('<i class="{{ FONTAWESOME_STYLE }} fa-share-nodes"></i>');
         var $span = document.createElement('span');
         $span.setAttribute('class', '');
-        $span.innerText = o['objectTitle'];
+        $span.textContent = o['objectTitle'];
         var $li = document.createElement('li');
         var $a = document.createElement('a').setAttribute('href', o['editPage']);
         $a.append($i);

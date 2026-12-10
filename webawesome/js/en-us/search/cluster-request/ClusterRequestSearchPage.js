@@ -99,83 +99,6 @@ Promise.all([
     facetStatsChange('ClusterRequest', 'classCanonicalName', false);
   });
 
-  document.querySelector('#pageSelectSortClusterRequest_classCanonicalNames')?.addEventListener('change', (event) => {
-    sort('ClusterRequest', 'classCanonicalNames', event.currentTarget.value);
-  });
-
-  document.querySelector('#pageStatsClusterRequest_classCanonicalNames')?.addEventListener('wa-show', (event) => {
-    facetStatsChange('ClusterRequest', 'classCanonicalNames', true);
-  });
-  document.querySelector('#pageStatsClusterRequest_classCanonicalNames')?.addEventListener('wa-hide', (event) => {
-    facetStatsChange('ClusterRequest', 'classCanonicalNames', false);
-  });
-
-  document.querySelector('#pageSelectSortClusterRequest_objectTitle')?.addEventListener('change', (event) => {
-    sort('ClusterRequest', 'objectTitle', event.currentTarget.value);
-  });
-
-  document.querySelector('#pageStatsClusterRequest_objectTitle')?.addEventListener('wa-show', (event) => {
-    facetStatsChange('ClusterRequest', 'objectTitle', true);
-  });
-  document.querySelector('#pageStatsClusterRequest_objectTitle')?.addEventListener('wa-hide', (event) => {
-    facetStatsChange('ClusterRequest', 'objectTitle', false);
-  });
-
-  document.querySelector('#pageSelectSortClusterRequest_apiUrl')?.addEventListener('change', (event) => {
-    sort('ClusterRequest', 'apiUrl', event.currentTarget.value);
-  });
-
-  document.querySelector('#pageStatsClusterRequest_apiUrl')?.addEventListener('wa-show', (event) => {
-    facetStatsChange('ClusterRequest', 'apiUrl', true);
-  });
-  document.querySelector('#pageStatsClusterRequest_apiUrl')?.addEventListener('wa-hide', (event) => {
-    facetStatsChange('ClusterRequest', 'apiUrl', false);
-  });
-
-  document.querySelector('#pageSelectSortClusterRequest_displayPage')?.addEventListener('change', (event) => {
-    sort('ClusterRequest', 'displayPage', event.currentTarget.value);
-  });
-
-  document.querySelector('#pageStatsClusterRequest_displayPage')?.addEventListener('wa-show', (event) => {
-    facetStatsChange('ClusterRequest', 'displayPage', true);
-  });
-  document.querySelector('#pageStatsClusterRequest_displayPage')?.addEventListener('wa-hide', (event) => {
-    facetStatsChange('ClusterRequest', 'displayPage', false);
-  });
-
-  document.querySelector('#pageSelectSortClusterRequest_download')?.addEventListener('change', (event) => {
-    sort('ClusterRequest', 'download', event.currentTarget.value);
-  });
-
-  document.querySelector('#pageStatsClusterRequest_download')?.addEventListener('wa-show', (event) => {
-    facetStatsChange('ClusterRequest', 'download', true);
-  });
-  document.querySelector('#pageStatsClusterRequest_download')?.addEventListener('wa-hide', (event) => {
-    facetStatsChange('ClusterRequest', 'download', false);
-  });
-
-  document.querySelector('#pageSelectSortClusterRequest_objectSuggest')?.addEventListener('change', (event) => {
-    sort('ClusterRequest', 'objectSuggest', event.currentTarget.value);
-  });
-
-  document.querySelector('#pageStatsClusterRequest_objectSuggest')?.addEventListener('wa-show', (event) => {
-    facetStatsChange('ClusterRequest', 'objectSuggest', true);
-  });
-  document.querySelector('#pageStatsClusterRequest_objectSuggest')?.addEventListener('wa-hide', (event) => {
-    facetStatsChange('ClusterRequest', 'objectSuggest', false);
-  });
-
-  document.querySelector('#pageSelectSortClusterRequest_solrId')?.addEventListener('change', (event) => {
-    sort('ClusterRequest', 'solrId', event.currentTarget.value);
-  });
-
-  document.querySelector('#pageStatsClusterRequest_solrId')?.addEventListener('wa-show', (event) => {
-    facetStatsChange('ClusterRequest', 'solrId', true);
-  });
-  document.querySelector('#pageStatsClusterRequest_solrId')?.addEventListener('wa-hide', (event) => {
-    facetStatsChange('ClusterRequest', 'solrId', false);
-  });
-
   document.querySelector('#pageSelectSortClusterRequest_classSimpleName')?.addEventListener('change', (event) => {
     sort('ClusterRequest', 'classSimpleName', event.currentTarget.value);
   });
@@ -185,6 +108,17 @@ Promise.all([
   });
   document.querySelector('#pageStatsClusterRequest_classSimpleName')?.addEventListener('wa-hide', (event) => {
     facetStatsChange('ClusterRequest', 'classSimpleName', false);
+  });
+
+  document.querySelector('#pageSelectSortClusterRequest_classCanonicalNames')?.addEventListener('change', (event) => {
+    sort('ClusterRequest', 'classCanonicalNames', event.currentTarget.value);
+  });
+
+  document.querySelector('#pageStatsClusterRequest_classCanonicalNames')?.addEventListener('wa-show', (event) => {
+    facetStatsChange('ClusterRequest', 'classCanonicalNames', true);
+  });
+  document.querySelector('#pageStatsClusterRequest_classCanonicalNames')?.addEventListener('wa-hide', (event) => {
+    facetStatsChange('ClusterRequest', 'classCanonicalNames', false);
   });
 
   document.querySelector('#pageSelectSortClusterRequest_sessionId')?.addEventListener('change', (event) => {
@@ -220,6 +154,39 @@ Promise.all([
     facetStatsChange('ClusterRequest', 'saves', false);
   });
 
+  document.querySelector('#pageSelectSortClusterRequest_objectTitle')?.addEventListener('change', (event) => {
+    sort('ClusterRequest', 'objectTitle', event.currentTarget.value);
+  });
+
+  document.querySelector('#pageStatsClusterRequest_objectTitle')?.addEventListener('wa-show', (event) => {
+    facetStatsChange('ClusterRequest', 'objectTitle', true);
+  });
+  document.querySelector('#pageStatsClusterRequest_objectTitle')?.addEventListener('wa-hide', (event) => {
+    facetStatsChange('ClusterRequest', 'objectTitle', false);
+  });
+
+  document.querySelector('#pageSelectSortClusterRequest_apiUrl')?.addEventListener('change', (event) => {
+    sort('ClusterRequest', 'apiUrl', event.currentTarget.value);
+  });
+
+  document.querySelector('#pageStatsClusterRequest_apiUrl')?.addEventListener('wa-show', (event) => {
+    facetStatsChange('ClusterRequest', 'apiUrl', true);
+  });
+  document.querySelector('#pageStatsClusterRequest_apiUrl')?.addEventListener('wa-hide', (event) => {
+    facetStatsChange('ClusterRequest', 'apiUrl', false);
+  });
+
+  document.querySelector('#pageSelectSortClusterRequest_displayPage')?.addEventListener('change', (event) => {
+    sort('ClusterRequest', 'displayPage', event.currentTarget.value);
+  });
+
+  document.querySelector('#pageStatsClusterRequest_displayPage')?.addEventListener('wa-show', (event) => {
+    facetStatsChange('ClusterRequest', 'displayPage', true);
+  });
+  document.querySelector('#pageStatsClusterRequest_displayPage')?.addEventListener('wa-hide', (event) => {
+    facetStatsChange('ClusterRequest', 'displayPage', false);
+  });
+
   document.querySelector('#pageSelectSortClusterRequest_editPage')?.addEventListener('change', (event) => {
     sort('ClusterRequest', 'editPage', event.currentTarget.value);
   });
@@ -242,6 +209,28 @@ Promise.all([
     facetStatsChange('ClusterRequest', 'userPage', false);
   });
 
+  document.querySelector('#pageSelectSortClusterRequest_download')?.addEventListener('change', (event) => {
+    sort('ClusterRequest', 'download', event.currentTarget.value);
+  });
+
+  document.querySelector('#pageStatsClusterRequest_download')?.addEventListener('wa-show', (event) => {
+    facetStatsChange('ClusterRequest', 'download', true);
+  });
+  document.querySelector('#pageStatsClusterRequest_download')?.addEventListener('wa-hide', (event) => {
+    facetStatsChange('ClusterRequest', 'download', false);
+  });
+
+  document.querySelector('#pageSelectSortClusterRequest_objectSuggest')?.addEventListener('change', (event) => {
+    sort('ClusterRequest', 'objectSuggest', event.currentTarget.value);
+  });
+
+  document.querySelector('#pageStatsClusterRequest_objectSuggest')?.addEventListener('wa-show', (event) => {
+    facetStatsChange('ClusterRequest', 'objectSuggest', true);
+  });
+  document.querySelector('#pageStatsClusterRequest_objectSuggest')?.addEventListener('wa-hide', (event) => {
+    facetStatsChange('ClusterRequest', 'objectSuggest', false);
+  });
+
   document.querySelector('#pageSelectSortClusterRequest_objectText')?.addEventListener('change', (event) => {
     sort('ClusterRequest', 'objectText', event.currentTarget.value);
   });
@@ -251,6 +240,17 @@ Promise.all([
   });
   document.querySelector('#pageStatsClusterRequest_objectText')?.addEventListener('wa-hide', (event) => {
     facetStatsChange('ClusterRequest', 'objectText', false);
+  });
+
+  document.querySelector('#pageSelectSortClusterRequest_solrId')?.addEventListener('change', (event) => {
+    sort('ClusterRequest', 'solrId', event.currentTarget.value);
+  });
+
+  document.querySelector('#pageStatsClusterRequest_solrId')?.addEventListener('wa-show', (event) => {
+    facetStatsChange('ClusterRequest', 'solrId', true);
+  });
+  document.querySelector('#pageStatsClusterRequest_solrId')?.addEventListener('wa-hide', (event) => {
+    facetStatsChange('ClusterRequest', 'solrId', false);
   });
           document.querySelector('#fqClusterRequest_created')?.addEventListener('change', (event) => {
             fqChange('ClusterRequest', event.currentTarget, facetChangeClusterRequestSuccess, facetChangeClusterRequestError);
@@ -342,24 +342,6 @@ Promise.all([
           document.querySelector('#pageFacetRangeEndClusterRequest_displayPage')?.addEventListener('change', (event) => {
             facetRangeEndChange('ClusterRequest', event.currentTarget);
           });
-          document.querySelector('#fqClusterRequest_download')?.addEventListener('change', (event) => {
-            fqChange('ClusterRequest', event.currentTarget, facetChangeClusterRequestSuccess, facetChangeClusterRequestError);
-          });
-          document.querySelector('#buttonFacetClusterRequest_download')?.addEventListener('click', (event) => {
-            facetFieldChange('ClusterRequest', event.currentTarget);
-          });
-          document.querySelector('#pageFacetPivotClusterRequest_download')?.addEventListener('change', (event) => {
-            facetPivotChange('ClusterRequest', event.currentTarget);
-          });
-          document.querySelector('#pageFacetRangeGapClusterRequest_download')?.addEventListener('change', (event) => {
-            facetRangeGapChange('ClusterRequest', event.currentTarget);
-          });
-          document.querySelector('#pageFacetRangeStartClusterRequest_download')?.addEventListener('change', (event) => {
-            facetRangeStartChange('ClusterRequest', event.currentTarget);
-          });
-          document.querySelector('#pageFacetRangeEndClusterRequest_download')?.addEventListener('change', (event) => {
-            facetRangeEndChange('ClusterRequest', event.currentTarget);
-          });
           document.querySelector('#fqClusterRequest_editPage')?.addEventListener('change', (event) => {
             fqChange('ClusterRequest', event.currentTarget, facetChangeClusterRequestSuccess, facetChangeClusterRequestError);
           });
@@ -394,6 +376,24 @@ Promise.all([
             facetRangeStartChange('ClusterRequest', event.currentTarget);
           });
           document.querySelector('#pageFacetRangeEndClusterRequest_userPage')?.addEventListener('change', (event) => {
+            facetRangeEndChange('ClusterRequest', event.currentTarget);
+          });
+          document.querySelector('#fqClusterRequest_download')?.addEventListener('change', (event) => {
+            fqChange('ClusterRequest', event.currentTarget, facetChangeClusterRequestSuccess, facetChangeClusterRequestError);
+          });
+          document.querySelector('#buttonFacetClusterRequest_download')?.addEventListener('click', (event) => {
+            facetFieldChange('ClusterRequest', event.currentTarget);
+          });
+          document.querySelector('#pageFacetPivotClusterRequest_download')?.addEventListener('change', (event) => {
+            facetPivotChange('ClusterRequest', event.currentTarget);
+          });
+          document.querySelector('#pageFacetRangeGapClusterRequest_download')?.addEventListener('change', (event) => {
+            facetRangeGapChange('ClusterRequest', event.currentTarget);
+          });
+          document.querySelector('#pageFacetRangeStartClusterRequest_download')?.addEventListener('change', (event) => {
+            facetRangeStartChange('ClusterRequest', event.currentTarget);
+          });
+          document.querySelector('#pageFacetRangeEndClusterRequest_download')?.addEventListener('change', (event) => {
             facetRangeEndChange('ClusterRequest', event.currentTarget);
           });
 });

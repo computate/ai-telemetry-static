@@ -21,6 +21,7 @@
   <div class="wa-stack ">
     <div class="wa-grid ">
       {{ dashboardCard('visualization-openshift-downtime', 'OpenShift Container Platform downtime', min=0, max=1) }}
+      {{ dashboardCard('visualization-node-status-unknown', 'Node status unknown', min=0, max=1) }}
     </div>
   </div>
 </wa-details>
@@ -36,6 +37,7 @@
         {{ updateDashboardsFunctionStart() }}
         Promise.all([
             {{ dashboardPromise('visualization-openshift-downtime') }}
+            , {{ dashboardPromise('visualization-node-status-unknown') }}
             ]);
         {{ updateDashboardsFunctionEnd() }}
 
@@ -50,6 +52,23 @@
           , timeZone=timeZone
           , yLabelSuffix=' downtime'
           , datasetLabel='${hubId} downtime'
+          , fill=true
+          , colors=['red']
+        ) }}
+
+        {{ hubClusterProjectDashboardAsyncFunction(
+          divId='visualization-node-status-unknown'
+          , classSimpleName='Hub'
+          , legendTitle='Hubs'
+          , metricPrefix='count by (cluster) (kube_node_status_condition{status="unknown", condition="Ready"'
+          , metricSuffix='} == 1)'
+          , modelPrefixLabel=''
+          , modelVar='hubName'
+          , timeZone=timeZone
+          , yLabelSuffix=' status unknown'
+          , datasetLabel='${result.metric.cluster} cluster in ${hubId}'
+          , metricLabels=['hub', 'cluster']
+          , displayLabels=['hub', 'cluster']
           , fill=true
           , colors=['red']
         ) }}

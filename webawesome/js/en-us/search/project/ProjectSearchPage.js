@@ -143,17 +143,6 @@ Promise.all([
     facetStatsChange('Project', 'projectFieldOfScience', false);
   });
 
-  document.querySelector('#pageSelectSortProject_defaultOpenShiftProject')?.addEventListener('change', (event) => {
-    sort('Project', 'defaultOpenShiftProject', event.currentTarget.value);
-  });
-
-  document.querySelector('#pageStatsProject_defaultOpenShiftProject')?.addEventListener('wa-show', (event) => {
-    facetStatsChange('Project', 'defaultOpenShiftProject', true);
-  });
-  document.querySelector('#pageStatsProject_defaultOpenShiftProject')?.addEventListener('wa-hide', (event) => {
-    facetStatsChange('Project', 'defaultOpenShiftProject', false);
-  });
-
   document.querySelector('#pageSelectSortProject_defaultOpsProject')?.addEventListener('change', (event) => {
     sort('Project', 'defaultOpsProject', event.currentTarget.value);
   });
@@ -174,6 +163,17 @@ Promise.all([
   });
   document.querySelector('#pageStatsProject_projectActive')?.addEventListener('wa-hide', (event) => {
     facetStatsChange('Project', 'projectActive', false);
+  });
+
+  document.querySelector('#pageSelectSortProject_defaultOpenShiftProject')?.addEventListener('change', (event) => {
+    sort('Project', 'defaultOpenShiftProject', event.currentTarget.value);
+  });
+
+  document.querySelector('#pageStatsProject_defaultOpenShiftProject')?.addEventListener('wa-show', (event) => {
+    facetStatsChange('Project', 'defaultOpenShiftProject', true);
+  });
+  document.querySelector('#pageStatsProject_defaultOpenShiftProject')?.addEventListener('wa-hide', (event) => {
+    facetStatsChange('Project', 'defaultOpenShiftProject', false);
   });
 
   document.querySelector('#pageSelectSortProject_gpuEnabled')?.addEventListener('change', (event) => {
@@ -638,24 +638,6 @@ Promise.all([
           document.querySelector('#pageFacetRangeEndProject_projectFieldOfScience')?.addEventListener('change', (event) => {
             facetRangeEndChange('Project', event.currentTarget);
           });
-          document.querySelector('#fqProject_defaultOpenShiftProject')?.addEventListener('change', (event) => {
-            fqChange('Project', event.currentTarget, facetChangeProjectSuccess, facetChangeProjectError);
-          });
-          document.querySelector('#buttonFacetProject_defaultOpenShiftProject')?.addEventListener('click', (event) => {
-            facetFieldChange('Project', event.currentTarget);
-          });
-          document.querySelector('#pageFacetPivotProject_defaultOpenShiftProject')?.addEventListener('change', (event) => {
-            facetPivotChange('Project', event.currentTarget);
-          });
-          document.querySelector('#pageFacetRangeGapProject_defaultOpenShiftProject')?.addEventListener('change', (event) => {
-            facetRangeGapChange('Project', event.currentTarget);
-          });
-          document.querySelector('#pageFacetRangeStartProject_defaultOpenShiftProject')?.addEventListener('change', (event) => {
-            facetRangeStartChange('Project', event.currentTarget);
-          });
-          document.querySelector('#pageFacetRangeEndProject_defaultOpenShiftProject')?.addEventListener('change', (event) => {
-            facetRangeEndChange('Project', event.currentTarget);
-          });
           document.querySelector('#fqProject_defaultOpsProject')?.addEventListener('change', (event) => {
             fqChange('Project', event.currentTarget, facetChangeProjectSuccess, facetChangeProjectError);
           });
@@ -690,6 +672,24 @@ Promise.all([
             facetRangeStartChange('Project', event.currentTarget);
           });
           document.querySelector('#pageFacetRangeEndProject_projectActive')?.addEventListener('change', (event) => {
+            facetRangeEndChange('Project', event.currentTarget);
+          });
+          document.querySelector('#fqProject_defaultOpenShiftProject')?.addEventListener('change', (event) => {
+            fqChange('Project', event.currentTarget, facetChangeProjectSuccess, facetChangeProjectError);
+          });
+          document.querySelector('#buttonFacetProject_defaultOpenShiftProject')?.addEventListener('click', (event) => {
+            facetFieldChange('Project', event.currentTarget);
+          });
+          document.querySelector('#pageFacetPivotProject_defaultOpenShiftProject')?.addEventListener('change', (event) => {
+            facetPivotChange('Project', event.currentTarget);
+          });
+          document.querySelector('#pageFacetRangeGapProject_defaultOpenShiftProject')?.addEventListener('change', (event) => {
+            facetRangeGapChange('Project', event.currentTarget);
+          });
+          document.querySelector('#pageFacetRangeStartProject_defaultOpenShiftProject')?.addEventListener('change', (event) => {
+            facetRangeStartChange('Project', event.currentTarget);
+          });
+          document.querySelector('#pageFacetRangeEndProject_defaultOpenShiftProject')?.addEventListener('change', (event) => {
             facetRangeEndChange('Project', event.currentTarget);
           });
           document.querySelector('#fqProject_gpuEnabled')?.addEventListener('change', (event) => {

@@ -231,6 +231,17 @@ Promise.all([
     facetStatsChange('SitePage', 'solrId', false);
   });
 
+  document.querySelector('#pageSelectSortSitePage_displayPageTemplateUri')?.addEventListener('change', (event) => {
+    sort('SitePage', 'displayPageTemplateUri', event.currentTarget.value);
+  });
+
+  document.querySelector('#pageStatsSitePage_displayPageTemplateUri')?.addEventListener('wa-show', (event) => {
+    facetStatsChange('SitePage', 'displayPageTemplateUri', true);
+  });
+  document.querySelector('#pageStatsSitePage_displayPageTemplateUri')?.addEventListener('wa-hide', (event) => {
+    facetStatsChange('SitePage', 'displayPageTemplateUri', false);
+  });
+
   document.querySelector('#pageSelectSortSitePage_courseNum')?.addEventListener('change', (event) => {
     sort('SitePage', 'courseNum', event.currentTarget.value);
   });

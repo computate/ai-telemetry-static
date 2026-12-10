@@ -158,7 +158,7 @@
       </div>
 {% endmacro -%}
 
-{%- macro promqlDashboard(divId, classSimpleName, legendTitle, resultLabel, promqlParts, clusterVar='clusterName', modelPrefixLabel='namespace', modelMiddleLabel=null, modelVar='projectName', tickformat=null, timeZone=null, emptyClusterReplace=null, emptyClusterReplaceWith=null, formatBytes=false, formatPercent=false, xLabelPrefix='', xLabelSuffix='', yLabelPrefix='', yLabelSuffix='', fill=false, colors=['blue','pink','green','yellow','purple','orange','indigo','red','cyan','gray'], decimalFormatStyle='decimal', minimumFractionDigits=3, maximumFractionDigits=3, decimalFormatCurrency=null, metricLabels=null, displayLabels=null, openDetailsSelector=null, datasetLabel=null) %}
+{%- macro promqlDashboard(divId, classSimpleName, legendTitle, resultLabel, promqlParts, clusterVar='clusterNameMetrics', modelPrefixLabel='namespace', modelMiddleLabel=null, modelVar='projectName', tickformat=null, timeZone=null, emptyClusterReplace=null, emptyClusterReplaceWith=null, formatBytes=false, formatPercent=false, xLabelPrefix='', xLabelSuffix='', yLabelPrefix='', yLabelSuffix='', fill=false, colors=['blue','pink','green','yellow','purple','orange','indigo','red','cyan','gray'], decimalFormatStyle='decimal', minimumFractionDigits=3, maximumFractionDigits=3, decimalFormatCurrency=null, metricLabels=null, displayLabels=null, openDetailsSelector=null, datasetLabel=null) %}
 
     function {{ jsFunctionName(divId) }}Popover(event) {
       var buttonId = event.target.getAttribute('id');
@@ -302,7 +302,7 @@
         const clusterNames = window.varsFq?.clusterName?.facetField?.counts ? Object.keys(window.varsFq.clusterName.facetField.counts) : [];
         var requestHubIds = [];
         hubIds.forEach((hubId, i) => {
-          var results = list{{ classSimpleName }}.filter(o => o.hubId === hubId);
+          var results = window.list{{ classSimpleName }}Page.filter(o => o.hubId === hubId);
           {% if 'Project' == classSimpleName -%}
           var uniqueClusterNames = [...new Set(results.map(item => item.{{ clusterVar }}))];
           uniqueClusterNames.forEach(({{ clusterVar }}, i) => {
@@ -600,7 +600,7 @@
 
 {% endmacro -%}
 
-{%- macro hubClusterProjectDashboardAsyncFunction(divId, classSimpleName, legendTitle, resultLabel, metricPrefix, metricMiddle='', metricSuffix='', clusterVar='clusterName', modelPrefixLabel='namespace', modelMiddleLabel=null, modelVar='projectName', tickformat=null, timeZone=null, emptyClusterReplace=null, emptyClusterReplaceWith=null, formatBytes=false, formatPercent=false, xLabelPrefix='', xLabelSuffix='', yLabelPrefix='', yLabelSuffix='', openDetailsSelector=null, datasetLabel=null, fill=false, metricLabels=null, displayLabels=null, colors=['blue','pink','green','yellow','purple','orange','indigo','red','cyan','gray']) %}
+{%- macro hubClusterProjectDashboardAsyncFunction(divId, classSimpleName, legendTitle, resultLabel, metricPrefix, metricMiddle='', metricSuffix='', clusterVar='clusterNameMetrics', modelPrefixLabel='namespace', modelMiddleLabel=null, modelVar='projectName', tickformat=null, timeZone=null, emptyClusterReplace=null, emptyClusterReplaceWith=null, formatBytes=false, formatPercent=false, xLabelPrefix='', xLabelSuffix='', yLabelPrefix='', yLabelSuffix='', openDetailsSelector=null, datasetLabel=null, fill=false, metricLabels=null, displayLabels=null, colors=['blue','pink','green','yellow','purple','orange','indigo','red','cyan','gray']) %}
 
     function {{ jsFunctionName(divId) }}Popover(event) {
       var buttonId = event.target.getAttribute('id');
@@ -724,7 +724,7 @@
         const clusterNames = window.varsFq?.clusterName?.facetField?.counts ? Object.keys(window.varsFq.clusterName.facetField.counts) : [];
         var requestHubIds = [];
         hubIds.forEach((hubId, i) => {
-          var results = list{{ classSimpleName }}.filter(o => o.hubId === hubId);
+          var results = window.list{{ classSimpleName }}Page.filter(o => o.hubId === hubId);
           {% if 'Project' == classSimpleName -%}
           var uniqueClusterNames = [...new Set(results.map(item => item.{{ clusterVar }}))];
           uniqueClusterNames.forEach(({{ clusterVar }}, i) => {

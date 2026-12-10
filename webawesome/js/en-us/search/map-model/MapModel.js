@@ -28,7 +28,7 @@ async function websocketMapModel(success) {
       var $i = iTemplate.content;
       var $headerSpan = document.createElement('span');
       $headerSpan.setAttribute('class', '');
-      $headerSpan.innerText = 'modify map models in ' + json.timeRemaining;
+      $headerSpan.textContent = 'modify map models in ' + json.timeRemaining;
       var $x = document.createElement('span');
       $x.setAttribute('class', 'w3-button w3-display-topright ');
       $x.setAttribute('onclick', 'document.querySelector("#card-' + entityShortId + '");');
@@ -44,7 +44,7 @@ async function websocketMapModel(success) {
       $progress.setAttribute('class', 'w3- ');
       $progress.setAttribute('style', 'height: 24px; width: ' + percent + '; ');
       $progress.setAttribute('id', 'progress-' + entityShortId);
-      $progress.innerText = numPATCH + '/' + numFound;
+      $progress.textContent = numPATCH + '/' + numFound;
       $card.append($header);
       $header.append($i);
       $header.append($headerSpan);
@@ -73,25 +73,24 @@ async function websocketMapModelInner(apiRequest) {
   var empty = apiRequest['empty'];
 
   if(entityShortId != null && vars.length > 0) {
-    var queryParams = "?" + Array.from(document.querySelectorAll(".pageSearchVal")).filter(elem => elem.innerText.length > 0).map(elem => elem.innerText).join("&");
+    var queryParams = "?" + Array.from(document.querySelectorAll(".pageSearchVal")).filter(elem => elem.textContent.length > 0).map(elem => elem.textContent).join("&");
     var uri = location.pathname + queryParams;
-    fetch(uri).then(response => {
-      response.text().then(text => {
-        var $response = new DOMParser().parseFromString(text, 'text/html');
+    fetch(uri).then(async (response) => {
+      const text = await response.text();
+      var $response = new DOMParser().parseFromString(text, 'text/html');
 
 
-        window.result = JSON.parse($response.querySelector('.pageForm .result')?.value);
-        window.listMapModel = JSON.parse($response.querySelector('.pageForm .listMapModel')?.value);
-        jsWebsocketMapModel(entityShortId, vars, $response);
+      window.result = JSON.parse($response.querySelector('.pageForm .result')?.value);
+      window.listMapModel = JSON.parse($response.querySelector('.pageForm .listMapModel')?.value);
+      jsWebsocketMapModel(entityShortId, vars, $response);
 
 
-          pageGraphMapModel();
-      });
+      await pageGraphMapModel();
     });
   }
 }
 
-function pageGraphMapModel(apiRequest) {
+async function pageGraphMapModel() {
   var r = document.querySelector('.pageForm .pageResponse')?.value;
   if(r) {
     var json = JSON.parse(r);
@@ -190,11 +189,13 @@ function pageGraphMapModel(apiRequest) {
         }
       }
     }
-
-    window.listMapModel.forEach((result, index) => {
-      
-      updateMapBoxModel(result, index, 'entityShortId', 'location', 'altitudeMeters', 'pitch', 'yaw', 'roll', 'rotation', 'gltfPath');
-    });
+    window.originLayerGroups = window.originLayerGroups || {};
+    window.rotationLayerGroups = window.rotationLayerGroups || {};
+    Promise.all(window.listMapModel.map((result, index) => updateMapModel(window.mapMapModel, result, index, 'entityShortId', 'location', 'altitudeMeters', 'pitch', 'yaw', 'roll', 'rotation', 'gltfPath')))
+        .then(results => {
+        }).catch(error => {
+          console.error('One or more model updates failed. ', error);
+        });
 
   }
 }
@@ -208,7 +209,7 @@ function patchMapModelLocation(target, location) {
 }
 
 function animateStats() {
-  document.querySelector('#pageSearchVal-fqMapModel_time').innerText = '';
+  document.querySelector('#pageSearchVal-fqMapModel_time').textContent = '';
   searchPage('MapModel', function() {
     let speedRate = parseFloat(document.querySelector('#animateStatsSpeed')?.value) * 1000;
     let xStep = parseFloat(document.querySelector('#animateStatsStep')?.value);
@@ -424,7 +425,7 @@ function suggestMapModelObjectSuggest($formFilters, $list, target) {
         var $i = document.querySelector('<i class="{{ FONTAWESOME_STYLE }}  fa-map-location-dot"></i>');
         var $span = document.createElement('span');
         $span.setAttribute('class', '');
-        $span.innerText = o['objectTitle'];
+        $span.textContent = o['objectTitle'];
         var $li = document.createElement('li');
         var $a = document.createElement('a').setAttribute('href', o['editPage']);
         $a.append($i);

@@ -2,7 +2,7 @@
                 {% if 'Page' == classApiMethodMethod -%}
                 <form class="subgrid-2col " id="PageForm_pk">
                   {% endif -%}
-                  <wa-input
+                  <wa-input with-clear
                       readonly
                       placeholder="[Long] primary key"
                       label="primary key"
@@ -159,7 +159,7 @@
                 {% if 'Page' == classApiMethodMethod -%}
                 <form class="subgrid-2col " id="PageForm_name">
                   {% endif -%}
-                  <wa-input
+                  <wa-input with-clear
                       {% if authForWriteBool == true %}clearable{% else %}readonly{% endif %}
                       placeholder="[String] cluster name"
                       label="cluster name"

@@ -4,6 +4,11 @@
 
           {% block htmBodyGraphLocationAiNodePage -%}
           {% if resultCount > 0 -%}
+          {%- if result is defined -%}
+            <wa-button onclick="flyToModel(window.mapAiNode, window.result.location.coordinates[0], window.result.location.coordinates[1], parseFloat(window.result.), 50); ">
+              fly to theAI node
+            </wa-button>
+          {%- endif -%}
           <div id="htmBodyGraphLocationAiNodePage" class="htmBodyGraphLocation "></div>
           {% endif -%}
           {% endblock htmBodyGraphLocationAiNodePage -%}

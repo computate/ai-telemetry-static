@@ -209,83 +209,6 @@ Promise.all([
     facetStatsChange('GpuDevice', 'classCanonicalName', false);
   });
 
-  document.querySelector('#pageSelectSortGpuDevice_classCanonicalNames')?.addEventListener('change', (event) => {
-    sort('GpuDevice', 'classCanonicalNames', event.currentTarget.value);
-  });
-
-  document.querySelector('#pageStatsGpuDevice_classCanonicalNames')?.addEventListener('wa-show', (event) => {
-    facetStatsChange('GpuDevice', 'classCanonicalNames', true);
-  });
-  document.querySelector('#pageStatsGpuDevice_classCanonicalNames')?.addEventListener('wa-hide', (event) => {
-    facetStatsChange('GpuDevice', 'classCanonicalNames', false);
-  });
-
-  document.querySelector('#pageSelectSortGpuDevice_objectTitle')?.addEventListener('change', (event) => {
-    sort('GpuDevice', 'objectTitle', event.currentTarget.value);
-  });
-
-  document.querySelector('#pageStatsGpuDevice_objectTitle')?.addEventListener('wa-show', (event) => {
-    facetStatsChange('GpuDevice', 'objectTitle', true);
-  });
-  document.querySelector('#pageStatsGpuDevice_objectTitle')?.addEventListener('wa-hide', (event) => {
-    facetStatsChange('GpuDevice', 'objectTitle', false);
-  });
-
-  document.querySelector('#pageSelectSortGpuDevice_apiUrl')?.addEventListener('change', (event) => {
-    sort('GpuDevice', 'apiUrl', event.currentTarget.value);
-  });
-
-  document.querySelector('#pageStatsGpuDevice_apiUrl')?.addEventListener('wa-show', (event) => {
-    facetStatsChange('GpuDevice', 'apiUrl', true);
-  });
-  document.querySelector('#pageStatsGpuDevice_apiUrl')?.addEventListener('wa-hide', (event) => {
-    facetStatsChange('GpuDevice', 'apiUrl', false);
-  });
-
-  document.querySelector('#pageSelectSortGpuDevice_displayPage')?.addEventListener('change', (event) => {
-    sort('GpuDevice', 'displayPage', event.currentTarget.value);
-  });
-
-  document.querySelector('#pageStatsGpuDevice_displayPage')?.addEventListener('wa-show', (event) => {
-    facetStatsChange('GpuDevice', 'displayPage', true);
-  });
-  document.querySelector('#pageStatsGpuDevice_displayPage')?.addEventListener('wa-hide', (event) => {
-    facetStatsChange('GpuDevice', 'displayPage', false);
-  });
-
-  document.querySelector('#pageSelectSortGpuDevice_download')?.addEventListener('change', (event) => {
-    sort('GpuDevice', 'download', event.currentTarget.value);
-  });
-
-  document.querySelector('#pageStatsGpuDevice_download')?.addEventListener('wa-show', (event) => {
-    facetStatsChange('GpuDevice', 'download', true);
-  });
-  document.querySelector('#pageStatsGpuDevice_download')?.addEventListener('wa-hide', (event) => {
-    facetStatsChange('GpuDevice', 'download', false);
-  });
-
-  document.querySelector('#pageSelectSortGpuDevice_objectSuggest')?.addEventListener('change', (event) => {
-    sort('GpuDevice', 'objectSuggest', event.currentTarget.value);
-  });
-
-  document.querySelector('#pageStatsGpuDevice_objectSuggest')?.addEventListener('wa-show', (event) => {
-    facetStatsChange('GpuDevice', 'objectSuggest', true);
-  });
-  document.querySelector('#pageStatsGpuDevice_objectSuggest')?.addEventListener('wa-hide', (event) => {
-    facetStatsChange('GpuDevice', 'objectSuggest', false);
-  });
-
-  document.querySelector('#pageSelectSortGpuDevice_solrId')?.addEventListener('change', (event) => {
-    sort('GpuDevice', 'solrId', event.currentTarget.value);
-  });
-
-  document.querySelector('#pageStatsGpuDevice_solrId')?.addEventListener('wa-show', (event) => {
-    facetStatsChange('GpuDevice', 'solrId', true);
-  });
-  document.querySelector('#pageStatsGpuDevice_solrId')?.addEventListener('wa-hide', (event) => {
-    facetStatsChange('GpuDevice', 'solrId', false);
-  });
-
   document.querySelector('#pageSelectSortGpuDevice_classSimpleName')?.addEventListener('change', (event) => {
     sort('GpuDevice', 'classSimpleName', event.currentTarget.value);
   });
@@ -295,6 +218,17 @@ Promise.all([
   });
   document.querySelector('#pageStatsGpuDevice_classSimpleName')?.addEventListener('wa-hide', (event) => {
     facetStatsChange('GpuDevice', 'classSimpleName', false);
+  });
+
+  document.querySelector('#pageSelectSortGpuDevice_classCanonicalNames')?.addEventListener('change', (event) => {
+    sort('GpuDevice', 'classCanonicalNames', event.currentTarget.value);
+  });
+
+  document.querySelector('#pageStatsGpuDevice_classCanonicalNames')?.addEventListener('wa-show', (event) => {
+    facetStatsChange('GpuDevice', 'classCanonicalNames', true);
+  });
+  document.querySelector('#pageStatsGpuDevice_classCanonicalNames')?.addEventListener('wa-hide', (event) => {
+    facetStatsChange('GpuDevice', 'classCanonicalNames', false);
   });
 
   document.querySelector('#pageSelectSortGpuDevice_sessionId')?.addEventListener('change', (event) => {
@@ -330,6 +264,39 @@ Promise.all([
     facetStatsChange('GpuDevice', 'saves', false);
   });
 
+  document.querySelector('#pageSelectSortGpuDevice_objectTitle')?.addEventListener('change', (event) => {
+    sort('GpuDevice', 'objectTitle', event.currentTarget.value);
+  });
+
+  document.querySelector('#pageStatsGpuDevice_objectTitle')?.addEventListener('wa-show', (event) => {
+    facetStatsChange('GpuDevice', 'objectTitle', true);
+  });
+  document.querySelector('#pageStatsGpuDevice_objectTitle')?.addEventListener('wa-hide', (event) => {
+    facetStatsChange('GpuDevice', 'objectTitle', false);
+  });
+
+  document.querySelector('#pageSelectSortGpuDevice_apiUrl')?.addEventListener('change', (event) => {
+    sort('GpuDevice', 'apiUrl', event.currentTarget.value);
+  });
+
+  document.querySelector('#pageStatsGpuDevice_apiUrl')?.addEventListener('wa-show', (event) => {
+    facetStatsChange('GpuDevice', 'apiUrl', true);
+  });
+  document.querySelector('#pageStatsGpuDevice_apiUrl')?.addEventListener('wa-hide', (event) => {
+    facetStatsChange('GpuDevice', 'apiUrl', false);
+  });
+
+  document.querySelector('#pageSelectSortGpuDevice_displayPage')?.addEventListener('change', (event) => {
+    sort('GpuDevice', 'displayPage', event.currentTarget.value);
+  });
+
+  document.querySelector('#pageStatsGpuDevice_displayPage')?.addEventListener('wa-show', (event) => {
+    facetStatsChange('GpuDevice', 'displayPage', true);
+  });
+  document.querySelector('#pageStatsGpuDevice_displayPage')?.addEventListener('wa-hide', (event) => {
+    facetStatsChange('GpuDevice', 'displayPage', false);
+  });
+
   document.querySelector('#pageSelectSortGpuDevice_editPage')?.addEventListener('change', (event) => {
     sort('GpuDevice', 'editPage', event.currentTarget.value);
   });
@@ -352,6 +319,28 @@ Promise.all([
     facetStatsChange('GpuDevice', 'userPage', false);
   });
 
+  document.querySelector('#pageSelectSortGpuDevice_download')?.addEventListener('change', (event) => {
+    sort('GpuDevice', 'download', event.currentTarget.value);
+  });
+
+  document.querySelector('#pageStatsGpuDevice_download')?.addEventListener('wa-show', (event) => {
+    facetStatsChange('GpuDevice', 'download', true);
+  });
+  document.querySelector('#pageStatsGpuDevice_download')?.addEventListener('wa-hide', (event) => {
+    facetStatsChange('GpuDevice', 'download', false);
+  });
+
+  document.querySelector('#pageSelectSortGpuDevice_objectSuggest')?.addEventListener('change', (event) => {
+    sort('GpuDevice', 'objectSuggest', event.currentTarget.value);
+  });
+
+  document.querySelector('#pageStatsGpuDevice_objectSuggest')?.addEventListener('wa-show', (event) => {
+    facetStatsChange('GpuDevice', 'objectSuggest', true);
+  });
+  document.querySelector('#pageStatsGpuDevice_objectSuggest')?.addEventListener('wa-hide', (event) => {
+    facetStatsChange('GpuDevice', 'objectSuggest', false);
+  });
+
   document.querySelector('#pageSelectSortGpuDevice_objectText')?.addEventListener('change', (event) => {
     sort('GpuDevice', 'objectText', event.currentTarget.value);
   });
@@ -361,6 +350,17 @@ Promise.all([
   });
   document.querySelector('#pageStatsGpuDevice_objectText')?.addEventListener('wa-hide', (event) => {
     facetStatsChange('GpuDevice', 'objectText', false);
+  });
+
+  document.querySelector('#pageSelectSortGpuDevice_solrId')?.addEventListener('change', (event) => {
+    sort('GpuDevice', 'solrId', event.currentTarget.value);
+  });
+
+  document.querySelector('#pageStatsGpuDevice_solrId')?.addEventListener('wa-show', (event) => {
+    facetStatsChange('GpuDevice', 'solrId', true);
+  });
+  document.querySelector('#pageStatsGpuDevice_solrId')?.addEventListener('wa-hide', (event) => {
+    facetStatsChange('GpuDevice', 'solrId', false);
   });
 
   document.querySelector('#pageSelectSortGpuDevice_hubResource')?.addEventListener('change', (event) => {
@@ -767,24 +767,6 @@ Promise.all([
           document.querySelector('#pageFacetRangeEndGpuDevice_displayPage')?.addEventListener('change', (event) => {
             facetRangeEndChange('GpuDevice', event.currentTarget);
           });
-          document.querySelector('#fqGpuDevice_download')?.addEventListener('change', (event) => {
-            fqChange('GpuDevice', event.currentTarget, facetChangeGpuDeviceSuccess, facetChangeGpuDeviceError);
-          });
-          document.querySelector('#buttonFacetGpuDevice_download')?.addEventListener('click', (event) => {
-            facetFieldChange('GpuDevice', event.currentTarget);
-          });
-          document.querySelector('#pageFacetPivotGpuDevice_download')?.addEventListener('change', (event) => {
-            facetPivotChange('GpuDevice', event.currentTarget);
-          });
-          document.querySelector('#pageFacetRangeGapGpuDevice_download')?.addEventListener('change', (event) => {
-            facetRangeGapChange('GpuDevice', event.currentTarget);
-          });
-          document.querySelector('#pageFacetRangeStartGpuDevice_download')?.addEventListener('change', (event) => {
-            facetRangeStartChange('GpuDevice', event.currentTarget);
-          });
-          document.querySelector('#pageFacetRangeEndGpuDevice_download')?.addEventListener('change', (event) => {
-            facetRangeEndChange('GpuDevice', event.currentTarget);
-          });
           document.querySelector('#fqGpuDevice_editPage')?.addEventListener('change', (event) => {
             fqChange('GpuDevice', event.currentTarget, facetChangeGpuDeviceSuccess, facetChangeGpuDeviceError);
           });
@@ -819,6 +801,24 @@ Promise.all([
             facetRangeStartChange('GpuDevice', event.currentTarget);
           });
           document.querySelector('#pageFacetRangeEndGpuDevice_userPage')?.addEventListener('change', (event) => {
+            facetRangeEndChange('GpuDevice', event.currentTarget);
+          });
+          document.querySelector('#fqGpuDevice_download')?.addEventListener('change', (event) => {
+            fqChange('GpuDevice', event.currentTarget, facetChangeGpuDeviceSuccess, facetChangeGpuDeviceError);
+          });
+          document.querySelector('#buttonFacetGpuDevice_download')?.addEventListener('click', (event) => {
+            facetFieldChange('GpuDevice', event.currentTarget);
+          });
+          document.querySelector('#pageFacetPivotGpuDevice_download')?.addEventListener('change', (event) => {
+            facetPivotChange('GpuDevice', event.currentTarget);
+          });
+          document.querySelector('#pageFacetRangeGapGpuDevice_download')?.addEventListener('change', (event) => {
+            facetRangeGapChange('GpuDevice', event.currentTarget);
+          });
+          document.querySelector('#pageFacetRangeStartGpuDevice_download')?.addEventListener('change', (event) => {
+            facetRangeStartChange('GpuDevice', event.currentTarget);
+          });
+          document.querySelector('#pageFacetRangeEndGpuDevice_download')?.addEventListener('change', (event) => {
             facetRangeEndChange('GpuDevice', event.currentTarget);
           });
           document.querySelector('#fqGpuDevice_gpuDeviceResource')?.addEventListener('change', (event) => {

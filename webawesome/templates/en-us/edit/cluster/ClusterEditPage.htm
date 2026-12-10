@@ -119,6 +119,10 @@
     Observability dashboard for cluster {{ result.clusterName }}
   </div>
   <div class="wa-stack ">
+    <div class="wa-grid ">
+      {{ dashboardCard('visualization-openshift-downtime', 'OpenShift Container Platform downtime', min=0, max=1) }}
+      {{ dashboardCard('visualization-node-status-unknown', 'Node status unknown', min=0, max=1) }}
+    </div>
     <div class="wa-stack ">
       <div>
         <wa-button variant="brand" href="{{ SITE_BASE_URL }}/en-us/search/project?fq={{ 'hubId:' + result.hubId | urlencode() }}&fq={{ 'clusterName:' + result.clusterName | urlencode() }}&facet.field=hubId&facet.field=clusterName">
@@ -203,7 +207,9 @@
       <script>
         {{ updateDashboardsFunctionStart() }}
           Promise.all([
-            {{ dashboardPromise('visualization-cluster-memory-bytes') }}
+            {{ dashboardPromise('visualization-openshift-downtime') }}
+            , {{ dashboardPromise('visualization-node-status-unknown') }}
+            , {{ dashboardPromise('visualization-cluster-memory-bytes') }}
             , {{ dashboardPromise('visualization-cluster-cpu-bytes') }}
             , queryGpuNodesTotal()
             , queryGpuDevicesByNode()
@@ -217,13 +223,46 @@
         {{ updateDashboardsFunctionEnd() }}
 
         {{ hubClusterProjectDashboardAsyncFunction(
+          divId='visualization-openshift-downtime'
+          , classSimpleName='Cluster'
+          , legendTitle='Clusters'
+          , metricPrefix='acm_managed_cluster_labels{'
+          , metricMiddle='} unless on(cluster) count by (cluster) (kube_node_status_condition{'
+          , metricSuffix='})'
+          , modelVar='clusterNameMetrics'
+          , timeZone=timeZone
+          , yLabelSuffix=' downtime'
+          , datasetLabel='${result.metric.cluster} cluster in ${hubId}'
+          , metricLabels=['hub', 'cluster']
+          , displayLabels=['hub', 'cluster']
+          , fill=true
+          , colors=['red']
+        ) }}
+
+        {{ hubClusterProjectDashboardAsyncFunction(
+          divId='visualization-node-status-unknown'
+          , classSimpleName='Cluster'
+          , legendTitle='Clusters'
+          , metricPrefix='count by (cluster) (kube_node_status_condition{status="unknown", condition="Ready", '
+          , metricSuffix='} == 1)'
+          , modelVar='clusterNameMetrics'
+          , timeZone=timeZone
+          , yLabelSuffix='unknown'
+          , datasetLabel='${result.metric.cluster} cluster in ${hubId}'
+          , metricLabels=['hub', 'cluster']
+          , displayLabels=['hub', 'cluster']
+          , fill=true
+          , colors=['red']
+        ) }}
+
+        {{ hubClusterProjectDashboardAsyncFunction(
           divId='visualization-cluster-memory-bytes'
           , classSimpleName='Cluster'
           , legendTitle='Clusters'
           , metricPrefix='cluster:memory_usage_bytes:sum{'
           , metricMiddle='} / on(cluster) cluster:capacity_memory_bytes:sum{label_node_role_kubernetes_io!="master", '
           , metricSuffix='}'
-          , modelVar='clusterName'
+          , modelVar='clusterNameMetrics'
           , timeZone=timeZone
           , formatPercent=true
           , yLabelSuffix='% memory total'
@@ -239,7 +278,7 @@
           , metricPrefix='cluster:cpu_usage_cores:sum{'
           , metricMiddle='} / on(cluster) sum by (cluster) (cluster:capacity_cpu_cores:sum{label_node_role_kubernetes_io!="master", '
           , metricSuffix='})'
-          , modelVar='clusterName'
+          , modelVar='clusterNameMetrics'
           , timeZone=timeZone
           , formatPercent=true
           , yLabelSuffix='% CPU total'
@@ -254,7 +293,7 @@
           , legendTitle='Clusters'
           , metricPrefix='max(DCGM_FI_DEV_MEMORY_TEMP{'
           , metricSuffix='} * 1.8 + 32) by (cluster,Hostname)'
-          , modelVar='clusterName'
+          , modelVar='clusterNameMetrics'
           , timeZone=timeZone
           , yLabelSuffix='GPU temperature in F°'
           , datasetLabel='${result.metric.Hostname} node in ${result.metric.cluster} cluster in ${hubId}'
@@ -268,7 +307,7 @@
           , legendTitle='Clusters'
           , metricPrefix='sum(DCGM_FI_DEV_GPU_UTIL{'
           , metricSuffix='} / 100) by (cluster,Hostname)'
-          , modelVar='clusterName'
+          , modelVar='clusterNameMetrics'
           , timeZone=timeZone
           , tickFormat='.0%'
           , yLabelSuffix='number of GPUs utilized'
@@ -283,7 +322,7 @@
           , legendTitle='Clusters'
           , metricPrefix='sum(DCGM_FI_DEV_GPU_UTIL{'
           , metricSuffix='} / 100) by (cluster,exported_namespace,Hostname)'
-          , modelVar='clusterName'
+          , modelVar='clusterNameMetrics'
           , timeZone=timeZone
           , tickFormat='.0%'
           , yLabelSuffix='number of GPUs utilized'

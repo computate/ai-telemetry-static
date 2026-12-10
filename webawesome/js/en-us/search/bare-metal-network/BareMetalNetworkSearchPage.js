@@ -440,83 +440,6 @@ Promise.all([
     facetStatsChange('BareMetalNetwork', 'classCanonicalName', false);
   });
 
-  document.querySelector('#pageSelectSortBareMetalNetwork_classCanonicalNames')?.addEventListener('change', (event) => {
-    sort('BareMetalNetwork', 'classCanonicalNames', event.currentTarget.value);
-  });
-
-  document.querySelector('#pageStatsBareMetalNetwork_classCanonicalNames')?.addEventListener('wa-show', (event) => {
-    facetStatsChange('BareMetalNetwork', 'classCanonicalNames', true);
-  });
-  document.querySelector('#pageStatsBareMetalNetwork_classCanonicalNames')?.addEventListener('wa-hide', (event) => {
-    facetStatsChange('BareMetalNetwork', 'classCanonicalNames', false);
-  });
-
-  document.querySelector('#pageSelectSortBareMetalNetwork_objectTitle')?.addEventListener('change', (event) => {
-    sort('BareMetalNetwork', 'objectTitle', event.currentTarget.value);
-  });
-
-  document.querySelector('#pageStatsBareMetalNetwork_objectTitle')?.addEventListener('wa-show', (event) => {
-    facetStatsChange('BareMetalNetwork', 'objectTitle', true);
-  });
-  document.querySelector('#pageStatsBareMetalNetwork_objectTitle')?.addEventListener('wa-hide', (event) => {
-    facetStatsChange('BareMetalNetwork', 'objectTitle', false);
-  });
-
-  document.querySelector('#pageSelectSortBareMetalNetwork_apiUrl')?.addEventListener('change', (event) => {
-    sort('BareMetalNetwork', 'apiUrl', event.currentTarget.value);
-  });
-
-  document.querySelector('#pageStatsBareMetalNetwork_apiUrl')?.addEventListener('wa-show', (event) => {
-    facetStatsChange('BareMetalNetwork', 'apiUrl', true);
-  });
-  document.querySelector('#pageStatsBareMetalNetwork_apiUrl')?.addEventListener('wa-hide', (event) => {
-    facetStatsChange('BareMetalNetwork', 'apiUrl', false);
-  });
-
-  document.querySelector('#pageSelectSortBareMetalNetwork_displayPage')?.addEventListener('change', (event) => {
-    sort('BareMetalNetwork', 'displayPage', event.currentTarget.value);
-  });
-
-  document.querySelector('#pageStatsBareMetalNetwork_displayPage')?.addEventListener('wa-show', (event) => {
-    facetStatsChange('BareMetalNetwork', 'displayPage', true);
-  });
-  document.querySelector('#pageStatsBareMetalNetwork_displayPage')?.addEventListener('wa-hide', (event) => {
-    facetStatsChange('BareMetalNetwork', 'displayPage', false);
-  });
-
-  document.querySelector('#pageSelectSortBareMetalNetwork_download')?.addEventListener('change', (event) => {
-    sort('BareMetalNetwork', 'download', event.currentTarget.value);
-  });
-
-  document.querySelector('#pageStatsBareMetalNetwork_download')?.addEventListener('wa-show', (event) => {
-    facetStatsChange('BareMetalNetwork', 'download', true);
-  });
-  document.querySelector('#pageStatsBareMetalNetwork_download')?.addEventListener('wa-hide', (event) => {
-    facetStatsChange('BareMetalNetwork', 'download', false);
-  });
-
-  document.querySelector('#pageSelectSortBareMetalNetwork_objectSuggest')?.addEventListener('change', (event) => {
-    sort('BareMetalNetwork', 'objectSuggest', event.currentTarget.value);
-  });
-
-  document.querySelector('#pageStatsBareMetalNetwork_objectSuggest')?.addEventListener('wa-show', (event) => {
-    facetStatsChange('BareMetalNetwork', 'objectSuggest', true);
-  });
-  document.querySelector('#pageStatsBareMetalNetwork_objectSuggest')?.addEventListener('wa-hide', (event) => {
-    facetStatsChange('BareMetalNetwork', 'objectSuggest', false);
-  });
-
-  document.querySelector('#pageSelectSortBareMetalNetwork_solrId')?.addEventListener('change', (event) => {
-    sort('BareMetalNetwork', 'solrId', event.currentTarget.value);
-  });
-
-  document.querySelector('#pageStatsBareMetalNetwork_solrId')?.addEventListener('wa-show', (event) => {
-    facetStatsChange('BareMetalNetwork', 'solrId', true);
-  });
-  document.querySelector('#pageStatsBareMetalNetwork_solrId')?.addEventListener('wa-hide', (event) => {
-    facetStatsChange('BareMetalNetwork', 'solrId', false);
-  });
-
   document.querySelector('#pageSelectSortBareMetalNetwork_classSimpleName')?.addEventListener('change', (event) => {
     sort('BareMetalNetwork', 'classSimpleName', event.currentTarget.value);
   });
@@ -526,6 +449,17 @@ Promise.all([
   });
   document.querySelector('#pageStatsBareMetalNetwork_classSimpleName')?.addEventListener('wa-hide', (event) => {
     facetStatsChange('BareMetalNetwork', 'classSimpleName', false);
+  });
+
+  document.querySelector('#pageSelectSortBareMetalNetwork_classCanonicalNames')?.addEventListener('change', (event) => {
+    sort('BareMetalNetwork', 'classCanonicalNames', event.currentTarget.value);
+  });
+
+  document.querySelector('#pageStatsBareMetalNetwork_classCanonicalNames')?.addEventListener('wa-show', (event) => {
+    facetStatsChange('BareMetalNetwork', 'classCanonicalNames', true);
+  });
+  document.querySelector('#pageStatsBareMetalNetwork_classCanonicalNames')?.addEventListener('wa-hide', (event) => {
+    facetStatsChange('BareMetalNetwork', 'classCanonicalNames', false);
   });
 
   document.querySelector('#pageSelectSortBareMetalNetwork_sessionId')?.addEventListener('change', (event) => {
@@ -561,6 +495,39 @@ Promise.all([
     facetStatsChange('BareMetalNetwork', 'saves', false);
   });
 
+  document.querySelector('#pageSelectSortBareMetalNetwork_objectTitle')?.addEventListener('change', (event) => {
+    sort('BareMetalNetwork', 'objectTitle', event.currentTarget.value);
+  });
+
+  document.querySelector('#pageStatsBareMetalNetwork_objectTitle')?.addEventListener('wa-show', (event) => {
+    facetStatsChange('BareMetalNetwork', 'objectTitle', true);
+  });
+  document.querySelector('#pageStatsBareMetalNetwork_objectTitle')?.addEventListener('wa-hide', (event) => {
+    facetStatsChange('BareMetalNetwork', 'objectTitle', false);
+  });
+
+  document.querySelector('#pageSelectSortBareMetalNetwork_apiUrl')?.addEventListener('change', (event) => {
+    sort('BareMetalNetwork', 'apiUrl', event.currentTarget.value);
+  });
+
+  document.querySelector('#pageStatsBareMetalNetwork_apiUrl')?.addEventListener('wa-show', (event) => {
+    facetStatsChange('BareMetalNetwork', 'apiUrl', true);
+  });
+  document.querySelector('#pageStatsBareMetalNetwork_apiUrl')?.addEventListener('wa-hide', (event) => {
+    facetStatsChange('BareMetalNetwork', 'apiUrl', false);
+  });
+
+  document.querySelector('#pageSelectSortBareMetalNetwork_displayPage')?.addEventListener('change', (event) => {
+    sort('BareMetalNetwork', 'displayPage', event.currentTarget.value);
+  });
+
+  document.querySelector('#pageStatsBareMetalNetwork_displayPage')?.addEventListener('wa-show', (event) => {
+    facetStatsChange('BareMetalNetwork', 'displayPage', true);
+  });
+  document.querySelector('#pageStatsBareMetalNetwork_displayPage')?.addEventListener('wa-hide', (event) => {
+    facetStatsChange('BareMetalNetwork', 'displayPage', false);
+  });
+
   document.querySelector('#pageSelectSortBareMetalNetwork_editPage')?.addEventListener('change', (event) => {
     sort('BareMetalNetwork', 'editPage', event.currentTarget.value);
   });
@@ -583,6 +550,28 @@ Promise.all([
     facetStatsChange('BareMetalNetwork', 'userPage', false);
   });
 
+  document.querySelector('#pageSelectSortBareMetalNetwork_download')?.addEventListener('change', (event) => {
+    sort('BareMetalNetwork', 'download', event.currentTarget.value);
+  });
+
+  document.querySelector('#pageStatsBareMetalNetwork_download')?.addEventListener('wa-show', (event) => {
+    facetStatsChange('BareMetalNetwork', 'download', true);
+  });
+  document.querySelector('#pageStatsBareMetalNetwork_download')?.addEventListener('wa-hide', (event) => {
+    facetStatsChange('BareMetalNetwork', 'download', false);
+  });
+
+  document.querySelector('#pageSelectSortBareMetalNetwork_objectSuggest')?.addEventListener('change', (event) => {
+    sort('BareMetalNetwork', 'objectSuggest', event.currentTarget.value);
+  });
+
+  document.querySelector('#pageStatsBareMetalNetwork_objectSuggest')?.addEventListener('wa-show', (event) => {
+    facetStatsChange('BareMetalNetwork', 'objectSuggest', true);
+  });
+  document.querySelector('#pageStatsBareMetalNetwork_objectSuggest')?.addEventListener('wa-hide', (event) => {
+    facetStatsChange('BareMetalNetwork', 'objectSuggest', false);
+  });
+
   document.querySelector('#pageSelectSortBareMetalNetwork_objectText')?.addEventListener('change', (event) => {
     sort('BareMetalNetwork', 'objectText', event.currentTarget.value);
   });
@@ -592,6 +581,17 @@ Promise.all([
   });
   document.querySelector('#pageStatsBareMetalNetwork_objectText')?.addEventListener('wa-hide', (event) => {
     facetStatsChange('BareMetalNetwork', 'objectText', false);
+  });
+
+  document.querySelector('#pageSelectSortBareMetalNetwork_solrId')?.addEventListener('change', (event) => {
+    sort('BareMetalNetwork', 'solrId', event.currentTarget.value);
+  });
+
+  document.querySelector('#pageStatsBareMetalNetwork_solrId')?.addEventListener('wa-show', (event) => {
+    facetStatsChange('BareMetalNetwork', 'solrId', true);
+  });
+  document.querySelector('#pageStatsBareMetalNetwork_solrId')?.addEventListener('wa-hide', (event) => {
+    facetStatsChange('BareMetalNetwork', 'solrId', false);
   });
           document.querySelector('#fqBareMetalNetwork_created')?.addEventListener('change', (event) => {
             fqChange('BareMetalNetwork', event.currentTarget, facetChangeBareMetalNetworkSuccess, facetChangeBareMetalNetworkError);
@@ -1277,24 +1277,6 @@ Promise.all([
           document.querySelector('#pageFacetRangeEndBareMetalNetwork_displayPage')?.addEventListener('change', (event) => {
             facetRangeEndChange('BareMetalNetwork', event.currentTarget);
           });
-          document.querySelector('#fqBareMetalNetwork_download')?.addEventListener('change', (event) => {
-            fqChange('BareMetalNetwork', event.currentTarget, facetChangeBareMetalNetworkSuccess, facetChangeBareMetalNetworkError);
-          });
-          document.querySelector('#buttonFacetBareMetalNetwork_download')?.addEventListener('click', (event) => {
-            facetFieldChange('BareMetalNetwork', event.currentTarget);
-          });
-          document.querySelector('#pageFacetPivotBareMetalNetwork_download')?.addEventListener('change', (event) => {
-            facetPivotChange('BareMetalNetwork', event.currentTarget);
-          });
-          document.querySelector('#pageFacetRangeGapBareMetalNetwork_download')?.addEventListener('change', (event) => {
-            facetRangeGapChange('BareMetalNetwork', event.currentTarget);
-          });
-          document.querySelector('#pageFacetRangeStartBareMetalNetwork_download')?.addEventListener('change', (event) => {
-            facetRangeStartChange('BareMetalNetwork', event.currentTarget);
-          });
-          document.querySelector('#pageFacetRangeEndBareMetalNetwork_download')?.addEventListener('change', (event) => {
-            facetRangeEndChange('BareMetalNetwork', event.currentTarget);
-          });
           document.querySelector('#fqBareMetalNetwork_editPage')?.addEventListener('change', (event) => {
             fqChange('BareMetalNetwork', event.currentTarget, facetChangeBareMetalNetworkSuccess, facetChangeBareMetalNetworkError);
           });
@@ -1329,6 +1311,24 @@ Promise.all([
             facetRangeStartChange('BareMetalNetwork', event.currentTarget);
           });
           document.querySelector('#pageFacetRangeEndBareMetalNetwork_userPage')?.addEventListener('change', (event) => {
+            facetRangeEndChange('BareMetalNetwork', event.currentTarget);
+          });
+          document.querySelector('#fqBareMetalNetwork_download')?.addEventListener('change', (event) => {
+            fqChange('BareMetalNetwork', event.currentTarget, facetChangeBareMetalNetworkSuccess, facetChangeBareMetalNetworkError);
+          });
+          document.querySelector('#buttonFacetBareMetalNetwork_download')?.addEventListener('click', (event) => {
+            facetFieldChange('BareMetalNetwork', event.currentTarget);
+          });
+          document.querySelector('#pageFacetPivotBareMetalNetwork_download')?.addEventListener('change', (event) => {
+            facetPivotChange('BareMetalNetwork', event.currentTarget);
+          });
+          document.querySelector('#pageFacetRangeGapBareMetalNetwork_download')?.addEventListener('change', (event) => {
+            facetRangeGapChange('BareMetalNetwork', event.currentTarget);
+          });
+          document.querySelector('#pageFacetRangeStartBareMetalNetwork_download')?.addEventListener('change', (event) => {
+            facetRangeStartChange('BareMetalNetwork', event.currentTarget);
+          });
+          document.querySelector('#pageFacetRangeEndBareMetalNetwork_download')?.addEventListener('change', (event) => {
             facetRangeEndChange('BareMetalNetwork', event.currentTarget);
           });
 });
