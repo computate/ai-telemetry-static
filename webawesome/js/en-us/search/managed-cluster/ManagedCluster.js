@@ -147,7 +147,7 @@ async function websocketManagedClusterInner(apiRequest) {
         inputSolrId = $response.querySelector('.ManagedCluster_Page_solrId');
 
       window.result = JSON.parse($response.querySelector('.pageForm .result')?.value);
-      window.listManagedCluster = JSON.parse($response.querySelector('.pageForm .listManagedCluster')?.value);
+      window.listManagedClusterPage = JSON.parse($response.querySelector('.pageForm .listManagedCluster')?.value);
       jsWebsocketManagedCluster(id, vars, $response);
 
 

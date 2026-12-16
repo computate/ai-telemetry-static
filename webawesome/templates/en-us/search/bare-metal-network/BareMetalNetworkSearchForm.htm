@@ -1,24 +1,25 @@
-{% include en-us/search/bare-metal-network/BareMetalNetworkSearchFormMacros.htm %}
-        {% if 'PATCH' in scopes -%}
-        {{ htmForm_patchBareMetalNetwork() -}}
-        {% endif -%}
-        {% if 'POST' in scopes -%}
-        {% if resultCount >= 1 -%}
-        {{ htmForm_postBareMetalNetwork() -}}
-        {% else -%}
-        {{ htmForm_postBareMetalNetwork() -}}
-        {% endif -%}
-        {% endif -%}
-        {% if 'DELETE' in scopes -%}
-        {% if resultCount >= 1 -%}
-        {{ htmForm_deleteBareMetalNetwork() -}}
-        {% else -%}
-        {% endif -%}
-        {% endif -%}
-        {{ htmForm_putimportBareMetalNetwork() -}}
-        {% if 'DELETE' in scopes -%}
-        {% if resultCount >= 1 -%}
-        {{ htmForm_deletefilterBareMetalNetwork() -}}
-        {% else -%}
-        {% endif -%}
-        {% endif -%}
+
+            {% include en-us/search/bare-metal-network/BareMetalNetworkSearchFormMacros.htm -%}
+            {% if 'PATCH' in scopes -%}
+            {{ htmForm_patchBareMetalNetwork() -}}
+            {% endif -%}
+            {% if 'POST' in scopes -%}
+            {% if resultCount >= 1 -%}
+            {{ htmForm_postBareMetalNetwork() -}}
+            {% else -%}
+            {{ htmForm_postBareMetalNetwork() -}}
+            {% endif -%}
+            {% endif -%}
+            {% if 'DELETE' in scopes -%}
+            {% if resultCount >= 1 -%}
+            {{ htmForm_deleteBareMetalNetwork() -}}
+            {% else -%}
+            {% endif -%}
+            {% endif -%}
+            {{ htmForm_putimportBareMetalNetwork() -}}
+            {% if 'DELETE' in scopes -%}
+            {% if resultCount >= 1 -%}
+            {{ htmForm_deletefilterBareMetalNetwork() -}}
+            {% else -%}
+            {% endif -%}
+            {% endif -%}

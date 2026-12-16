@@ -524,65 +524,186 @@ function populateDashboardDataQuery(panelId, urls, queries, timeQuery) {
 }
 
 // Convert Bytes to human readable data format
-function convertBytes(bytes) {
-  if (!bytes || bytes <= 0 || !isFinite(bytes) || isNaN(bytes)) return '0 B';
+function formatBytes(bytes) {
+  if (bytes === 0) return '0 B';
   var k = 1024;
   var sizes = ['B', 'KiB', 'MiB', 'GiB', 'TiB', 'PiB'];
-  var i = Math.max(0, Math.min(Math.floor(Math.log(bytes) / Math.log(k)), sizes.length - 1));
+  var i = Math.floor(Math.log(bytes) / Math.log(k));
   return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
 }
 
-// Extract hard limit and allocated (used) values from a kube_resourcequota Prometheus instant query response.
-function parseResourceQuota(quotaJson) {
-  var quotaHard = 0;
-  var quotaAllocated = 0;
-  if (quotaJson.status !== 'error' && quotaJson.data && quotaJson.data.result) {
-    quotaJson.data.result.forEach((result) => {
-      var type = result.metric.type;
-      var value = 0;
-      if (result.value && result.value.length > 1) {
-        value = parseFloat(result.value[1]) || 0;
+// Maps
+
+function altitudeToZoom(altitudeInMeters, lat, map) {
+  // Use the public MapLibre API (defaults to ~36.87 degrees if unavailable)
+  const fovDegrees = typeof map.getVerticalFieldOfView === 'function' 
+    ? map.getVerticalFieldOfView() 
+    : 36.86989764584402;
+
+  const fov = (fovDegrees * Math.PI) / 180;
+  const earthCircumference = 40075016.686;
+  const latRad = (lat * Math.PI) / 180;
+  const containerHeight = map.getContainer().clientHeight || 600;
+  
+  const metersPerPixel = (altitudeInMeters * 2 * Math.tan(fov / 2)) / containerHeight;
+  
+  return Math.log2((earthCircumference * Math.cos(latRad)) / (metersPerPixel * 512));
+}
+/**
+ * Flies to a 3D point in the sky, stopping `distanceMeters` away
+ * while keeping the map's current pitch and bearing.
+ *
+ * @param {maplibregl.Map} map - The MapLibre map instance
+ * @param {number} lng - longitude
+ * @param {number} lat - latitude
+ * @param {number} altitudeMeters - altitude in meters above sea level
+ * @param {number} distanceMeters - Distance to stay away from the (e.g., 50)
+ */
+function flyToModel(map, lng, lat, altitudeMeters, distanceMeters = 50) {
+  const pitch = map.getPitch();
+  const bearing = map.getBearing();
+  const pitchRad = (pitch * Math.PI) / 180;
+  const bearingRad = (bearing * Math.PI) / 180;
+
+  // 1. Step 50 meters UP and BACKWARD along your current sightline
+  const verticalOffset = distanceMeters * Math.cos(pitchRad);
+  const horizontalOffset = distanceMeters * Math.sin(pitchRad);
+
+  // Camera altitude is higher than the model
+  const cameraAlt = altitudeMeters + verticalOffset;
+
+  // 2. Calculate camera [lng, lat] behind the model
+  const earthRadius = 6378137;
+  const dNorth = -horizontalOffset * Math.cos(bearingRad);
+  const dEast = -horizontalOffset * Math.sin(bearingRad);
+
+  const cameraLat = lat + (dNorth / earthRadius) * (180 / Math.PI);
+  const cameraLng =
+    lng +
+    ((dEast / earthRadius) * (180 / Math.PI)) / Math.cos((lat * Math.PI) / 180);
+
+  // 3. Calculate exact CameraOptions from the camera's 3D position & angles
+  const cameraOptions = map.calculateCameraOptionsFromCameraLngLatAltRotation(
+    [cameraLng, cameraLat], // Exact camera position in the sky
+    cameraAlt,              // Exact camera altitude in meters
+    bearing,                // Keep current bearing
+    pitch,                  // Keep current pitch
+    0                       // Roll (0 degrees)
+  );
+
+  // 4. Animate smoothly to that exact camera state
+  map.easeTo({
+    ...cameraOptions,
+    duration: 2000,
+    essential: true
+  });
+}
+
+async function updateMapModel(map, result, index, solrIdVar, locationVar, altitudeMetersVar, pitchVar, yawVar, rollVar, rotationVar, gltfPathVar) {
+  // parameters to ensure the model is georeferenced correctly on the map
+  const modelOrigin = [result[locationVar].coordinates[0], result[locationVar].coordinates[1]];
+  const modelAltitude = parseFloat(result[altitudeMetersVar]);
+  const modelRotate = result[rotationVar] || [0, 0, 0];
+
+  const layerId = result[solrIdVar];
+  var customLayer = map.getLayer(layerId);
+  if(!customLayer) {
+    customLayer = window.threeDManager.createLayer({ id: layerId });
+    map.addLayer(customLayer);
+  }
+
+  let originLayerGroup = window.originLayerGroups[layerId];
+  if (!originLayerGroup) {
+    originLayerGroup = new window.THREE.Group();
+    originLayerGroup.matrixAutoUpdate = false; 
+    customLayer.three.getScene().add(originLayerGroup);
+    window.originLayerGroups[layerId] = originLayerGroup;
+  }
+
+  // 1. Calculate the target ECEF matrix with the new altitude
+  const targetMatrix = window.threeDManager.getEcefMatrix({ 
+    point: modelOrigin, 
+    height: modelAltitude 
+  });
+
+  // 2. Animate the matrix transition over 1 second (1000ms)
+  await new Promise((resolve) => {
+    const startPos = new window.THREE.Vector3();
+    const startRot = new window.THREE.Quaternion();
+    const startScale = new window.THREE.Vector3();
+
+    const targetPos = new window.THREE.Vector3();
+    const targetRot = new window.THREE.Quaternion();
+    const targetScale = new window.THREE.Vector3();
+
+    // Decompose current vs target matrices
+    originLayerGroup.matrix.decompose(startPos, startRot, startScale);
+    targetMatrix.decompose(targetPos, targetRot, targetScale);
+
+    const duration = 1000;
+    const startTime = performance.now();
+
+    function animate(currentTime) {
+      const elapsed = currentTime - startTime;
+      const progress = Math.min(elapsed / duration, 1.0);
+      
+      // Cubic ease-out interpolation for a smooth deceleration
+      const easeProgress = 1 - Math.pow(1 - progress, 3);
+
+      startPos.lerp(targetPos, easeProgress);
+      startRot.slerp(targetRot, easeProgress);
+      startScale.lerp(targetScale, easeProgress);
+
+      originLayerGroup.matrix.compose(startPos, startRot, startScale);
+      originLayerGroup.matrixWorldNeedsUpdate = true;
+      map.triggerRepaint();
+
+      if (progress < 1.0) {
+        requestAnimationFrame(animate);
+      } else {
+        resolve(); // Animation finished
       }
-      if (type === 'hard') {
-        quotaHard = value;
-      } else if (type === 'used') {
-        quotaAllocated = value;
+    }
+
+    requestAnimationFrame(animate);
+  });
+
+  // Child group handles local X, Y, and Z rotations
+  let rotationLayerGroup = window.rotationLayerGroups[layerId];
+  if (!rotationLayerGroup) {
+    rotationLayerGroup = new window.THREE.Group();
+    originLayerGroup.add(rotationLayerGroup);
+    window.rotationLayerGroups[layerId] = rotationLayerGroup;
+  }
+  
+  rotationLayerGroup.rotation.set(
+      window.THREE.MathUtils.degToRad(modelRotate[0] || 0),  // X axis (Roll)
+      window.THREE.MathUtils.degToRad(modelRotate[1] || 0),  // Y axis (Pitch)
+      window.THREE.MathUtils.degToRad(modelRotate[2] || 0)   // Z axis (Yaw)
+  );
+
+  // Load GLTF model only if it hasn't been loaded yet for this layer group
+  if (rotationLayerGroup.children.length === 0) {
+    const model = await new window.GLTFLoader().loadAsync(result[gltfPathVar]);
+    rotationLayerGroup.add(model.scene);
+
+    // Add basic lighting to your Three.js scene
+    const ambientLight = new window.THREE.AmbientLight(0xffffff, 1.5);
+    model.scene.add(ambientLight);
+
+    const directionalLight = new window.THREE.DirectionalLight(0xffffff, 2.5);
+    directionalLight.position.set(0, 100, 100);
+    model.scene.add(directionalLight);
+
+    model.scene.traverse((child) => {
+      if (child.isMesh) {
+        child.material.needsUpdate = true;
+        if (child.material.transparent) {
+          child.material.depthWrite = true;
+        }
       }
     });
   }
-  return { quotaHard: quotaHard, quotaAllocated: quotaAllocated };
-}
-
-// Show namespace "Used" and "Allocated" lines as value / quota hard (percent), matching the storage utilization pattern.
-function updateQuotaSummaryDisplay($quotaSection, $usedText, $allocatedText, quotaJson, actualUsed, formatValue) {
-  if (!$quotaSection) {
-    return;
-  }
-  $quotaSection.style.display = 'none';
-  var parsed = parseResourceQuota(quotaJson);
-  if (parsed.quotaHard > 0) {
-    if ($usedText) {
-      var usedPercent = (actualUsed / parsed.quotaHard) * 100;
-      $usedText.innerText = formatValue(actualUsed) + ' / ' + formatValue(parsed.quotaHard) + ' (' + usedPercent.toFixed(1) + '%)';
-    }
-    if ($allocatedText) {
-      var allocatedPercent = (parsed.quotaAllocated / parsed.quotaHard) * 100;
-      $allocatedText.innerText = formatValue(parsed.quotaAllocated) + ' / ' + formatValue(parsed.quotaHard) + ' (' + allocatedPercent.toFixed(1) + '%)';
-    }
-    $quotaSection.style.display = 'block';
-  }
-}
-
-// Build a pod-name to numeric value map from a Prometheus instant query result (per-pod CPU/memory metrics).
-function buildMetricMap(json) {
-  var map = {};
-  if (json.data && json.data.result) {
-    json.data.result.forEach((result) => {
-      var key = result.metric.pod || 'unknown';
-      if (result.value && result.value.length > 1) {
-        map[key] = parseFloat(result.value[1]) || 0;
-      }
-    });
-  }
-  return map;
+  
+  map.triggerRepaint();
 }

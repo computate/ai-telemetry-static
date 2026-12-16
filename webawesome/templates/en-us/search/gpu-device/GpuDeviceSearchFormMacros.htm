@@ -1,3 +1,4 @@
+
                 {% macro inputPkGpuDevicePage(classApiMethodMethod, authForWrite=authForWrite, authForRead=authForRead, idPrefix='', idSuffix='', searchRelated=false) -%}
                 {% if 'Page' == classApiMethodMethod -%}
                 <form class="subgrid-2col " id="PageForm_pk">
@@ -31,11 +32,11 @@
 
                   {% if 'Page' == classApiMethodMethod -%}
                 </form>
-                {%- endif %}{{''}}
+                {% endif -%}{{''}}
                 {% endmacro -%}
 
                 {% macro htmPkGpuDevicePage(classApiMethodMethod, authForWriteBool=false, authForReadBool=false) -%}
-                {{ inputPkGpuDevicePage(classApiMethodMethod=classApiMethodMethod, authForWrite=authForWrite, authForRead=authForRead) }}
+                {{ inputPkGpuDevicePage(classApiMethodMethod=classApiMethodMethod, authForWrite=authForWrite, authForRead=authForRead) -}}
                 {% endmacro -%}
                 {% macro inputCreatedGpuDevicePage(classApiMethodMethod, authForWrite=authForWrite, authForRead=authForRead, idPrefix='', idSuffix='', searchRelated=false) -%}
                 {% if 'Page' == classApiMethodMethod -%}
@@ -51,7 +52,7 @@
                       data-timeformat="MM/dd/yyyy h:mm a '['VV']'"
                       id="GpuDevice_{{classApiMethodMethod}}_created"
                       {% if 'Page' == classApiMethodMethod -%}
-                      value="{%- if "Page" == classApiMethodMethod and result.created is defined %}{{ formatZonedDateTime(result.created, "yyyy-MM-dd'T'HH:mm", defaultLocaleId, defaultZoneId) | e }}{%- endif %}"
+                      value="{% if "Page" == classApiMethodMethod and result.created is defined %}{{ formatZonedDateTime(result.created, "yyyy-MM-dd'T'HH:mm", defaultLocaleId, defaultZoneId) | e }}{% endif %}"
                       {% endif -%}
                       data-gpuDeviceResource={{ result.gpuDeviceResource | tojson }}
                       data-zone="{{ defaultZoneId }}"
@@ -59,7 +60,7 @@
                   </wa-input>
                   {% if 'Page' == classApiMethodMethod -%}
                 </form>
-                {%- endif %}{{''}}
+                {% endif -%}{{''}}
                 {% endmacro -%}
 
                 {% macro htmCreatedGpuDevicePage(classApiMethodMethod, authForWriteBool=false, authForReadBool=false) -%}
@@ -79,7 +80,7 @@
                       data-timeformat="MM/dd/yyyy h:mm a '['VV']'"
                       id="GpuDevice_{{classApiMethodMethod}}_modified"
                       {% if 'Page' == classApiMethodMethod -%}
-                      value="{%- if "Page" == classApiMethodMethod and result.modified is defined %}{{ formatZonedDateTime(result.modified, "yyyy-MM-dd'T'HH:mm", defaultLocaleId, defaultZoneId) | e }}{%- endif %}"
+                      value="{% if "Page" == classApiMethodMethod and result.modified is defined %}{{ formatZonedDateTime(result.modified, "yyyy-MM-dd'T'HH:mm", defaultLocaleId, defaultZoneId) | e }}{% endif %}"
                       {% endif -%}
                       data-gpuDeviceResource={{ result.gpuDeviceResource | tojson }}
                       data-zone="{{ defaultZoneId }}"
@@ -87,7 +88,7 @@
                   </wa-input>
                   {% if 'Page' == classApiMethodMethod -%}
                 </form>
-                {%- endif %}{{''}}
+                {% endif -%}{{''}}
                 {% endmacro -%}
 
                 {% macro htmModifiedGpuDevicePage(classApiMethodMethod, authForWriteBool=false, authForReadBool=false) -%}
@@ -113,7 +114,7 @@
                   <wa-checkbox
                       id="GpuDevice_{{classApiMethodMethod}}_archived"
                       value="true"
-                      {%- else %}{{''}}
+                      {% else -%}{{''}}
                   <wa-select
                       id="GpuDevice_{{classApiMethodMethod}}_archived"
                       {% endif -%}
@@ -145,11 +146,11 @@
                     <wa-option value="true">true</wa-option>
                     <wa-option value="false">false</wa-option>
                   </wa-select>
-                  {%- endif %}{{''}}
-                  {% endif %}{{''}}
+                  {% endif -%}{{''}}
+                  {% endif -%}{{''}}
                   {% if 'Page' == classApiMethodMethod -%}
                 </form>
-                {%- endif %}{{''}}
+                {% endif -%}{{''}}
                 {% endmacro -%}
 
                 {% macro htmArchivedGpuDevicePage(classApiMethodMethod, authForWriteBool=false, authForReadBool=false) -%}
@@ -186,11 +187,11 @@
 
                   {% if 'Page' == classApiMethodMethod -%}
                 </form>
-                {%- endif %}{{''}}
+                {% endif -%}{{''}}
                 {% endmacro -%}
 
                 {% macro htmHubIdGpuDevicePage(classApiMethodMethod, authForWriteBool=false, authForReadBool=false) -%}
-                {{ inputHubIdGpuDevicePage(classApiMethodMethod=classApiMethodMethod, authForWrite=authForWrite, authForRead=authForRead) }}
+                {{ inputHubIdGpuDevicePage(classApiMethodMethod=classApiMethodMethod, authForWrite=authForWrite, authForRead=authForRead) -}}
                 {% endmacro -%}
                 {% macro inputClusterNameGpuDevicePage(classApiMethodMethod, authForWrite=authForWrite, authForRead=authForRead, idPrefix='', idSuffix='', searchRelated=false) -%}
                 {% if 'Page' == classApiMethodMethod -%}
@@ -223,11 +224,11 @@
 
                   {% if 'Page' == classApiMethodMethod -%}
                 </form>
-                {%- endif %}{{''}}
+                {% endif -%}{{''}}
                 {% endmacro -%}
 
                 {% macro htmClusterNameGpuDevicePage(classApiMethodMethod, authForWriteBool=false, authForReadBool=false) -%}
-                {{ inputClusterNameGpuDevicePage(classApiMethodMethod=classApiMethodMethod, authForWrite=authForWrite, authForRead=authForRead) }}
+                {{ inputClusterNameGpuDevicePage(classApiMethodMethod=classApiMethodMethod, authForWrite=authForWrite, authForRead=authForRead) -}}
                 {% endmacro -%}
                 {% macro inputNodeNameGpuDevicePage(classApiMethodMethod, authForWrite=authForWrite, authForRead=authForRead, idPrefix='', idSuffix='', searchRelated=false) -%}
                 {% if 'Page' == classApiMethodMethod -%}
@@ -260,11 +261,11 @@
 
                   {% if 'Page' == classApiMethodMethod -%}
                 </form>
-                {%- endif %}{{''}}
+                {% endif -%}{{''}}
                 {% endmacro -%}
 
                 {% macro htmNodeNameGpuDevicePage(classApiMethodMethod, authForWriteBool=false, authForReadBool=false) -%}
-                {{ inputNodeNameGpuDevicePage(classApiMethodMethod=classApiMethodMethod, authForWrite=authForWrite, authForRead=authForRead) }}
+                {{ inputNodeNameGpuDevicePage(classApiMethodMethod=classApiMethodMethod, authForWrite=authForWrite, authForRead=authForRead) -}}
                 {% endmacro -%}
                 {% macro inputGpuDeviceNumberGpuDevicePage(classApiMethodMethod, authForWrite=authForWrite, authForRead=authForRead, idPrefix='', idSuffix='', searchRelated=false) -%}
                 {% if 'Page' == classApiMethodMethod -%}
@@ -299,11 +300,11 @@
 
                   {% if 'Page' == classApiMethodMethod -%}
                 </form>
-                {%- endif %}{{''}}
+                {% endif -%}{{''}}
                 {% endmacro -%}
 
                 {% macro htmGpuDeviceNumberGpuDevicePage(classApiMethodMethod, authForWriteBool=false, authForReadBool=false) -%}
-                {{ inputGpuDeviceNumberGpuDevicePage(classApiMethodMethod=classApiMethodMethod, authForWrite=authForWrite, authForRead=authForRead) }}
+                {{ inputGpuDeviceNumberGpuDevicePage(classApiMethodMethod=classApiMethodMethod, authForWrite=authForWrite, authForRead=authForRead) -}}
                 {% endmacro -%}
                 {% macro inputModelNameGpuDevicePage(classApiMethodMethod, authForWrite=authForWrite, authForRead=authForRead, idPrefix='', idSuffix='', searchRelated=false) -%}
                 {% if 'Page' == classApiMethodMethod -%}
@@ -336,11 +337,11 @@
 
                   {% if 'Page' == classApiMethodMethod -%}
                 </form>
-                {%- endif %}{{''}}
+                {% endif -%}{{''}}
                 {% endmacro -%}
 
                 {% macro htmModelNameGpuDevicePage(classApiMethodMethod, authForWriteBool=false, authForReadBool=false) -%}
-                {{ inputModelNameGpuDevicePage(classApiMethodMethod=classApiMethodMethod, authForWrite=authForWrite, authForRead=authForRead) }}
+                {{ inputModelNameGpuDevicePage(classApiMethodMethod=classApiMethodMethod, authForWrite=authForWrite, authForRead=authForRead) -}}
                 {% endmacro -%}
                 {% macro inputDescriptionGpuDevicePage(classApiMethodMethod, authForWrite=authForWrite, authForRead=authForRead, idPrefix='', idSuffix='', searchRelated=false) -%}
                 {% if 'Page' == classApiMethodMethod -%}
@@ -373,11 +374,11 @@
 
                   {% if 'Page' == classApiMethodMethod -%}
                 </form>
-                {%- endif %}{{''}}
+                {% endif -%}{{''}}
                 {% endmacro -%}
 
                 {% macro htmDescriptionGpuDevicePage(classApiMethodMethod, authForWriteBool=false, authForReadBool=false) -%}
-                {{ inputDescriptionGpuDevicePage(classApiMethodMethod=classApiMethodMethod, authForWrite=authForWrite, authForRead=authForRead) }}
+                {{ inputDescriptionGpuDevicePage(classApiMethodMethod=classApiMethodMethod, authForWrite=authForWrite, authForRead=authForRead) -}}
                 {% endmacro -%}
                 {% macro inputGpuDeviceUtilizationGpuDevicePage(classApiMethodMethod, authForWrite=authForWrite, authForRead=authForRead, idPrefix='', idSuffix='', searchRelated=false) -%}
                 {% if 'Page' == classApiMethodMethod -%}
@@ -412,11 +413,11 @@
 
                   {% if 'Page' == classApiMethodMethod -%}
                 </form>
-                {%- endif %}{{''}}
+                {% endif -%}{{''}}
                 {% endmacro -%}
 
                 {% macro htmGpuDeviceUtilizationGpuDevicePage(classApiMethodMethod, authForWriteBool=false, authForReadBool=false) -%}
-                {{ inputGpuDeviceUtilizationGpuDevicePage(classApiMethodMethod=classApiMethodMethod, authForWrite=authForWrite, authForRead=authForRead) }}
+                {{ inputGpuDeviceUtilizationGpuDevicePage(classApiMethodMethod=classApiMethodMethod, authForWrite=authForWrite, authForRead=authForRead) -}}
                 {% endmacro -%}
                 {% macro inputIdGpuDevicePage(classApiMethodMethod, authForWrite=authForWrite, authForRead=authForRead, idPrefix='', idSuffix='', searchRelated=false) -%}
                 {% if 'Page' == classApiMethodMethod -%}
@@ -449,11 +450,11 @@
 
                   {% if 'Page' == classApiMethodMethod -%}
                 </form>
-                {%- endif %}{{''}}
+                {% endif -%}{{''}}
                 {% endmacro -%}
 
                 {% macro htmIdGpuDevicePage(classApiMethodMethod, authForWriteBool=false, authForReadBool=false) -%}
-                {{ inputIdGpuDevicePage(classApiMethodMethod=classApiMethodMethod, authForWrite=authForWrite, authForRead=authForRead) }}
+                {{ inputIdGpuDevicePage(classApiMethodMethod=classApiMethodMethod, authForWrite=authForWrite, authForRead=authForRead) -}}
                 {% endmacro -%}
                 {% macro inputNgsildTenantGpuDevicePage(classApiMethodMethod, authForWrite=authForWrite, authForRead=authForRead, idPrefix='', idSuffix='', searchRelated=false) -%}
                 {% if 'Page' == classApiMethodMethod -%}
@@ -486,11 +487,11 @@
 
                   {% if 'Page' == classApiMethodMethod -%}
                 </form>
-                {%- endif %}{{''}}
+                {% endif -%}{{''}}
                 {% endmacro -%}
 
                 {% macro htmNgsildTenantGpuDevicePage(classApiMethodMethod, authForWriteBool=false, authForReadBool=false) -%}
-                {{ inputNgsildTenantGpuDevicePage(classApiMethodMethod=classApiMethodMethod, authForWrite=authForWrite, authForRead=authForRead) }}
+                {{ inputNgsildTenantGpuDevicePage(classApiMethodMethod=classApiMethodMethod, authForWrite=authForWrite, authForRead=authForRead) -}}
                 {% endmacro -%}
                 {% macro inputNgsildPathGpuDevicePage(classApiMethodMethod, authForWrite=authForWrite, authForRead=authForRead, idPrefix='', idSuffix='', searchRelated=false) -%}
                 {% if 'Page' == classApiMethodMethod -%}
@@ -523,11 +524,11 @@
 
                   {% if 'Page' == classApiMethodMethod -%}
                 </form>
-                {%- endif %}{{''}}
+                {% endif -%}{{''}}
                 {% endmacro -%}
 
                 {% macro htmNgsildPathGpuDevicePage(classApiMethodMethod, authForWriteBool=false, authForReadBool=false) -%}
-                {{ inputNgsildPathGpuDevicePage(classApiMethodMethod=classApiMethodMethod, authForWrite=authForWrite, authForRead=authForRead) }}
+                {{ inputNgsildPathGpuDevicePage(classApiMethodMethod=classApiMethodMethod, authForWrite=authForWrite, authForRead=authForRead) -}}
                 {% endmacro -%}
                 {% macro inputNgsildContextGpuDevicePage(classApiMethodMethod, authForWrite=authForWrite, authForRead=authForRead, idPrefix='', idSuffix='', searchRelated=false) -%}
                 {% if 'Page' == classApiMethodMethod -%}
@@ -560,11 +561,11 @@
 
                   {% if 'Page' == classApiMethodMethod -%}
                 </form>
-                {%- endif %}{{''}}
+                {% endif -%}{{''}}
                 {% endmacro -%}
 
                 {% macro htmNgsildContextGpuDevicePage(classApiMethodMethod, authForWriteBool=false, authForReadBool=false) -%}
-                {{ inputNgsildContextGpuDevicePage(classApiMethodMethod=classApiMethodMethod, authForWrite=authForWrite, authForRead=authForRead) }}
+                {{ inputNgsildContextGpuDevicePage(classApiMethodMethod=classApiMethodMethod, authForWrite=authForWrite, authForRead=authForRead) -}}
                 {% endmacro -%}
                 {% macro inputNgsildDataGpuDevicePage(classApiMethodMethod, authForWrite=authForWrite, authForRead=authForRead, idPrefix='', idSuffix='', searchRelated=false) -%}
                 {% if 'Page' == classApiMethodMethod -%}
@@ -597,11 +598,11 @@
 
                   {% if 'Page' == classApiMethodMethod -%}
                 </form>
-                {%- endif %}{{''}}
+                {% endif -%}{{''}}
                 {% endmacro -%}
 
                 {% macro htmNgsildDataGpuDevicePage(classApiMethodMethod, authForWriteBool=false, authForReadBool=false) -%}
-                {{ inputNgsildDataGpuDevicePage(classApiMethodMethod=classApiMethodMethod, authForWrite=authForWrite, authForRead=authForRead) }}
+                {{ inputNgsildDataGpuDevicePage(classApiMethodMethod=classApiMethodMethod, authForWrite=authForWrite, authForRead=authForRead) -}}
                 {% endmacro -%}
                 {% macro inputLocationGpuDevicePage(classApiMethodMethod, authForWrite=authForWrite, authForRead=authForRead, idPrefix='', idSuffix='', searchRelated=false) -%}
                 {% if 'Page' == classApiMethodMethod -%}
@@ -634,37 +635,37 @@
 
                   {% if 'Page' == classApiMethodMethod -%}
                 </form>
-                {%- endif %}{{''}}
+                {% endif -%}{{''}}
                 {% endmacro -%}
 
                 {% macro htmLocationGpuDevicePage(classApiMethodMethod, authForWriteBool=false, authForReadBool=false) -%}
-                {{ inputLocationGpuDevicePage(classApiMethodMethod=classApiMethodMethod, authForWrite=authForWrite, authForRead=authForRead) }}
+                {{ inputLocationGpuDevicePage(classApiMethodMethod=classApiMethodMethod, authForWrite=authForWrite, authForRead=authForRead) -}}
                 {% endmacro -%}
 
-          {% macro htmFormButton_patchGpuDevice() -%}
-          <wa-popup  auto-size="both" placement="top" id="alertButton_patchGpuDevice" duration="5000" closable class="wa-header-l ">
-            <wa-button slot="anchor" variant="brand" slot="footer" type="submit"
-                 id="htmFormButton_patchGpuDevice"
-                >Modify GPU device</wa-button>
-            <wa-badge class="alertPopup" id="alertPopupButton_patchGpuDevice"></wa-badge>
-          </wa-popup>
-          {% endmacro -%}
+                  {% macro htmFormButton_patchGpuDevice() -%}
+                  <wa-popup  auto-size="both" placement="top" id="alertButton_patchGpuDevice" duration="5000" closable class="wa-header-l ">
+                    <wa-button slot="anchor" variant="brand" slot="footer" type="submit"
+                         id="htmFormButton_patchGpuDevice"
+                        >Modify GPU device</wa-button>
+                    <wa-badge class="alertPopup" id="alertPopupButton_patchGpuDevice"></wa-badge>
+                  </wa-popup>
+                  {% endmacro -%}
 
-        {% macro htmForm_patchGpuDevice(idSuffix='', searchRelated=false) -%}
-        <wa-dialog with-header with-footer style="--width: min(64rem, 100vw); " id="patchGpuDeviceDialog" label="Modify GPU device">
-          <form id="htmForm_patchGpuDevice" class="wa-stack round-row primary-smart-border-radius ">
+            {% macro htmForm_patchGpuDevice(idSuffix='', searchRelated=false) -%}
+            <wa-dialog with-header with-footer style="--width: min(64rem, 100vw); " id="patchGpuDeviceDialog" label="Modify GPU device">
+              <form id="htmForm_patchGpuDevice" class="wa-stack round-row primary-smart-border-radius ">
 
             <wa-details open class="pdf-page-break-after HtmRow HtmRow-3 " id="ai-node-details">
               <div slot="summary">
                 <span>AI node details</span>
               </div>
               <div class="grid-with-subgrid-2col ">
-                {{ htmHubIdGpuDevicePage(classApiMethodMethod='PATCH', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) }}
-                {{ htmClusterNameGpuDevicePage(classApiMethodMethod='PATCH', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) }}
-                {{ htmNodeNameGpuDevicePage(classApiMethodMethod='PATCH', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) }}
-                {{ htmGpuDeviceNumberGpuDevicePage(classApiMethodMethod='PATCH', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) }}
-                {{ htmModelNameGpuDevicePage(classApiMethodMethod='PATCH', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) }}
-                {{ htmDescriptionGpuDevicePage(classApiMethodMethod='PATCH', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) }}
+                {{ htmHubIdGpuDevicePage(classApiMethodMethod='PATCH', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) -}}
+                {{ htmClusterNameGpuDevicePage(classApiMethodMethod='PATCH', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) -}}
+                {{ htmNodeNameGpuDevicePage(classApiMethodMethod='PATCH', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) -}}
+                {{ htmGpuDeviceNumberGpuDevicePage(classApiMethodMethod='PATCH', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) -}}
+                {{ htmModelNameGpuDevicePage(classApiMethodMethod='PATCH', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) -}}
+                {{ htmDescriptionGpuDevicePage(classApiMethodMethod='PATCH', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) -}}
               </div>
             </wa-details>
 
@@ -673,7 +674,7 @@
                 <span>GPU device utilization stats</span>
               </div>
               <div class="grid-with-subgrid-2col ">
-                {{ htmGpuDeviceUtilizationGpuDevicePage(classApiMethodMethod='PATCH', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) }}
+                {{ htmGpuDeviceUtilizationGpuDevicePage(classApiMethodMethod='PATCH', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) -}}
               </div>
             </wa-details>
 
@@ -682,47 +683,47 @@
                 <span>NGSI-LD data</span>
               </div>
               <div class="grid-with-subgrid-2col ">
-                {{ htmIdGpuDevicePage(classApiMethodMethod='PATCH', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) }}
-                {{ htmNgsildTenantGpuDevicePage(classApiMethodMethod='PATCH', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) }}
-                {{ htmNgsildPathGpuDevicePage(classApiMethodMethod='PATCH', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) }}
-                {{ htmNgsildContextGpuDevicePage(classApiMethodMethod='PATCH', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) }}
-                {{ htmNgsildDataGpuDevicePage(classApiMethodMethod='PATCH', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) }}
+                {{ htmIdGpuDevicePage(classApiMethodMethod='PATCH', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) -}}
+                {{ htmNgsildTenantGpuDevicePage(classApiMethodMethod='PATCH', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) -}}
+                {{ htmNgsildPathGpuDevicePage(classApiMethodMethod='PATCH', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) -}}
+                {{ htmNgsildContextGpuDevicePage(classApiMethodMethod='PATCH', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) -}}
+                {{ htmNgsildDataGpuDevicePage(classApiMethodMethod='PATCH', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) -}}
               </div>
 
               <div class="grid-with-subgrid-2col ">
-                {{ htmLocationGpuDevicePage(classApiMethodMethod='PATCH', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) }}
+                {{ htmLocationGpuDevicePage(classApiMethodMethod='PATCH', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) -}}
               </div>
             </wa-details>
-            {{ htmFormButton_patchGpuDevice() }}
-          </form>
-        </wa-dialog>
-        {%- endmacro -%}
+                {{ htmFormButton_patchGpuDevice() }}
+              </form>
+            </wa-dialog>
+            {% endmacro -%}
 
-          {% macro htmFormButton_postGpuDevice() -%}
-          <wa-popup  auto-size="both" placement="top" id="alertButton_postGpuDevice" duration="5000" closable class="wa-header-l ">
-            <wa-button slot="anchor" variant="brand" slot="footer" type="submit"
-                 id="htmFormButton_postGpuDevice"
-                >Create a GPU device</wa-button>
-            <wa-badge class="alertPopup" id="alertPopupButton_postGpuDevice"></wa-badge>
-          </wa-popup>
-          {% endmacro -%}
+                  {% macro htmFormButton_postGpuDevice() -%}
+                  <wa-popup  auto-size="both" placement="top" id="alertButton_postGpuDevice" duration="5000" closable class="wa-header-l ">
+                    <wa-button slot="anchor" variant="brand" slot="footer" type="submit"
+                         id="htmFormButton_postGpuDevice"
+                        >Create a GPU device</wa-button>
+                    <wa-badge class="alertPopup" id="alertPopupButton_postGpuDevice"></wa-badge>
+                  </wa-popup>
+                  {% endmacro -%}
 
-        {% macro htmForm_postGpuDevice(idSuffix='', searchRelated=false) -%}
-        <wa-dialog with-header with-footer style="--width: min(64rem, 100vw); " id="postGpuDeviceDialog" label="Create a GPU device">
-          <form id="htmForm_postGpuDevice" class="wa-stack round-row primary-smart-border-radius ">
-            <div>You can override any default values below: </div>
+            {% macro htmForm_postGpuDevice(idSuffix='', searchRelated=false) -%}
+            <wa-dialog with-header with-footer style="--width: min(64rem, 100vw); " id="postGpuDeviceDialog" label="Create a GPU device">
+              <form id="htmForm_postGpuDevice" class="wa-stack round-row primary-smart-border-radius ">
+                <div>You can override any default values below: </div>
 
             <wa-details open class="pdf-page-break-after HtmRow HtmRow-3 " id="ai-node-details">
               <div slot="summary">
                 <span>AI node details</span>
               </div>
               <div class="grid-with-subgrid-2col ">
-                {{ htmHubIdGpuDevicePage(classApiMethodMethod='POST', authForWriteBool=("POST" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) }}
-                {{ htmClusterNameGpuDevicePage(classApiMethodMethod='POST', authForWriteBool=("POST" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) }}
-                {{ htmNodeNameGpuDevicePage(classApiMethodMethod='POST', authForWriteBool=("POST" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) }}
-                {{ htmGpuDeviceNumberGpuDevicePage(classApiMethodMethod='POST', authForWriteBool=("POST" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) }}
-                {{ htmModelNameGpuDevicePage(classApiMethodMethod='POST', authForWriteBool=("POST" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) }}
-                {{ htmDescriptionGpuDevicePage(classApiMethodMethod='POST', authForWriteBool=("POST" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) }}
+                {{ htmHubIdGpuDevicePage(classApiMethodMethod='POST', authForWriteBool=("POST" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) -}}
+                {{ htmClusterNameGpuDevicePage(classApiMethodMethod='POST', authForWriteBool=("POST" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) -}}
+                {{ htmNodeNameGpuDevicePage(classApiMethodMethod='POST', authForWriteBool=("POST" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) -}}
+                {{ htmGpuDeviceNumberGpuDevicePage(classApiMethodMethod='POST', authForWriteBool=("POST" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) -}}
+                {{ htmModelNameGpuDevicePage(classApiMethodMethod='POST', authForWriteBool=("POST" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) -}}
+                {{ htmDescriptionGpuDevicePage(classApiMethodMethod='POST', authForWriteBool=("POST" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) -}}
               </div>
             </wa-details>
 
@@ -731,7 +732,7 @@
                 <span>GPU device utilization stats</span>
               </div>
               <div class="grid-with-subgrid-2col ">
-                {{ htmGpuDeviceUtilizationGpuDevicePage(classApiMethodMethod='POST', authForWriteBool=("POST" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) }}
+                {{ htmGpuDeviceUtilizationGpuDevicePage(classApiMethodMethod='POST', authForWriteBool=("POST" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) -}}
               </div>
             </wa-details>
 
@@ -740,80 +741,80 @@
                 <span>NGSI-LD data</span>
               </div>
               <div class="grid-with-subgrid-2col ">
-                {{ htmIdGpuDevicePage(classApiMethodMethod='POST', authForWriteBool=("POST" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) }}
-                {{ htmNgsildTenantGpuDevicePage(classApiMethodMethod='POST', authForWriteBool=("POST" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) }}
-                {{ htmNgsildPathGpuDevicePage(classApiMethodMethod='POST', authForWriteBool=("POST" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) }}
-                {{ htmNgsildContextGpuDevicePage(classApiMethodMethod='POST', authForWriteBool=("POST" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) }}
-                {{ htmNgsildDataGpuDevicePage(classApiMethodMethod='POST', authForWriteBool=("POST" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) }}
+                {{ htmIdGpuDevicePage(classApiMethodMethod='POST', authForWriteBool=("POST" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) -}}
+                {{ htmNgsildTenantGpuDevicePage(classApiMethodMethod='POST', authForWriteBool=("POST" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) -}}
+                {{ htmNgsildPathGpuDevicePage(classApiMethodMethod='POST', authForWriteBool=("POST" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) -}}
+                {{ htmNgsildContextGpuDevicePage(classApiMethodMethod='POST', authForWriteBool=("POST" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) -}}
+                {{ htmNgsildDataGpuDevicePage(classApiMethodMethod='POST', authForWriteBool=("POST" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) -}}
               </div>
 
               <div class="grid-with-subgrid-2col ">
-                {{ htmLocationGpuDevicePage(classApiMethodMethod='POST', authForWriteBool=("POST" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) }}
+                {{ htmLocationGpuDevicePage(classApiMethodMethod='POST', authForWriteBool=("POST" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) -}}
               </div>
             </wa-details>
-            {{ htmFormButton_postGpuDevice() }}
-          </form>
-        </wa-dialog>
-        {%- endmacro -%}
+                {{ htmFormButton_postGpuDevice() }}
+              </form>
+            </wa-dialog>
+            {% endmacro -%}
 
-          {% macro htmFormButton_deleteGpuDevice() -%}
-          <wa-popup  auto-size="both" placement="top" id="alertButton_deleteGpuDevice" duration="5000" closable class="wa-header-l ">
-            <wa-button slot="anchor" variant="brand" slot="footer" type="submit"
-                 id="htmFormButton_deleteGpuDevice"
-                >Delete GPU device</wa-button>
-            <wa-badge class="alertPopup" id="alertPopupButton_deleteGpuDevice"></wa-badge>
-          </wa-popup>
-          {% endmacro -%}
+                  {% macro htmFormButton_deleteGpuDevice() -%}
+                  <wa-popup  auto-size="both" placement="top" id="alertButton_deleteGpuDevice" duration="5000" closable class="wa-header-l ">
+                    <wa-button slot="anchor" variant="brand" slot="footer" type="submit"
+                         id="htmFormButton_deleteGpuDevice"
+                        >Delete GPU device</wa-button>
+                    <wa-badge class="alertPopup" id="alertPopupButton_deleteGpuDevice"></wa-badge>
+                  </wa-popup>
+                  {% endmacro -%}
 
-        {% macro htmForm_deleteGpuDevice(idSuffix='', searchRelated=false) -%}
-        <wa-dialog with-header with-footer style="--width: min(64rem, 100vw); " id="deleteGpuDeviceDialog" label="Delete GPU device">
-          <form id="htmForm_deleteGpuDevice" class="wa-stack round-row primary-smart-border-radius ">
-            {{ htmFormButton_deleteGpuDevice() }}
-          </form>
-        </wa-dialog>
-        {%- endmacro -%}
+            {% macro htmForm_deleteGpuDevice(idSuffix='', searchRelated=false) -%}
+            <wa-dialog with-header with-footer style="--width: min(64rem, 100vw); " id="deleteGpuDeviceDialog" label="Delete GPU device">
+              <form id="htmForm_deleteGpuDevice" class="wa-stack round-row primary-smart-border-radius ">
+                {{ htmFormButton_deleteGpuDevice() }}
+              </form>
+            </wa-dialog>
+            {% endmacro -%}
 
-          {% macro htmFormButton_putimportGpuDevice() -%}
-          <wa-popup  auto-size="both" placement="top" id="alertButton_putimportGpuDevice" duration="5000" closable class="wa-header-l ">
-            <wa-button slot="anchor" variant="brand" slot="footer" type="submit"
-                 id="htmFormButton_putimportGpuDevice"
-                >Import GPU devices</wa-button>
-            <wa-badge class="alertPopup" id="alertPopupButton_putimportGpuDevice"></wa-badge>
-          </wa-popup>
-          {% endmacro -%}
+                  {% macro htmFormButton_putimportGpuDevice() -%}
+                  <wa-popup  auto-size="both" placement="top" id="alertButton_putimportGpuDevice" duration="5000" closable class="wa-header-l ">
+                    <wa-button slot="anchor" variant="brand" slot="footer" type="submit"
+                         id="htmFormButton_putimportGpuDevice"
+                        >Import GPU devices</wa-button>
+                    <wa-badge class="alertPopup" id="alertPopupButton_putimportGpuDevice"></wa-badge>
+                  </wa-popup>
+                  {% endmacro -%}
 
-        {% macro htmForm_putimportGpuDevice(idSuffix='', searchRelated=false) -%}
-        <wa-dialog with-header with-footer style="--width: min(64rem, 100vw); " id="putimportGpuDeviceDialog" label="Import GPU devices">
-          <form id="htmForm_putimportGpuDevice" class="wa-stack round-row primary-smart-border-radius ">
-            <div>
-              <wa-textarea
-                  class="PUTImport_searchList "
-                  style="height: 300px; "
-                  placeholder="{ 'searchList': [ { 'gpuDeviceResource': ... , 'saves': [ ... ] }, ... ] }"
-                  >
-              </wa-textarea>
-            </div>
-            {{ htmFormButton_putimportGpuDevice() }}
-          </form>
-        </wa-dialog>
-        {%- endmacro -%}
+            {% macro htmForm_putimportGpuDevice(idSuffix='', searchRelated=false) -%}
+            <wa-dialog with-header with-footer style="--width: min(64rem, 100vw); " id="putimportGpuDeviceDialog" label="Import GPU devices">
+              <form id="htmForm_putimportGpuDevice" class="wa-stack round-row primary-smart-border-radius ">
+                <div>
+                  <wa-textarea
+                      class="PUTImport_searchList "
+                      style="height: 300px; "
+                      placeholder="{ 'searchList': [ { 'gpuDeviceResource': ... , 'saves': [ ... ] }, ... ] }"
+                      >
+                  </wa-textarea>
+                </div>
+                {{ htmFormButton_putimportGpuDevice() }}
+              </form>
+            </wa-dialog>
+            {% endmacro -%}
 
-        {% macro htmForm_searchpageGpuDevice(idSuffix='', searchRelated=false) -%}
-        <div with-header with-footer style="--width: min(64rem, 100vw); " id="searchpageGpuDeviceDialog" label="Search GPU devices">
-          <div id="htmForm_searchpageGpuDevice" class="wa-stack round-row primary-smart-border-radius ">
+            {% macro htmForm_searchpageGpuDevice(idSuffix='', searchRelated=false) -%}
+            <div with-header with-footer style="--width: min(64rem, 100vw); " id="searchpageGpuDeviceDialog" label="Search GPU devices">
+              <div id="htmForm_searchpageGpuDevice" class="wa-stack round-row primary-smart-border-radius ">
 
             <wa-details class="{% if CONTENT_TYPE_PDF is defined and CONTENT_TYPE_PDF %}display-none {% endif %}{% if CONTENT_TYPE_PDF is defined and CONTENT_TYPE_PDF %}display-none {% endif %}HtmRow HtmRow-1 " id="primary-key-id-created-modified-archive-details">
               <div slot="summary">
                 <span>primary key, ID, created, modified, archive details</span>
               </div>
               <div class="grid-with-subgrid-2col ">
-                {{ htmPkGpuDevicePage(classApiMethodMethod='Page', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) }}
-                {{ htmCreatedGpuDevicePage(classApiMethodMethod='Page', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) }}
-                {{ htmModifiedGpuDevicePage(classApiMethodMethod='Page', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) }}
+                {{ htmPkGpuDevicePage(classApiMethodMethod='Page', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) -}}
+                {{ htmCreatedGpuDevicePage(classApiMethodMethod='Page', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) -}}
+                {{ htmModifiedGpuDevicePage(classApiMethodMethod='Page', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) -}}
               </div>
 
               <div class="grid-with-subgrid-2col ">
-                {{ htmArchivedGpuDevicePage(classApiMethodMethod='Page', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) }}
+                {{ htmArchivedGpuDevicePage(classApiMethodMethod='Page', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) -}}
               </div>
             </wa-details>
 
@@ -822,12 +823,12 @@
                 <span>AI node details</span>
               </div>
               <div class="grid-with-subgrid-2col ">
-                {{ htmHubIdGpuDevicePage(classApiMethodMethod='Page', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) }}
-                {{ htmClusterNameGpuDevicePage(classApiMethodMethod='Page', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) }}
-                {{ htmNodeNameGpuDevicePage(classApiMethodMethod='Page', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) }}
-                {{ htmGpuDeviceNumberGpuDevicePage(classApiMethodMethod='Page', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) }}
-                {{ htmModelNameGpuDevicePage(classApiMethodMethod='Page', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) }}
-                {{ htmDescriptionGpuDevicePage(classApiMethodMethod='Page', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) }}
+                {{ htmHubIdGpuDevicePage(classApiMethodMethod='Page', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) -}}
+                {{ htmClusterNameGpuDevicePage(classApiMethodMethod='Page', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) -}}
+                {{ htmNodeNameGpuDevicePage(classApiMethodMethod='Page', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) -}}
+                {{ htmGpuDeviceNumberGpuDevicePage(classApiMethodMethod='Page', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) -}}
+                {{ htmModelNameGpuDevicePage(classApiMethodMethod='Page', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) -}}
+                {{ htmDescriptionGpuDevicePage(classApiMethodMethod='Page', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) -}}
               </div>
             </wa-details>
 
@@ -836,7 +837,7 @@
                 <span>GPU device utilization stats</span>
               </div>
               <div class="grid-with-subgrid-2col ">
-                {{ htmGpuDeviceUtilizationGpuDevicePage(classApiMethodMethod='Page', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) }}
+                {{ htmGpuDeviceUtilizationGpuDevicePage(classApiMethodMethod='Page', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) -}}
               </div>
             </wa-details>
 
@@ -845,34 +846,34 @@
                 <span>NGSI-LD data</span>
               </div>
               <div class="grid-with-subgrid-2col ">
-                {{ htmIdGpuDevicePage(classApiMethodMethod='Page', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) }}
-                {{ htmNgsildTenantGpuDevicePage(classApiMethodMethod='Page', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) }}
-                {{ htmNgsildPathGpuDevicePage(classApiMethodMethod='Page', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) }}
-                {{ htmNgsildContextGpuDevicePage(classApiMethodMethod='Page', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) }}
-                {{ htmNgsildDataGpuDevicePage(classApiMethodMethod='Page', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) }}
+                {{ htmIdGpuDevicePage(classApiMethodMethod='Page', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) -}}
+                {{ htmNgsildTenantGpuDevicePage(classApiMethodMethod='Page', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) -}}
+                {{ htmNgsildPathGpuDevicePage(classApiMethodMethod='Page', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) -}}
+                {{ htmNgsildContextGpuDevicePage(classApiMethodMethod='Page', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) -}}
+                {{ htmNgsildDataGpuDevicePage(classApiMethodMethod='Page', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) -}}
               </div>
 
               <div class="grid-with-subgrid-2col ">
-                {{ htmLocationGpuDevicePage(classApiMethodMethod='Page', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) }}
+                {{ htmLocationGpuDevicePage(classApiMethodMethod='Page', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) -}}
               </div>
             </wa-details>
-          </div>
-        </div>
-        {%- endmacro -%}
+              </div>
+            </div>
+            {% endmacro -%}
 
-          {% macro htmFormButton_deletefilterGpuDevice() -%}
-          <wa-popup  auto-size="both" placement="top" id="alertButton_deletefilterGpuDevice" duration="5000" closable class="wa-header-l ">
-            <wa-button slot="anchor" variant="brand" slot="footer" type="submit"
-                 id="htmFormButton_deletefilterGpuDevice"
-                >Delete GPU device</wa-button>
-            <wa-badge class="alertPopup" id="alertPopupButton_deletefilterGpuDevice"></wa-badge>
-          </wa-popup>
-          {% endmacro -%}
+                  {% macro htmFormButton_deletefilterGpuDevice() -%}
+                  <wa-popup  auto-size="both" placement="top" id="alertButton_deletefilterGpuDevice" duration="5000" closable class="wa-header-l ">
+                    <wa-button slot="anchor" variant="brand" slot="footer" type="submit"
+                         id="htmFormButton_deletefilterGpuDevice"
+                        >Delete GPU device</wa-button>
+                    <wa-badge class="alertPopup" id="alertPopupButton_deletefilterGpuDevice"></wa-badge>
+                  </wa-popup>
+                  {% endmacro -%}
 
-        {% macro htmForm_deletefilterGpuDevice(idSuffix='', searchRelated=false) -%}
-        <wa-dialog with-header with-footer style="--width: min(64rem, 100vw); " id="deletefilterGpuDeviceDialog" label="Delete GPU device">
-          <form id="htmForm_deletefilterGpuDevice" class="wa-stack round-row primary-smart-border-radius ">
-            {{ htmFormButton_deletefilterGpuDevice() }}
-          </form>
-        </wa-dialog>
-        {%- endmacro -%}
+            {% macro htmForm_deletefilterGpuDevice(idSuffix='', searchRelated=false) -%}
+            <wa-dialog with-header with-footer style="--width: min(64rem, 100vw); " id="deletefilterGpuDeviceDialog" label="Delete GPU device">
+              <form id="htmForm_deletefilterGpuDevice" class="wa-stack round-row primary-smart-border-radius ">
+                {{ htmFormButton_deletefilterGpuDevice() }}
+              </form>
+            </wa-dialog>
+            {% endmacro -%}

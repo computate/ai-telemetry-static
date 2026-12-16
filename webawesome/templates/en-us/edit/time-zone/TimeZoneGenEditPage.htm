@@ -1,61 +1,61 @@
 {% extends "en-us/PageLayout.htm" %}
-{%- block htmTitlePageLayout %}
-{%- block htmTitleTimeZonePage %}
-    <title>{{ result.objectTitle }}</title>
-{%- endblock htmTitleTimeZonePage %}
-{%- endblock htmTitlePageLayout %}
+    {% block htmTitlePageLayout -%}
+    {% block htmTitleTimeZonePage -%}
+    <title>{{ result.objectTitle -}}</title>
+    {% endblock htmTitleTimeZonePage -%}
+    {% endblock htmTitlePageLayout -%}
 
-{%- block htmStylesPageLayout %}
-{{ super() }}
+    {% block htmStylesPageLayout -%}
+    {{ super() -}}
     <link rel="stylesheet" href="{{ staticBaseUrl }}/css/en-us/search/time-zone/TimeZone.css"/>
-{%- block htmStylesTimeZonePage %}
-{%- endblock htmStylesTimeZonePage %}
-{%- endblock htmStylesPageLayout %}
+    {% block htmStylesTimeZonePage -%}
+    {% endblock htmStylesTimeZonePage -%}
+    {% endblock htmStylesPageLayout -%}
 
-{%- block htmStylePageLayout %}
+    {% block htmStylePageLayout -%}
       :root {
-        --site-results-number-of-columns: 4;
+        --site-results-number-of-columns: 8;
       }
-{{ super() }}
-{%- block htmStyleTimeZonePage %}
-{%- endblock htmStyleTimeZonePage %}
-{%- endblock htmStylePageLayout %}
+    {{ super() -}}
+    {% block htmStyleTimeZonePage -%}
+    {% endblock htmStyleTimeZonePage -%}
+    {% endblock htmStylePageLayout -%}
 
-{%- block htmScriptsPageLayout %}
-{{ super() }}
-{%- block htmScriptsTimeZonePage %}
+    {% block htmScriptsPageLayout -%}
+    {{ super() -}}
+    {% block htmScriptsTimeZonePage -%}
     <script src="{{staticBaseUrl}}/js/en-us/search/time-zone/TimeZone.js"></script>
     <script type="module" src="{{staticBaseUrl}}/js/en-us/search/time-zone/TimeZoneSearchPage.js"></script>
     <script type="module" src="{{staticBaseUrl}}/js/en-us/search/time-zone/TimeZoneEditPage.js"></script>
-{%- endblock htmScriptsTimeZonePage %}
-{%- endblock htmScriptsPageLayout %}
+    {% endblock htmScriptsTimeZonePage -%}
+    {% endblock htmScriptsPageLayout -%}
 
-{%- block htmScriptPageLayout %}
-{%- block htmScriptTimeZonePage %}
+    {% block htmScriptPageLayout -%}
+    {% block htmScriptTimeZonePage -%}
     <script>
 
       function jsWebsocketTimeZone(id, vars, $response) {
-{%- block jsWebsocketTimeZonePage %}{%- endblock %}
+        {% block jsWebsocketTimeZonePage %}{% endblock -%}
       }
 
       function jsTooltipTimeZone(e, feature) {
-{%- block jsTooltipTimeZonePage %}{%- endblock %}
+        {% block jsTooltipTimeZonePage %}{% endblock -%}
       }
 
       function htmTooltipTimeZone(feature, layer) {
-        return `{%- block htmTooltipTimeZonePage %}
+        return `{% block htmTooltipTimeZonePage %}
 <h3><i class="{{ classIconCssClasses }}  "></i><a href="${quoteattr(feature.properties.editPage)}">${feature.properties.objectTitle}</a></h3>
-{%- endblock htmTooltipTimeZonePage %}`;
+        {% endblock htmTooltipTimeZonePage -%}{{''}}`;
       }
 
       function facetChangeTimeZoneSuccess(e) {
         var l = e.querySelector('.pageForm .listTimeZone')?.value;
         if(l)
-          window.listTimeZone = JSON.parse(l);
-{% block facetChangeTimeZoneSuccess %}{%- endblock facetTimeZoneSuccess %}
+          window.listTimeZonePage = JSON.parse(l);
+        {% block facetChangeTimeZoneSuccess %}{% endblock facetTimeZoneSuccess -%}{{''}}
       }
       function facetChangeTimeZoneError(e) {
-{% block facetChangeTimeZoneError %}{%- endblock facetTimeZoneError %}
+        {% block facetChangeTimeZoneError %}{% endblock facetTimeZoneError %}{{''}}
       }
 
       function facetSimpleRangeTimeZoneSuccess(e) {
@@ -72,7 +72,7 @@
 {% block facetRangeTimeZoneTimeZoneSuccess %}      facetChangeTimeZoneSuccess(e);{% endblock facetRangeTimeZoneTimeZoneSuccess %}
       }
       function facetRangeTimeZoneTimeZoneError(e) {
-{% block facetRangeTimeZoneTimeZoneError %}      facetChangeTimeZoneError(e);{%- endblock facetRangeTimeZoneTimeZoneError %}
+{% block facetRangeTimeZoneTimeZoneError %}      facetChangeTimeZoneError(e);{% endblock facetRangeTimeZoneTimeZoneError %}
       }
       function facetRangeTimeZoneTimeZone(e) {
         facetRangeTimeZone(e, facetRangeTimeZoneTimeZoneSuccess, facetRangeTimeZoneTimeZoneError);
@@ -82,7 +82,7 @@
 {% block facetRangeGapChangeTimeZoneSuccess %}      facetChangeTimeZoneSuccess(e);{% endblock facetRangeGapChangeTimeZoneSuccess %}
       }
       function facetRangeGapChangeTimeZoneError(e) {
-{% block facetRangeGapChangeTimeZoneError %}      facetChangeTimeZoneError(e);{%- endblock facetRangeGapChangeTimeZoneError %}
+{% block facetRangeGapChangeTimeZoneError %}      facetChangeTimeZoneError(e);{% endblock facetRangeGapChangeTimeZoneError %}
       }
       function facetRangeGapChangeTimeZone(classSimpleName, event) {
         facetRangeGapChange(classSimpleName, event, facetRangeGapChangeTimeZoneSuccess, facetRangeGapChangeTimeZoneError);
@@ -92,7 +92,7 @@
 {% block facetRangeStartChangeTimeZoneSuccess %}      facetChangeTimeZoneSuccess(e);{% endblock facetRangeStartChangeTimeZoneSuccess %}
       }
       function facetRangeStartChangeTimeZoneError(e) {
-{% block facetRangeStartChangeTimeZoneError %}      facetChangeTimeZoneError(e);{%- endblock facetRangeStartChangeTimeZoneError %}
+{% block facetRangeStartChangeTimeZoneError %}      facetChangeTimeZoneError(e);{% endblock facetRangeStartChangeTimeZoneError %}
       }
       function facetRangeStartChangeTimeZone(classSimpleName, event) {
         facetRangeStartChange(classSimpleName, event, facetRangeStartChangeTimeZoneSuccess, facetRangeStartChangeTimeZoneError);
@@ -102,7 +102,7 @@
 {% block facetRangeEndChangeTimeZoneSuccess %}      facetChangeTimeZoneSuccess(e);{% endblock facetRangeEndChangeTimeZoneSuccess %}
       }
       function facetRangeEndChangeTimeZoneError(e) {
-{% block facetRangeEndChangeTimeZoneError %}      facetChangeTimeZoneError(e);{%- endblock facetRangeEndChangeTimeZoneError %}
+{% block facetRangeEndChangeTimeZoneError %}      facetChangeTimeZoneError(e);{% endblock facetRangeEndChangeTimeZoneError %}
       }
       function facetRangeEndChangeTimeZone(classSimpleName, event) {
         facetRangeEndChange(classSimpleName, event, facetRangeEndChangeTimeZoneSuccess, facetRangeEndChangeTimeZoneError);
@@ -114,12 +114,25 @@
       await customElements.whenDefined('wa-data-grid');
       await grid.updateComplete;
       var initialDeparams = deparam(window.location.search ? window.location.search.substring(1) : window.location.search);
-      grid.data = window.listTimeZone;
+      grid.data = window.listTimeZonePage;
       grid.columns = [
-        { id: 'id', field: 'id', name: 'id', label: 'id', sortable: true, filterable: true             },
-        { id: 'abbreviation', field: 'abbreviation', name: 'abbreviation', label: 'abbreviation', sortable: true, filterable: true             },
-        { id: 'location', field: 'location', name: 'location', label: 'location', sortable: true, filterable: true             },
-        { id: 'name', field: 'name', name: 'name', label: 'name', sortable: true, filterable: true             },
+        { id: 'id', field: 'id', hidden: false, name: 'id', label: 'id', sortable: true, filterable: true             },
+        { id: 'abbreviation', field: 'abbreviation', hidden: false, name: 'abbreviation', label: 'abbreviation', sortable: true, filterable: true             },
+        { id: 'location', field: 'location', hidden: false, name: 'location', label: 'location', sortable: true, filterable: true             },
+        { id: 'name', field: 'name', hidden: false, name: 'name', label: 'name', sortable: true, filterable: true             },
+        { id: 'created', field: 'created', hidden: true, name: 'created', label: 'created', sortable: true, filterable: true             },
+        { id: 'modified', field: 'modified', hidden: true, name: 'modified', label: 'modified', sortable: true, filterable: true             },
+        { id: 'archived', field: 'archived', hidden: true, name: 'archived', label: 'archived', sortable: true, filterable: true             },
+        { id: 'displayPage', field: 'displayPage', hidden: true, name: '', label: '', filterable: true,
+            formatter: (_value, result) => html`
+              <a
+                  class="TimeZone_{{classApiMethodMethod}}_displayPage classTimeZone inputTimeZone${result.id}DisplayPage "
+                  href="${result.displayPage}"
+                  >
+                ${result.displayPage}
+              </a>
+            `
+             },
       ];
       initialDeparams.filter(q => q.name === 'q' && q.value.startsWith('objectSuggest:')).forEach(q => {
         grid.searchTerm = q.value.slice(q.value.indexOf(':') + 1);
@@ -199,8 +212,15 @@
     <script type="module">
       window.STATIC_BASE_URL = '{{ STATIC_BASE_URL }}';
       window.DEFAULT_ZONE_ID = '{{ defaultZoneId }}';
+      window.DEFAULT_MAP_ZOOM = '{{ DEFAULT_MAP_ZOOM }}';
+      window.DEFAULT_MAP_PITCH = '{{ DEFAULT_MAP_PITCH }}';
+      window.DEFAULT_MAP_LOCATION = {{ DEFAULT_MAP_LOCATION }};
+      var l = document.querySelector('.pageForm .listTimeZone')?.value;
+      if(l)
+        window.listTimeZonePage = JSON.parse(l);
       {% if location is defined -%}
       import * as maplibregl from 'maplibre-gl';
+      window.maplibregl = maplibregl;
       import mapboxgl from 'mapbox-gl';
       window.mapboxgl = mapboxgl;
       import * as THREE from 'three';
@@ -208,35 +228,10 @@
       import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
       window.GLTFLoader = GLTFLoader;
       import { ThreeDManager } from 'maplibre-gl-three';
-      window.mapTimeZone = new maplibregl.Map({
-        style: 'https://tiles.openfreemap.org/styles/liberty'
-        , terrainSkirtLength: 'none'
-        , container: 'htmBodyGraphLocationTimeZonePage'
-        {% if zoom is defined -%}
-        , zoom: {{ zoom }}
-        {% endif -%}
-        , center: [ {{ location.coordinates[0] }}, {{ location.coordinates[1] }} ]
-        {% if pitch is defined -%}
-        , pitch: {{ pitch }}
-        {% endif -%}
-        {% if yaw is defined -%}
-        , bearing: {{ yaw }}
-        {% endif -%}
-        , maxPitch: 90
-        , canvasContextAttributes: { antialias: true }
-      });
-
-      window.mapTimeZone.addControl(new maplibregl.NavigationControl({ visualizePitch: true }));
-      window.mapTimeZone.on('load', async () => {
-        window.threeDManager = new ThreeDManager();
-        await window.threeDManager.init();
-        window.mapTimeZone.on('remove', () => window.threeDManager.destroy());
-
-        const layer = window.threeDManager.createLayer();
-        window.mapTimeZone.addLayer(layer);
-
-        await pageGraphTimeZone();
-      });
+      window.ThreeDManager = ThreeDManager;
+      import { MaplibreTerradrawControl } from 'maplibre-gl-terradraw';
+      window.MaplibreTerradrawControl = MaplibreTerradrawControl;
+      await pageGraphTimeZone();
       {% endif -%}
       Promise.all([
         customElements.whenDefined('wa-button')
@@ -270,9 +265,6 @@
         {% if result.id is defined %}
         {% endif %}
         }
-        var l = document.querySelector('.pageForm .listTimeZone')?.value;
-        if(l)
-          window.listTimeZone = JSON.parse(l);
         window.varsFq = JSON.parse('{{ toJsonObjectStringInApostrophes(varsFq) }}');
         window.varsRange = JSON.parse('{{ toJsonObjectStringInApostrophes(varsRange) }}');
         window.defaultRangeVar = '{{ defaultRangeVar }}';
@@ -451,7 +443,7 @@
           });
           return false;
         });
-{%- block htmScriptInitTimeZonePage %}{%- endblock htmScriptInitTimeZonePage %}
+        {% block htmScriptInitTimeZonePage %}{% endblock htmScriptInitTimeZonePage -%}{{''}}
       });
     </script>
     {% endblock htmScriptTimeZonePage -%}
@@ -467,20 +459,20 @@
       {% endblock websocketTimeZonePage -%}
       {% endblock websocketPageLayout -%}
 
-{%- block htmUrlTimeZonePage %}{{pageUri}}?q={{query.q}}&amp;rows={% if rows is defined %}{{rows}}{% else %}{{pagination.rows}}{% endif %}&amp;rows={% if start is defined %}{{start}}{% else %}{{pagination.start}}{% endif %}{% for item query.fq %}{% if fq == item %}{% else %}&fq={{fq}}:{{val}}{% endif %}{% endfor %}{% for item in query.sort %}{% if sort == item %}{% else %}&sort={{var}} {{order}}{% endif %}{% endfor %}{%- endblock htmUrlTimeZonePage %}
+{% block htmUrlTimeZonePage %}{{pageUri}}?q={{query.q}}&amp;rows={% if rows is defined %}{{rows}}{% else %}{{pagination.rows}}{% endif %}&amp;rows={% if start is defined %}{{start}}{% else %}{{pagination.start}}{% endif %}{% for item query.fq %}{% if fq == item %}{% else %}&fq={{fq}}:{{val}}{% endif %}{% endfor %}{% for item in query.sort %}{% if sort == item %}{% else %}&sort={{var}} {{order}}{% endif %}{% endfor %}{% endblock htmUrlTimeZonePage %}
 
-{%- if pageSearchButtons is not defined %}
-{%- set pageSearchButtons %}
-{% include en-us/search/time-zone/TimeZoneSearchButtons.htm %}
-{%- endset pageSearchButtons %}
-{%- endif %}
-{%- if pageSearchFormButtons is not defined %}
-{%- set pageSearchFormButtons %}
-{% include en-us/search/time-zone/TimeZoneSearchFormButtons.htm %}
-{%- endset pageSearchFormButtons %}
-{%- endif %}
-{%- if pageBreadcrumb is not defined %}
-{%- set pageBreadcrumb %}
+              {% if pageSearchButtons is not defined -%}
+              {% set pageSearchButtons -%}
+              {% include en-us/search/time-zone/TimeZoneSearchButtons.htm -%}
+              {% endset pageSearchButtons -%}
+              {% endif -%}
+              {% if pageSearchFormButtons is not defined -%}
+              {% set pageSearchFormButtons -%}
+              {% include en-us/search/time-zone/TimeZoneSearchFormButtons.htm -%}
+              {% endset pageSearchFormButtons -%}
+              {% endif -%}
+              {% if pageBreadcrumb is not defined -%}
+              {% set pageBreadcrumb -%}
               <wa-tooltip for="return-to-TimeZone">back to all time zones</wa-tooltip>
               <wa-breadcrumb>
                 <wa-breadcrumb-item id="return-to-TimeZone" variant="brand" href="{{ SITE_BASE_URL }}{{ pageUri }}">
@@ -491,29 +483,29 @@
                   a time zone
                 </wa-breadcrumb-item>
               </wa-breadcrumb>
-{%- endset pageBreadcrumb %}
-{%- endif  %}
+              {% endset pageBreadcrumb -%}
+              {% endif  -%}
 
-{%- block htmBodyStartPageLayout %}
-    {{ super() }}
-{%- block htmBodyStartTimeZonePage %}
-{% if resultCount > 0 %}
+              {% block htmBodyStartPageLayout -%}
+              {{ super() -}}
+              {% block htmBodyStartTimeZonePage -%}
+          {% if resultCount > 0 -%}
           <div class="wa-flank ">
             <h1 id="Page_objectTitle" class="Page_objectTitle">
               <i class="{{ FONTAWESOME_STYLE }} fa-globe"></i>
                {{ result.objectTitle | e }}
             </h1>
           </div>
-{% endif %}
-{% include en-us/search/time-zone/TimeZoneSearchForm.htm %}
-{%- endblock htmBodyStartTimeZonePage %}
-{%- endblock htmBodyStartPageLayout %}
+          {% endif -%}
+          {% include en-us/search/time-zone/TimeZoneSearchForm.htm -%}
+          {% endblock htmBodyStartTimeZonePage -%}
+          {% endblock htmBodyStartPageLayout -%}
 
-{%- block htmBodyMiddlePageLayout %}
-{%- block htmBodyMiddleTimeZonePage %}
-{%- include en-us/search/time-zone/TimeZoneSidebar.htm %}
+        {% block htmBodyMiddlePageLayout -%}
+        {% block htmBodyMiddleTimeZonePage -%}
+        {% include en-us/search/time-zone/TimeZoneSidebar.htm -%}
         <div class="pageContent ">
-{% if resultCount == 0 %}
+          {% if resultCount == 0 -%}
         <div class="wa-stack ">
           <wa-tooltip for="return-to-TimeZone">back to all time zones</wa-tooltip></wa-tooltip>
           <wa-breadcrumb>
@@ -533,31 +525,31 @@
             <p class="wa-caption-l ">A timezone</p>
           </div>
         </div>
-{% else %}
-{%- include en-us/search/time-zone/TimeZoneSuggestedSearch.htm %}
-{% endif %}
-{%- block htmFormTimeZonePage %}
+          {% else -%}
+          {% include en-us/search/time-zone/TimeZoneSuggestedSearch.htm -%}
+          {% endif -%}
+          {% block htmFormTimeZonePage -%}
           <form action="/en-us/api/time-zone" id="TimeZoneForm" class="pageForm " onsubmit="event.preventDefault(); return false; ">
             <input name="FONTAWESOME_STYLE" class="FONTAWESOME_STYLE" type="hidden" value="{{ FONTAWESOME_STYLE }}"/>
-{% if result.id is defined %}
+            {% if result.id is defined -%}
             <input name="id" class="valueId" type="hidden" value="{{ result.id }}"/>
-            {% endif %}
+            {% endif -%}
             <input name="focusId" type="hidden"/>
             <input name="pageResponse" id="pageResponse" class="pageResponse"  value='{{ toJsonObjectStringInApostrophes(pageResponse) }}' type="hidden"/>
             <input name="result" id="result" class="result"  value='{{ toJsonObjectStringInApostrophes(result) }}' type="hidden"/>
             <input name="listTimeZone" id="listTimeZone" class="listTimeZone"  value='{{ toJsonArrayStringInApostrophes(listTimeZone) }}' type="hidden"/>
           </form>
-{%- if resultCount >= 1 %}
-          {{ htmForm_searchpageTimeZone() }}
-{% endif -%}
-{%- endblock htmFormTimeZonePage %}
+          {% if resultCount >= 1 -%}
+          {{ htmForm_searchpageTimeZone() -}}
+          {% endif -%}
+          {% endblock htmFormTimeZonePage -%}
         </div>
-{%- endblock htmBodyMiddleTimeZonePage %}
-{%- endblock htmBodyMiddlePageLayout %}
+        {% endblock htmBodyMiddleTimeZonePage -%}
+        {% endblock htmBodyMiddlePageLayout -%}
 
-{%- block htmBodyEndPageLayout %}
-{%- block htmBodyEndTimeZonePage %}
-{%- include en-us/search/time-zone/TimeZoneLocation.htm %}
-{%- endblock htmBodyEndTimeZonePage %}
-      {{ super() }}
-{%- endblock htmBodyEndPageLayout %}
+        {% block htmBodyEndPageLayout -%}
+        {% block htmBodyEndTimeZonePage -%}
+        {% include en-us/search/time-zone/TimeZoneLocation.htm %}
+        {% endblock htmBodyEndTimeZonePage -%}
+      {{ super() -}}
+      {% endblock htmBodyEndPageLayout -%}

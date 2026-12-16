@@ -292,12 +292,12 @@
           , classSimpleName='Cluster'
           , legendTitle='Clusters'
           , metricPrefix='max(DCGM_FI_DEV_MEMORY_TEMP{'
-          , metricSuffix='} * 1.8 + 32) by (cluster,Hostname)'
+          , metricSuffix='} * 1.8 + 32) by (cluster,hostname)'
           , modelVar='clusterNameMetrics'
           , timeZone=timeZone
           , yLabelSuffix='GPU temperature in F°'
-          , datasetLabel='${result.metric.Hostname} node in ${result.metric.cluster} cluster in ${hubId}'
-          , metricLabels=['hub', 'cluster', 'Hostname']
+          , datasetLabel='${result.metric.hostname} node in ${result.metric.cluster} cluster in ${hubId}'
+          , metricLabels=['hub', 'cluster', 'hostname']
           , displayLabels=['hub', 'cluster', 'GPU node']
         ) }}
 
@@ -305,14 +305,14 @@
           divId='visualization-cluster-gpu-utilization'
           , classSimpleName='Cluster'
           , legendTitle='Clusters'
-          , metricPrefix='sum(DCGM_FI_DEV_GPU_UTIL{'
-          , metricSuffix='} / 100) by (cluster,Hostname)'
+          , metricPrefix='sum(DCGM_FI_DEV_GPU_UTIL_RATIO{'
+          , metricSuffix='}) by (cluster,hostname)'
           , modelVar='clusterNameMetrics'
           , timeZone=timeZone
           , tickFormat='.0%'
           , yLabelSuffix='number of GPUs utilized'
-          , datasetLabel='${result.metric.Hostname} node in ${result.metric.cluster} cluster in ${hubId}'
-          , metricLabels=['hub', 'cluster', 'Hostname']
+          , datasetLabel='${result.metric.hostname} node in ${result.metric.cluster} cluster in ${hubId}'
+          , metricLabels=['hub', 'cluster', 'hostname']
           , displayLabels=['hub', 'cluster', 'GPU node']
         ) }}
 
@@ -320,14 +320,14 @@
           divId='visualization-project-gpu-utilization'
           , classSimpleName='Cluster'
           , legendTitle='Clusters'
-          , metricPrefix='sum(DCGM_FI_DEV_GPU_UTIL{'
-          , metricSuffix='} / 100) by (cluster,exported_namespace,Hostname)'
+          , metricPrefix='sum(DCGM_FI_DEV_GPU_UTIL_RATIO{'
+          , metricSuffix='}) by (cluster,exported_namespace,hostname)'
           , modelVar='clusterNameMetrics'
           , timeZone=timeZone
           , tickFormat='.0%'
           , yLabelSuffix='number of GPUs utilized'
-          , datasetLabel='${result.metric.Hostname} node in ${result.metric.exported_namespace} project in ${result.metric.cluster} cluster in ${hubId}'
-          , metricLabels=['hub', 'cluster', 'exported_namespace', 'Hostname']
+          , datasetLabel='${result.metric.hostname} node in ${result.metric.exported_namespace} project in ${result.metric.cluster} cluster in ${hubId}'
+          , metricLabels=['hub', 'cluster', 'exported_namespace', 'hostname']
           , displayLabels=['hub', 'cluster', 'project', 'GPU node']
         ) }}
 
@@ -509,7 +509,7 @@
         , end: end.toISOString()
         , step: '100'
       };
-      var query = Object.assign(Object.assign({ query: 'sum(DCGM_FI_DEV_GPU_UTIL{cluster="{{ result.clusterNameMetrics }}"}) by (cluster,exported_namespace)' }, timeQuery));
+      var query = Object.assign(Object.assign({ query: 'sum(DCGM_FI_DEV_GPU_UTIL_RATIO{cluster="{{ result.clusterNameMetrics }}"}) by (cluster,exported_namespace)' }, timeQuery));
       var response = await fetch( '/prom-keycloak-proxy/' + encodeURIComponent('{{ result.hubId }}') + '/api/v1/query_range?' + new URLSearchParams(query).toString(), { method: 'GET' });
       if(response.ok) {
         response.json().then(function(responseJson) {

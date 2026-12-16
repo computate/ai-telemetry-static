@@ -14,7 +14,7 @@
 
     {% block htmStylePageLayout -%}
       :root {
-        --site-results-number-of-columns: 29;
+        --site-results-number-of-columns: 30;
       }
     {{ super() -}}
     {% block htmStyleClusterPage -%}
@@ -201,9 +201,11 @@
               </a>
             `
              },
-        { id: 'modified', field: 'modified', hidden: false, name: 'modified', label: 'modified', sortable: true, filterable: true             },
+        { id: 'nodesNotReadyTotal', field: 'nodesNotReadyTotal', hidden: false, name: 'not ready nodes', label: 'not ready nodes', sortable: true, filterable: true             },
+        { id: 'retired', field: 'retired', hidden: false, name: 'retired', label: 'retired', sortable: true, filterable: true             },
         { id: 'pk', field: 'pk', hidden: true, name: 'primary key', label: 'primary key', sortable: true, filterable: true             },
         { id: 'created', field: 'created', hidden: true, name: 'created', label: 'created', sortable: true, filterable: true             },
+        { id: 'modified', field: 'modified', hidden: true, name: 'modified', label: 'modified', sortable: true, filterable: true             },
         { id: 'archived', field: 'archived', hidden: true, name: 'archive', label: 'archive', sortable: true, filterable: true             },
         { id: 'hubCluster', field: 'hubCluster', hidden: true, name: 'hub cluster', label: 'hub cluster', sortable: true, filterable: true             },
         { id: 'clusterNameMetrics', field: 'clusterNameMetrics', hidden: true, name: 'cluster name for metrics', label: 'cluster name for metrics', sortable: true, filterable: true             },
@@ -215,8 +217,7 @@
         { id: 'ngsildPath', field: 'ngsildPath', hidden: true, name: 'NGSILD-Path', label: 'NGSILD-Path', sortable: true, filterable: true             },
         { id: 'ngsildContext', field: 'ngsildContext', hidden: true, name: 'NGSILD context', label: 'NGSILD context', sortable: true, filterable: true             },
         { id: 'ngsildData', field: 'ngsildData', hidden: true, name: 'NGSILD data', label: 'NGSILD data', sortable: true, filterable: true             },
-        { id: 'nodesReadyTotal', field: 'nodesReadyTotal', hidden: true, name: 'nodes ready total', label: 'nodes ready total', sortable: true, filterable: true             },
-        { id: 'nodesNotReadyTotal', field: 'nodesNotReadyTotal', hidden: true, name: 'nodes not ready total', label: 'nodes not ready total', sortable: true, filterable: true             },
+        { id: 'nodesReadyTotal', field: 'nodesReadyTotal', hidden: true, name: 'ready nodes', label: 'ready nodes', sortable: true, filterable: true             },
         { id: 'aiNodesTotal', field: 'aiNodesTotal', hidden: true, name: 'AI nodes total', label: 'AI nodes total', sortable: true, filterable: true             },
         { id: 'gpuDevicesTotal', field: 'gpuDevicesTotal', hidden: true, name: 'GPU devices total', label: 'GPU devices total', sortable: true, filterable: true             },
         { id: 'vmsTotal', field: 'vmsTotal', hidden: true, name: 'VMs total', label: 'VMs total', sortable: true, filterable: true             },
@@ -236,6 +237,7 @@
              },
         { id: 'statusStorage', field: 'statusStorage', hidden: true, name: 'Storage', label: 'Storage', sortable: true, filterable: true             },
         { id: 'statusNodes', field: 'statusNodes', hidden: true, name: 'Nodes', label: 'Nodes', sortable: true, filterable: true             },
+        { id: 'statusRetired', field: 'statusRetired', hidden: true, name: 'Retired', label: '{{ 'Retired' if result.retired else 'Running' }}', sortable: true, filterable: true             },
       ];
       initialDeparams.filter(q => q.name === 'q' && q.value.startsWith('objectSuggest:')).forEach(q => {
         grid.searchTerm = q.value.slice(q.value.indexOf(':') + 1);

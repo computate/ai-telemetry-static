@@ -1,3 +1,4 @@
+
                 {% macro inputCreatedTimeZonePage(classApiMethodMethod, authForWrite=authForWrite, authForRead=authForRead, idPrefix='', idSuffix='', searchRelated=false) -%}
                 {% if 'Page' == classApiMethodMethod -%}
                 <form class="subgrid-2col " id="PageForm_created">
@@ -12,7 +13,7 @@
                       data-timeformat="MM/dd/yyyy h:mm a '['VV']'"
                       id="TimeZone_{{classApiMethodMethod}}_created"
                       {% if 'Page' == classApiMethodMethod -%}
-                      value="{%- if "Page" == classApiMethodMethod and result.created is defined %}{{ formatZonedDateTime(result.created, "yyyy-MM-dd'T'HH:mm", defaultLocaleId, defaultZoneId) | e }}{%- endif %}"
+                      value="{% if "Page" == classApiMethodMethod and result.created is defined %}{{ formatZonedDateTime(result.created, "yyyy-MM-dd'T'HH:mm", defaultLocaleId, defaultZoneId) | e }}{% endif %}"
                       {% endif -%}
                       data-id={{ result.id | tojson }}
                       data-zone="{{ defaultZoneId }}"
@@ -20,7 +21,7 @@
                   </wa-input>
                   {% if 'Page' == classApiMethodMethod -%}
                 </form>
-                {%- endif %}{{''}}
+                {% endif -%}{{''}}
                 {% endmacro -%}
 
                 {% macro htmCreatedTimeZonePage(classApiMethodMethod, authForWriteBool=false, authForReadBool=false) -%}
@@ -40,7 +41,7 @@
                       data-timeformat="MM/dd/yyyy h:mm a '['VV']'"
                       id="TimeZone_{{classApiMethodMethod}}_modified"
                       {% if 'Page' == classApiMethodMethod -%}
-                      value="{%- if "Page" == classApiMethodMethod and result.modified is defined %}{{ formatZonedDateTime(result.modified, "yyyy-MM-dd'T'HH:mm", defaultLocaleId, defaultZoneId) | e }}{%- endif %}"
+                      value="{% if "Page" == classApiMethodMethod and result.modified is defined %}{{ formatZonedDateTime(result.modified, "yyyy-MM-dd'T'HH:mm", defaultLocaleId, defaultZoneId) | e }}{% endif %}"
                       {% endif -%}
                       data-id={{ result.id | tojson }}
                       data-zone="{{ defaultZoneId }}"
@@ -48,7 +49,7 @@
                   </wa-input>
                   {% if 'Page' == classApiMethodMethod -%}
                 </form>
-                {%- endif %}{{''}}
+                {% endif -%}{{''}}
                 {% endmacro -%}
 
                 {% macro htmModifiedTimeZonePage(classApiMethodMethod, authForWriteBool=false, authForReadBool=false) -%}
@@ -74,7 +75,7 @@
                   <wa-checkbox
                       id="TimeZone_{{classApiMethodMethod}}_archived"
                       value="true"
-                      {%- else %}{{''}}
+                      {% else -%}{{''}}
                   <wa-select
                       id="TimeZone_{{classApiMethodMethod}}_archived"
                       {% endif -%}
@@ -106,11 +107,11 @@
                     <wa-option value="true">true</wa-option>
                     <wa-option value="false">false</wa-option>
                   </wa-select>
-                  {%- endif %}{{''}}
-                  {% endif %}{{''}}
+                  {% endif -%}{{''}}
+                  {% endif -%}{{''}}
                   {% if 'Page' == classApiMethodMethod -%}
                 </form>
-                {%- endif %}{{''}}
+                {% endif -%}{{''}}
                 {% endmacro -%}
 
                 {% macro htmArchivedTimeZonePage(classApiMethodMethod, authForWriteBool=false, authForReadBool=false) -%}
@@ -147,11 +148,11 @@
 
                   {% if 'Page' == classApiMethodMethod -%}
                 </form>
-                {%- endif %}{{''}}
+                {% endif -%}{{''}}
                 {% endmacro -%}
 
                 {% macro htmAbbreviationTimeZonePage(classApiMethodMethod, authForWriteBool=false, authForReadBool=false) -%}
-                {{ inputAbbreviationTimeZonePage(classApiMethodMethod=classApiMethodMethod, authForWrite=authForWrite, authForRead=authForRead) }}
+                {{ inputAbbreviationTimeZonePage(classApiMethodMethod=classApiMethodMethod, authForWrite=authForWrite, authForRead=authForRead) -}}
                 {% endmacro -%}
                 {% macro inputLocationTimeZonePage(classApiMethodMethod, authForWrite=authForWrite, authForRead=authForRead, idPrefix='', idSuffix='', searchRelated=false) -%}
                 {% if 'Page' == classApiMethodMethod -%}
@@ -184,11 +185,11 @@
 
                   {% if 'Page' == classApiMethodMethod -%}
                 </form>
-                {%- endif %}{{''}}
+                {% endif -%}{{''}}
                 {% endmacro -%}
 
                 {% macro htmLocationTimeZonePage(classApiMethodMethod, authForWriteBool=false, authForReadBool=false) -%}
-                {{ inputLocationTimeZonePage(classApiMethodMethod=classApiMethodMethod, authForWrite=authForWrite, authForRead=authForRead) }}
+                {{ inputLocationTimeZonePage(classApiMethodMethod=classApiMethodMethod, authForWrite=authForWrite, authForRead=authForRead) -}}
                 {% endmacro -%}
                 {% macro inputNameTimeZonePage(classApiMethodMethod, authForWrite=authForWrite, authForRead=authForRead, idPrefix='', idSuffix='', searchRelated=false) -%}
                 {% if 'Page' == classApiMethodMethod -%}
@@ -221,11 +222,11 @@
 
                   {% if 'Page' == classApiMethodMethod -%}
                 </form>
-                {%- endif %}{{''}}
+                {% endif -%}{{''}}
                 {% endmacro -%}
 
                 {% macro htmNameTimeZonePage(classApiMethodMethod, authForWriteBool=false, authForReadBool=false) -%}
-                {{ inputNameTimeZonePage(classApiMethodMethod=classApiMethodMethod, authForWrite=authForWrite, authForRead=authForRead) }}
+                {{ inputNameTimeZonePage(classApiMethodMethod=classApiMethodMethod, authForWrite=authForWrite, authForRead=authForRead) -}}
                 {% endmacro -%}
                 {% macro inputIdTimeZonePage(classApiMethodMethod, authForWrite=authForWrite, authForRead=authForRead, idPrefix='', idSuffix='', searchRelated=false) -%}
                 {% if 'Page' == classApiMethodMethod -%}
@@ -258,11 +259,11 @@
 
                   {% if 'Page' == classApiMethodMethod -%}
                 </form>
-                {%- endif %}{{''}}
+                {% endif -%}{{''}}
                 {% endmacro -%}
 
                 {% macro htmIdTimeZonePage(classApiMethodMethod, authForWriteBool=false, authForReadBool=false) -%}
-                {{ inputIdTimeZonePage(classApiMethodMethod=classApiMethodMethod, authForWrite=authForWrite, authForRead=authForRead) }}
+                {{ inputIdTimeZonePage(classApiMethodMethod=classApiMethodMethod, authForWrite=authForWrite, authForRead=authForRead) -}}
                 {% endmacro -%}
                 {% macro inputDisplayPageTimeZonePage(classApiMethodMethod, authForWrite=authForWrite, authForRead=authForRead, idPrefix='', idSuffix='', searchRelated=false) -%}
                 {% if 'Page' == classApiMethodMethod -%}
@@ -305,137 +306,137 @@
                   {% endif -%}
                   {% if 'Page' == classApiMethodMethod -%}
                 </form>
-                {%- endif %}{{''}}
+                {% endif -%}{{''}}
                 {% endmacro -%}
 
                 {% macro htmDisplayPageTimeZonePage(classApiMethodMethod, authForWriteBool=false, authForReadBool=false) -%}
-                {{ inputDisplayPageTimeZonePage(classApiMethodMethod=classApiMethodMethod, authForWrite=authForWrite, authForRead=authForRead) }}
+                {{ inputDisplayPageTimeZonePage(classApiMethodMethod=classApiMethodMethod, authForWrite=authForWrite, authForRead=authForRead) -}}
                 {% endmacro -%}
 
-          {% macro htmFormButton_patchTimeZone() -%}
-          <wa-popup  auto-size="both" placement="top" id="alertButton_patchTimeZone" duration="5000" closable class="wa-header-l ">
-            <wa-button slot="anchor" variant="brand" slot="footer" type="submit"
-                 id="htmFormButton_patchTimeZone"
-                >Modify time zone</wa-button>
-            <wa-badge class="alertPopup" id="alertPopupButton_patchTimeZone"></wa-badge>
-          </wa-popup>
-          {% endmacro -%}
+                  {% macro htmFormButton_patchTimeZone() -%}
+                  <wa-popup  auto-size="both" placement="top" id="alertButton_patchTimeZone" duration="5000" closable class="wa-header-l ">
+                    <wa-button slot="anchor" variant="brand" slot="footer" type="submit"
+                         id="htmFormButton_patchTimeZone"
+                        >Modify time zone</wa-button>
+                    <wa-badge class="alertPopup" id="alertPopupButton_patchTimeZone"></wa-badge>
+                  </wa-popup>
+                  {% endmacro -%}
 
-        {% macro htmForm_patchTimeZone(idSuffix='', searchRelated=false) -%}
-        <wa-dialog with-header with-footer style="--width: min(64rem, 100vw); " id="patchTimeZoneDialog" label="Modify time zone">
-          <form id="htmForm_patchTimeZone" class="wa-stack round-row primary-smart-border-radius ">
-
-            <wa-details open class="pdf-page-break-after HtmRow HtmRow-3 " id="time-zone-details">
-              <div slot="summary">
-                <span>time zone details</span>
-              </div>
-              <div class="grid-with-subgrid-2col ">
-                {{ htmAbbreviationTimeZonePage(classApiMethodMethod='PATCH', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) }}
-                {{ htmLocationTimeZonePage(classApiMethodMethod='PATCH', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) }}
-                {{ htmNameTimeZonePage(classApiMethodMethod='PATCH', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) }}
-                {{ htmIdTimeZonePage(classApiMethodMethod='PATCH', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) }}
-              </div>
-
-              <div class="grid-with-subgrid-2col ">
-                {{ htmDisplayPageTimeZonePage(classApiMethodMethod='PATCH', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) }}
-              </div>
-            </wa-details>
-            {{ htmFormButton_patchTimeZone() }}
-          </form>
-        </wa-dialog>
-        {%- endmacro -%}
-
-          {% macro htmFormButton_postTimeZone() -%}
-          <wa-popup  auto-size="both" placement="top" id="alertButton_postTimeZone" duration="5000" closable class="wa-header-l ">
-            <wa-button slot="anchor" variant="brand" slot="footer" type="submit"
-                 id="htmFormButton_postTimeZone"
-                >Create a time zone</wa-button>
-            <wa-badge class="alertPopup" id="alertPopupButton_postTimeZone"></wa-badge>
-          </wa-popup>
-          {% endmacro -%}
-
-        {% macro htmForm_postTimeZone(idSuffix='', searchRelated=false) -%}
-        <wa-dialog with-header with-footer style="--width: min(64rem, 100vw); " id="postTimeZoneDialog" label="Create a time zone">
-          <form id="htmForm_postTimeZone" class="wa-stack round-row primary-smart-border-radius ">
-            <div>You can override any default values below: </div>
+            {% macro htmForm_patchTimeZone(idSuffix='', searchRelated=false) -%}
+            <wa-dialog with-header with-footer style="--width: min(64rem, 100vw); " id="patchTimeZoneDialog" label="Modify time zone">
+              <form id="htmForm_patchTimeZone" class="wa-stack round-row primary-smart-border-radius ">
 
             <wa-details open class="pdf-page-break-after HtmRow HtmRow-3 " id="time-zone-details">
               <div slot="summary">
                 <span>time zone details</span>
               </div>
               <div class="grid-with-subgrid-2col ">
-                {{ htmAbbreviationTimeZonePage(classApiMethodMethod='POST', authForWriteBool=("POST" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) }}
-                {{ htmLocationTimeZonePage(classApiMethodMethod='POST', authForWriteBool=("POST" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) }}
-                {{ htmNameTimeZonePage(classApiMethodMethod='POST', authForWriteBool=("POST" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) }}
-                {{ htmIdTimeZonePage(classApiMethodMethod='POST', authForWriteBool=("POST" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) }}
+                {{ htmAbbreviationTimeZonePage(classApiMethodMethod='PATCH', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) -}}
+                {{ htmLocationTimeZonePage(classApiMethodMethod='PATCH', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) -}}
+                {{ htmNameTimeZonePage(classApiMethodMethod='PATCH', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) -}}
+                {{ htmIdTimeZonePage(classApiMethodMethod='PATCH', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) -}}
               </div>
 
               <div class="grid-with-subgrid-2col ">
-                {{ htmDisplayPageTimeZonePage(classApiMethodMethod='POST', authForWriteBool=("POST" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) }}
+                {{ htmDisplayPageTimeZonePage(classApiMethodMethod='PATCH', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) -}}
               </div>
             </wa-details>
-            {{ htmFormButton_postTimeZone() }}
-          </form>
-        </wa-dialog>
-        {%- endmacro -%}
+                {{ htmFormButton_patchTimeZone() }}
+              </form>
+            </wa-dialog>
+            {% endmacro -%}
 
-          {% macro htmFormButton_deleteTimeZone() -%}
-          <wa-popup  auto-size="both" placement="top" id="alertButton_deleteTimeZone" duration="5000" closable class="wa-header-l ">
-            <wa-button slot="anchor" variant="brand" slot="footer" type="submit"
-                 id="htmFormButton_deleteTimeZone"
-                >Delete time zone</wa-button>
-            <wa-badge class="alertPopup" id="alertPopupButton_deleteTimeZone"></wa-badge>
-          </wa-popup>
-          {% endmacro -%}
+                  {% macro htmFormButton_postTimeZone() -%}
+                  <wa-popup  auto-size="both" placement="top" id="alertButton_postTimeZone" duration="5000" closable class="wa-header-l ">
+                    <wa-button slot="anchor" variant="brand" slot="footer" type="submit"
+                         id="htmFormButton_postTimeZone"
+                        >Create a time zone</wa-button>
+                    <wa-badge class="alertPopup" id="alertPopupButton_postTimeZone"></wa-badge>
+                  </wa-popup>
+                  {% endmacro -%}
 
-        {% macro htmForm_deleteTimeZone(idSuffix='', searchRelated=false) -%}
-        <wa-dialog with-header with-footer style="--width: min(64rem, 100vw); " id="deleteTimeZoneDialog" label="Delete time zone">
-          <form id="htmForm_deleteTimeZone" class="wa-stack round-row primary-smart-border-radius ">
-            {{ htmFormButton_deleteTimeZone() }}
-          </form>
-        </wa-dialog>
-        {%- endmacro -%}
+            {% macro htmForm_postTimeZone(idSuffix='', searchRelated=false) -%}
+            <wa-dialog with-header with-footer style="--width: min(64rem, 100vw); " id="postTimeZoneDialog" label="Create a time zone">
+              <form id="htmForm_postTimeZone" class="wa-stack round-row primary-smart-border-radius ">
+                <div>You can override any default values below: </div>
 
-          {% macro htmFormButton_putimportTimeZone() -%}
-          <wa-popup  auto-size="both" placement="top" id="alertButton_putimportTimeZone" duration="5000" closable class="wa-header-l ">
-            <wa-button slot="anchor" variant="brand" slot="footer" type="submit"
-                 id="htmFormButton_putimportTimeZone"
-                >Import time zones</wa-button>
-            <wa-badge class="alertPopup" id="alertPopupButton_putimportTimeZone"></wa-badge>
-          </wa-popup>
-          {% endmacro -%}
+            <wa-details open class="pdf-page-break-after HtmRow HtmRow-3 " id="time-zone-details">
+              <div slot="summary">
+                <span>time zone details</span>
+              </div>
+              <div class="grid-with-subgrid-2col ">
+                {{ htmAbbreviationTimeZonePage(classApiMethodMethod='POST', authForWriteBool=("POST" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) -}}
+                {{ htmLocationTimeZonePage(classApiMethodMethod='POST', authForWriteBool=("POST" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) -}}
+                {{ htmNameTimeZonePage(classApiMethodMethod='POST', authForWriteBool=("POST" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) -}}
+                {{ htmIdTimeZonePage(classApiMethodMethod='POST', authForWriteBool=("POST" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) -}}
+              </div>
 
-        {% macro htmForm_putimportTimeZone(idSuffix='', searchRelated=false) -%}
-        <wa-dialog with-header with-footer style="--width: min(64rem, 100vw); " id="putimportTimeZoneDialog" label="Import time zones">
-          <form id="htmForm_putimportTimeZone" class="wa-stack round-row primary-smart-border-radius ">
-            <div>
-              <wa-textarea
-                  class="PUTImport_searchList "
-                  style="height: 300px; "
-                  placeholder="{ 'searchList': [ { 'id': ... , 'saves': [ ... ] }, ... ] }"
-                  >
-              </wa-textarea>
-            </div>
-            {{ htmFormButton_putimportTimeZone() }}
-          </form>
-        </wa-dialog>
-        {%- endmacro -%}
+              <div class="grid-with-subgrid-2col ">
+                {{ htmDisplayPageTimeZonePage(classApiMethodMethod='POST', authForWriteBool=("POST" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) -}}
+              </div>
+            </wa-details>
+                {{ htmFormButton_postTimeZone() }}
+              </form>
+            </wa-dialog>
+            {% endmacro -%}
 
-        {% macro htmForm_searchpageTimeZone(idSuffix='', searchRelated=false) -%}
-        <div with-header with-footer style="--width: min(64rem, 100vw); " id="searchpageTimeZoneDialog" label="Search time zones">
-          <div id="htmForm_searchpageTimeZone" class="wa-stack round-row primary-smart-border-radius ">
+                  {% macro htmFormButton_deleteTimeZone() -%}
+                  <wa-popup  auto-size="both" placement="top" id="alertButton_deleteTimeZone" duration="5000" closable class="wa-header-l ">
+                    <wa-button slot="anchor" variant="brand" slot="footer" type="submit"
+                         id="htmFormButton_deleteTimeZone"
+                        >Delete time zone</wa-button>
+                    <wa-badge class="alertPopup" id="alertPopupButton_deleteTimeZone"></wa-badge>
+                  </wa-popup>
+                  {% endmacro -%}
+
+            {% macro htmForm_deleteTimeZone(idSuffix='', searchRelated=false) -%}
+            <wa-dialog with-header with-footer style="--width: min(64rem, 100vw); " id="deleteTimeZoneDialog" label="Delete time zone">
+              <form id="htmForm_deleteTimeZone" class="wa-stack round-row primary-smart-border-radius ">
+                {{ htmFormButton_deleteTimeZone() }}
+              </form>
+            </wa-dialog>
+            {% endmacro -%}
+
+                  {% macro htmFormButton_putimportTimeZone() -%}
+                  <wa-popup  auto-size="both" placement="top" id="alertButton_putimportTimeZone" duration="5000" closable class="wa-header-l ">
+                    <wa-button slot="anchor" variant="brand" slot="footer" type="submit"
+                         id="htmFormButton_putimportTimeZone"
+                        >Import time zones</wa-button>
+                    <wa-badge class="alertPopup" id="alertPopupButton_putimportTimeZone"></wa-badge>
+                  </wa-popup>
+                  {% endmacro -%}
+
+            {% macro htmForm_putimportTimeZone(idSuffix='', searchRelated=false) -%}
+            <wa-dialog with-header with-footer style="--width: min(64rem, 100vw); " id="putimportTimeZoneDialog" label="Import time zones">
+              <form id="htmForm_putimportTimeZone" class="wa-stack round-row primary-smart-border-radius ">
+                <div>
+                  <wa-textarea
+                      class="PUTImport_searchList "
+                      style="height: 300px; "
+                      placeholder="{ 'searchList': [ { 'id': ... , 'saves': [ ... ] }, ... ] }"
+                      >
+                  </wa-textarea>
+                </div>
+                {{ htmFormButton_putimportTimeZone() }}
+              </form>
+            </wa-dialog>
+            {% endmacro -%}
+
+            {% macro htmForm_searchpageTimeZone(idSuffix='', searchRelated=false) -%}
+            <div with-header with-footer style="--width: min(64rem, 100vw); " id="searchpageTimeZoneDialog" label="Search time zones">
+              <div id="htmForm_searchpageTimeZone" class="wa-stack round-row primary-smart-border-radius ">
 
             <wa-details class="{% if CONTENT_TYPE_PDF is defined and CONTENT_TYPE_PDF %}display-none {% endif %}{% if CONTENT_TYPE_PDF is defined and CONTENT_TYPE_PDF %}display-none {% endif %}HtmRow HtmRow-1 " id="primary-key-id-created-modified-archive-details">
               <div slot="summary">
                 <span>primary key, ID, created, modified, archive details</span>
               </div>
               <div class="grid-with-subgrid-2col ">
-                {{ htmCreatedTimeZonePage(classApiMethodMethod='Page', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) }}
-                {{ htmModifiedTimeZonePage(classApiMethodMethod='Page', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) }}
+                {{ htmCreatedTimeZonePage(classApiMethodMethod='Page', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) -}}
+                {{ htmModifiedTimeZonePage(classApiMethodMethod='Page', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) -}}
               </div>
 
               <div class="grid-with-subgrid-2col ">
-                {{ htmArchivedTimeZonePage(classApiMethodMethod='Page', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) }}
+                {{ htmArchivedTimeZonePage(classApiMethodMethod='Page', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) -}}
               </div>
             </wa-details>
 
@@ -444,33 +445,33 @@
                 <span>time zone details</span>
               </div>
               <div class="grid-with-subgrid-2col ">
-                {{ htmAbbreviationTimeZonePage(classApiMethodMethod='Page', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) }}
-                {{ htmLocationTimeZonePage(classApiMethodMethod='Page', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) }}
-                {{ htmNameTimeZonePage(classApiMethodMethod='Page', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) }}
-                {{ htmIdTimeZonePage(classApiMethodMethod='Page', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) }}
+                {{ htmAbbreviationTimeZonePage(classApiMethodMethod='Page', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) -}}
+                {{ htmLocationTimeZonePage(classApiMethodMethod='Page', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) -}}
+                {{ htmNameTimeZonePage(classApiMethodMethod='Page', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) -}}
+                {{ htmIdTimeZonePage(classApiMethodMethod='Page', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) -}}
               </div>
 
               <div class="grid-with-subgrid-2col ">
-                {{ htmDisplayPageTimeZonePage(classApiMethodMethod='Page', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) }}
+                {{ htmDisplayPageTimeZonePage(classApiMethodMethod='Page', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) -}}
               </div>
             </wa-details>
-          </div>
-        </div>
-        {%- endmacro -%}
+              </div>
+            </div>
+            {% endmacro -%}
 
-          {% macro htmFormButton_deletefilterTimeZone() -%}
-          <wa-popup  auto-size="both" placement="top" id="alertButton_deletefilterTimeZone" duration="5000" closable class="wa-header-l ">
-            <wa-button slot="anchor" variant="brand" slot="footer" type="submit"
-                 id="htmFormButton_deletefilterTimeZone"
-                >Delete time zone</wa-button>
-            <wa-badge class="alertPopup" id="alertPopupButton_deletefilterTimeZone"></wa-badge>
-          </wa-popup>
-          {% endmacro -%}
+                  {% macro htmFormButton_deletefilterTimeZone() -%}
+                  <wa-popup  auto-size="both" placement="top" id="alertButton_deletefilterTimeZone" duration="5000" closable class="wa-header-l ">
+                    <wa-button slot="anchor" variant="brand" slot="footer" type="submit"
+                         id="htmFormButton_deletefilterTimeZone"
+                        >Delete time zone</wa-button>
+                    <wa-badge class="alertPopup" id="alertPopupButton_deletefilterTimeZone"></wa-badge>
+                  </wa-popup>
+                  {% endmacro -%}
 
-        {% macro htmForm_deletefilterTimeZone(idSuffix='', searchRelated=false) -%}
-        <wa-dialog with-header with-footer style="--width: min(64rem, 100vw); " id="deletefilterTimeZoneDialog" label="Delete time zone">
-          <form id="htmForm_deletefilterTimeZone" class="wa-stack round-row primary-smart-border-radius ">
-            {{ htmFormButton_deletefilterTimeZone() }}
-          </form>
-        </wa-dialog>
-        {%- endmacro -%}
+            {% macro htmForm_deletefilterTimeZone(idSuffix='', searchRelated=false) -%}
+            <wa-dialog with-header with-footer style="--width: min(64rem, 100vw); " id="deletefilterTimeZoneDialog" label="Delete time zone">
+              <form id="htmForm_deletefilterTimeZone" class="wa-stack round-row primary-smart-border-radius ">
+                {{ htmFormButton_deletefilterTimeZone() }}
+              </form>
+            </wa-dialog>
+            {% endmacro -%}

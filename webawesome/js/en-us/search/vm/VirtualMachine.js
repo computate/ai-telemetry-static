@@ -198,7 +198,7 @@ async function websocketVirtualMachineInner(apiRequest) {
         inputEntityShortId = $response.querySelector('.VirtualMachine_Page_entityShortId');
 
       window.result = JSON.parse($response.querySelector('.pageForm .result')?.value);
-      window.listVirtualMachine = JSON.parse($response.querySelector('.pageForm .listVirtualMachine')?.value);
+      window.listVirtualMachinePage = JSON.parse($response.querySelector('.pageForm .listVirtualMachine')?.value);
       jsWebsocketVirtualMachine(vmResource, vars, $response);
 
 
@@ -855,155 +855,127 @@ async function pageGraphVirtualMachine() {
 
     // Graph Location
     window.mapLayers = {};
+
     window.bounds = null;
-    if(listVirtualMachine.filter(o => o.location)) {
-      const coordinates = listVirtualMachine.filter(o => o.location).map((c));
-      window.bounds = bounds.reduce((bounds, coord) => {
+    if(window.listVirtualMachinePage.filter(o => o.location)) {
+      const coordinates = window.listVirtualMachinePage.filter(o => o.location).map((c) => {
+        return [c.location.coordinates[0], c.location.coordinates[1]];
+      });
+      window.bounds = coordinates.reduce((bounds, coord) => {
         return bounds.extend(coord);
-      }, new maplibregl.LngLatBounds(coordinates[0], coordinates[0]));
+      }, new window.maplibregl.LngLatBounds(coordinates[0], coordinates[0]));
+      window.center = window.bounds.getCenter().toArray();
+    } else {
+      const coordinates = [window.DEFAULT_MAP_LOCATION];
+      window.bounds = coordinates.reduce((bounds, coord) => {
+        return bounds.extend(coord);
+      }, new window.maplibregl.LngLatBounds(coordinates[0], coordinates[0]));
+      window.center = window.bounds.getCenter().toArray();
     }
     function onEachFeature(feature, layer) {
       let popupContent = htmTooltipVirtualMachine(feature, layer);
       layer.bindPopup(popupContent);
       window.mapLayers[feature.properties.id] = layer;
     };
-    if(window.mapVirtualMachine) {
-      window.geoJSONVirtualMachine.clearLayers();
-      window.listVirtualMachine.forEach((result, index) => {
+    if(!window.mapVirtualMachine && document.getElementById('htmBodyGraphLocationVirtualMachinePage')) {
+      window.mapVirtualMachine = new maplibregl.Map({
+        style: 'https://tiles.openfreemap.org/styles/liberty'
+        , terrainSkirtLength: 'none'
+        , container: 'htmBodyGraphLocationVirtualMachinePage'
+        , zoom: window.DEFAULT_MAP_ZOOM
+        , center: window.center
+        , pitch: window.DEFAULT_MAP_PITCH ? window.DEFAULT_MAP_PITCH : 45
+        , bearing: 0
+        , maxPitch: 90
+        , canvasContextAttributes: { antialias: true }
+      });
+
+      window.mapVirtualMachine.addControl(new window.MaplibreTerradrawControl({modes: ['polygon', 'select', 'delete-selection', 'delete'], open: true}));
+      window.mapVirtualMachine.addControl(new maplibregl.NavigationControl({ visualizePitch: true }));
+      window.mapVirtualMachine.on('load', async () => {
+        window.threeDManager = new window.ThreeDManager();
+        await window.threeDManager.init();
+        window.mapVirtualMachine.on('remove', () => window.threeDManager.destroy());
+        window.mapVirtualMachine.setProjection({ type: 'globe' });
+
+        await pageGraphVirtualMachine();
+      });
+    } else if(window.mapVirtualMachine) {
+      await Promise.all(
+      window.listVirtualMachinePage.map(async (result, index) => {
         if(result.location) {
           var shapes = [];
           if(Array.isArray(result.location))
             shapes = shapes.concat(result.location);
           else
             shapes.push(result.location);
+          var features = [];
           shapes.forEach(function(shape, index) {
-            var features = [{
+            features.push({
               "type": "Feature"
               , "properties": result
               , "geometry": shape
               , "index": index
-            }];
-            var layerGeoJson = L.geoJSON(features, {
-              onEachFeature: onEachFeature
-              , style: jsStyleVirtualMachine
-              , pointToLayer: function(feature, latlng) {
-                return L.circleMarker(latlng, jsStyleVirtualMachine(feature));
-              }
             });
-            window.geoJSONVirtualMachine.addLayer(layerGeoJson);
           });
-        }
-      });
-    } else if(document.getElementById('htmBodyGraphLocationVirtualMachinePage')) {
-      window.mapVirtualMachine = L.map('htmBodyGraphLocationVirtualMachinePage', {
-        position: 'topright'
-        , zoomControl: true
-        , scrollWheelZoom: true
-        , closePopupOnClick: false
-        , contextmenu: true
-        , contextmenuWidth: 140
-        , contextmenuItems: [
-          {
-            text: 'Show coordinates'
-            , callback: function(event) {
-              alert(event.latlng);
-            }
+          const featureCollection = { type: 'FeatureCollection', features: features };
+
+          // 2D
+    const layer2dId = result.vmResource + '_2D';
+          const paint = jsStyleVirtualMachine(features[0]);
+          if(window.mapVirtualMachine.getSource(layer2dId)) {
+            window.mapVirtualMachine.getSource(layer2dId).setData(featureCollection);
+          } else {
+            window.mapVirtualMachine.addSource(layer2dId, {
+              type: 'geojson'
+              , data: featureCollection
+            });
+            window.mapVirtualMachine.addLayer({ id: layer2dId, type: 'circle', source: layer2dId, paint: paint});
           }
-          ]
-      });
-      window.mapVirtualMachine.zoomControl.setPosition('topright');
-      var data = [];
-      var layout = {};
-      layout['showlegend'] = true;
-      layout['dragmode'] = 'zoom';
-      layout['uirevision'] = 'true';
-      var legend = L.control({position: 'bottomright'});
-      legend.onAdd = jsLegendVirtualMachine;
-      L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-        maxZoom: 19,
-        attribution: '&copy; <a href="http://www.openstreetmap.org/copyright">OpenStreetMap</a>'
-      }).addTo(window.mapVirtualMachine);
-
-      if(window.bounds && window['DEFAULT_MAP_ZOOM'] && window.bounds.getNorthEast()) {
-        if(listVirtualMachine.length == 1) {
-          window.mapVirtualMachine.setView(window.bounds.getNorthEast(), window['DEFAULT_MAP_ZOOM']);
-        } else {
-          window.mapVirtualMachine.fitBounds(window.bounds);
-        }
-      } else {
-        if(window['DEFAULT_MAP_LOCATION'] && window['DEFAULT_MAP_ZOOM'])
-          window.mapVirtualMachine.setView([window['DEFAULT_MAP_LOCATION']['coordinates'][1], window['DEFAULT_MAP_LOCATION']['coordinates'][0]], window['DEFAULT_MAP_ZOOM']);
-        else if(window['DEFAULT_MAP_ZOOM'])
-          window.mapVirtualMachine.setView(null, window['DEFAULT_MAP_ZOOM']);
-        else if(window['DEFAULT_MAP_LOCATION'])
-          window.mapVirtualMachine.setView([window['DEFAULT_MAP_LOCATION']['coordinates'][1], window['DEFAULT_MAP_LOCATION']['coordinates'][0]]);
-      }
-
-      layout['margin'] = { r: 0, t: 0, b: 0, l: 0 };
-      window.geoJSONVirtualMachine = L.geoJSON().addTo(window.mapVirtualMachine);
-      window.listVirtualMachine.forEach((result, index) => {
-        if(result.location) {
-          var shapes = [];
-          if(Array.isArray(result.location))
-            shapes = shapes.concat(result.location);
-          else
-            shapes.push(result.location);
-          shapes.forEach(shape => {
-            var features = [{
-              "type": "Feature"
-              , "properties": result
-              , "geometry": shape
-              , "index": index
-            }];
-            var layerGeoJson = L.geoJSON(features, {
-              onEachFeature: onEachFeature
-              , style: jsStyleVirtualMachine
-              , pointToLayer: function(feature, latlng) {
-                return L.circleMarker(latlng, jsStyleVirtualMachine(feature));
-              }
-            });
-            window.geoJSONVirtualMachine.addLayer(layerGeoJson);
-          });
-        }
-      });
-      window.mapVirtualMachine.on('popupopen', function(e) {
-        if(e.popup._source) {
-          var feature = e.popup._source.feature;
-          jsTooltipVirtualMachine(e, feature);
-        }
-      });
-      const drawnItems = new L.FeatureGroup();
-      window.mapVirtualMachine.addLayer(drawnItems);
-      const drawControl = new L.Control.Draw({
-        position: 'topright'
-        , edit: {
-          featureGroup: drawnItems
-        }
-        , draw: {
-          polygon: true
-          , polyline: true
-          , rectangle: true
-          , circle: true
-          , marker: true
-        }
-      });
-      window.mapVirtualMachine.addControl(drawControl);
-      window.mapVirtualMachine.on(L.Draw.Event.CREATED, function (event) {
-        drawnItems.addLayer(event.layer);
-        var contextmenuItems = [];
-        if(event.layerType == 'marker') {
-          contextmenuItems.push({
-            text: 'Set location of ' + result.objectTitle
-            , callback: function(event2) {
+          window.mapVirtualMachine.on('contextmenu', layer2dId, (e) => {
+            e.preventDefault();
+            if(window.pointMenuPopup)
+              window.pointMenuPopup.remove();
+            const feature = e.features[0];
+            const props = feature.properties;
+            const coordinates = feature.geometry.coordinates.slice();
+            const menu = document.createElement('div');
+            menu.style.cssText = 'display:flex; flex-direction:column; min-width:140px; font-family:sans-serif;';
+            const title = document.createElement('div');
+            title.textContent = props.name || `Point #${props.index}`;
+            title.style.cssText = 'font-weight:bold; padding:6px 10px; border-bottom:1px solid #eee; font-size:12px; color:#555;';
+            menu.appendChild(title);
+            const actionBtn = document.createElement('button');
+            actionBtn.textContent = 'Set location of ' + result.objectTitle;
+            actionBtn.style.cssText = 'background:none; border:none; padding:8px 10px; text-align:left; cursor:pointer; font-size:13px;';
+            actionBtn.onmouseover = () => (actionBtn.style.background = '#f0f0f0');
+            actionBtn.onmouseout = () => (actionBtn.style.background = 'none');
+            actionBtn.onclick = () => {
               patchVirtualMachineLocation(event.layer, { coordinates: [event.layer.getLatLng()['lng'], event.layer.getLatLng()['lat']], type: "Point" });
+            pointMenuPopup.remove();
+            };
+            menu.appendChild(actionBtn);
+            pointMenuPopup = new maplibregl.Popup({ closeButton: false, offset: 10 })
+                .setLngLat(coordinates)
+                .setDOMContent(menu)
+                .addTo(window.mapVirtualMachine);
+            if(event.layerType == 'marker') {
+              contextmenuItems.push({
+                text: 'Set location of ' + result.objectTitle
+                , callback: function(event2) {
+                }
+              });
             }
           });
+          window.mapVirtualMachine.on('mouseenter', layer2dId, () => {
+            window.mapVirtualMachine.getCanvas().style.cursor = 'pointer';
+          });
+          window.mapVirtualMachine.on('mouseleave', layer2dId, () => {
+            window.mapVirtualMachine.getCanvas().style.cursor = '';
+          });
         }
-        event.layer.bindContextMenu({
-          contextmenu: true
-          , contextmenuItems: contextmenuItems
-        });
-      });
+      }));
+      window.mapVirtualMachine.triggerRepaint();
     }
   }
 }

@@ -144,7 +144,7 @@ async function websocketBareMetalResourceClassInner(apiRequest) {
         inputSolrId = $response.querySelector('.BareMetalResourceClass_Page_solrId');
 
       window.result = JSON.parse($response.querySelector('.pageForm .result')?.value);
-      window.listBareMetalResourceClass = JSON.parse($response.querySelector('.pageForm .listBareMetalResourceClass')?.value);
+      window.listBareMetalResourceClassPage = JSON.parse($response.querySelector('.pageForm .listBareMetalResourceClass')?.value);
       jsWebsocketBareMetalResourceClass(name, vars, $response);
 
 

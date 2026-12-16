@@ -147,7 +147,7 @@ async function websocketClusterRequestInner(apiRequest) {
         inputSolrId = $response.querySelector('.ClusterRequest_Page_solrId');
 
       window.result = JSON.parse($response.querySelector('.pageForm .result')?.value);
-      window.listClusterRequest = JSON.parse($response.querySelector('.pageForm .listClusterRequest')?.value);
+      window.listClusterRequestPage = JSON.parse($response.querySelector('.pageForm .listClusterRequest')?.value);
       jsWebsocketClusterRequest(name, vars, $response);
 
 

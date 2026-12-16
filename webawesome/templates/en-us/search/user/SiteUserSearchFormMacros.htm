@@ -1,3 +1,4 @@
+
                 {% macro inputPkSiteUserPage(classApiMethodMethod, authForWrite=authForWrite, authForRead=authForRead, idPrefix='', idSuffix='', searchRelated=false) -%}
                 {% if 'Page' == classApiMethodMethod -%}
                 <form class="subgrid-2col " id="PageForm_pk">
@@ -31,11 +32,11 @@
 
                   {% if 'Page' == classApiMethodMethod -%}
                 </form>
-                {%- endif %}{{''}}
+                {% endif -%}{{''}}
                 {% endmacro -%}
 
                 {% macro htmPkSiteUserPage(classApiMethodMethod, authForWriteBool=false, authForReadBool=false) -%}
-                {{ inputPkSiteUserPage(classApiMethodMethod=classApiMethodMethod, authForWrite=authForWrite, authForRead=authForRead) }}
+                {{ inputPkSiteUserPage(classApiMethodMethod=classApiMethodMethod, authForWrite=authForWrite, authForRead=authForRead) -}}
                 {% endmacro -%}
                 {% macro inputCreatedSiteUserPage(classApiMethodMethod, authForWrite=authForWrite, authForRead=authForRead, idPrefix='', idSuffix='', searchRelated=false) -%}
                 {% if 'Page' == classApiMethodMethod -%}
@@ -51,7 +52,7 @@
                       data-timeformat="MM/dd/yyyy h:mm a '['VV']'"
                       id="SiteUser_{{classApiMethodMethod}}_created"
                       {% if 'Page' == classApiMethodMethod -%}
-                      value="{%- if "Page" == classApiMethodMethod and result.created is defined %}{{ formatZonedDateTime(result.created, "yyyy-MM-dd'T'HH:mm", defaultLocaleId, defaultZoneId) | e }}{%- endif %}"
+                      value="{% if "Page" == classApiMethodMethod and result.created is defined %}{{ formatZonedDateTime(result.created, "yyyy-MM-dd'T'HH:mm", defaultLocaleId, defaultZoneId) | e }}{% endif %}"
                       {% endif -%}
                       data-userId={{ result.userId | tojson }}
                       data-zone="{{ defaultZoneId }}"
@@ -59,7 +60,7 @@
                   </wa-input>
                   {% if 'Page' == classApiMethodMethod -%}
                 </form>
-                {%- endif %}{{''}}
+                {% endif -%}{{''}}
                 {% endmacro -%}
 
                 {% macro htmCreatedSiteUserPage(classApiMethodMethod, authForWriteBool=false, authForReadBool=false) -%}
@@ -79,7 +80,7 @@
                       data-timeformat="MM/dd/yyyy h:mm a '['VV']'"
                       id="SiteUser_{{classApiMethodMethod}}_modified"
                       {% if 'Page' == classApiMethodMethod -%}
-                      value="{%- if "Page" == classApiMethodMethod and result.modified is defined %}{{ formatZonedDateTime(result.modified, "yyyy-MM-dd'T'HH:mm", defaultLocaleId, defaultZoneId) | e }}{%- endif %}"
+                      value="{% if "Page" == classApiMethodMethod and result.modified is defined %}{{ formatZonedDateTime(result.modified, "yyyy-MM-dd'T'HH:mm", defaultLocaleId, defaultZoneId) | e }}{% endif %}"
                       {% endif -%}
                       data-userId={{ result.userId | tojson }}
                       data-zone="{{ defaultZoneId }}"
@@ -87,7 +88,7 @@
                   </wa-input>
                   {% if 'Page' == classApiMethodMethod -%}
                 </form>
-                {%- endif %}{{''}}
+                {% endif -%}{{''}}
                 {% endmacro -%}
 
                 {% macro htmModifiedSiteUserPage(classApiMethodMethod, authForWriteBool=false, authForReadBool=false) -%}
@@ -113,7 +114,7 @@
                   <wa-checkbox
                       id="SiteUser_{{classApiMethodMethod}}_archived"
                       value="true"
-                      {%- else %}{{''}}
+                      {% else -%}{{''}}
                   <wa-select
                       id="SiteUser_{{classApiMethodMethod}}_archived"
                       {% endif -%}
@@ -145,11 +146,11 @@
                     <wa-option value="true">true</wa-option>
                     <wa-option value="false">false</wa-option>
                   </wa-select>
-                  {%- endif %}{{''}}
-                  {% endif %}{{''}}
+                  {% endif -%}{{''}}
+                  {% endif -%}{{''}}
                   {% if 'Page' == classApiMethodMethod -%}
                 </form>
-                {%- endif %}{{''}}
+                {% endif -%}{{''}}
                 {% endmacro -%}
 
                 {% macro htmArchivedSiteUserPage(classApiMethodMethod, authForWriteBool=false, authForReadBool=false) -%}
@@ -163,7 +164,7 @@
                   <wa-checkbox
                       id="SiteUser_{{classApiMethodMethod}}_seeArchived"
                       value="true"
-                      {%- else %}{{''}}
+                      {% else -%}{{''}}
                   <wa-select
                       id="SiteUser_{{classApiMethodMethod}}_seeArchived"
                       {% endif -%}
@@ -195,10 +196,10 @@
                     <wa-option value="true">true</wa-option>
                     <wa-option value="false">false</wa-option>
                   </wa-select>
-                  {%- endif %}{{''}}
+                  {% endif -%}{{''}}
                   {% if 'Page' == classApiMethodMethod -%}
                 </form>
-                {%- endif %}{{''}}
+                {% endif -%}{{''}}
                 {% endmacro -%}
 
                 {% macro htmSeeArchivedSiteUserPage(classApiMethodMethod, authForWriteBool=false, authForReadBool=false) -%}
@@ -245,11 +246,11 @@
 
                   {% if 'Page' == classApiMethodMethod -%}
                 </form>
-                {%- endif %}{{''}}
+                {% endif -%}{{''}}
                 {% endmacro -%}
 
                 {% macro htmSiteFontSizeSiteUserPage(classApiMethodMethod, authForWriteBool=false, authForReadBool=false) -%}
-                {{ inputSiteFontSizeSiteUserPage(classApiMethodMethod=classApiMethodMethod, authForWrite=authForWrite, authForRead=authForRead) }}
+                {{ inputSiteFontSizeSiteUserPage(classApiMethodMethod=classApiMethodMethod, authForWrite=authForWrite, authForRead=authForRead) -}}
                 {% endmacro -%}
                 {% macro inputSiteThemeSiteUserPage(classApiMethodMethod, authForWrite=authForWrite, authForRead=authForRead, idPrefix='', idSuffix='', searchRelated=false) -%}
                 {% if 'Page' == classApiMethodMethod -%}
@@ -283,11 +284,11 @@
 
                   {% if 'Page' == classApiMethodMethod -%}
                 </form>
-                {%- endif %}{{''}}
+                {% endif -%}{{''}}
                 {% endmacro -%}
 
                 {% macro htmSiteThemeSiteUserPage(classApiMethodMethod, authForWriteBool=false, authForReadBool=false) -%}
-                {{ inputSiteThemeSiteUserPage(classApiMethodMethod=classApiMethodMethod, authForWrite=authForWrite, authForRead=authForRead) }}
+                {{ inputSiteThemeSiteUserPage(classApiMethodMethod=classApiMethodMethod, authForWrite=authForWrite, authForRead=authForRead) -}}
                 {% endmacro -%}
                 {% macro inputUserProfileUrlSiteUserPage(classApiMethodMethod, authForWrite=authForWrite, authForRead=authForRead, idPrefix='', idSuffix='', searchRelated=false) -%}
                 {% if 'Page' == classApiMethodMethod -%}
@@ -337,88 +338,88 @@
                   {% endif -%}
                   {% if 'Page' == classApiMethodMethod -%}
                 </form>
-                {%- endif %}{{''}}
+                {% endif -%}{{''}}
                 {% endmacro -%}
 
                 {% macro htmUserProfileUrlSiteUserPage(classApiMethodMethod, authForWriteBool=false, authForReadBool=false) -%}
-                {{ inputUserProfileUrlSiteUserPage(classApiMethodMethod=classApiMethodMethod, authForWrite=authForWrite, authForRead=authForRead) }}
+                {{ inputUserProfileUrlSiteUserPage(classApiMethodMethod=classApiMethodMethod, authForWrite=authForWrite, authForRead=authForRead) -}}
                 {% endmacro -%}
 
-          {% macro htmFormButton_patchSiteUser() -%}
-          <wa-popup  auto-size="both" placement="top" id="alertButton_patchSiteUser" duration="5000" closable class="wa-header-l ">
-            <wa-button slot="anchor" variant="brand" slot="footer" type="submit"
-                 id="htmFormButton_patchSiteUser"
-                >Modify site user</wa-button>
-            <wa-badge class="alertPopup" id="alertPopupButton_patchSiteUser"></wa-badge>
-          </wa-popup>
-          {% endmacro -%}
+                  {% macro htmFormButton_patchSiteUser() -%}
+                  <wa-popup  auto-size="both" placement="top" id="alertButton_patchSiteUser" duration="5000" closable class="wa-header-l ">
+                    <wa-button slot="anchor" variant="brand" slot="footer" type="submit"
+                         id="htmFormButton_patchSiteUser"
+                        >Modify site user</wa-button>
+                    <wa-badge class="alertPopup" id="alertPopupButton_patchSiteUser"></wa-badge>
+                  </wa-popup>
+                  {% endmacro -%}
 
-        {% macro htmForm_patchSiteUser(idSuffix='', searchRelated=false) -%}
-        <wa-dialog with-header with-footer style="--width: min(64rem, 100vw); " id="patchSiteUserDialog" label="Modify site user">
-          <form id="htmForm_patchSiteUser" class="wa-stack round-row primary-smart-border-radius ">
-
-            <wa-details open class="pdf-page-break-after HtmRow HtmRow-4 " id="user-options">
-              <div slot="summary">
-                <span>user options</span>
-              </div>
-              <div class="grid-with-subgrid-2col ">
-                {{ htmSeeArchivedSiteUserPage(classApiMethodMethod='PATCH', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) }}
-                {{ htmSiteFontSizeSiteUserPage(classApiMethodMethod='PATCH', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) }}
-                {{ htmSiteThemeSiteUserPage(classApiMethodMethod='PATCH', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) }}
-                {{ htmUserProfileUrlSiteUserPage(classApiMethodMethod='PATCH', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) }}
-              </div>
-            </wa-details>
-            {{ htmFormButton_patchSiteUser() }}
-          </form>
-        </wa-dialog>
-        {%- endmacro -%}
-
-          {% macro htmFormButton_postSiteUser() -%}
-          <wa-popup  auto-size="both" placement="top" id="alertButton_postSiteUser" duration="5000" closable class="wa-header-l ">
-            <wa-button slot="anchor" variant="brand" slot="footer" type="submit"
-                 id="htmFormButton_postSiteUser"
-                >Create a site user</wa-button>
-            <wa-badge class="alertPopup" id="alertPopupButton_postSiteUser"></wa-badge>
-          </wa-popup>
-          {% endmacro -%}
-
-        {% macro htmForm_postSiteUser(idSuffix='', searchRelated=false) -%}
-        <wa-dialog with-header with-footer style="--width: min(64rem, 100vw); " id="postSiteUserDialog" label="Create a site user">
-          <form id="htmForm_postSiteUser" class="wa-stack round-row primary-smart-border-radius ">
-            <div>You can override any default values below: </div>
+            {% macro htmForm_patchSiteUser(idSuffix='', searchRelated=false) -%}
+            <wa-dialog with-header with-footer style="--width: min(64rem, 100vw); " id="patchSiteUserDialog" label="Modify site user">
+              <form id="htmForm_patchSiteUser" class="wa-stack round-row primary-smart-border-radius ">
 
             <wa-details open class="pdf-page-break-after HtmRow HtmRow-4 " id="user-options">
               <div slot="summary">
                 <span>user options</span>
               </div>
               <div class="grid-with-subgrid-2col ">
-                {{ htmSeeArchivedSiteUserPage(classApiMethodMethod='POST', authForWriteBool=("POST" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) }}
-                {{ htmSiteFontSizeSiteUserPage(classApiMethodMethod='POST', authForWriteBool=("POST" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) }}
-                {{ htmSiteThemeSiteUserPage(classApiMethodMethod='POST', authForWriteBool=("POST" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) }}
-                {{ htmUserProfileUrlSiteUserPage(classApiMethodMethod='POST', authForWriteBool=("POST" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) }}
+                {{ htmSeeArchivedSiteUserPage(classApiMethodMethod='PATCH', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) -}}
+                {{ htmSiteFontSizeSiteUserPage(classApiMethodMethod='PATCH', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) -}}
+                {{ htmSiteThemeSiteUserPage(classApiMethodMethod='PATCH', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) -}}
+                {{ htmUserProfileUrlSiteUserPage(classApiMethodMethod='PATCH', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) -}}
               </div>
             </wa-details>
-            {{ htmFormButton_postSiteUser() }}
-          </form>
-        </wa-dialog>
-        {%- endmacro -%}
+                {{ htmFormButton_patchSiteUser() }}
+              </form>
+            </wa-dialog>
+            {% endmacro -%}
 
-        {% macro htmForm_searchpageSiteUser(idSuffix='', searchRelated=false) -%}
-        <div with-header with-footer style="--width: min(64rem, 100vw); " id="searchpageSiteUserDialog" label="Search site users">
-          <div id="htmForm_searchpageSiteUser" class="wa-stack round-row primary-smart-border-radius ">
+                  {% macro htmFormButton_postSiteUser() -%}
+                  <wa-popup  auto-size="both" placement="top" id="alertButton_postSiteUser" duration="5000" closable class="wa-header-l ">
+                    <wa-button slot="anchor" variant="brand" slot="footer" type="submit"
+                         id="htmFormButton_postSiteUser"
+                        >Create a site user</wa-button>
+                    <wa-badge class="alertPopup" id="alertPopupButton_postSiteUser"></wa-badge>
+                  </wa-popup>
+                  {% endmacro -%}
+
+            {% macro htmForm_postSiteUser(idSuffix='', searchRelated=false) -%}
+            <wa-dialog with-header with-footer style="--width: min(64rem, 100vw); " id="postSiteUserDialog" label="Create a site user">
+              <form id="htmForm_postSiteUser" class="wa-stack round-row primary-smart-border-radius ">
+                <div>You can override any default values below: </div>
+
+            <wa-details open class="pdf-page-break-after HtmRow HtmRow-4 " id="user-options">
+              <div slot="summary">
+                <span>user options</span>
+              </div>
+              <div class="grid-with-subgrid-2col ">
+                {{ htmSeeArchivedSiteUserPage(classApiMethodMethod='POST', authForWriteBool=("POST" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) -}}
+                {{ htmSiteFontSizeSiteUserPage(classApiMethodMethod='POST', authForWriteBool=("POST" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) -}}
+                {{ htmSiteThemeSiteUserPage(classApiMethodMethod='POST', authForWriteBool=("POST" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) -}}
+                {{ htmUserProfileUrlSiteUserPage(classApiMethodMethod='POST', authForWriteBool=("POST" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) -}}
+              </div>
+            </wa-details>
+                {{ htmFormButton_postSiteUser() }}
+              </form>
+            </wa-dialog>
+            {% endmacro -%}
+
+            {% macro htmForm_searchpageSiteUser(idSuffix='', searchRelated=false) -%}
+            <div with-header with-footer style="--width: min(64rem, 100vw); " id="searchpageSiteUserDialog" label="Search site users">
+              <div id="htmForm_searchpageSiteUser" class="wa-stack round-row primary-smart-border-radius ">
 
             <wa-details class="{% if CONTENT_TYPE_PDF is defined and CONTENT_TYPE_PDF %}display-none {% endif %}{% if CONTENT_TYPE_PDF is defined and CONTENT_TYPE_PDF %}display-none {% endif %}HtmRow HtmRow-1 " id="primary-key-id-created-modified-archive-details">
               <div slot="summary">
                 <span>primary key, ID, created, modified, archive details</span>
               </div>
               <div class="grid-with-subgrid-2col ">
-                {{ htmPkSiteUserPage(classApiMethodMethod='Page', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) }}
-                {{ htmCreatedSiteUserPage(classApiMethodMethod='Page', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) }}
-                {{ htmModifiedSiteUserPage(classApiMethodMethod='Page', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) }}
+                {{ htmPkSiteUserPage(classApiMethodMethod='Page', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) -}}
+                {{ htmCreatedSiteUserPage(classApiMethodMethod='Page', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) -}}
+                {{ htmModifiedSiteUserPage(classApiMethodMethod='Page', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) -}}
               </div>
 
               <div class="grid-with-subgrid-2col ">
-                {{ htmArchivedSiteUserPage(classApiMethodMethod='Page', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) }}
+                {{ htmArchivedSiteUserPage(classApiMethodMethod='Page', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) -}}
               </div>
             </wa-details>
 
@@ -427,12 +428,12 @@
                 <span>user options</span>
               </div>
               <div class="grid-with-subgrid-2col ">
-                {{ htmSeeArchivedSiteUserPage(classApiMethodMethod='Page', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) }}
-                {{ htmSiteFontSizeSiteUserPage(classApiMethodMethod='Page', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) }}
-                {{ htmSiteThemeSiteUserPage(classApiMethodMethod='Page', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) }}
-                {{ htmUserProfileUrlSiteUserPage(classApiMethodMethod='Page', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) }}
+                {{ htmSeeArchivedSiteUserPage(classApiMethodMethod='Page', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) -}}
+                {{ htmSiteFontSizeSiteUserPage(classApiMethodMethod='Page', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) -}}
+                {{ htmSiteThemeSiteUserPage(classApiMethodMethod='Page', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) -}}
+                {{ htmUserProfileUrlSiteUserPage(classApiMethodMethod='Page', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) -}}
               </div>
             </wa-details>
-          </div>
-        </div>
-        {%- endmacro -%}
+              </div>
+            </div>
+            {% endmacro -%}

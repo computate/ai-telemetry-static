@@ -1,3 +1,4 @@
+
                 {% macro inputPkBareMetalResourceClassPage(classApiMethodMethod, authForWrite=authForWrite, authForRead=authForRead, idPrefix='', idSuffix='', searchRelated=false) -%}
                 {% if 'Page' == classApiMethodMethod -%}
                 <form class="subgrid-2col " id="PageForm_pk">
@@ -31,11 +32,11 @@
 
                   {% if 'Page' == classApiMethodMethod -%}
                 </form>
-                {%- endif %}{{''}}
+                {% endif -%}{{''}}
                 {% endmacro -%}
 
                 {% macro htmPkBareMetalResourceClassPage(classApiMethodMethod, authForWriteBool=false, authForReadBool=false) -%}
-                {{ inputPkBareMetalResourceClassPage(classApiMethodMethod=classApiMethodMethod, authForWrite=authForWrite, authForRead=authForRead) }}
+                {{ inputPkBareMetalResourceClassPage(classApiMethodMethod=classApiMethodMethod, authForWrite=authForWrite, authForRead=authForRead) -}}
                 {% endmacro -%}
                 {% macro inputCreatedBareMetalResourceClassPage(classApiMethodMethod, authForWrite=authForWrite, authForRead=authForRead, idPrefix='', idSuffix='', searchRelated=false) -%}
                 {% if 'Page' == classApiMethodMethod -%}
@@ -51,7 +52,7 @@
                       data-timeformat="MM/dd/yyyy h:mm a '['VV']'"
                       id="BareMetalResourceClass_{{classApiMethodMethod}}_created"
                       {% if 'Page' == classApiMethodMethod -%}
-                      value="{%- if "Page" == classApiMethodMethod and result.created is defined %}{{ formatZonedDateTime(result.created, "yyyy-MM-dd'T'HH:mm", defaultLocaleId, defaultZoneId) | e }}{%- endif %}"
+                      value="{% if "Page" == classApiMethodMethod and result.created is defined %}{{ formatZonedDateTime(result.created, "yyyy-MM-dd'T'HH:mm", defaultLocaleId, defaultZoneId) | e }}{% endif %}"
                       {% endif -%}
                       data-name={{ result.name | tojson }}
                       data-zone="{{ defaultZoneId }}"
@@ -59,7 +60,7 @@
                   </wa-input>
                   {% if 'Page' == classApiMethodMethod -%}
                 </form>
-                {%- endif %}{{''}}
+                {% endif -%}{{''}}
                 {% endmacro -%}
 
                 {% macro htmCreatedBareMetalResourceClassPage(classApiMethodMethod, authForWriteBool=false, authForReadBool=false) -%}
@@ -79,7 +80,7 @@
                       data-timeformat="MM/dd/yyyy h:mm a '['VV']'"
                       id="BareMetalResourceClass_{{classApiMethodMethod}}_modified"
                       {% if 'Page' == classApiMethodMethod -%}
-                      value="{%- if "Page" == classApiMethodMethod and result.modified is defined %}{{ formatZonedDateTime(result.modified, "yyyy-MM-dd'T'HH:mm", defaultLocaleId, defaultZoneId) | e }}{%- endif %}"
+                      value="{% if "Page" == classApiMethodMethod and result.modified is defined %}{{ formatZonedDateTime(result.modified, "yyyy-MM-dd'T'HH:mm", defaultLocaleId, defaultZoneId) | e }}{% endif %}"
                       {% endif -%}
                       data-name={{ result.name | tojson }}
                       data-zone="{{ defaultZoneId }}"
@@ -87,7 +88,7 @@
                   </wa-input>
                   {% if 'Page' == classApiMethodMethod -%}
                 </form>
-                {%- endif %}{{''}}
+                {% endif -%}{{''}}
                 {% endmacro -%}
 
                 {% macro htmModifiedBareMetalResourceClassPage(classApiMethodMethod, authForWriteBool=false, authForReadBool=false) -%}
@@ -113,7 +114,7 @@
                   <wa-checkbox
                       id="BareMetalResourceClass_{{classApiMethodMethod}}_archived"
                       value="true"
-                      {%- else %}{{''}}
+                      {% else -%}{{''}}
                   <wa-select
                       id="BareMetalResourceClass_{{classApiMethodMethod}}_archived"
                       {% endif -%}
@@ -145,11 +146,11 @@
                     <wa-option value="true">true</wa-option>
                     <wa-option value="false">false</wa-option>
                   </wa-select>
-                  {%- endif %}{{''}}
-                  {% endif %}{{''}}
+                  {% endif -%}{{''}}
+                  {% endif -%}{{''}}
                   {% if 'Page' == classApiMethodMethod -%}
                 </form>
-                {%- endif %}{{''}}
+                {% endif -%}{{''}}
                 {% endmacro -%}
 
                 {% macro htmArchivedBareMetalResourceClassPage(classApiMethodMethod, authForWriteBool=false, authForReadBool=false) -%}
@@ -186,11 +187,11 @@
 
                   {% if 'Page' == classApiMethodMethod -%}
                 </form>
-                {%- endif %}{{''}}
+                {% endif -%}{{''}}
                 {% endmacro -%}
 
                 {% macro htmNameBareMetalResourceClassPage(classApiMethodMethod, authForWriteBool=false, authForReadBool=false) -%}
-                {{ inputNameBareMetalResourceClassPage(classApiMethodMethod=classApiMethodMethod, authForWrite=authForWrite, authForRead=authForRead) }}
+                {{ inputNameBareMetalResourceClassPage(classApiMethodMethod=classApiMethodMethod, authForWrite=authForWrite, authForRead=authForRead) -}}
                 {% endmacro -%}
                 {% macro inputCountBareMetalResourceClassPage(classApiMethodMethod, authForWrite=authForWrite, authForRead=authForRead, idPrefix='', idSuffix='', searchRelated=false) -%}
                 {% if 'Page' == classApiMethodMethod -%}
@@ -223,126 +224,126 @@
 
                   {% if 'Page' == classApiMethodMethod -%}
                 </form>
-                {%- endif %}{{''}}
+                {% endif -%}{{''}}
                 {% endmacro -%}
 
                 {% macro htmCountBareMetalResourceClassPage(classApiMethodMethod, authForWriteBool=false, authForReadBool=false) -%}
-                {{ inputCountBareMetalResourceClassPage(classApiMethodMethod=classApiMethodMethod, authForWrite=authForWrite, authForRead=authForRead) }}
+                {{ inputCountBareMetalResourceClassPage(classApiMethodMethod=classApiMethodMethod, authForWrite=authForWrite, authForRead=authForRead) -}}
                 {% endmacro -%}
 
-          {% macro htmFormButton_patchBareMetalResourceClass() -%}
-          <wa-popup  auto-size="both" placement="top" id="alertButton_patchBareMetalResourceClass" duration="5000" closable class="wa-header-l ">
-            <wa-button slot="anchor" variant="brand" slot="footer" type="submit"
-                 id="htmFormButton_patchBareMetalResourceClass"
-                >Modify bare metal resource class</wa-button>
-            <wa-badge class="alertPopup" id="alertPopupButton_patchBareMetalResourceClass"></wa-badge>
-          </wa-popup>
-          {% endmacro -%}
+                  {% macro htmFormButton_patchBareMetalResourceClass() -%}
+                  <wa-popup  auto-size="both" placement="top" id="alertButton_patchBareMetalResourceClass" duration="5000" closable class="wa-header-l ">
+                    <wa-button slot="anchor" variant="brand" slot="footer" type="submit"
+                         id="htmFormButton_patchBareMetalResourceClass"
+                        >Modify bare metal resource class</wa-button>
+                    <wa-badge class="alertPopup" id="alertPopupButton_patchBareMetalResourceClass"></wa-badge>
+                  </wa-popup>
+                  {% endmacro -%}
 
-        {% macro htmForm_patchBareMetalResourceClass(idSuffix='', searchRelated=false) -%}
-        <wa-dialog with-header with-footer style="--width: min(64rem, 100vw); " id="patchBareMetalResourceClassDialog" label="Modify bare metal resource class">
-          <form id="htmForm_patchBareMetalResourceClass" class="wa-stack round-row primary-smart-border-radius ">
-
-            <wa-details open class="pdf-page-break-after HtmRow HtmRow-3 " id="name">
-              <div slot="summary">
-                <span>name</span>
-              </div>
-              <div class="grid-with-subgrid-2col ">
-                {{ htmNameBareMetalResourceClassPage(classApiMethodMethod='PATCH', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) }}
-                {{ htmCountBareMetalResourceClassPage(classApiMethodMethod='PATCH', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) }}
-              </div>
-            </wa-details>
-            {{ htmFormButton_patchBareMetalResourceClass() }}
-          </form>
-        </wa-dialog>
-        {%- endmacro -%}
-
-          {% macro htmFormButton_postBareMetalResourceClass() -%}
-          <wa-popup  auto-size="both" placement="top" id="alertButton_postBareMetalResourceClass" duration="5000" closable class="wa-header-l ">
-            <wa-button slot="anchor" variant="brand" slot="footer" type="submit"
-                 id="htmFormButton_postBareMetalResourceClass"
-                >Create a bare metal resource class</wa-button>
-            <wa-badge class="alertPopup" id="alertPopupButton_postBareMetalResourceClass"></wa-badge>
-          </wa-popup>
-          {% endmacro -%}
-
-        {% macro htmForm_postBareMetalResourceClass(idSuffix='', searchRelated=false) -%}
-        <wa-dialog with-header with-footer style="--width: min(64rem, 100vw); " id="postBareMetalResourceClassDialog" label="Create a bare metal resource class">
-          <form id="htmForm_postBareMetalResourceClass" class="wa-stack round-row primary-smart-border-radius ">
-            <div>You can override any default values below: </div>
+            {% macro htmForm_patchBareMetalResourceClass(idSuffix='', searchRelated=false) -%}
+            <wa-dialog with-header with-footer style="--width: min(64rem, 100vw); " id="patchBareMetalResourceClassDialog" label="Modify bare metal resource class">
+              <form id="htmForm_patchBareMetalResourceClass" class="wa-stack round-row primary-smart-border-radius ">
 
             <wa-details open class="pdf-page-break-after HtmRow HtmRow-3 " id="name">
               <div slot="summary">
                 <span>name</span>
               </div>
               <div class="grid-with-subgrid-2col ">
-                {{ htmNameBareMetalResourceClassPage(classApiMethodMethod='POST', authForWriteBool=("POST" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) }}
-                {{ htmCountBareMetalResourceClassPage(classApiMethodMethod='POST', authForWriteBool=("POST" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) }}
+                {{ htmNameBareMetalResourceClassPage(classApiMethodMethod='PATCH', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) -}}
+                {{ htmCountBareMetalResourceClassPage(classApiMethodMethod='PATCH', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) -}}
               </div>
             </wa-details>
-            {{ htmFormButton_postBareMetalResourceClass() }}
-          </form>
-        </wa-dialog>
-        {%- endmacro -%}
+                {{ htmFormButton_patchBareMetalResourceClass() }}
+              </form>
+            </wa-dialog>
+            {% endmacro -%}
 
-          {% macro htmFormButton_deleteBareMetalResourceClass() -%}
-          <wa-popup  auto-size="both" placement="top" id="alertButton_deleteBareMetalResourceClass" duration="5000" closable class="wa-header-l ">
-            <wa-button slot="anchor" variant="brand" slot="footer" type="submit"
-                 id="htmFormButton_deleteBareMetalResourceClass"
-                >Delete bare metal resource class</wa-button>
-            <wa-badge class="alertPopup" id="alertPopupButton_deleteBareMetalResourceClass"></wa-badge>
-          </wa-popup>
-          {% endmacro -%}
+                  {% macro htmFormButton_postBareMetalResourceClass() -%}
+                  <wa-popup  auto-size="both" placement="top" id="alertButton_postBareMetalResourceClass" duration="5000" closable class="wa-header-l ">
+                    <wa-button slot="anchor" variant="brand" slot="footer" type="submit"
+                         id="htmFormButton_postBareMetalResourceClass"
+                        >Create a bare metal resource class</wa-button>
+                    <wa-badge class="alertPopup" id="alertPopupButton_postBareMetalResourceClass"></wa-badge>
+                  </wa-popup>
+                  {% endmacro -%}
 
-        {% macro htmForm_deleteBareMetalResourceClass(idSuffix='', searchRelated=false) -%}
-        <wa-dialog with-header with-footer style="--width: min(64rem, 100vw); " id="deleteBareMetalResourceClassDialog" label="Delete bare metal resource class">
-          <form id="htmForm_deleteBareMetalResourceClass" class="wa-stack round-row primary-smart-border-radius ">
-            {{ htmFormButton_deleteBareMetalResourceClass() }}
-          </form>
-        </wa-dialog>
-        {%- endmacro -%}
+            {% macro htmForm_postBareMetalResourceClass(idSuffix='', searchRelated=false) -%}
+            <wa-dialog with-header with-footer style="--width: min(64rem, 100vw); " id="postBareMetalResourceClassDialog" label="Create a bare metal resource class">
+              <form id="htmForm_postBareMetalResourceClass" class="wa-stack round-row primary-smart-border-radius ">
+                <div>You can override any default values below: </div>
 
-          {% macro htmFormButton_putimportBareMetalResourceClass() -%}
-          <wa-popup  auto-size="both" placement="top" id="alertButton_putimportBareMetalResourceClass" duration="5000" closable class="wa-header-l ">
-            <wa-button slot="anchor" variant="brand" slot="footer" type="submit"
-                 id="htmFormButton_putimportBareMetalResourceClass"
-                >Import bare metal resource classes</wa-button>
-            <wa-badge class="alertPopup" id="alertPopupButton_putimportBareMetalResourceClass"></wa-badge>
-          </wa-popup>
-          {% endmacro -%}
+            <wa-details open class="pdf-page-break-after HtmRow HtmRow-3 " id="name">
+              <div slot="summary">
+                <span>name</span>
+              </div>
+              <div class="grid-with-subgrid-2col ">
+                {{ htmNameBareMetalResourceClassPage(classApiMethodMethod='POST', authForWriteBool=("POST" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) -}}
+                {{ htmCountBareMetalResourceClassPage(classApiMethodMethod='POST', authForWriteBool=("POST" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) -}}
+              </div>
+            </wa-details>
+                {{ htmFormButton_postBareMetalResourceClass() }}
+              </form>
+            </wa-dialog>
+            {% endmacro -%}
 
-        {% macro htmForm_putimportBareMetalResourceClass(idSuffix='', searchRelated=false) -%}
-        <wa-dialog with-header with-footer style="--width: min(64rem, 100vw); " id="putimportBareMetalResourceClassDialog" label="Import bare metal resource classes">
-          <form id="htmForm_putimportBareMetalResourceClass" class="wa-stack round-row primary-smart-border-radius ">
-            <div>
-              <wa-textarea
-                  class="PUTImport_searchList "
-                  style="height: 300px; "
-                  placeholder="{ 'searchList': [ { 'name': ... , 'saves': [ ... ] }, ... ] }"
-                  >
-              </wa-textarea>
-            </div>
-            {{ htmFormButton_putimportBareMetalResourceClass() }}
-          </form>
-        </wa-dialog>
-        {%- endmacro -%}
+                  {% macro htmFormButton_deleteBareMetalResourceClass() -%}
+                  <wa-popup  auto-size="both" placement="top" id="alertButton_deleteBareMetalResourceClass" duration="5000" closable class="wa-header-l ">
+                    <wa-button slot="anchor" variant="brand" slot="footer" type="submit"
+                         id="htmFormButton_deleteBareMetalResourceClass"
+                        >Delete bare metal resource class</wa-button>
+                    <wa-badge class="alertPopup" id="alertPopupButton_deleteBareMetalResourceClass"></wa-badge>
+                  </wa-popup>
+                  {% endmacro -%}
 
-        {% macro htmForm_searchpageBareMetalResourceClass(idSuffix='', searchRelated=false) -%}
-        <div with-header with-footer style="--width: min(64rem, 100vw); " id="searchpageBareMetalResourceClassDialog" label="Search bare metal resource classes">
-          <div id="htmForm_searchpageBareMetalResourceClass" class="wa-stack round-row primary-smart-border-radius ">
+            {% macro htmForm_deleteBareMetalResourceClass(idSuffix='', searchRelated=false) -%}
+            <wa-dialog with-header with-footer style="--width: min(64rem, 100vw); " id="deleteBareMetalResourceClassDialog" label="Delete bare metal resource class">
+              <form id="htmForm_deleteBareMetalResourceClass" class="wa-stack round-row primary-smart-border-radius ">
+                {{ htmFormButton_deleteBareMetalResourceClass() }}
+              </form>
+            </wa-dialog>
+            {% endmacro -%}
+
+                  {% macro htmFormButton_putimportBareMetalResourceClass() -%}
+                  <wa-popup  auto-size="both" placement="top" id="alertButton_putimportBareMetalResourceClass" duration="5000" closable class="wa-header-l ">
+                    <wa-button slot="anchor" variant="brand" slot="footer" type="submit"
+                         id="htmFormButton_putimportBareMetalResourceClass"
+                        >Import bare metal resource classes</wa-button>
+                    <wa-badge class="alertPopup" id="alertPopupButton_putimportBareMetalResourceClass"></wa-badge>
+                  </wa-popup>
+                  {% endmacro -%}
+
+            {% macro htmForm_putimportBareMetalResourceClass(idSuffix='', searchRelated=false) -%}
+            <wa-dialog with-header with-footer style="--width: min(64rem, 100vw); " id="putimportBareMetalResourceClassDialog" label="Import bare metal resource classes">
+              <form id="htmForm_putimportBareMetalResourceClass" class="wa-stack round-row primary-smart-border-radius ">
+                <div>
+                  <wa-textarea
+                      class="PUTImport_searchList "
+                      style="height: 300px; "
+                      placeholder="{ 'searchList': [ { 'name': ... , 'saves': [ ... ] }, ... ] }"
+                      >
+                  </wa-textarea>
+                </div>
+                {{ htmFormButton_putimportBareMetalResourceClass() }}
+              </form>
+            </wa-dialog>
+            {% endmacro -%}
+
+            {% macro htmForm_searchpageBareMetalResourceClass(idSuffix='', searchRelated=false) -%}
+            <div with-header with-footer style="--width: min(64rem, 100vw); " id="searchpageBareMetalResourceClassDialog" label="Search bare metal resource classes">
+              <div id="htmForm_searchpageBareMetalResourceClass" class="wa-stack round-row primary-smart-border-radius ">
 
             <wa-details class="{% if CONTENT_TYPE_PDF is defined and CONTENT_TYPE_PDF %}display-none {% endif %}{% if CONTENT_TYPE_PDF is defined and CONTENT_TYPE_PDF %}display-none {% endif %}HtmRow HtmRow-1 " id="primary-key-id-created-modified-archive-details">
               <div slot="summary">
                 <span>primary key, ID, created, modified, archive details</span>
               </div>
               <div class="grid-with-subgrid-2col ">
-                {{ htmPkBareMetalResourceClassPage(classApiMethodMethod='Page', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) }}
-                {{ htmCreatedBareMetalResourceClassPage(classApiMethodMethod='Page', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) }}
-                {{ htmModifiedBareMetalResourceClassPage(classApiMethodMethod='Page', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) }}
+                {{ htmPkBareMetalResourceClassPage(classApiMethodMethod='Page', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) -}}
+                {{ htmCreatedBareMetalResourceClassPage(classApiMethodMethod='Page', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) -}}
+                {{ htmModifiedBareMetalResourceClassPage(classApiMethodMethod='Page', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) -}}
               </div>
 
               <div class="grid-with-subgrid-2col ">
-                {{ htmArchivedBareMetalResourceClassPage(classApiMethodMethod='Page', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) }}
+                {{ htmArchivedBareMetalResourceClassPage(classApiMethodMethod='Page', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) -}}
               </div>
             </wa-details>
 
@@ -351,27 +352,27 @@
                 <span>name</span>
               </div>
               <div class="grid-with-subgrid-2col ">
-                {{ htmNameBareMetalResourceClassPage(classApiMethodMethod='Page', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) }}
-                {{ htmCountBareMetalResourceClassPage(classApiMethodMethod='Page', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) }}
+                {{ htmNameBareMetalResourceClassPage(classApiMethodMethod='Page', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) -}}
+                {{ htmCountBareMetalResourceClassPage(classApiMethodMethod='Page', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) -}}
               </div>
             </wa-details>
-          </div>
-        </div>
-        {%- endmacro -%}
+              </div>
+            </div>
+            {% endmacro -%}
 
-          {% macro htmFormButton_deletefilterBareMetalResourceClass() -%}
-          <wa-popup  auto-size="both" placement="top" id="alertButton_deletefilterBareMetalResourceClass" duration="5000" closable class="wa-header-l ">
-            <wa-button slot="anchor" variant="brand" slot="footer" type="submit"
-                 id="htmFormButton_deletefilterBareMetalResourceClass"
-                >Delete bare metal resource class</wa-button>
-            <wa-badge class="alertPopup" id="alertPopupButton_deletefilterBareMetalResourceClass"></wa-badge>
-          </wa-popup>
-          {% endmacro -%}
+                  {% macro htmFormButton_deletefilterBareMetalResourceClass() -%}
+                  <wa-popup  auto-size="both" placement="top" id="alertButton_deletefilterBareMetalResourceClass" duration="5000" closable class="wa-header-l ">
+                    <wa-button slot="anchor" variant="brand" slot="footer" type="submit"
+                         id="htmFormButton_deletefilterBareMetalResourceClass"
+                        >Delete bare metal resource class</wa-button>
+                    <wa-badge class="alertPopup" id="alertPopupButton_deletefilterBareMetalResourceClass"></wa-badge>
+                  </wa-popup>
+                  {% endmacro -%}
 
-        {% macro htmForm_deletefilterBareMetalResourceClass(idSuffix='', searchRelated=false) -%}
-        <wa-dialog with-header with-footer style="--width: min(64rem, 100vw); " id="deletefilterBareMetalResourceClassDialog" label="Delete bare metal resource class">
-          <form id="htmForm_deletefilterBareMetalResourceClass" class="wa-stack round-row primary-smart-border-radius ">
-            {{ htmFormButton_deletefilterBareMetalResourceClass() }}
-          </form>
-        </wa-dialog>
-        {%- endmacro -%}
+            {% macro htmForm_deletefilterBareMetalResourceClass(idSuffix='', searchRelated=false) -%}
+            <wa-dialog with-header with-footer style="--width: min(64rem, 100vw); " id="deletefilterBareMetalResourceClassDialog" label="Delete bare metal resource class">
+              <form id="htmForm_deletefilterBareMetalResourceClass" class="wa-stack round-row primary-smart-border-radius ">
+                {{ htmFormButton_deletefilterBareMetalResourceClass() }}
+              </form>
+            </wa-dialog>
+            {% endmacro -%}

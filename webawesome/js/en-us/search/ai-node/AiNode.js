@@ -195,7 +195,7 @@ async function websocketAiNodeInner(apiRequest) {
         inputEntityShortId = $response.querySelector('.AiNode_Page_entityShortId');
 
       window.result = JSON.parse($response.querySelector('.pageForm .result')?.value);
-      window.listAiNode = JSON.parse($response.querySelector('.pageForm .listAiNode')?.value);
+      window.listAiNodePage = JSON.parse($response.querySelector('.pageForm .listAiNode')?.value);
       jsWebsocketAiNode(nodeResource, vars, $response);
 
 
@@ -838,155 +838,127 @@ async function pageGraphAiNode() {
 
     // Graph Location
     window.mapLayers = {};
+
     window.bounds = null;
-    if(listAiNode.filter(o => o.location)) {
-      const coordinates = listAiNode.filter(o => o.location).map((c));
-      window.bounds = bounds.reduce((bounds, coord) => {
+    if(window.listAiNodePage.filter(o => o.location)) {
+      const coordinates = window.listAiNodePage.filter(o => o.location).map((c) => {
+        return [c.location.coordinates[0], c.location.coordinates[1]];
+      });
+      window.bounds = coordinates.reduce((bounds, coord) => {
         return bounds.extend(coord);
-      }, new maplibregl.LngLatBounds(coordinates[0], coordinates[0]));
+      }, new window.maplibregl.LngLatBounds(coordinates[0], coordinates[0]));
+      window.center = window.bounds.getCenter().toArray();
+    } else {
+      const coordinates = [window.DEFAULT_MAP_LOCATION];
+      window.bounds = coordinates.reduce((bounds, coord) => {
+        return bounds.extend(coord);
+      }, new window.maplibregl.LngLatBounds(coordinates[0], coordinates[0]));
+      window.center = window.bounds.getCenter().toArray();
     }
     function onEachFeature(feature, layer) {
       let popupContent = htmTooltipAiNode(feature, layer);
       layer.bindPopup(popupContent);
       window.mapLayers[feature.properties.id] = layer;
     };
-    if(window.mapAiNode) {
-      window.geoJSONAiNode.clearLayers();
-      window.listAiNode.forEach((result, index) => {
+    if(!window.mapAiNode && document.getElementById('htmBodyGraphLocationAiNodePage')) {
+      window.mapAiNode = new maplibregl.Map({
+        style: 'https://tiles.openfreemap.org/styles/liberty'
+        , terrainSkirtLength: 'none'
+        , container: 'htmBodyGraphLocationAiNodePage'
+        , zoom: window.DEFAULT_MAP_ZOOM
+        , center: window.center
+        , pitch: window.DEFAULT_MAP_PITCH ? window.DEFAULT_MAP_PITCH : 45
+        , bearing: 0
+        , maxPitch: 90
+        , canvasContextAttributes: { antialias: true }
+      });
+
+      window.mapAiNode.addControl(new window.MaplibreTerradrawControl({modes: ['polygon', 'select', 'delete-selection', 'delete'], open: true}));
+      window.mapAiNode.addControl(new maplibregl.NavigationControl({ visualizePitch: true }));
+      window.mapAiNode.on('load', async () => {
+        window.threeDManager = new window.ThreeDManager();
+        await window.threeDManager.init();
+        window.mapAiNode.on('remove', () => window.threeDManager.destroy());
+        window.mapAiNode.setProjection({ type: 'globe' });
+
+        await pageGraphAiNode();
+      });
+    } else if(window.mapAiNode) {
+      await Promise.all(
+      window.listAiNodePage.map(async (result, index) => {
         if(result.location) {
           var shapes = [];
           if(Array.isArray(result.location))
             shapes = shapes.concat(result.location);
           else
             shapes.push(result.location);
+          var features = [];
           shapes.forEach(function(shape, index) {
-            var features = [{
+            features.push({
               "type": "Feature"
               , "properties": result
               , "geometry": shape
               , "index": index
-            }];
-            var layerGeoJson = L.geoJSON(features, {
-              onEachFeature: onEachFeature
-              , style: jsStyleAiNode
-              , pointToLayer: function(feature, latlng) {
-                return L.circleMarker(latlng, jsStyleAiNode(feature));
-              }
             });
-            window.geoJSONAiNode.addLayer(layerGeoJson);
           });
-        }
-      });
-    } else if(document.getElementById('htmBodyGraphLocationAiNodePage')) {
-      window.mapAiNode = L.map('htmBodyGraphLocationAiNodePage', {
-        position: 'topright'
-        , zoomControl: true
-        , scrollWheelZoom: true
-        , closePopupOnClick: false
-        , contextmenu: true
-        , contextmenuWidth: 140
-        , contextmenuItems: [
-          {
-            text: 'Show coordinates'
-            , callback: function(event) {
-              alert(event.latlng);
-            }
+          const featureCollection = { type: 'FeatureCollection', features: features };
+
+          // 2D
+    const layer2dId = result.nodeResource + '_2D';
+          const paint = jsStyleAiNode(features[0]);
+          if(window.mapAiNode.getSource(layer2dId)) {
+            window.mapAiNode.getSource(layer2dId).setData(featureCollection);
+          } else {
+            window.mapAiNode.addSource(layer2dId, {
+              type: 'geojson'
+              , data: featureCollection
+            });
+            window.mapAiNode.addLayer({ id: layer2dId, type: 'circle', source: layer2dId, paint: paint});
           }
-          ]
-      });
-      window.mapAiNode.zoomControl.setPosition('topright');
-      var data = [];
-      var layout = {};
-      layout['showlegend'] = true;
-      layout['dragmode'] = 'zoom';
-      layout['uirevision'] = 'true';
-      var legend = L.control({position: 'bottomright'});
-      legend.onAdd = jsLegendAiNode;
-      L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-        maxZoom: 19,
-        attribution: '&copy; <a href="http://www.openstreetmap.org/copyright">OpenStreetMap</a>'
-      }).addTo(window.mapAiNode);
-
-      if(window.bounds && window['DEFAULT_MAP_ZOOM'] && window.bounds.getNorthEast()) {
-        if(listAiNode.length == 1) {
-          window.mapAiNode.setView(window.bounds.getNorthEast(), window['DEFAULT_MAP_ZOOM']);
-        } else {
-          window.mapAiNode.fitBounds(window.bounds);
-        }
-      } else {
-        if(window['DEFAULT_MAP_LOCATION'] && window['DEFAULT_MAP_ZOOM'])
-          window.mapAiNode.setView([window['DEFAULT_MAP_LOCATION']['coordinates'][1], window['DEFAULT_MAP_LOCATION']['coordinates'][0]], window['DEFAULT_MAP_ZOOM']);
-        else if(window['DEFAULT_MAP_ZOOM'])
-          window.mapAiNode.setView(null, window['DEFAULT_MAP_ZOOM']);
-        else if(window['DEFAULT_MAP_LOCATION'])
-          window.mapAiNode.setView([window['DEFAULT_MAP_LOCATION']['coordinates'][1], window['DEFAULT_MAP_LOCATION']['coordinates'][0]]);
-      }
-
-      layout['margin'] = { r: 0, t: 0, b: 0, l: 0 };
-      window.geoJSONAiNode = L.geoJSON().addTo(window.mapAiNode);
-      window.listAiNode.forEach((result, index) => {
-        if(result.location) {
-          var shapes = [];
-          if(Array.isArray(result.location))
-            shapes = shapes.concat(result.location);
-          else
-            shapes.push(result.location);
-          shapes.forEach(shape => {
-            var features = [{
-              "type": "Feature"
-              , "properties": result
-              , "geometry": shape
-              , "index": index
-            }];
-            var layerGeoJson = L.geoJSON(features, {
-              onEachFeature: onEachFeature
-              , style: jsStyleAiNode
-              , pointToLayer: function(feature, latlng) {
-                return L.circleMarker(latlng, jsStyleAiNode(feature));
-              }
-            });
-            window.geoJSONAiNode.addLayer(layerGeoJson);
-          });
-        }
-      });
-      window.mapAiNode.on('popupopen', function(e) {
-        if(e.popup._source) {
-          var feature = e.popup._source.feature;
-          jsTooltipAiNode(e, feature);
-        }
-      });
-      const drawnItems = new L.FeatureGroup();
-      window.mapAiNode.addLayer(drawnItems);
-      const drawControl = new L.Control.Draw({
-        position: 'topright'
-        , edit: {
-          featureGroup: drawnItems
-        }
-        , draw: {
-          polygon: true
-          , polyline: true
-          , rectangle: true
-          , circle: true
-          , marker: true
-        }
-      });
-      window.mapAiNode.addControl(drawControl);
-      window.mapAiNode.on(L.Draw.Event.CREATED, function (event) {
-        drawnItems.addLayer(event.layer);
-        var contextmenuItems = [];
-        if(event.layerType == 'marker') {
-          contextmenuItems.push({
-            text: 'Set location of ' + result.objectTitle
-            , callback: function(event2) {
+          window.mapAiNode.on('contextmenu', layer2dId, (e) => {
+            e.preventDefault();
+            if(window.pointMenuPopup)
+              window.pointMenuPopup.remove();
+            const feature = e.features[0];
+            const props = feature.properties;
+            const coordinates = feature.geometry.coordinates.slice();
+            const menu = document.createElement('div');
+            menu.style.cssText = 'display:flex; flex-direction:column; min-width:140px; font-family:sans-serif;';
+            const title = document.createElement('div');
+            title.textContent = props.name || `Point #${props.index}`;
+            title.style.cssText = 'font-weight:bold; padding:6px 10px; border-bottom:1px solid #eee; font-size:12px; color:#555;';
+            menu.appendChild(title);
+            const actionBtn = document.createElement('button');
+            actionBtn.textContent = 'Set location of ' + result.objectTitle;
+            actionBtn.style.cssText = 'background:none; border:none; padding:8px 10px; text-align:left; cursor:pointer; font-size:13px;';
+            actionBtn.onmouseover = () => (actionBtn.style.background = '#f0f0f0');
+            actionBtn.onmouseout = () => (actionBtn.style.background = 'none');
+            actionBtn.onclick = () => {
               patchAiNodeLocation(event.layer, { coordinates: [event.layer.getLatLng()['lng'], event.layer.getLatLng()['lat']], type: "Point" });
+            pointMenuPopup.remove();
+            };
+            menu.appendChild(actionBtn);
+            pointMenuPopup = new maplibregl.Popup({ closeButton: false, offset: 10 })
+                .setLngLat(coordinates)
+                .setDOMContent(menu)
+                .addTo(window.mapAiNode);
+            if(event.layerType == 'marker') {
+              contextmenuItems.push({
+                text: 'Set location of ' + result.objectTitle
+                , callback: function(event2) {
+                }
+              });
             }
           });
+          window.mapAiNode.on('mouseenter', layer2dId, () => {
+            window.mapAiNode.getCanvas().style.cursor = 'pointer';
+          });
+          window.mapAiNode.on('mouseleave', layer2dId, () => {
+            window.mapAiNode.getCanvas().style.cursor = '';
+          });
         }
-        event.layer.bindContextMenu({
-          contextmenu: true
-          , contextmenuItems: contextmenuItems
-        });
-      });
+      }));
+      window.mapAiNode.triggerRepaint();
     }
   }
 }

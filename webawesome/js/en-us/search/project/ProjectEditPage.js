@@ -312,40 +312,6 @@ Promise.all([
             const valid = form.reportValidity();
           });
 
-          // PATCH projectActive
-          document.querySelector('#Project_Page_projectActive')?.addEventListener('wa-clear', (event) => {
-            event.currentTarget.setAttribute('data-clear', true);
-            patchProjectVal([{ name: 'softCommit', value: 'true' }, { name: 'fq', value: 'projectResource:' + event.currentTarget.getAttribute('data-projectResource') }]
-                , 'setProjectActive', null
-                , event.currentTarget
-                , function(response, target) { addGlow(target); }
-                , function(response, target) { addError(target); }
-                );
-          });
-          document.querySelector('#Project_Page_projectActive')?.addEventListener('change', (event) => {
-            if(event.currentTarget.getAttribute('data-clear')) {
-            event.currentTarget.removeAttribute('data-clear');
-            return true;
-            }
-            const form = document.querySelector('#PageForm_projectActive');
-            const valid = form.checkValidity();
-            if(valid) {
-              patchProjectVal([{ name: 'softCommit', value: 'true' }, { name: 'fq', value: 'projectResource:' + event.currentTarget.getAttribute('data-projectResource') }]
-                  , 'setProjectActive', event.currentTarget.checked
-                  , event.currentTarget
-                , function(response, target) { addGlow(target); }
-                  , function(response, target) { addError(target); }
-                  );
-            }
-          });
-          document.querySelector('#Project_Page_projectActive')?.addEventListener('focus', (event) => {
-            removeGlow(event.currentTarget);
-          });
-          document.querySelector('#Project_Page_projectActive')?.addEventListener('blur', (event) => {
-            const form = document.querySelector('#PageForm_projectActive');
-            const valid = form.reportValidity();
-          });
-
           // PATCH defaultOpenShiftProject
           document.querySelector('#Project_Page_defaultOpenShiftProject')?.addEventListener('wa-clear', (event) => {
             event.currentTarget.setAttribute('data-clear', true);
@@ -377,6 +343,40 @@ Promise.all([
           });
           document.querySelector('#Project_Page_defaultOpenShiftProject')?.addEventListener('blur', (event) => {
             const form = document.querySelector('#PageForm_defaultOpenShiftProject');
+            const valid = form.reportValidity();
+          });
+
+          // PATCH projectActive
+          document.querySelector('#Project_Page_projectActive')?.addEventListener('wa-clear', (event) => {
+            event.currentTarget.setAttribute('data-clear', true);
+            patchProjectVal([{ name: 'softCommit', value: 'true' }, { name: 'fq', value: 'projectResource:' + event.currentTarget.getAttribute('data-projectResource') }]
+                , 'setProjectActive', null
+                , event.currentTarget
+                , function(response, target) { addGlow(target); }
+                , function(response, target) { addError(target); }
+                );
+          });
+          document.querySelector('#Project_Page_projectActive')?.addEventListener('change', (event) => {
+            if(event.currentTarget.getAttribute('data-clear')) {
+            event.currentTarget.removeAttribute('data-clear');
+            return true;
+            }
+            const form = document.querySelector('#PageForm_projectActive');
+            const valid = form.checkValidity();
+            if(valid) {
+              patchProjectVal([{ name: 'softCommit', value: 'true' }, { name: 'fq', value: 'projectResource:' + event.currentTarget.getAttribute('data-projectResource') }]
+                  , 'setProjectActive', event.currentTarget.checked
+                  , event.currentTarget
+                , function(response, target) { addGlow(target); }
+                  , function(response, target) { addError(target); }
+                  );
+            }
+          });
+          document.querySelector('#Project_Page_projectActive')?.addEventListener('focus', (event) => {
+            removeGlow(event.currentTarget);
+          });
+          document.querySelector('#Project_Page_projectActive')?.addEventListener('blur', (event) => {
+            const form = document.querySelector('#PageForm_projectActive');
             const valid = form.reportValidity();
           });
 

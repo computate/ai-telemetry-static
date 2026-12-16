@@ -1,61 +1,61 @@
 {% extends "en-us/PageLayout.htm" %}
 
-{%- block htmTitlePageLayout %}
-{%- block htmTitleSitePagePage %}
+    {% block htmTitlePageLayout -%}
+    {% block htmTitleSitePagePage -%}
     <title>{% if resultCount == 0 %}no article found{% else %}articles{% endif %}</title>
-{%- endblock htmTitleSitePagePage %}
-{%- endblock htmTitlePageLayout %}
+    {% endblock htmTitleSitePagePage -%}
+    {% endblock htmTitlePageLayout -%}
 
-{%- block htmStylesPageLayout %}
-{{ super() }}
+    {% block htmStylesPageLayout -%}
+    {{ super() -}}
     <link rel="stylesheet" href="{{ staticBaseUrl }}/css/en-us/search/article/SitePage.css"/>
-{%- block htmStylesSitePagePage %}
-{%- endblock htmStylesSitePagePage %}
-{%- endblock htmStylesPageLayout %}
+    {% block htmStylesSitePagePage -%}
+    {% endblock htmStylesSitePagePage -%}
+    {% endblock htmStylesPageLayout -%}
 
-{%- block htmStylePageLayout %}
+    {% block htmStylePageLayout -%}
       :root {
-        --site-results-number-of-columns: 2;
+        --site-results-number-of-columns: 10;
       }
-{{ super() }}
-{%- block htmStyleSitePagePage %}
-{%- endblock htmStyleSitePagePage %}
-{%- endblock htmStylePageLayout %}
+    {{ super() -}}
+    {% block htmStyleSitePagePage -%}
+    {% endblock htmStyleSitePagePage -%}
+    {% endblock htmStylePageLayout -%}
 
-{%- block htmScriptsPageLayout %}
-{{ super() }}
-{%- block htmScriptsSitePagePage %}
+    {% block htmScriptsPageLayout -%}
+    {{ super() -}}
+    {% block htmScriptsSitePagePage -%}
     <script src="{{staticBaseUrl}}/js/en-us/search/article/SitePage.js"></script>
     <script type="module" src="{{staticBaseUrl}}/js/en-us/search/article/SitePageSearchPage.js"></script>
-{%- endblock htmScriptsSitePagePage %}
-{%- endblock htmScriptsPageLayout %}
+    {% endblock htmScriptsSitePagePage -%}
+    {% endblock htmScriptsPageLayout -%}
 
-{%- block htmScriptPageLayout %}
-{%- block htmScriptSitePagePage %}
+    {% block htmScriptPageLayout -%}
+    {% block htmScriptSitePagePage -%}
     <script>
 
       function jsWebsocketSitePage(pageId, vars, $response) {
-{%- block jsWebsocketSitePagePage %}{%- endblock %}
+        {% block jsWebsocketSitePagePage %}{% endblock -%}
       }
 
       function jsTooltipSitePage(e, feature) {
-{%- block jsTooltipSitePagePage %}{%- endblock %}
+        {% block jsTooltipSitePagePage %}{% endblock -%}
       }
 
       function htmTooltipSitePage(feature, layer) {
-        return `{%- block htmTooltipSitePagePage %}
+        return `{% block htmTooltipSitePagePage %}
 <h3><i class="{{ classIconCssClasses }}  "></i><a href="${quoteattr(feature.properties.editPage)}">${feature.properties.objectTitle}</a></h3>
-{%- endblock htmTooltipSitePagePage %}`;
+        {% endblock htmTooltipSitePagePage -%}{{''}}`;
       }
 
       function facetChangeSitePageSuccess(e) {
         var l = e.querySelector('.pageForm .listSitePage')?.value;
         if(l)
-          window.listSitePage = JSON.parse(l);
-{% block facetChangeSitePageSuccess %}{%- endblock facetSitePageSuccess %}
+          window.listSitePagePage = JSON.parse(l);
+        {% block facetChangeSitePageSuccess %}{% endblock facetSitePageSuccess -%}{{''}}
       }
       function facetChangeSitePageError(e) {
-{% block facetChangeSitePageError %}{%- endblock facetSitePageError %}
+        {% block facetChangeSitePageError %}{% endblock facetSitePageError %}{{''}}
       }
 
       function facetSimpleRangeSitePageSuccess(e) {
@@ -72,7 +72,7 @@
 {% block facetRangeTimeZoneSitePageSuccess %}      facetChangeSitePageSuccess(e);{% endblock facetRangeTimeZoneSitePageSuccess %}
       }
       function facetRangeTimeZoneSitePageError(e) {
-{% block facetRangeTimeZoneSitePageError %}      facetChangeSitePageError(e);{%- endblock facetRangeTimeZoneSitePageError %}
+{% block facetRangeTimeZoneSitePageError %}      facetChangeSitePageError(e);{% endblock facetRangeTimeZoneSitePageError %}
       }
       function facetRangeTimeZoneSitePage(e) {
         facetRangeTimeZone(e, facetRangeTimeZoneSitePageSuccess, facetRangeTimeZoneSitePageError);
@@ -82,7 +82,7 @@
 {% block facetRangeGapChangeSitePageSuccess %}      facetChangeSitePageSuccess(e);{% endblock facetRangeGapChangeSitePageSuccess %}
       }
       function facetRangeGapChangeSitePageError(e) {
-{% block facetRangeGapChangeSitePageError %}      facetChangeSitePageError(e);{%- endblock facetRangeGapChangeSitePageError %}
+{% block facetRangeGapChangeSitePageError %}      facetChangeSitePageError(e);{% endblock facetRangeGapChangeSitePageError %}
       }
       function facetRangeGapChangeSitePage(classSimpleName, event) {
         facetRangeGapChange(classSimpleName, event, facetRangeGapChangeSitePageSuccess, facetRangeGapChangeSitePageError);
@@ -92,7 +92,7 @@
 {% block facetRangeStartChangeSitePageSuccess %}      facetChangeSitePageSuccess(e);{% endblock facetRangeStartChangeSitePageSuccess %}
       }
       function facetRangeStartChangeSitePageError(e) {
-{% block facetRangeStartChangeSitePageError %}      facetChangeSitePageError(e);{%- endblock facetRangeStartChangeSitePageError %}
+{% block facetRangeStartChangeSitePageError %}      facetChangeSitePageError(e);{% endblock facetRangeStartChangeSitePageError %}
       }
       function facetRangeStartChangeSitePage(classSimpleName, event) {
         facetRangeStartChange(classSimpleName, event, facetRangeStartChangeSitePageSuccess, facetRangeStartChangeSitePageError);
@@ -102,7 +102,7 @@
 {% block facetRangeEndChangeSitePageSuccess %}      facetChangeSitePageSuccess(e);{% endblock facetRangeEndChangeSitePageSuccess %}
       }
       function facetRangeEndChangeSitePageError(e) {
-{% block facetRangeEndChangeSitePageError %}      facetChangeSitePageError(e);{%- endblock facetRangeEndChangeSitePageError %}
+{% block facetRangeEndChangeSitePageError %}      facetChangeSitePageError(e);{% endblock facetRangeEndChangeSitePageError %}
       }
       function facetRangeEndChangeSitePage(classSimpleName, event) {
         facetRangeEndChange(classSimpleName, event, facetRangeEndChangeSitePageSuccess, facetRangeEndChangeSitePageError);
@@ -114,9 +114,9 @@
       await customElements.whenDefined('wa-data-grid');
       await grid.updateComplete;
       var initialDeparams = deparam(window.location.search ? window.location.search.substring(1) : window.location.search);
-      grid.data = window.listSitePage;
+      grid.data = window.listSitePagePage;
       grid.columns = [
-        { id: 'name', field: 'name', name: 'title', label: 'title', filterable: true,
+        { id: 'name', field: 'name', hidden: false, name: 'title', label: 'title', filterable: true,
             formatter: (_value, result) => html`
               <a
                   class="SitePage_{{classApiMethodMethod}}_name classSitePage inputSitePage${result.pageId}Name "
@@ -126,7 +126,24 @@
               </a>
             `
              },
-        { id: 'description', field: 'description', name: 'description', label: 'description', filterable: true             },
+        { id: 'description', field: 'description', hidden: false, name: 'description', label: 'description', filterable: true             },
+        { id: 'created', field: 'created', hidden: true, name: 'created', label: 'created', filterable: true             },
+        { id: 'modified', field: 'modified', hidden: true, name: 'modified', label: 'modified', filterable: true             },
+        { id: 'archived', field: 'archived', hidden: true, name: 'archived', label: 'archived', filterable: true             },
+        { id: 'displayPage', field: 'displayPage', hidden: true, name: '', label: '', filterable: true,
+            formatter: (_value, result) => html`
+              <a
+                  class="SitePage_{{classApiMethodMethod}}_displayPage classSitePage inputSitePage${result.pageId}DisplayPage "
+                  href="${result.displayPage}"
+                  >
+                ${result.displayPage}
+              </a>
+            `
+             },
+        { id: 'authorName', field: 'authorName', hidden: true, name: 'author name', label: 'author name', filterable: true             },
+        { id: 'authorUrl', field: 'authorUrl', hidden: true, name: 'author URL', label: 'author URL', filterable: true             },
+        { id: 'pageId', field: 'pageId', hidden: true, name: 'Page ID', label: 'Page ID', filterable: true             },
+        { id: 'pageImageUri', field: 'pageImageUri', hidden: true, name: 'imageUri', label: 'imageUri', filterable: true             },
       ];
       initialDeparams.filter(q => q.name === 'q' && q.value.startsWith('objectSuggest:')).forEach(q => {
         grid.searchTerm = q.value.slice(q.value.indexOf(':') + 1);
@@ -206,8 +223,15 @@
     <script type="module">
       window.STATIC_BASE_URL = '{{ STATIC_BASE_URL }}';
       window.DEFAULT_ZONE_ID = '{{ defaultZoneId }}';
+      window.DEFAULT_MAP_ZOOM = '{{ DEFAULT_MAP_ZOOM }}';
+      window.DEFAULT_MAP_PITCH = '{{ DEFAULT_MAP_PITCH }}';
+      window.DEFAULT_MAP_LOCATION = {{ DEFAULT_MAP_LOCATION }};
+      var l = document.querySelector('.pageForm .listSitePage')?.value;
+      if(l)
+        window.listSitePagePage = JSON.parse(l);
       {% if location is defined -%}
       import * as maplibregl from 'maplibre-gl';
+      window.maplibregl = maplibregl;
       import mapboxgl from 'mapbox-gl';
       window.mapboxgl = mapboxgl;
       import * as THREE from 'three';
@@ -215,35 +239,10 @@
       import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
       window.GLTFLoader = GLTFLoader;
       import { ThreeDManager } from 'maplibre-gl-three';
-      window.mapSitePage = new maplibregl.Map({
-        style: 'https://tiles.openfreemap.org/styles/liberty'
-        , terrainSkirtLength: 'none'
-        , container: 'htmBodyGraphLocationSitePagePage'
-        {% if zoom is defined -%}
-        , zoom: {{ zoom }}
-        {% endif -%}
-        , center: [ {{ location.coordinates[0] }}, {{ location.coordinates[1] }} ]
-        {% if pitch is defined -%}
-        , pitch: {{ pitch }}
-        {% endif -%}
-        {% if yaw is defined -%}
-        , bearing: {{ yaw }}
-        {% endif -%}
-        , maxPitch: 90
-        , canvasContextAttributes: { antialias: true }
-      });
-
-      window.mapSitePage.addControl(new maplibregl.NavigationControl({ visualizePitch: true }));
-      window.mapSitePage.on('load', async () => {
-        window.threeDManager = new ThreeDManager();
-        await window.threeDManager.init();
-        window.mapSitePage.on('remove', () => window.threeDManager.destroy());
-
-        const layer = window.threeDManager.createLayer();
-        window.mapSitePage.addLayer(layer);
-
-        await pageGraphSitePage();
-      });
+      window.ThreeDManager = ThreeDManager;
+      import { MaplibreTerradrawControl } from 'maplibre-gl-terradraw';
+      window.MaplibreTerradrawControl = MaplibreTerradrawControl;
+      await pageGraphSitePage();
       {% endif -%}
       Promise.all([
         customElements.whenDefined('wa-button')
@@ -277,9 +276,6 @@
         {% if result.pageId is defined %}
         {% endif %}
         }
-        var l = document.querySelector('.pageForm .listSitePage')?.value;
-        if(l)
-          window.listSitePage = JSON.parse(l);
         window.varsFq = JSON.parse('{{ toJsonObjectStringInApostrophes(varsFq) }}');
         window.varsRange = JSON.parse('{{ toJsonObjectStringInApostrophes(varsRange) }}');
         window.defaultRangeVar = '{{ defaultRangeVar }}';
@@ -458,7 +454,7 @@
           });
           return false;
         });
-{%- block htmScriptInitSitePagePage %}{%- endblock htmScriptInitSitePagePage %}
+        {% block htmScriptInitSitePagePage %}{% endblock htmScriptInitSitePagePage -%}{{''}}
       });
     </script>
     {% endblock htmScriptSitePagePage -%}
@@ -474,9 +470,9 @@
       {% endblock websocketSitePagePage -%}
       {% endblock websocketPageLayout -%}
 
-{%- block htmUrlSitePagePage %}{{pageUri}}?q={{query.q}}&amp;rows={% if rows is defined %}{{rows}}{% else %}{{pagination.rows}}{% endif %}&amp;rows={% if start is defined %}{{start}}{% else %}{{pagination.start}}{% endif %}{% for item query.fq %}{% if fq == item %}{% else %}&fq={{fq}}:{{val}}{% endif %}{% endfor %}{% for item in query.sort %}{% if sort == item %}{% else %}&sort={{var}} {{order}}{% endif %}{% endfor %}{%- endblock htmUrlSitePagePage %}
-{%- if pageBreadcrumb is not defined %}
-{%- set pageBreadcrumb %}
+{% block htmUrlSitePagePage %}{{pageUri}}?q={{query.q}}&amp;rows={% if rows is defined %}{{rows}}{% else %}{{pagination.rows}}{% endif %}&amp;rows={% if start is defined %}{{start}}{% else %}{{pagination.start}}{% endif %}{% for item query.fq %}{% if fq == item %}{% else %}&fq={{fq}}:{{val}}{% endif %}{% endfor %}{% for item in query.sort %}{% if sort == item %}{% else %}&sort={{var}} {{order}}{% endif %}{% endfor %}{% endblock htmUrlSitePagePage %}
+              {% if pageBreadcrumb is not defined -%}
+              {% set pageBreadcrumb -%}
               <wa-tooltip for="return-to-SitePage">back to all articles</wa-tooltip>
               <wa-breadcrumb>
                 <wa-breadcrumb-item id="return-to-SitePage" variant="brand" href="{{ SITE_BASE_URL }}{{ pageUri }}">
@@ -487,14 +483,14 @@
                   search articles
                 </wa-breadcrumb-item>
               </wa-breadcrumb>
-{%- endset pageBreadcrumb %}
-{%- endif  %}
+              {% endset pageBreadcrumb -%}
+              {% endif  -%}
 
-{%- block htmBodyStartPageLayout %}
-{{ super() }}
-{%- block htmBodyStartSitePagePage %}
-{% include en-us/search/article/SitePageSidebar.htm %}
-{% if resultCount == 0 %}
+          {% block htmBodyStartPageLayout -%}
+          {{ super() -}}
+          {% block htmBodyStartSitePagePage -%}
+          {% include en-us/search/article/SitePageSidebar.htm -%}
+          {% if resultCount == 0 -%}
         <div class="wa-stack ">
           <wa-tooltip for="return-to-SitePage">back to all articles</wa-tooltip></wa-tooltip>
           <wa-breadcrumb>
@@ -514,49 +510,49 @@
             <p class="wa-caption-l ">Read the latest articles to learn more</p>
           </div>
         </div>
-{% else %}
-{% include en-us/search/article/SitePageSuggestedSearch.htm %}
-          <div class="pageContent ">
-            <form action="/en-us/api/article" id="SitePageForm" class="pageForm " onsubmit="event.preventDefault(); return false; ">
-              <input name="FONTAWESOME_STYLE" class="FONTAWESOME_STYLE" type="hidden" value="{{ FONTAWESOME_STYLE }}"/>
-              <input name="focusId" type="hidden"/>
-              <input name="pageResponse" id="pageResponse" class="pageResponse"  value='{{ toJsonObjectStringInApostrophes(pageResponse) }}' type="hidden"/>
-              <input name="listSitePage" id="listSitePage" class="listSitePage"  value='{{ toJsonArrayStringInApostrophes(listSitePage) }}' type="hidden"/>
-            </form>
-            <div id="site-calendar-box">
-              <div id="site-calendar"><!-- // --></div>
-            </div>
-            <div class="wa-stack wa-gap-m ">
-{% endif %}
-{% include en-us/search/article/SitePageSearchForm.htm %}
-{%- endblock htmBodyStartSitePagePage %}
-{%- endblock htmBodyStartPageLayout %}
-{%- if pageSearchButtons is not defined %}
-{%- set pageSearchButtons %}
-{% include en-us/search/article/SitePageSearchButtons.htm %}
-{%- endset pageSearchButtons %}
-{%- endif %}
-{%- if pageSearchFormButtons is not defined %}
-{%- set pageSearchFormButtons %}
-{% include en-us/search/article/SitePageSearchFormButtons.htm %}
-{%- endset pageSearchFormButtons %}
-{%- endif %}
+          {% else -%}
+          {% include en-us/search/article/SitePageSuggestedSearch.htm %}
+        <div class="pageContent ">
+          <form action="/en-us/api/article" id="SitePageForm" class="pageForm " onsubmit="event.preventDefault(); return false; ">
+            <input name="FONTAWESOME_STYLE" class="FONTAWESOME_STYLE" type="hidden" value="{{ FONTAWESOME_STYLE }}"/>
+            <input name="focusId" type="hidden"/>
+            <input name="pageResponse" id="pageResponse" class="pageResponse"  value='{{ toJsonObjectStringInApostrophes(pageResponse) }}' type="hidden"/>
+            <input name="listSitePage" id="listSitePage" class="listSitePage"  value='{{ toJsonArrayStringInApostrophes(listSitePage) }}' type="hidden"/>
+          </form>
+          <div id="site-calendar-box">
+            <div id="site-calendar"><!-- // --></div>
+          </div>
+          <div class="wa-stack wa-gap-m ">
+            {% endif -%}{{''}}
+            {% include en-us/search/article/SitePageSearchForm.htm -%}
+            {% endblock htmBodyStartSitePagePage -%}
+            {% endblock htmBodyStartPageLayout -%}
+            {% if pageSearchButtons is not defined -%}
+            {% set pageSearchButtons -%}
+            {% include en-us/search/article/SitePageSearchButtons.htm -%}
+            {% endset pageSearchButtons -%}
+            {% endif -%}
+            {% if pageSearchFormButtons is not defined -%}
+            {% set pageSearchFormButtons -%}
+            {% include en-us/search/article/SitePageSearchFormButtons.htm -%}
+            {% endset pageSearchFormButtons -%}
+            {% endif -%}
 
-{%- block htmBodyMiddlePageLayout %}
-{%- block htmBodyMiddleSitePagePage %}
-{% if resultCount > 0 %}
-              <div class="wa-stack wa-gap-0 ">
-                <div class="wa-cluster" style="margin-block-end: var(--wa-space-m);">
-                  <wa-button id="grid-csv-button" appearance="filled" variant="brand">
-                    <wa-icon slot="start" name="download"></wa-icon>
-                    Export CSV
-                  </wa-button>
-                  <wa-button id="grid-copy-button" appearance="filled" variant="brand">
-                    <wa-icon slot="start" name="copy"></wa-icon>
-                    Copy Selected Rows
-                  </wa-button>
-                </div>
-                <wa-data-grid id="site-results-grid" row-key="solrId" selectable with-search with-columns-menu with-column-menu reorderable resizable paginate>
+            {% block htmBodyMiddlePageLayout -%}
+            {% block htmBodyMiddleSitePagePage -%}
+            {% if resultCount > 0 -%}
+            <div class="wa-stack wa-gap-0 ">
+              <div class="wa-cluster" style="margin-block-end: var(--wa-space-m);">
+                <wa-button id="grid-csv-button" appearance="filled" variant="brand">
+                  <wa-icon slot="start" name="download"></wa-icon>
+                  Export CSV
+                </wa-button>
+                <wa-button id="grid-copy-button" appearance="filled" variant="brand">
+                  <wa-icon slot="start" name="copy"></wa-icon>
+                  Copy Selected Rows
+                </wa-button>
+              </div>
+              <wa-data-grid id="site-results-grid" row-key="solrId" selectable with-search with-columns-menu with-column-menu reorderable resizable paginate>
               {% if getColumnName is defined %}
                 <div>
                 </div>
@@ -565,17 +561,49 @@
                 <div>
                 </div>
               {% endif %}
-                </wa-data-grid>
-              </div>
-{% endif %}
-{%- endblock htmBodyMiddleSitePagePage %}
-{%- endblock htmBodyMiddlePageLayout %}
-
-{%- block htmBodyEndPageLayout %}
-{%- block htmBodyEndSitePagePage %}
-{%- include en-us/search/article/SitePageLocation.htm %}
+              {% if getColumnCreated is defined %}
+                <div>
+                </div>
+              {% endif %}
+              {% if getColumnModified is defined %}
+                <div>
+                </div>
+              {% endif %}
+              {% if getColumnArchived is defined %}
+                <div>
+                </div>
+              {% endif %}
+              {% if getColumnDisplayPage is defined %}
+                <div>
+                </div>
+              {% endif %}
+              {% if getColumnAuthorName is defined %}
+                <div>
+                </div>
+              {% endif %}
+              {% if getColumnAuthorUrl is defined %}
+                <div>
+                </div>
+              {% endif %}
+              {% if getColumnPageId is defined %}
+                <div>
+                </div>
+              {% endif %}
+              {% if getColumnPageImageUri is defined %}
+                <div>
+                </div>
+              {% endif %}
+              </wa-data-grid>
             </div>
+            {% endif -%}
+            {% endblock htmBodyMiddleSitePagePage -%}
+            {% endblock htmBodyMiddlePageLayout -%}
+
+            {% block htmBodyEndPageLayout -%}
+            {% block htmBodyEndSitePagePage -%}
+            {% include en-us/search/article/SitePageLocation.htm -%}{{''}}
           </div>
-{%- endblock htmBodyEndSitePagePage %}
-  {{ super() }}
-{%- endblock htmBodyEndPageLayout %}
+        </div>
+        {% endblock htmBodyEndSitePagePage -%}
+        {{ super() -}}
+        {% endblock htmBodyEndPageLayout -%}

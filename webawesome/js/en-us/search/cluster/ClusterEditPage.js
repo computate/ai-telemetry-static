@@ -50,6 +50,49 @@ Promise.all([
             const valid = form.reportValidity();
           });
 
+          // PATCH modified
+          document.querySelector('#Cluster_Page_modified')?.addEventListener('wa-clear', (event) => {
+            event.currentTarget.setAttribute('data-clear', true);
+            patchClusterVal([{ name: 'softCommit', value: 'true' }, { name: 'fq', value: 'clusterResource:' + event.currentTarget.getAttribute('data-clusterResource') }]
+                , 'setModified', null
+                , event.currentTarget
+                , function(response, target) { addGlow(target); }
+                , function(response, target) { addError(target); }
+                );
+          });
+          document.querySelector('#Cluster_Page_modified')?.addEventListener('change', (event) => {
+            if(event.currentTarget.getAttribute('data-clear')) {
+            event.currentTarget.removeAttribute('data-clear');
+            return true;
+            }
+            const form = document.querySelector('#PageForm_modified');
+            const valid = form.checkValidity();
+            if(valid) {
+              var timeZone = event.currentTarget.getAttribute('data-zone');
+              var t1 = moment(event.currentTarget.value, "YYYY-MM-DDTHH:mm");
+              var t2 = moment.tz(event.currentTarget.value, "YYYY-MM-DDTHH:mm", timeZone);
+              var t3 = new Date(t1._d);
+              t3.setTime(t1.toDate().getTime() + t2.toDate().getTime() - t1.toDate().getTime());
+              var t = moment(t3);
+              if(t) {
+                var s = t.tz(timeZone).format('YYYY-MM-DDTHH:mm:ss.000') + '[' + timeZone + ']';
+                patchClusterVal([{ name: 'softCommit', value: 'true' }, { name: 'fq', value: 'clusterResource:' + event.currentTarget.getAttribute('data-clusterResource') }]
+                    , 'setModified', s
+                    , event.currentTarget
+                    , function(response, target) { addGlow(target); }
+                    , function(response, target) { addError(target); }
+                    );
+              }
+            }
+          });
+          document.querySelector('#Cluster_Page_modified')?.addEventListener('focus', (event) => {
+            removeGlow(event.currentTarget);
+          });
+          document.querySelector('#Cluster_Page_modified')?.addEventListener('blur', (event) => {
+            const form = document.querySelector('#PageForm_modified');
+            const valid = form.reportValidity();
+          });
+
           // PATCH archived
           document.querySelector('#Cluster_Page_archived')?.addEventListener('click', (event) => {
             const form = document.querySelector('#PageForm_archived');
@@ -139,6 +182,40 @@ Promise.all([
           });
           document.querySelector('#Cluster_Page_statusNodes')?.addEventListener('blur', (event) => {
             const form = document.querySelector('#PageForm_statusNodes');
+            const valid = form.reportValidity();
+          });
+
+          // PATCH statusRetired
+          document.querySelector('#Cluster_Page_statusRetired')?.addEventListener('wa-clear', (event) => {
+            event.currentTarget.setAttribute('data-clear', true);
+            patchClusterVal([{ name: 'softCommit', value: 'true' }, { name: 'fq', value: 'clusterResource:' + event.currentTarget.getAttribute('data-clusterResource') }]
+                , 'setStatusRetired', null
+                , event.currentTarget
+                , function(response, target) { addGlow(target); }
+                , function(response, target) { addError(target); }
+                );
+          });
+          document.querySelector('#Cluster_Page_statusRetired')?.addEventListener('change', (event) => {
+            if(event.currentTarget.getAttribute('data-clear')) {
+            event.currentTarget.removeAttribute('data-clear');
+            return true;
+            }
+            const form = document.querySelector('#PageForm_statusRetired');
+            const valid = form.checkValidity();
+            if(valid) {
+              patchClusterVal([{ name: 'softCommit', value: 'true' }, { name: 'fq', value: 'clusterResource:' + event.currentTarget.getAttribute('data-clusterResource') }]
+                  , 'setStatusRetired', event.currentTarget.value
+                  , event.currentTarget
+                  , function(response, target) { addGlow(target); }
+                  , function(response, target) { addError(target); }
+                  );
+            }
+          });
+          document.querySelector('#Cluster_Page_statusRetired')?.addEventListener('focus', (event) => {
+            removeGlow(event.currentTarget);
+          });
+          document.querySelector('#Cluster_Page_statusRetired')?.addEventListener('blur', (event) => {
+            const form = document.querySelector('#PageForm_statusRetired');
             const valid = form.reportValidity();
           });
 
@@ -377,6 +454,40 @@ Promise.all([
           });
           document.querySelector('#Cluster_Page_nodesNotReadyTotal')?.addEventListener('blur', (event) => {
             const form = document.querySelector('#PageForm_nodesNotReadyTotal');
+            const valid = form.reportValidity();
+          });
+
+          // PATCH retired
+          document.querySelector('#Cluster_Page_retired')?.addEventListener('wa-clear', (event) => {
+            event.currentTarget.setAttribute('data-clear', true);
+            patchClusterVal([{ name: 'softCommit', value: 'true' }, { name: 'fq', value: 'clusterResource:' + event.currentTarget.getAttribute('data-clusterResource') }]
+                , 'setRetired', null
+                , event.currentTarget
+                , function(response, target) { addGlow(target); }
+                , function(response, target) { addError(target); }
+                );
+          });
+          document.querySelector('#Cluster_Page_retired')?.addEventListener('change', (event) => {
+            if(event.currentTarget.getAttribute('data-clear')) {
+            event.currentTarget.removeAttribute('data-clear');
+            return true;
+            }
+            const form = document.querySelector('#PageForm_retired');
+            const valid = form.checkValidity();
+            if(valid) {
+              patchClusterVal([{ name: 'softCommit', value: 'true' }, { name: 'fq', value: 'clusterResource:' + event.currentTarget.getAttribute('data-clusterResource') }]
+                  , 'setRetired', event.currentTarget.checked
+                  , event.currentTarget
+                , function(response, target) { addGlow(target); }
+                  , function(response, target) { addError(target); }
+                  );
+            }
+          });
+          document.querySelector('#Cluster_Page_retired')?.addEventListener('focus', (event) => {
+            removeGlow(event.currentTarget);
+          });
+          document.querySelector('#Cluster_Page_retired')?.addEventListener('blur', (event) => {
+            const form = document.querySelector('#PageForm_retired');
             const valid = form.reportValidity();
           });
 

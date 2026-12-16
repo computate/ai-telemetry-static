@@ -1,3 +1,4 @@
+
                 {% macro inputCreatedAiTelemetryDeveloperPage(classApiMethodMethod, authForWrite=authForWrite, authForRead=authForRead, idPrefix='', idSuffix='', searchRelated=false) -%}
                 {% if 'Page' == classApiMethodMethod -%}
                 <form class="subgrid-2col " id="PageForm_created">
@@ -12,7 +13,7 @@
                       data-timeformat="MM/dd/yyyy h:mm a '['VV']'"
                       id="AiTelemetryDeveloper_{{classApiMethodMethod}}_created"
                       {% if 'Page' == classApiMethodMethod -%}
-                      value="{%- if "Page" == classApiMethodMethod and result.created is defined %}{{ formatZonedDateTime(result.created, "yyyy-MM-dd'T'HH:mm", defaultLocaleId, defaultZoneId) | e }}{%- endif %}"
+                      value="{% if "Page" == classApiMethodMethod and result.created is defined %}{{ formatZonedDateTime(result.created, "yyyy-MM-dd'T'HH:mm", defaultLocaleId, defaultZoneId) | e }}{% endif %}"
                       {% endif -%}
                       data-pageId={{ result.pageId | tojson }}
                       data-zone="{{ defaultZoneId }}"
@@ -20,7 +21,7 @@
                   </wa-input>
                   {% if 'Page' == classApiMethodMethod -%}
                 </form>
-                {%- endif %}{{''}}
+                {% endif -%}{{''}}
                 {% endmacro -%}
 
                 {% macro htmCreatedAiTelemetryDeveloperPage(classApiMethodMethod, authForWriteBool=false, authForReadBool=false) -%}
@@ -40,7 +41,7 @@
                       data-timeformat="MM/dd/yyyy h:mm a '['VV']'"
                       id="AiTelemetryDeveloper_{{classApiMethodMethod}}_modified"
                       {% if 'Page' == classApiMethodMethod -%}
-                      value="{%- if "Page" == classApiMethodMethod and result.modified is defined %}{{ formatZonedDateTime(result.modified, "yyyy-MM-dd'T'HH:mm", defaultLocaleId, defaultZoneId) | e }}{%- endif %}"
+                      value="{% if "Page" == classApiMethodMethod and result.modified is defined %}{{ formatZonedDateTime(result.modified, "yyyy-MM-dd'T'HH:mm", defaultLocaleId, defaultZoneId) | e }}{% endif %}"
                       {% endif -%}
                       data-pageId={{ result.pageId | tojson }}
                       data-zone="{{ defaultZoneId }}"
@@ -48,7 +49,7 @@
                   </wa-input>
                   {% if 'Page' == classApiMethodMethod -%}
                 </form>
-                {%- endif %}{{''}}
+                {% endif -%}{{''}}
                 {% endmacro -%}
 
                 {% macro htmModifiedAiTelemetryDeveloperPage(classApiMethodMethod, authForWriteBool=false, authForReadBool=false) -%}
@@ -74,7 +75,7 @@
                   <wa-checkbox
                       id="AiTelemetryDeveloper_{{classApiMethodMethod}}_archived"
                       value="true"
-                      {%- else %}{{''}}
+                      {% else -%}{{''}}
                   <wa-select
                       id="AiTelemetryDeveloper_{{classApiMethodMethod}}_archived"
                       {% endif -%}
@@ -106,11 +107,11 @@
                     <wa-option value="true">true</wa-option>
                     <wa-option value="false">false</wa-option>
                   </wa-select>
-                  {%- endif %}{{''}}
-                  {% endif %}{{''}}
+                  {% endif -%}{{''}}
+                  {% endif -%}{{''}}
                   {% if 'Page' == classApiMethodMethod -%}
                 </form>
-                {%- endif %}{{''}}
+                {% endif -%}{{''}}
                 {% endmacro -%}
 
                 {% macro htmArchivedAiTelemetryDeveloperPage(classApiMethodMethod, authForWriteBool=false, authForReadBool=false) -%}
@@ -147,11 +148,11 @@
 
                   {% if 'Page' == classApiMethodMethod -%}
                 </form>
-                {%- endif %}{{''}}
+                {% endif -%}{{''}}
                 {% endmacro -%}
 
                 {% macro htmNameAiTelemetryDeveloperPage(classApiMethodMethod, authForWriteBool=false, authForReadBool=false) -%}
-                {{ inputNameAiTelemetryDeveloperPage(classApiMethodMethod=classApiMethodMethod, authForWrite=authForWrite, authForRead=authForRead) }}
+                {{ inputNameAiTelemetryDeveloperPage(classApiMethodMethod=classApiMethodMethod, authForWrite=authForWrite, authForRead=authForRead) -}}
                 {% endmacro -%}
                 {% macro inputDescriptionAiTelemetryDeveloperPage(classApiMethodMethod, authForWrite=authForWrite, authForRead=authForRead, idPrefix='', idSuffix='', searchRelated=false) -%}
                 {% if 'Page' == classApiMethodMethod -%}
@@ -184,11 +185,11 @@
 
                   {% if 'Page' == classApiMethodMethod -%}
                 </form>
-                {%- endif %}{{''}}
+                {% endif -%}{{''}}
                 {% endmacro -%}
 
                 {% macro htmDescriptionAiTelemetryDeveloperPage(classApiMethodMethod, authForWriteBool=false, authForReadBool=false) -%}
-                {{ inputDescriptionAiTelemetryDeveloperPage(classApiMethodMethod=classApiMethodMethod, authForWrite=authForWrite, authForRead=authForRead) }}
+                {{ inputDescriptionAiTelemetryDeveloperPage(classApiMethodMethod=classApiMethodMethod, authForWrite=authForWrite, authForRead=authForRead) -}}
                 {% endmacro -%}
                 {% macro inputAuthorNameAiTelemetryDeveloperPage(classApiMethodMethod, authForWrite=authForWrite, authForRead=authForRead, idPrefix='', idSuffix='', searchRelated=false) -%}
                 {% if 'Page' == classApiMethodMethod -%}
@@ -221,11 +222,11 @@
 
                   {% if 'Page' == classApiMethodMethod -%}
                 </form>
-                {%- endif %}{{''}}
+                {% endif -%}{{''}}
                 {% endmacro -%}
 
                 {% macro htmAuthorNameAiTelemetryDeveloperPage(classApiMethodMethod, authForWriteBool=false, authForReadBool=false) -%}
-                {{ inputAuthorNameAiTelemetryDeveloperPage(classApiMethodMethod=classApiMethodMethod, authForWrite=authForWrite, authForRead=authForRead) }}
+                {{ inputAuthorNameAiTelemetryDeveloperPage(classApiMethodMethod=classApiMethodMethod, authForWrite=authForWrite, authForRead=authForRead) -}}
                 {% endmacro -%}
                 {% macro inputAuthorUrlAiTelemetryDeveloperPage(classApiMethodMethod, authForWrite=authForWrite, authForRead=authForRead, idPrefix='', idSuffix='', searchRelated=false) -%}
                 {% if 'Page' == classApiMethodMethod -%}
@@ -258,11 +259,11 @@
 
                   {% if 'Page' == classApiMethodMethod -%}
                 </form>
-                {%- endif %}{{''}}
+                {% endif -%}{{''}}
                 {% endmacro -%}
 
                 {% macro htmAuthorUrlAiTelemetryDeveloperPage(classApiMethodMethod, authForWriteBool=false, authForReadBool=false) -%}
-                {{ inputAuthorUrlAiTelemetryDeveloperPage(classApiMethodMethod=classApiMethodMethod, authForWrite=authForWrite, authForRead=authForRead) }}
+                {{ inputAuthorUrlAiTelemetryDeveloperPage(classApiMethodMethod=classApiMethodMethod, authForWrite=authForWrite, authForRead=authForRead) -}}
                 {% endmacro -%}
                 {% macro inputPageImageUriAiTelemetryDeveloperPage(classApiMethodMethod, authForWrite=authForWrite, authForRead=authForRead, idPrefix='', idSuffix='', searchRelated=false) -%}
                 {% if 'Page' == classApiMethodMethod -%}
@@ -295,11 +296,11 @@
 
                   {% if 'Page' == classApiMethodMethod -%}
                 </form>
-                {%- endif %}{{''}}
+                {% endif -%}{{''}}
                 {% endmacro -%}
 
                 {% macro htmPageImageUriAiTelemetryDeveloperPage(classApiMethodMethod, authForWriteBool=false, authForReadBool=false) -%}
-                {{ inputPageImageUriAiTelemetryDeveloperPage(classApiMethodMethod=classApiMethodMethod, authForWrite=authForWrite, authForRead=authForRead) }}
+                {{ inputPageImageUriAiTelemetryDeveloperPage(classApiMethodMethod=classApiMethodMethod, authForWrite=authForWrite, authForRead=authForRead) -}}
                 {% endmacro -%}
                 {% macro inputPageIdAiTelemetryDeveloperPage(classApiMethodMethod, authForWrite=authForWrite, authForRead=authForRead, idPrefix='', idSuffix='', searchRelated=false) -%}
                 {% if 'Page' == classApiMethodMethod -%}
@@ -332,11 +333,11 @@
 
                   {% if 'Page' == classApiMethodMethod -%}
                 </form>
-                {%- endif %}{{''}}
+                {% endif -%}{{''}}
                 {% endmacro -%}
 
                 {% macro htmPageIdAiTelemetryDeveloperPage(classApiMethodMethod, authForWriteBool=false, authForReadBool=false) -%}
-                {{ inputPageIdAiTelemetryDeveloperPage(classApiMethodMethod=classApiMethodMethod, authForWrite=authForWrite, authForRead=authForRead) }}
+                {{ inputPageIdAiTelemetryDeveloperPage(classApiMethodMethod=classApiMethodMethod, authForWrite=authForWrite, authForRead=authForRead) -}}
                 {% endmacro -%}
                 {% macro inputDisplayPageAiTelemetryDeveloperPage(classApiMethodMethod, authForWrite=authForWrite, authForRead=authForRead, idPrefix='', idSuffix='', searchRelated=false) -%}
                 {% if 'Page' == classApiMethodMethod -%}
@@ -379,39 +380,39 @@
                   {% endif -%}
                   {% if 'Page' == classApiMethodMethod -%}
                 </form>
-                {%- endif %}{{''}}
+                {% endif -%}{{''}}
                 {% endmacro -%}
 
                 {% macro htmDisplayPageAiTelemetryDeveloperPage(classApiMethodMethod, authForWriteBool=false, authForReadBool=false) -%}
-                {{ inputDisplayPageAiTelemetryDeveloperPage(classApiMethodMethod=classApiMethodMethod, authForWrite=authForWrite, authForRead=authForRead) }}
+                {{ inputDisplayPageAiTelemetryDeveloperPage(classApiMethodMethod=classApiMethodMethod, authForWrite=authForWrite, authForRead=authForRead) -}}
                 {% endmacro -%}
 
-          {% macro htmFormButton_patchAiTelemetryDeveloper() -%}
-          <wa-popup  auto-size="both" placement="top" id="alertButton_patchAiTelemetryDeveloper" duration="5000" closable class="wa-header-l ">
-            <wa-button slot="anchor" variant="brand" slot="footer" type="submit"
-                 id="htmFormButton_patchAiTelemetryDeveloper"
-                >Modify AI Telemetry developer</wa-button>
-            <wa-badge class="alertPopup" id="alertPopupButton_patchAiTelemetryDeveloper"></wa-badge>
-          </wa-popup>
-          {% endmacro -%}
+                  {% macro htmFormButton_patchAiTelemetryDeveloper() -%}
+                  <wa-popup  auto-size="both" placement="top" id="alertButton_patchAiTelemetryDeveloper" duration="5000" closable class="wa-header-l ">
+                    <wa-button slot="anchor" variant="brand" slot="footer" type="submit"
+                         id="htmFormButton_patchAiTelemetryDeveloper"
+                        >Modify AI Telemetry developer</wa-button>
+                    <wa-badge class="alertPopup" id="alertPopupButton_patchAiTelemetryDeveloper"></wa-badge>
+                  </wa-popup>
+                  {% endmacro -%}
 
-        {% macro htmForm_patchAiTelemetryDeveloper(idSuffix='', searchRelated=false) -%}
-        <wa-dialog with-header with-footer style="--width: min(64rem, 100vw); " id="patchAiTelemetryDeveloperDialog" label="Modify AI Telemetry developer">
-          <form id="htmForm_patchAiTelemetryDeveloper" class="wa-stack round-row primary-smart-border-radius ">
+            {% macro htmForm_patchAiTelemetryDeveloper(idSuffix='', searchRelated=false) -%}
+            <wa-dialog with-header with-footer style="--width: min(64rem, 100vw); " id="patchAiTelemetryDeveloperDialog" label="Modify AI Telemetry developer">
+              <form id="htmForm_patchAiTelemetryDeveloper" class="wa-stack round-row primary-smart-border-radius ">
 
             <wa-details open class="pdf-page-break-after HtmRow HtmRow-3 " id="course-details">
               <div slot="summary">
                 <span>course details</span>
               </div>
               <div class="grid-with-subgrid-2col ">
-                {{ htmNameAiTelemetryDeveloperPage(classApiMethodMethod='PATCH', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) }}
-                {{ htmDescriptionAiTelemetryDeveloperPage(classApiMethodMethod='PATCH', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) }}
-                {{ htmAuthorNameAiTelemetryDeveloperPage(classApiMethodMethod='PATCH', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) }}
-                {{ htmAuthorUrlAiTelemetryDeveloperPage(classApiMethodMethod='PATCH', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) }}
+                {{ htmNameAiTelemetryDeveloperPage(classApiMethodMethod='PATCH', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) -}}
+                {{ htmDescriptionAiTelemetryDeveloperPage(classApiMethodMethod='PATCH', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) -}}
+                {{ htmAuthorNameAiTelemetryDeveloperPage(classApiMethodMethod='PATCH', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) -}}
+                {{ htmAuthorUrlAiTelemetryDeveloperPage(classApiMethodMethod='PATCH', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) -}}
               </div>
 
               <div class="grid-with-subgrid-2col ">
-                {{ htmPageImageUriAiTelemetryDeveloperPage(classApiMethodMethod='PATCH', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) }}
+                {{ htmPageImageUriAiTelemetryDeveloperPage(classApiMethodMethod='PATCH', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) -}}
               </div>
             </wa-details>
 
@@ -420,42 +421,42 @@
                 <span>Useful URLs</span>
               </div>
               <div class="grid-with-subgrid-2col ">
-                {{ htmPageIdAiTelemetryDeveloperPage(classApiMethodMethod='PATCH', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) }}
-                {{ htmDisplayPageAiTelemetryDeveloperPage(classApiMethodMethod='PATCH', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) }}
+                {{ htmPageIdAiTelemetryDeveloperPage(classApiMethodMethod='PATCH', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) -}}
+                {{ htmDisplayPageAiTelemetryDeveloperPage(classApiMethodMethod='PATCH', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) -}}
               </div>
             </wa-details>
-            {{ htmFormButton_patchAiTelemetryDeveloper() }}
-          </form>
-        </wa-dialog>
-        {%- endmacro -%}
+                {{ htmFormButton_patchAiTelemetryDeveloper() }}
+              </form>
+            </wa-dialog>
+            {% endmacro -%}
 
-          {% macro htmFormButton_postAiTelemetryDeveloper() -%}
-          <wa-popup  auto-size="both" placement="top" id="alertButton_postAiTelemetryDeveloper" duration="5000" closable class="wa-header-l ">
-            <wa-button slot="anchor" variant="brand" slot="footer" type="submit"
-                 id="htmFormButton_postAiTelemetryDeveloper"
-                >Create an AI Telemetry developer</wa-button>
-            <wa-badge class="alertPopup" id="alertPopupButton_postAiTelemetryDeveloper"></wa-badge>
-          </wa-popup>
-          {% endmacro -%}
+                  {% macro htmFormButton_postAiTelemetryDeveloper() -%}
+                  <wa-popup  auto-size="both" placement="top" id="alertButton_postAiTelemetryDeveloper" duration="5000" closable class="wa-header-l ">
+                    <wa-button slot="anchor" variant="brand" slot="footer" type="submit"
+                         id="htmFormButton_postAiTelemetryDeveloper"
+                        >Create an AI Telemetry developer</wa-button>
+                    <wa-badge class="alertPopup" id="alertPopupButton_postAiTelemetryDeveloper"></wa-badge>
+                  </wa-popup>
+                  {% endmacro -%}
 
-        {% macro htmForm_postAiTelemetryDeveloper(idSuffix='', searchRelated=false) -%}
-        <wa-dialog with-header with-footer style="--width: min(64rem, 100vw); " id="postAiTelemetryDeveloperDialog" label="Create an AI Telemetry developer">
-          <form id="htmForm_postAiTelemetryDeveloper" class="wa-stack round-row primary-smart-border-radius ">
-            <div>You can override any default values below: </div>
+            {% macro htmForm_postAiTelemetryDeveloper(idSuffix='', searchRelated=false) -%}
+            <wa-dialog with-header with-footer style="--width: min(64rem, 100vw); " id="postAiTelemetryDeveloperDialog" label="Create an AI Telemetry developer">
+              <form id="htmForm_postAiTelemetryDeveloper" class="wa-stack round-row primary-smart-border-radius ">
+                <div>You can override any default values below: </div>
 
             <wa-details open class="pdf-page-break-after HtmRow HtmRow-3 " id="course-details">
               <div slot="summary">
                 <span>course details</span>
               </div>
               <div class="grid-with-subgrid-2col ">
-                {{ htmNameAiTelemetryDeveloperPage(classApiMethodMethod='POST', authForWriteBool=("POST" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) }}
-                {{ htmDescriptionAiTelemetryDeveloperPage(classApiMethodMethod='POST', authForWriteBool=("POST" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) }}
-                {{ htmAuthorNameAiTelemetryDeveloperPage(classApiMethodMethod='POST', authForWriteBool=("POST" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) }}
-                {{ htmAuthorUrlAiTelemetryDeveloperPage(classApiMethodMethod='POST', authForWriteBool=("POST" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) }}
+                {{ htmNameAiTelemetryDeveloperPage(classApiMethodMethod='POST', authForWriteBool=("POST" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) -}}
+                {{ htmDescriptionAiTelemetryDeveloperPage(classApiMethodMethod='POST', authForWriteBool=("POST" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) -}}
+                {{ htmAuthorNameAiTelemetryDeveloperPage(classApiMethodMethod='POST', authForWriteBool=("POST" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) -}}
+                {{ htmAuthorUrlAiTelemetryDeveloperPage(classApiMethodMethod='POST', authForWriteBool=("POST" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) -}}
               </div>
 
               <div class="grid-with-subgrid-2col ">
-                {{ htmPageImageUriAiTelemetryDeveloperPage(classApiMethodMethod='POST', authForWriteBool=("POST" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) }}
+                {{ htmPageImageUriAiTelemetryDeveloperPage(classApiMethodMethod='POST', authForWriteBool=("POST" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) -}}
               </div>
             </wa-details>
 
@@ -464,72 +465,72 @@
                 <span>Useful URLs</span>
               </div>
               <div class="grid-with-subgrid-2col ">
-                {{ htmPageIdAiTelemetryDeveloperPage(classApiMethodMethod='POST', authForWriteBool=("POST" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) }}
-                {{ htmDisplayPageAiTelemetryDeveloperPage(classApiMethodMethod='POST', authForWriteBool=("POST" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) }}
+                {{ htmPageIdAiTelemetryDeveloperPage(classApiMethodMethod='POST', authForWriteBool=("POST" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) -}}
+                {{ htmDisplayPageAiTelemetryDeveloperPage(classApiMethodMethod='POST', authForWriteBool=("POST" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) -}}
               </div>
             </wa-details>
-            {{ htmFormButton_postAiTelemetryDeveloper() }}
-          </form>
-        </wa-dialog>
-        {%- endmacro -%}
+                {{ htmFormButton_postAiTelemetryDeveloper() }}
+              </form>
+            </wa-dialog>
+            {% endmacro -%}
 
-          {% macro htmFormButton_deleteAiTelemetryDeveloper() -%}
-          <wa-popup  auto-size="both" placement="top" id="alertButton_deleteAiTelemetryDeveloper" duration="5000" closable class="wa-header-l ">
-            <wa-button slot="anchor" variant="brand" slot="footer" type="submit"
-                 id="htmFormButton_deleteAiTelemetryDeveloper"
-                >Delete AI Telemetry developer</wa-button>
-            <wa-badge class="alertPopup" id="alertPopupButton_deleteAiTelemetryDeveloper"></wa-badge>
-          </wa-popup>
-          {% endmacro -%}
+                  {% macro htmFormButton_deleteAiTelemetryDeveloper() -%}
+                  <wa-popup  auto-size="both" placement="top" id="alertButton_deleteAiTelemetryDeveloper" duration="5000" closable class="wa-header-l ">
+                    <wa-button slot="anchor" variant="brand" slot="footer" type="submit"
+                         id="htmFormButton_deleteAiTelemetryDeveloper"
+                        >Delete AI Telemetry developer</wa-button>
+                    <wa-badge class="alertPopup" id="alertPopupButton_deleteAiTelemetryDeveloper"></wa-badge>
+                  </wa-popup>
+                  {% endmacro -%}
 
-        {% macro htmForm_deleteAiTelemetryDeveloper(idSuffix='', searchRelated=false) -%}
-        <wa-dialog with-header with-footer style="--width: min(64rem, 100vw); " id="deleteAiTelemetryDeveloperDialog" label="Delete AI Telemetry developer">
-          <form id="htmForm_deleteAiTelemetryDeveloper" class="wa-stack round-row primary-smart-border-radius ">
-            {{ htmFormButton_deleteAiTelemetryDeveloper() }}
-          </form>
-        </wa-dialog>
-        {%- endmacro -%}
+            {% macro htmForm_deleteAiTelemetryDeveloper(idSuffix='', searchRelated=false) -%}
+            <wa-dialog with-header with-footer style="--width: min(64rem, 100vw); " id="deleteAiTelemetryDeveloperDialog" label="Delete AI Telemetry developer">
+              <form id="htmForm_deleteAiTelemetryDeveloper" class="wa-stack round-row primary-smart-border-radius ">
+                {{ htmFormButton_deleteAiTelemetryDeveloper() }}
+              </form>
+            </wa-dialog>
+            {% endmacro -%}
 
-          {% macro htmFormButton_putimportAiTelemetryDeveloper() -%}
-          <wa-popup  auto-size="both" placement="top" id="alertButton_putimportAiTelemetryDeveloper" duration="5000" closable class="wa-header-l ">
-            <wa-button slot="anchor" variant="brand" slot="footer" type="submit"
-                 id="htmFormButton_putimportAiTelemetryDeveloper"
-                >Import AI Telemetry developers</wa-button>
-            <wa-badge class="alertPopup" id="alertPopupButton_putimportAiTelemetryDeveloper"></wa-badge>
-          </wa-popup>
-          {% endmacro -%}
+                  {% macro htmFormButton_putimportAiTelemetryDeveloper() -%}
+                  <wa-popup  auto-size="both" placement="top" id="alertButton_putimportAiTelemetryDeveloper" duration="5000" closable class="wa-header-l ">
+                    <wa-button slot="anchor" variant="brand" slot="footer" type="submit"
+                         id="htmFormButton_putimportAiTelemetryDeveloper"
+                        >Import AI Telemetry developers</wa-button>
+                    <wa-badge class="alertPopup" id="alertPopupButton_putimportAiTelemetryDeveloper"></wa-badge>
+                  </wa-popup>
+                  {% endmacro -%}
 
-        {% macro htmForm_putimportAiTelemetryDeveloper(idSuffix='', searchRelated=false) -%}
-        <wa-dialog with-header with-footer style="--width: min(64rem, 100vw); " id="putimportAiTelemetryDeveloperDialog" label="Import AI Telemetry developers">
-          <form id="htmForm_putimportAiTelemetryDeveloper" class="wa-stack round-row primary-smart-border-radius ">
-            <div>
-              <wa-textarea
-                  class="PUTImport_searchList "
-                  style="height: 300px; "
-                  placeholder="{ 'searchList': [ { 'pageId': ... , 'saves': [ ... ] }, ... ] }"
-                  >
-              </wa-textarea>
-            </div>
-            {{ htmFormButton_putimportAiTelemetryDeveloper() }}
-          </form>
-        </wa-dialog>
-        {%- endmacro -%}
+            {% macro htmForm_putimportAiTelemetryDeveloper(idSuffix='', searchRelated=false) -%}
+            <wa-dialog with-header with-footer style="--width: min(64rem, 100vw); " id="putimportAiTelemetryDeveloperDialog" label="Import AI Telemetry developers">
+              <form id="htmForm_putimportAiTelemetryDeveloper" class="wa-stack round-row primary-smart-border-radius ">
+                <div>
+                  <wa-textarea
+                      class="PUTImport_searchList "
+                      style="height: 300px; "
+                      placeholder="{ 'searchList': [ { 'pageId': ... , 'saves': [ ... ] }, ... ] }"
+                      >
+                  </wa-textarea>
+                </div>
+                {{ htmFormButton_putimportAiTelemetryDeveloper() }}
+              </form>
+            </wa-dialog>
+            {% endmacro -%}
 
-        {% macro htmForm_searchpageAiTelemetryDeveloper(idSuffix='', searchRelated=false) -%}
-        <div with-header with-footer style="--width: min(64rem, 100vw); " id="searchpageAiTelemetryDeveloperDialog" label="Search AI Telemetry developers">
-          <div id="htmForm_searchpageAiTelemetryDeveloper" class="wa-stack round-row primary-smart-border-radius ">
+            {% macro htmForm_searchpageAiTelemetryDeveloper(idSuffix='', searchRelated=false) -%}
+            <div with-header with-footer style="--width: min(64rem, 100vw); " id="searchpageAiTelemetryDeveloperDialog" label="Search AI Telemetry developers">
+              <div id="htmForm_searchpageAiTelemetryDeveloper" class="wa-stack round-row primary-smart-border-radius ">
 
             <wa-details class="{% if CONTENT_TYPE_PDF is defined and CONTENT_TYPE_PDF %}display-none {% endif %}{% if CONTENT_TYPE_PDF is defined and CONTENT_TYPE_PDF %}display-none {% endif %}HtmRow HtmRow-1 " id="primary-key-id-created-modified-archive-details">
               <div slot="summary">
                 <span>primary key, ID, created, modified, archive details</span>
               </div>
               <div class="grid-with-subgrid-2col ">
-                {{ htmCreatedAiTelemetryDeveloperPage(classApiMethodMethod='Page', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) }}
-                {{ htmModifiedAiTelemetryDeveloperPage(classApiMethodMethod='Page', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) }}
+                {{ htmCreatedAiTelemetryDeveloperPage(classApiMethodMethod='Page', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) -}}
+                {{ htmModifiedAiTelemetryDeveloperPage(classApiMethodMethod='Page', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) -}}
               </div>
 
               <div class="grid-with-subgrid-2col ">
-                {{ htmArchivedAiTelemetryDeveloperPage(classApiMethodMethod='Page', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) }}
+                {{ htmArchivedAiTelemetryDeveloperPage(classApiMethodMethod='Page', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) -}}
               </div>
             </wa-details>
 
@@ -538,14 +539,14 @@
                 <span>course details</span>
               </div>
               <div class="grid-with-subgrid-2col ">
-                {{ htmNameAiTelemetryDeveloperPage(classApiMethodMethod='Page', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) }}
-                {{ htmDescriptionAiTelemetryDeveloperPage(classApiMethodMethod='Page', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) }}
-                {{ htmAuthorNameAiTelemetryDeveloperPage(classApiMethodMethod='Page', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) }}
-                {{ htmAuthorUrlAiTelemetryDeveloperPage(classApiMethodMethod='Page', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) }}
+                {{ htmNameAiTelemetryDeveloperPage(classApiMethodMethod='Page', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) -}}
+                {{ htmDescriptionAiTelemetryDeveloperPage(classApiMethodMethod='Page', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) -}}
+                {{ htmAuthorNameAiTelemetryDeveloperPage(classApiMethodMethod='Page', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) -}}
+                {{ htmAuthorUrlAiTelemetryDeveloperPage(classApiMethodMethod='Page', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) -}}
               </div>
 
               <div class="grid-with-subgrid-2col ">
-                {{ htmPageImageUriAiTelemetryDeveloperPage(classApiMethodMethod='Page', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) }}
+                {{ htmPageImageUriAiTelemetryDeveloperPage(classApiMethodMethod='Page', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) -}}
               </div>
             </wa-details>
 
@@ -554,27 +555,27 @@
                 <span>Useful URLs</span>
               </div>
               <div class="grid-with-subgrid-2col ">
-                {{ htmPageIdAiTelemetryDeveloperPage(classApiMethodMethod='Page', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) }}
-                {{ htmDisplayPageAiTelemetryDeveloperPage(classApiMethodMethod='Page', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) }}
+                {{ htmPageIdAiTelemetryDeveloperPage(classApiMethodMethod='Page', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) -}}
+                {{ htmDisplayPageAiTelemetryDeveloperPage(classApiMethodMethod='Page', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) -}}
               </div>
             </wa-details>
-          </div>
-        </div>
-        {%- endmacro -%}
+              </div>
+            </div>
+            {% endmacro -%}
 
-          {% macro htmFormButton_deletefilterAiTelemetryDeveloper() -%}
-          <wa-popup  auto-size="both" placement="top" id="alertButton_deletefilterAiTelemetryDeveloper" duration="5000" closable class="wa-header-l ">
-            <wa-button slot="anchor" variant="brand" slot="footer" type="submit"
-                 id="htmFormButton_deletefilterAiTelemetryDeveloper"
-                >Delete AI Telemetry developer</wa-button>
-            <wa-badge class="alertPopup" id="alertPopupButton_deletefilterAiTelemetryDeveloper"></wa-badge>
-          </wa-popup>
-          {% endmacro -%}
+                  {% macro htmFormButton_deletefilterAiTelemetryDeveloper() -%}
+                  <wa-popup  auto-size="both" placement="top" id="alertButton_deletefilterAiTelemetryDeveloper" duration="5000" closable class="wa-header-l ">
+                    <wa-button slot="anchor" variant="brand" slot="footer" type="submit"
+                         id="htmFormButton_deletefilterAiTelemetryDeveloper"
+                        >Delete AI Telemetry developer</wa-button>
+                    <wa-badge class="alertPopup" id="alertPopupButton_deletefilterAiTelemetryDeveloper"></wa-badge>
+                  </wa-popup>
+                  {% endmacro -%}
 
-        {% macro htmForm_deletefilterAiTelemetryDeveloper(idSuffix='', searchRelated=false) -%}
-        <wa-dialog with-header with-footer style="--width: min(64rem, 100vw); " id="deletefilterAiTelemetryDeveloperDialog" label="Delete AI Telemetry developer">
-          <form id="htmForm_deletefilterAiTelemetryDeveloper" class="wa-stack round-row primary-smart-border-radius ">
-            {{ htmFormButton_deletefilterAiTelemetryDeveloper() }}
-          </form>
-        </wa-dialog>
-        {%- endmacro -%}
+            {% macro htmForm_deletefilterAiTelemetryDeveloper(idSuffix='', searchRelated=false) -%}
+            <wa-dialog with-header with-footer style="--width: min(64rem, 100vw); " id="deletefilterAiTelemetryDeveloperDialog" label="Delete AI Telemetry developer">
+              <form id="htmForm_deletefilterAiTelemetryDeveloper" class="wa-stack round-row primary-smart-border-radius ">
+                {{ htmFormButton_deletefilterAiTelemetryDeveloper() }}
+              </form>
+            </wa-dialog>
+            {% endmacro -%}

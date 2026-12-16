@@ -204,7 +204,7 @@ async function websocketGpuDeviceInner(apiRequest) {
         inputEntityShortId = $response.querySelector('.GpuDevice_Page_entityShortId');
 
       window.result = JSON.parse($response.querySelector('.pageForm .result')?.value);
-      window.listGpuDevice = JSON.parse($response.querySelector('.pageForm .listGpuDevice')?.value);
+      window.listGpuDevicePage = JSON.parse($response.querySelector('.pageForm .listGpuDevice')?.value);
       jsWebsocketGpuDevice(gpuDeviceResource, vars, $response);
 
 
@@ -889,155 +889,127 @@ async function pageGraphGpuDevice() {
 
     // Graph Location
     window.mapLayers = {};
+
     window.bounds = null;
-    if(listGpuDevice.filter(o => o.location)) {
-      const coordinates = listGpuDevice.filter(o => o.location).map((c));
-      window.bounds = bounds.reduce((bounds, coord) => {
+    if(window.listGpuDevicePage.filter(o => o.location)) {
+      const coordinates = window.listGpuDevicePage.filter(o => o.location).map((c) => {
+        return [c.location.coordinates[0], c.location.coordinates[1]];
+      });
+      window.bounds = coordinates.reduce((bounds, coord) => {
         return bounds.extend(coord);
-      }, new maplibregl.LngLatBounds(coordinates[0], coordinates[0]));
+      }, new window.maplibregl.LngLatBounds(coordinates[0], coordinates[0]));
+      window.center = window.bounds.getCenter().toArray();
+    } else {
+      const coordinates = [window.DEFAULT_MAP_LOCATION];
+      window.bounds = coordinates.reduce((bounds, coord) => {
+        return bounds.extend(coord);
+      }, new window.maplibregl.LngLatBounds(coordinates[0], coordinates[0]));
+      window.center = window.bounds.getCenter().toArray();
     }
     function onEachFeature(feature, layer) {
       let popupContent = htmTooltipGpuDevice(feature, layer);
       layer.bindPopup(popupContent);
       window.mapLayers[feature.properties.id] = layer;
     };
-    if(window.mapGpuDevice) {
-      window.geoJSONGpuDevice.clearLayers();
-      window.listGpuDevice.forEach((result, index) => {
+    if(!window.mapGpuDevice && document.getElementById('htmBodyGraphLocationGpuDevicePage')) {
+      window.mapGpuDevice = new maplibregl.Map({
+        style: 'https://tiles.openfreemap.org/styles/liberty'
+        , terrainSkirtLength: 'none'
+        , container: 'htmBodyGraphLocationGpuDevicePage'
+        , zoom: window.DEFAULT_MAP_ZOOM
+        , center: window.center
+        , pitch: window.DEFAULT_MAP_PITCH ? window.DEFAULT_MAP_PITCH : 45
+        , bearing: 0
+        , maxPitch: 90
+        , canvasContextAttributes: { antialias: true }
+      });
+
+      window.mapGpuDevice.addControl(new window.MaplibreTerradrawControl({modes: ['polygon', 'select', 'delete-selection', 'delete'], open: true}));
+      window.mapGpuDevice.addControl(new maplibregl.NavigationControl({ visualizePitch: true }));
+      window.mapGpuDevice.on('load', async () => {
+        window.threeDManager = new window.ThreeDManager();
+        await window.threeDManager.init();
+        window.mapGpuDevice.on('remove', () => window.threeDManager.destroy());
+        window.mapGpuDevice.setProjection({ type: 'globe' });
+
+        await pageGraphGpuDevice();
+      });
+    } else if(window.mapGpuDevice) {
+      await Promise.all(
+      window.listGpuDevicePage.map(async (result, index) => {
         if(result.location) {
           var shapes = [];
           if(Array.isArray(result.location))
             shapes = shapes.concat(result.location);
           else
             shapes.push(result.location);
+          var features = [];
           shapes.forEach(function(shape, index) {
-            var features = [{
+            features.push({
               "type": "Feature"
               , "properties": result
               , "geometry": shape
               , "index": index
-            }];
-            var layerGeoJson = L.geoJSON(features, {
-              onEachFeature: onEachFeature
-              , style: jsStyleGpuDevice
-              , pointToLayer: function(feature, latlng) {
-                return L.circleMarker(latlng, jsStyleGpuDevice(feature));
-              }
             });
-            window.geoJSONGpuDevice.addLayer(layerGeoJson);
           });
-        }
-      });
-    } else if(document.getElementById('htmBodyGraphLocationGpuDevicePage')) {
-      window.mapGpuDevice = L.map('htmBodyGraphLocationGpuDevicePage', {
-        position: 'topright'
-        , zoomControl: true
-        , scrollWheelZoom: true
-        , closePopupOnClick: false
-        , contextmenu: true
-        , contextmenuWidth: 140
-        , contextmenuItems: [
-          {
-            text: 'Show coordinates'
-            , callback: function(event) {
-              alert(event.latlng);
-            }
+          const featureCollection = { type: 'FeatureCollection', features: features };
+
+          // 2D
+    const layer2dId = result.gpuDeviceResource + '_2D';
+          const paint = jsStyleGpuDevice(features[0]);
+          if(window.mapGpuDevice.getSource(layer2dId)) {
+            window.mapGpuDevice.getSource(layer2dId).setData(featureCollection);
+          } else {
+            window.mapGpuDevice.addSource(layer2dId, {
+              type: 'geojson'
+              , data: featureCollection
+            });
+            window.mapGpuDevice.addLayer({ id: layer2dId, type: 'circle', source: layer2dId, paint: paint});
           }
-          ]
-      });
-      window.mapGpuDevice.zoomControl.setPosition('topright');
-      var data = [];
-      var layout = {};
-      layout['showlegend'] = true;
-      layout['dragmode'] = 'zoom';
-      layout['uirevision'] = 'true';
-      var legend = L.control({position: 'bottomright'});
-      legend.onAdd = jsLegendGpuDevice;
-      L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-        maxZoom: 19,
-        attribution: '&copy; <a href="http://www.openstreetmap.org/copyright">OpenStreetMap</a>'
-      }).addTo(window.mapGpuDevice);
-
-      if(window.bounds && window['DEFAULT_MAP_ZOOM'] && window.bounds.getNorthEast()) {
-        if(listGpuDevice.length == 1) {
-          window.mapGpuDevice.setView(window.bounds.getNorthEast(), window['DEFAULT_MAP_ZOOM']);
-        } else {
-          window.mapGpuDevice.fitBounds(window.bounds);
-        }
-      } else {
-        if(window['DEFAULT_MAP_LOCATION'] && window['DEFAULT_MAP_ZOOM'])
-          window.mapGpuDevice.setView([window['DEFAULT_MAP_LOCATION']['coordinates'][1], window['DEFAULT_MAP_LOCATION']['coordinates'][0]], window['DEFAULT_MAP_ZOOM']);
-        else if(window['DEFAULT_MAP_ZOOM'])
-          window.mapGpuDevice.setView(null, window['DEFAULT_MAP_ZOOM']);
-        else if(window['DEFAULT_MAP_LOCATION'])
-          window.mapGpuDevice.setView([window['DEFAULT_MAP_LOCATION']['coordinates'][1], window['DEFAULT_MAP_LOCATION']['coordinates'][0]]);
-      }
-
-      layout['margin'] = { r: 0, t: 0, b: 0, l: 0 };
-      window.geoJSONGpuDevice = L.geoJSON().addTo(window.mapGpuDevice);
-      window.listGpuDevice.forEach((result, index) => {
-        if(result.location) {
-          var shapes = [];
-          if(Array.isArray(result.location))
-            shapes = shapes.concat(result.location);
-          else
-            shapes.push(result.location);
-          shapes.forEach(shape => {
-            var features = [{
-              "type": "Feature"
-              , "properties": result
-              , "geometry": shape
-              , "index": index
-            }];
-            var layerGeoJson = L.geoJSON(features, {
-              onEachFeature: onEachFeature
-              , style: jsStyleGpuDevice
-              , pointToLayer: function(feature, latlng) {
-                return L.circleMarker(latlng, jsStyleGpuDevice(feature));
-              }
-            });
-            window.geoJSONGpuDevice.addLayer(layerGeoJson);
-          });
-        }
-      });
-      window.mapGpuDevice.on('popupopen', function(e) {
-        if(e.popup._source) {
-          var feature = e.popup._source.feature;
-          jsTooltipGpuDevice(e, feature);
-        }
-      });
-      const drawnItems = new L.FeatureGroup();
-      window.mapGpuDevice.addLayer(drawnItems);
-      const drawControl = new L.Control.Draw({
-        position: 'topright'
-        , edit: {
-          featureGroup: drawnItems
-        }
-        , draw: {
-          polygon: true
-          , polyline: true
-          , rectangle: true
-          , circle: true
-          , marker: true
-        }
-      });
-      window.mapGpuDevice.addControl(drawControl);
-      window.mapGpuDevice.on(L.Draw.Event.CREATED, function (event) {
-        drawnItems.addLayer(event.layer);
-        var contextmenuItems = [];
-        if(event.layerType == 'marker') {
-          contextmenuItems.push({
-            text: 'Set location of ' + result.objectTitle
-            , callback: function(event2) {
+          window.mapGpuDevice.on('contextmenu', layer2dId, (e) => {
+            e.preventDefault();
+            if(window.pointMenuPopup)
+              window.pointMenuPopup.remove();
+            const feature = e.features[0];
+            const props = feature.properties;
+            const coordinates = feature.geometry.coordinates.slice();
+            const menu = document.createElement('div');
+            menu.style.cssText = 'display:flex; flex-direction:column; min-width:140px; font-family:sans-serif;';
+            const title = document.createElement('div');
+            title.textContent = props.name || `Point #${props.index}`;
+            title.style.cssText = 'font-weight:bold; padding:6px 10px; border-bottom:1px solid #eee; font-size:12px; color:#555;';
+            menu.appendChild(title);
+            const actionBtn = document.createElement('button');
+            actionBtn.textContent = 'Set location of ' + result.objectTitle;
+            actionBtn.style.cssText = 'background:none; border:none; padding:8px 10px; text-align:left; cursor:pointer; font-size:13px;';
+            actionBtn.onmouseover = () => (actionBtn.style.background = '#f0f0f0');
+            actionBtn.onmouseout = () => (actionBtn.style.background = 'none');
+            actionBtn.onclick = () => {
               patchGpuDeviceLocation(event.layer, { coordinates: [event.layer.getLatLng()['lng'], event.layer.getLatLng()['lat']], type: "Point" });
+            pointMenuPopup.remove();
+            };
+            menu.appendChild(actionBtn);
+            pointMenuPopup = new maplibregl.Popup({ closeButton: false, offset: 10 })
+                .setLngLat(coordinates)
+                .setDOMContent(menu)
+                .addTo(window.mapGpuDevice);
+            if(event.layerType == 'marker') {
+              contextmenuItems.push({
+                text: 'Set location of ' + result.objectTitle
+                , callback: function(event2) {
+                }
+              });
             }
           });
+          window.mapGpuDevice.on('mouseenter', layer2dId, () => {
+            window.mapGpuDevice.getCanvas().style.cursor = 'pointer';
+          });
+          window.mapGpuDevice.on('mouseleave', layer2dId, () => {
+            window.mapGpuDevice.getCanvas().style.cursor = '';
+          });
         }
-        event.layer.bindContextMenu({
-          contextmenu: true
-          , contextmenuItems: contextmenuItems
-        });
-      });
+      }));
+      window.mapGpuDevice.triggerRepaint();
     }
   }
 }

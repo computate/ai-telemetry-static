@@ -1,24 +1,25 @@
-{% include en-us/search/tenant/TenantSearchFormMacros.htm %}
-        {% if 'PATCH' in scopes -%}
-        {{ htmForm_patchTenant() -}}
-        {% endif -%}
-        {% if 'POST' in scopes -%}
-        {% if resultCount >= 1 -%}
-        {{ htmForm_postTenant() -}}
-        {% else -%}
-        {{ htmForm_postTenant() -}}
-        {% endif -%}
-        {% endif -%}
-        {% if 'DELETE' in scopes -%}
-        {% if resultCount >= 1 -%}
-        {{ htmForm_deleteTenant() -}}
-        {% else -%}
-        {% endif -%}
-        {% endif -%}
-        {{ htmForm_putimportTenant() -}}
-        {% if 'DELETE' in scopes -%}
-        {% if resultCount >= 1 -%}
-        {{ htmForm_deletefilterTenant() -}}
-        {% else -%}
-        {% endif -%}
-        {% endif -%}
+
+            {% include en-us/search/tenant/TenantSearchFormMacros.htm -%}
+            {% if 'PATCH' in scopes -%}
+            {{ htmForm_patchTenant() -}}
+            {% endif -%}
+            {% if 'POST' in scopes -%}
+            {% if resultCount >= 1 -%}
+            {{ htmForm_postTenant() -}}
+            {% else -%}
+            {{ htmForm_postTenant() -}}
+            {% endif -%}
+            {% endif -%}
+            {% if 'DELETE' in scopes -%}
+            {% if resultCount >= 1 -%}
+            {{ htmForm_deleteTenant() -}}
+            {% else -%}
+            {% endif -%}
+            {% endif -%}
+            {{ htmForm_putimportTenant() -}}
+            {% if 'DELETE' in scopes -%}
+            {% if resultCount >= 1 -%}
+            {{ htmForm_deletefilterTenant() -}}
+            {% else -%}
+            {% endif -%}
+            {% endif -%}

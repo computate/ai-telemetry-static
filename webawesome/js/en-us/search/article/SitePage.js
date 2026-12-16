@@ -195,7 +195,7 @@ async function websocketSitePageInner(apiRequest) {
         inputRelatedArticles = $response.querySelector('.SitePage_Page_relatedArticles');
 
       window.result = JSON.parse($response.querySelector('.pageForm .result')?.value);
-      window.listSitePage = JSON.parse($response.querySelector('.pageForm .listSitePage')?.value);
+      window.listSitePagePage = JSON.parse($response.querySelector('.pageForm .listSitePage')?.value);
       jsWebsocketSitePage(pageId, vars, $response);
 
 

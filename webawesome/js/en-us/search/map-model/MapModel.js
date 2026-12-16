@@ -81,7 +81,7 @@ async function websocketMapModelInner(apiRequest) {
 
 
       window.result = JSON.parse($response.querySelector('.pageForm .result')?.value);
-      window.listMapModel = JSON.parse($response.querySelector('.pageForm .listMapModel')?.value);
+      window.listMapModelPage = JSON.parse($response.querySelector('.pageForm .listMapModel')?.value);
       jsWebsocketMapModel(entityShortId, vars, $response);
 
 
@@ -191,12 +191,230 @@ async function pageGraphMapModel() {
     }
     window.originLayerGroups = window.originLayerGroups || {};
     window.rotationLayerGroups = window.rotationLayerGroups || {};
-    Promise.all(window.listMapModel.map((result, index) => updateMapModel(window.mapMapModel, result, index, 'entityShortId', 'location', 'altitudeMeters', 'pitch', 'yaw', 'roll', 'rotation', 'gltfPath')))
-        .then(results => {
-        }).catch(error => {
-          console.error('One or more model updates failed. ', error);
-        });
 
+    // Graph Location
+    window.mapLayers = {};
+
+    window.bounds = null;
+    if(window.listMapModelPage.filter(o => o.location)) {
+      const coordinates = window.listMapModelPage.filter(o => o.location).map((c) => {
+        return [c.location.coordinates[0], c.location.coordinates[1]];
+      });
+      window.bounds = coordinates.reduce((bounds, coord) => {
+        return bounds.extend(coord);
+      }, new window.maplibregl.LngLatBounds(coordinates[0], coordinates[0]));
+      window.center = window.bounds.getCenter().toArray();
+    } else {
+      const coordinates = [window.DEFAULT_MAP_LOCATION];
+      window.bounds = coordinates.reduce((bounds, coord) => {
+        return bounds.extend(coord);
+      }, new window.maplibregl.LngLatBounds(coordinates[0], coordinates[0]));
+      window.center = window.bounds.getCenter().toArray();
+    }
+    function onEachFeature(feature, layer) {
+      let popupContent = htmTooltipMapModel(feature, layer);
+      layer.bindPopup(popupContent);
+      window.mapLayers[feature.properties.id] = layer;
+    };
+    if(!window.mapMapModel && document.getElementById('htmBodyGraphLocationMapModelPage')) {
+      window.mapMapModel = new maplibregl.Map({
+        style: 'https://tiles.openfreemap.org/styles/liberty'
+        , terrainSkirtLength: 'none'
+        , container: 'htmBodyGraphLocationMapModelPage'
+        , zoom: window.DEFAULT_MAP_ZOOM
+        , center: window.center
+        , pitch: window.DEFAULT_MAP_PITCH ? window.DEFAULT_MAP_PITCH : 45
+        , bearing: 0
+        , maxPitch: 90
+        , canvasContextAttributes: { antialias: true }
+      });
+
+      window.mapMapModel.addControl(new window.MaplibreTerradrawControl({modes: ['polygon', 'select', 'delete-selection', 'delete'], open: true}));
+      window.mapMapModel.addControl(new maplibregl.NavigationControl({ visualizePitch: true }));
+      window.mapMapModel.on('load', async () => {
+        window.threeDManager = new window.ThreeDManager();
+        await window.threeDManager.init();
+        window.mapMapModel.on('remove', () => window.threeDManager.destroy());
+        window.mapMapModel.setProjection({ type: 'globe' });
+
+        await pageGraphMapModel();
+      });
+    } else if(window.mapMapModel) {
+      await Promise.all(
+      window.listMapModelPage.map(async (result, index) => {
+        if(result.location) {
+          var shapes = [];
+          if(Array.isArray(result.location))
+            shapes = shapes.concat(result.location);
+          else
+            shapes.push(result.location);
+          var features = [];
+          shapes.forEach(function(shape, index) {
+            features.push({
+              "type": "Feature"
+              , "properties": result
+              , "geometry": shape
+              , "index": index
+            });
+          });
+          const featureCollection = { type: 'FeatureCollection', features: features };
+
+          // 3D
+    const layer3dId = result.entityShortId + '_3D';
+          let layer3d = window.mapMapModel.getLayer(layer3dId);
+          if(!layer3d) {
+            layer3d = window.threeDManager.createLayer({ id: layer3dId });
+            window.mapMapModel.addLayer(layer3d);
+          }
+
+          const modelOrigin = [result.location.coordinates[0], result.location.coordinates[1]];
+          const modelAltitude = parseFloat(result.altitudeMeters);
+          const modelRotate = result.rotation || [0, 0, 0];
+
+          let originLayerGroup = window.originLayerGroups[layer3dId];
+          if (!originLayerGroup) {
+            originLayerGroup = new window.THREE.Group();
+            originLayerGroup.matrixAutoUpdate = false;
+            layer3d.three.getScene().add(originLayerGroup);
+            window.originLayerGroups[layer3dId] = originLayerGroup;
+          }
+
+          const targetMatrix = window.threeDManager.getEcefMatrix({
+            point: modelOrigin
+            , height: modelAltitude
+          });
+
+          // Animate the matrix transition over 1 second (1000ms)
+          await new Promise((resolve) => {
+            const startPos = new window.THREE.Vector3();
+            const startRot = new window.THREE.Quaternion();
+            const startScale = new window.THREE.Vector3();
+
+            const targetPos = new window.THREE.Vector3();
+            const targetRot = new window.THREE.Quaternion();
+            const targetScale = new window.THREE.Vector3();
+
+            // Decompose current vs target matrices
+            originLayerGroup.matrix.decompose(startPos, startRot, startScale);
+            targetMatrix.decompose(targetPos, targetRot, targetScale);
+
+            const duration = 1000;
+            const startTime = performance.now();
+
+            function animate(currentTime) {
+              const elapsed = currentTime - startTime;
+              const progress = Math.min(elapsed / duration, 1.0);
+              // Cubic ease-out interpolation for a smooth deceleration
+              const easeProgress = 1 - Math.pow(1 - progress, 3);
+
+              startPos.lerp(targetPos, easeProgress);
+              startRot.slerp(targetRot, easeProgress);
+              startScale.lerp(targetScale, easeProgress);
+
+              originLayerGroup.matrix.compose(startPos, startRot, startScale);
+              originLayerGroup.matrixWorldNeedsUpdate = true;
+              window.mapMapModel.triggerRepaint();
+              if (progress < 1.0) {
+                requestAnimationFrame(animate);
+              } else {
+                resolve(); // Animation finished
+              }
+            }
+            requestAnimationFrame(animate);
+          });
+
+          // Child group handles local X, Y, and Z rotations
+          let rotationLayerGroup = window.rotationLayerGroups[layer3dId];
+          if (!rotationLayerGroup) {
+            rotationLayerGroup = new window.THREE.Group();
+            originLayerGroup.add(rotationLayerGroup);
+            window.rotationLayerGroups[layer3dId] = rotationLayerGroup;
+          }
+
+          rotationLayerGroup.rotation.set(
+              window.THREE.MathUtils.degToRad(modelRotate[0] || 0)  // X axis (Roll)
+          , window.THREE.MathUtils.degToRad(modelRotate[1] || 0)  // Y axis (Pitch)
+          , window.THREE.MathUtils.degToRad(modelRotate[2] || 0)   // Z axis (Yaw)
+          );
+
+          if (rotationLayerGroup.children.length === 0) {
+            const model = await new window.GLTFLoader().loadAsync(result.gltfPath);
+            rotationLayerGroup.add(model.scene);
+
+            // Add basic lighting to your Three.js scene
+            const ambientLight = new window.THREE.AmbientLight(0xffffff, 1.5);
+            model.scene.add(ambientLight);
+            const directionalLight = new window.THREE.DirectionalLight(0xffffff, 2.5);
+            directionalLight.position.set(0, 100, 100);
+            model.scene.add(directionalLight);
+
+            model.scene.traverse((child) => {
+              if (child.isMesh) {
+                child.material.needsUpdate = true;
+                if (child.material.transparent) {
+                  child.material.depthWrite = true;
+                }
+              }
+            });
+          }
+
+          // 2D
+    const layer2dId = result.entityShortId + '_2D';
+          const paint = jsStyleMapModel(features[0]);
+          if(window.mapMapModel.getSource(layer2dId)) {
+            window.mapMapModel.getSource(layer2dId).setData(featureCollection);
+          } else {
+            window.mapMapModel.addSource(layer2dId, {
+              type: 'geojson'
+              , data: featureCollection
+            });
+            window.mapMapModel.addLayer({ id: layer2dId, type: 'circle', source: layer2dId, paint: paint});
+          }
+          window.mapMapModel.on('contextmenu', layer2dId, (e) => {
+            e.preventDefault();
+            if(window.pointMenuPopup)
+              window.pointMenuPopup.remove();
+            const feature = e.features[0];
+            const props = feature.properties;
+            const coordinates = feature.geometry.coordinates.slice();
+            const menu = document.createElement('div');
+            menu.style.cssText = 'display:flex; flex-direction:column; min-width:140px; font-family:sans-serif;';
+            const title = document.createElement('div');
+            title.textContent = props.name || `Point #${props.index}`;
+            title.style.cssText = 'font-weight:bold; padding:6px 10px; border-bottom:1px solid #eee; font-size:12px; color:#555;';
+            menu.appendChild(title);
+            const actionBtn = document.createElement('button');
+            actionBtn.textContent = 'Set location of ' + result.objectTitle;
+            actionBtn.style.cssText = 'background:none; border:none; padding:8px 10px; text-align:left; cursor:pointer; font-size:13px;';
+            actionBtn.onmouseover = () => (actionBtn.style.background = '#f0f0f0');
+            actionBtn.onmouseout = () => (actionBtn.style.background = 'none');
+            actionBtn.onclick = () => {
+              patchMapModelLocation(event.layer, { coordinates: [event.layer.getLatLng()['lng'], event.layer.getLatLng()['lat']], type: "Point" });
+            pointMenuPopup.remove();
+            };
+            menu.appendChild(actionBtn);
+            pointMenuPopup = new maplibregl.Popup({ closeButton: false, offset: 10 })
+                .setLngLat(coordinates)
+                .setDOMContent(menu)
+                .addTo(window.mapMapModel);
+            if(event.layerType == 'marker') {
+              contextmenuItems.push({
+                text: 'Set location of ' + result.objectTitle
+                , callback: function(event2) {
+                }
+              });
+            }
+          });
+          window.mapMapModel.on('mouseenter', layer2dId, () => {
+            window.mapMapModel.getCanvas().style.cursor = 'pointer';
+          });
+          window.mapMapModel.on('mouseleave', layer2dId, () => {
+            window.mapMapModel.getCanvas().style.cursor = '';
+          });
+        }
+      }));
+      window.mapMapModel.triggerRepaint();
+    }
   }
 }
 function patchMapModelLocation(target, location) {

@@ -1,62 +1,62 @@
 {% extends "en-us/PageLayout.htm" %}
-{%- block htmTitlePageLayout %}
-{%- block htmTitleBareMetalOrderPage %}
-    <title>{{ result.objectTitle }}</title>
-{%- endblock htmTitleBareMetalOrderPage %}
-{%- endblock htmTitlePageLayout %}
+    {% block htmTitlePageLayout -%}
+    {% block htmTitleBareMetalOrderPage -%}
+    <title>{{ result.objectTitle -}}</title>
+    {% endblock htmTitleBareMetalOrderPage -%}
+    {% endblock htmTitlePageLayout -%}
 
-{%- block htmStylesPageLayout %}
-{{ super() }}
+    {% block htmStylesPageLayout -%}
+    {{ super() -}}
     <link rel="stylesheet" href="{{ staticBaseUrl }}/css/en-us/search/bare-metal-order/BareMetalOrder.css"/>
-{%- block htmStylesBareMetalOrderPage %}
-{%- endblock htmStylesBareMetalOrderPage %}
-{%- endblock htmStylesPageLayout %}
+    {% block htmStylesBareMetalOrderPage -%}
+    {% endblock htmStylesBareMetalOrderPage -%}
+    {% endblock htmStylesPageLayout -%}
 
-{%- block htmStylePageLayout %}
+    {% block htmStylePageLayout -%}
       :root {
-        --site-results-number-of-columns: 4;
+        --site-results-number-of-columns: 18;
       }
-{{ super() }}
-{%- block htmStyleBareMetalOrderPage %}
-{%- endblock htmStyleBareMetalOrderPage %}
-{%- endblock htmStylePageLayout %}
+    {{ super() -}}
+    {% block htmStyleBareMetalOrderPage -%}
+    {% endblock htmStyleBareMetalOrderPage -%}
+    {% endblock htmStylePageLayout -%}
 
-{%- block htmScriptsPageLayout %}
-{{ super() }}
-{%- block htmScriptsBareMetalOrderPage %}
+    {% block htmScriptsPageLayout -%}
+    {{ super() -}}
+    {% block htmScriptsBareMetalOrderPage -%}
     <script src="{{staticBaseUrl}}/js/en-us/search/bare-metal-order/BareMetalOrder.js"></script>
     <script type="module" src="{{staticBaseUrl}}/js/en-us/search/bare-metal-order/BareMetalOrderSearchPage.js"></script>
     <script type="module" src="{{staticBaseUrl}}/js/en-us/search/bare-metal-order/BareMetalOrderEditPage.js"></script>
     <script src="{{staticBaseUrl}}/js/en-us/search/bare-metal-network/BareMetalNetwork.js"></script>
-{%- endblock htmScriptsBareMetalOrderPage %}
-{%- endblock htmScriptsPageLayout %}
+    {% endblock htmScriptsBareMetalOrderPage -%}
+    {% endblock htmScriptsPageLayout -%}
 
-{%- block htmScriptPageLayout %}
-{%- block htmScriptBareMetalOrderPage %}
+    {% block htmScriptPageLayout -%}
+    {% block htmScriptBareMetalOrderPage -%}
     <script>
 
       function jsWebsocketBareMetalOrder(pk, vars, $response) {
-{%- block jsWebsocketBareMetalOrderPage %}{%- endblock %}
+        {% block jsWebsocketBareMetalOrderPage %}{% endblock -%}
       }
 
       function jsTooltipBareMetalOrder(e, feature) {
-{%- block jsTooltipBareMetalOrderPage %}{%- endblock %}
+        {% block jsTooltipBareMetalOrderPage %}{% endblock -%}
       }
 
       function htmTooltipBareMetalOrder(feature, layer) {
-        return `{%- block htmTooltipBareMetalOrderPage %}
+        return `{% block htmTooltipBareMetalOrderPage %}
 <h3><i class="{{ classIconCssClasses }}  "></i><a href="${quoteattr(feature.properties.editPage)}">${feature.properties.objectTitle}</a></h3>
-{%- endblock htmTooltipBareMetalOrderPage %}`;
+        {% endblock htmTooltipBareMetalOrderPage -%}{{''}}`;
       }
 
       function facetChangeBareMetalOrderSuccess(e) {
         var l = e.querySelector('.pageForm .listBareMetalOrder')?.value;
         if(l)
-          window.listBareMetalOrder = JSON.parse(l);
-{% block facetChangeBareMetalOrderSuccess %}{%- endblock facetBareMetalOrderSuccess %}
+          window.listBareMetalOrderPage = JSON.parse(l);
+        {% block facetChangeBareMetalOrderSuccess %}{% endblock facetBareMetalOrderSuccess -%}{{''}}
       }
       function facetChangeBareMetalOrderError(e) {
-{% block facetChangeBareMetalOrderError %}{%- endblock facetBareMetalOrderError %}
+        {% block facetChangeBareMetalOrderError %}{% endblock facetBareMetalOrderError %}{{''}}
       }
 
       function facetSimpleRangeBareMetalOrderSuccess(e) {
@@ -73,7 +73,7 @@
 {% block facetRangeTimeZoneBareMetalOrderSuccess %}      facetChangeBareMetalOrderSuccess(e);{% endblock facetRangeTimeZoneBareMetalOrderSuccess %}
       }
       function facetRangeTimeZoneBareMetalOrderError(e) {
-{% block facetRangeTimeZoneBareMetalOrderError %}      facetChangeBareMetalOrderError(e);{%- endblock facetRangeTimeZoneBareMetalOrderError %}
+{% block facetRangeTimeZoneBareMetalOrderError %}      facetChangeBareMetalOrderError(e);{% endblock facetRangeTimeZoneBareMetalOrderError %}
       }
       function facetRangeTimeZoneBareMetalOrder(e) {
         facetRangeTimeZone(e, facetRangeTimeZoneBareMetalOrderSuccess, facetRangeTimeZoneBareMetalOrderError);
@@ -83,7 +83,7 @@
 {% block facetRangeGapChangeBareMetalOrderSuccess %}      facetChangeBareMetalOrderSuccess(e);{% endblock facetRangeGapChangeBareMetalOrderSuccess %}
       }
       function facetRangeGapChangeBareMetalOrderError(e) {
-{% block facetRangeGapChangeBareMetalOrderError %}      facetChangeBareMetalOrderError(e);{%- endblock facetRangeGapChangeBareMetalOrderError %}
+{% block facetRangeGapChangeBareMetalOrderError %}      facetChangeBareMetalOrderError(e);{% endblock facetRangeGapChangeBareMetalOrderError %}
       }
       function facetRangeGapChangeBareMetalOrder(classSimpleName, event) {
         facetRangeGapChange(classSimpleName, event, facetRangeGapChangeBareMetalOrderSuccess, facetRangeGapChangeBareMetalOrderError);
@@ -93,7 +93,7 @@
 {% block facetRangeStartChangeBareMetalOrderSuccess %}      facetChangeBareMetalOrderSuccess(e);{% endblock facetRangeStartChangeBareMetalOrderSuccess %}
       }
       function facetRangeStartChangeBareMetalOrderError(e) {
-{% block facetRangeStartChangeBareMetalOrderError %}      facetChangeBareMetalOrderError(e);{%- endblock facetRangeStartChangeBareMetalOrderError %}
+{% block facetRangeStartChangeBareMetalOrderError %}      facetChangeBareMetalOrderError(e);{% endblock facetRangeStartChangeBareMetalOrderError %}
       }
       function facetRangeStartChangeBareMetalOrder(classSimpleName, event) {
         facetRangeStartChange(classSimpleName, event, facetRangeStartChangeBareMetalOrderSuccess, facetRangeStartChangeBareMetalOrderError);
@@ -103,7 +103,7 @@
 {% block facetRangeEndChangeBareMetalOrderSuccess %}      facetChangeBareMetalOrderSuccess(e);{% endblock facetRangeEndChangeBareMetalOrderSuccess %}
       }
       function facetRangeEndChangeBareMetalOrderError(e) {
-{% block facetRangeEndChangeBareMetalOrderError %}      facetChangeBareMetalOrderError(e);{%- endblock facetRangeEndChangeBareMetalOrderError %}
+{% block facetRangeEndChangeBareMetalOrderError %}      facetChangeBareMetalOrderError(e);{% endblock facetRangeEndChangeBareMetalOrderError %}
       }
       function facetRangeEndChangeBareMetalOrder(classSimpleName, event) {
         facetRangeEndChange(classSimpleName, event, facetRangeEndChangeBareMetalOrderSuccess, facetRangeEndChangeBareMetalOrderError);
@@ -115,12 +115,25 @@
       await customElements.whenDefined('wa-data-grid');
       await grid.updateComplete;
       var initialDeparams = deparam(window.location.search ? window.location.search.substring(1) : window.location.search);
-      grid.data = window.listBareMetalOrder;
+      grid.data = window.listBareMetalOrderPage;
       grid.columns = [
-        { id: 'pk', field: 'pk', name: 'primary key', label: 'primary key', sortable: true, filterable: true             },
-        { id: 'description', field: 'description', name: 'bare metal order description', label: 'bare metal order description', sortable: true, filterable: true             },
-        { id: 'status', field: 'status', name: 'order status', label: 'order status', sortable: true, filterable: true             },
-        { id: 'networkName', field: 'networkName', name: 'bare metal network name', label: 'bare metal network name', sortable: true, filterable: true             },
+        { id: 'pk', field: 'pk', hidden: false, name: 'primary key', label: 'primary key', sortable: true, filterable: true             },
+        { id: 'description', field: 'description', hidden: false, name: 'bare metal order description', label: 'bare metal order description', sortable: true, filterable: true             },
+        { id: 'status', field: 'status', hidden: false, name: 'order status', label: 'order status', sortable: true, filterable: true             },
+        { id: 'networkName', field: 'networkName', hidden: false, name: 'bare metal network name', label: 'bare metal network name', sortable: true, filterable: true             },
+        { id: 'networkId', field: 'networkId', hidden: true, name: 'bare metal network', label: 'bare metal network', sortable: true, filterable: true             },
+        { id: 'numberOfFc430', field: 'numberOfFc430', hidden: true, name: 'number of fc430 ({{ max }} available)', label: 'number of fc430 ({{ max }} available)', sortable: true, filterable: true             },
+        { id: 'numberOfFc830', field: 'numberOfFc830', hidden: true, name: 'number of fc830 ({{ max }} available)', label: 'number of fc830 ({{ max }} available)', sortable: true, filterable: true             },
+        { id: 'numberOfR730xd', field: 'numberOfR730xd', hidden: true, name: 'number of r730xd ({{ max }} available)', label: 'number of r730xd ({{ max }} available)', sortable: true, filterable: true             },
+        { id: 'numberOfWhiteboxFlax1', field: 'numberOfWhiteboxFlax1', hidden: true, name: 'number of whitebox-flax-1 ({{ max }} available)', label: 'number of whitebox-flax-1 ({{ max }} available)', sortable: true, filterable: true             },
+        { id: 'numberOfLenovoSd650nv2A100', field: 'numberOfLenovoSd650nv2A100', hidden: true, name: 'number of lenovo-sd650nv2-a100 ({{ max }} available)', label: 'number of lenovo-sd650nv2-a100 ({{ max }} available)', sortable: true, filterable: true             },
+        { id: 'numberOfLenovoSd665nv3H100', field: 'numberOfLenovoSd665nv3H100', hidden: true, name: 'number of lenovo-sd665nv3-h100 ({{ max }} available)', label: 'number of lenovo-sd665nv3-h100 ({{ max }} available)', sortable: true, filterable: true             },
+        { id: 'image', field: 'image', hidden: true, name: 'image', label: 'image', sortable: true, filterable: true             },
+        { id: 'sshPublicKey', field: 'sshPublicKey', hidden: true, name: 'SSH public key', label: 'SSH public key', sortable: true, filterable: true             },
+        { id: 'floatingIp', field: 'floatingIp', hidden: true, name: 'floating IP', label: 'false', sortable: true, filterable: true             },
+        { id: 'created', field: 'created', hidden: true, name: 'created', label: 'created', sortable: true, filterable: true             },
+        { id: 'modified', field: 'modified', hidden: true, name: 'modified', label: 'modified', sortable: true, filterable: true             },
+        { id: 'archived', field: 'archived', hidden: true, name: 'archive', label: 'archive', sortable: true, filterable: true             },
       ];
       initialDeparams.filter(q => q.name === 'q' && q.value.startsWith('objectSuggest:')).forEach(q => {
         grid.searchTerm = q.value.slice(q.value.indexOf(':') + 1);
@@ -200,8 +213,15 @@
     <script type="module">
       window.STATIC_BASE_URL = '{{ STATIC_BASE_URL }}';
       window.DEFAULT_ZONE_ID = '{{ defaultZoneId }}';
+      window.DEFAULT_MAP_ZOOM = '{{ DEFAULT_MAP_ZOOM }}';
+      window.DEFAULT_MAP_PITCH = '{{ DEFAULT_MAP_PITCH }}';
+      window.DEFAULT_MAP_LOCATION = {{ DEFAULT_MAP_LOCATION }};
+      var l = document.querySelector('.pageForm .listBareMetalOrder')?.value;
+      if(l)
+        window.listBareMetalOrderPage = JSON.parse(l);
       {% if location is defined -%}
       import * as maplibregl from 'maplibre-gl';
+      window.maplibregl = maplibregl;
       import mapboxgl from 'mapbox-gl';
       window.mapboxgl = mapboxgl;
       import * as THREE from 'three';
@@ -209,35 +229,10 @@
       import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
       window.GLTFLoader = GLTFLoader;
       import { ThreeDManager } from 'maplibre-gl-three';
-      window.mapBareMetalOrder = new maplibregl.Map({
-        style: 'https://tiles.openfreemap.org/styles/liberty'
-        , terrainSkirtLength: 'none'
-        , container: 'htmBodyGraphLocationBareMetalOrderPage'
-        {% if zoom is defined -%}
-        , zoom: {{ zoom }}
-        {% endif -%}
-        , center: [ {{ location.coordinates[0] }}, {{ location.coordinates[1] }} ]
-        {% if pitch is defined -%}
-        , pitch: {{ pitch }}
-        {% endif -%}
-        {% if yaw is defined -%}
-        , bearing: {{ yaw }}
-        {% endif -%}
-        , maxPitch: 90
-        , canvasContextAttributes: { antialias: true }
-      });
-
-      window.mapBareMetalOrder.addControl(new maplibregl.NavigationControl({ visualizePitch: true }));
-      window.mapBareMetalOrder.on('load', async () => {
-        window.threeDManager = new ThreeDManager();
-        await window.threeDManager.init();
-        window.mapBareMetalOrder.on('remove', () => window.threeDManager.destroy());
-
-        const layer = window.threeDManager.createLayer();
-        window.mapBareMetalOrder.addLayer(layer);
-
-        await pageGraphBareMetalOrder();
-      });
+      window.ThreeDManager = ThreeDManager;
+      import { MaplibreTerradrawControl } from 'maplibre-gl-terradraw';
+      window.MaplibreTerradrawControl = MaplibreTerradrawControl;
+      await pageGraphBareMetalOrder();
       {% endif -%}
       Promise.all([
         customElements.whenDefined('wa-button')
@@ -310,9 +305,6 @@
           }
         {% endif %}
         }
-        var l = document.querySelector('.pageForm .listBareMetalOrder')?.value;
-        if(l)
-          window.listBareMetalOrder = JSON.parse(l);
         window.varsFq = JSON.parse('{{ toJsonObjectStringInApostrophes(varsFq) }}');
         window.varsRange = JSON.parse('{{ toJsonObjectStringInApostrophes(varsRange) }}');
         window.defaultRangeVar = '{{ defaultRangeVar }}';
@@ -490,7 +482,7 @@
             }
           });
         });
-{%- block htmScriptInitBareMetalOrderPage %}{%- endblock htmScriptInitBareMetalOrderPage %}
+        {% block htmScriptInitBareMetalOrderPage %}{% endblock htmScriptInitBareMetalOrderPage -%}{{''}}
       });
     </script>
     {% endblock htmScriptBareMetalOrderPage -%}
@@ -506,20 +498,20 @@
       {% endblock websocketBareMetalOrderPage -%}
       {% endblock websocketPageLayout -%}
 
-{%- block htmUrlBareMetalOrderPage %}{{pageUri}}?q={{query.q}}&amp;rows={% if rows is defined %}{{rows}}{% else %}{{pagination.rows}}{% endif %}&amp;rows={% if start is defined %}{{start}}{% else %}{{pagination.start}}{% endif %}{% for item query.fq %}{% if fq == item %}{% else %}&fq={{fq}}:{{val}}{% endif %}{% endfor %}{% for item in query.sort %}{% if sort == item %}{% else %}&sort={{var}} {{order}}{% endif %}{% endfor %}{%- endblock htmUrlBareMetalOrderPage %}
+{% block htmUrlBareMetalOrderPage %}{{pageUri}}?q={{query.q}}&amp;rows={% if rows is defined %}{{rows}}{% else %}{{pagination.rows}}{% endif %}&amp;rows={% if start is defined %}{{start}}{% else %}{{pagination.start}}{% endif %}{% for item query.fq %}{% if fq == item %}{% else %}&fq={{fq}}:{{val}}{% endif %}{% endfor %}{% for item in query.sort %}{% if sort == item %}{% else %}&sort={{var}} {{order}}{% endif %}{% endfor %}{% endblock htmUrlBareMetalOrderPage %}
 
-{%- if pageSearchButtons is not defined %}
-{%- set pageSearchButtons %}
-{% include en-us/search/bare-metal-order/BareMetalOrderSearchButtons.htm %}
-{%- endset pageSearchButtons %}
-{%- endif %}
-{%- if pageSearchFormButtons is not defined %}
-{%- set pageSearchFormButtons %}
-{% include en-us/search/bare-metal-order/BareMetalOrderSearchFormButtons.htm %}
-{%- endset pageSearchFormButtons %}
-{%- endif %}
-{%- if pageBreadcrumb is not defined %}
-{%- set pageBreadcrumb %}
+              {% if pageSearchButtons is not defined -%}
+              {% set pageSearchButtons -%}
+              {% include en-us/search/bare-metal-order/BareMetalOrderSearchButtons.htm -%}
+              {% endset pageSearchButtons -%}
+              {% endif -%}
+              {% if pageSearchFormButtons is not defined -%}
+              {% set pageSearchFormButtons -%}
+              {% include en-us/search/bare-metal-order/BareMetalOrderSearchFormButtons.htm -%}
+              {% endset pageSearchFormButtons -%}
+              {% endif -%}
+              {% if pageBreadcrumb is not defined -%}
+              {% set pageBreadcrumb -%}
               <wa-tooltip for="return-to-BareMetalOrder">back to all bare metal orders</wa-tooltip>
               <wa-breadcrumb>
                 <wa-breadcrumb-item id="return-to-BareMetalOrder" variant="brand" href="{{ SITE_BASE_URL }}{{ pageUri }}">
@@ -530,29 +522,29 @@
                   a bare metal order
                 </wa-breadcrumb-item>
               </wa-breadcrumb>
-{%- endset pageBreadcrumb %}
-{%- endif  %}
+              {% endset pageBreadcrumb -%}
+              {% endif  -%}
 
-{%- block htmBodyStartPageLayout %}
-    {{ super() }}
-{%- block htmBodyStartBareMetalOrderPage %}
-{% if resultCount > 0 %}
+              {% block htmBodyStartPageLayout -%}
+              {{ super() -}}
+              {% block htmBodyStartBareMetalOrderPage -%}
+          {% if resultCount > 0 -%}
           <div class="wa-flank ">
             <h1 id="Page_objectTitle" class="Page_objectTitle">
               <i class="{{ FONTAWESOME_STYLE }} fa-share-nodes"></i>
                {{ result.objectTitle | e }}
             </h1>
           </div>
-{% endif %}
-{% include en-us/search/bare-metal-order/BareMetalOrderSearchForm.htm %}
-{%- endblock htmBodyStartBareMetalOrderPage %}
-{%- endblock htmBodyStartPageLayout %}
+          {% endif -%}
+          {% include en-us/search/bare-metal-order/BareMetalOrderSearchForm.htm -%}
+          {% endblock htmBodyStartBareMetalOrderPage -%}
+          {% endblock htmBodyStartPageLayout -%}
 
-{%- block htmBodyMiddlePageLayout %}
-{%- block htmBodyMiddleBareMetalOrderPage %}
-{%- include en-us/search/bare-metal-order/BareMetalOrderSidebar.htm %}
+        {% block htmBodyMiddlePageLayout -%}
+        {% block htmBodyMiddleBareMetalOrderPage -%}
+        {% include en-us/search/bare-metal-order/BareMetalOrderSidebar.htm -%}
         <div class="pageContent ">
-{% if resultCount == 0 %}
+          {% if resultCount == 0 -%}
         <div class="wa-stack ">
           <wa-tooltip for="return-to-BareMetalOrder">back to all bare metal orders</wa-tooltip></wa-tooltip>
           <wa-breadcrumb>
@@ -572,31 +564,31 @@
             <p class="wa-caption-l ">A bare metal order</p>
           </div>
         </div>
-{% else %}
-{%- include en-us/search/bare-metal-order/BareMetalOrderSuggestedSearch.htm %}
-{% endif %}
-{%- block htmFormBareMetalOrderPage %}
+          {% else -%}
+          {% include en-us/search/bare-metal-order/BareMetalOrderSuggestedSearch.htm -%}
+          {% endif -%}
+          {% block htmFormBareMetalOrderPage -%}
           <form action="/en-us/api/bare-metal-order" id="BareMetalOrderForm" class="pageForm " onsubmit="event.preventDefault(); return false; ">
             <input name="FONTAWESOME_STYLE" class="FONTAWESOME_STYLE" type="hidden" value="{{ FONTAWESOME_STYLE }}"/>
-{% if result.pk is defined %}
+            {% if result.pk is defined -%}
             <input name="pk" class="valuePk" type="hidden" value="{{ result.pk }}"/>
-            {% endif %}
+            {% endif -%}
             <input name="focusId" type="hidden"/>
             <input name="pageResponse" id="pageResponse" class="pageResponse"  value='{{ toJsonObjectStringInApostrophes(pageResponse) }}' type="hidden"/>
             <input name="result" id="result" class="result"  value='{{ toJsonObjectStringInApostrophes(result) }}' type="hidden"/>
             <input name="listBareMetalOrder" id="listBareMetalOrder" class="listBareMetalOrder"  value='{{ toJsonArrayStringInApostrophes(listBareMetalOrder) }}' type="hidden"/>
           </form>
-{%- if resultCount >= 1 %}
-          {{ htmForm_searchpageBareMetalOrder() }}
-{% endif -%}
-{%- endblock htmFormBareMetalOrderPage %}
+          {% if resultCount >= 1 -%}
+          {{ htmForm_searchpageBareMetalOrder() -}}
+          {% endif -%}
+          {% endblock htmFormBareMetalOrderPage -%}
         </div>
-{%- endblock htmBodyMiddleBareMetalOrderPage %}
-{%- endblock htmBodyMiddlePageLayout %}
+        {% endblock htmBodyMiddleBareMetalOrderPage -%}
+        {% endblock htmBodyMiddlePageLayout -%}
 
-{%- block htmBodyEndPageLayout %}
-{%- block htmBodyEndBareMetalOrderPage %}
-{%- include en-us/search/bare-metal-order/BareMetalOrderLocation.htm %}
-{%- endblock htmBodyEndBareMetalOrderPage %}
-      {{ super() }}
-{%- endblock htmBodyEndPageLayout %}
+        {% block htmBodyEndPageLayout -%}
+        {% block htmBodyEndBareMetalOrderPage -%}
+        {% include en-us/search/bare-metal-order/BareMetalOrderLocation.htm %}
+        {% endblock htmBodyEndBareMetalOrderPage -%}
+      {{ super() -}}
+      {% endblock htmBodyEndPageLayout -%}

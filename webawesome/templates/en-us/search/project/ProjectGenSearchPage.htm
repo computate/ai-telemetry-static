@@ -147,22 +147,22 @@
         { id: 'created', field: 'created', hidden: true, name: 'created', label: 'created', sortable: true, filterable: true             },
         { id: 'modified', field: 'modified', hidden: true, name: 'modified', label: 'modified', sortable: true, filterable: true             },
         { id: 'archived', field: 'archived', hidden: true, name: 'archive', label: 'archive', sortable: true, filterable: true             },
-        { id: 'tenantResource', field: 'tenantResource', hidden: true, name: 'tenant auth resource', label: 'tenant auth resource', sortable: true, filterable: true             },
-        { id: 'projectFieldOfScience', field: 'projectFieldOfScience', hidden: true, name: 'field of science', label: 'field of science', sortable: true, filterable: true             },
         { id: 'defaultOpsProject', field: 'defaultOpsProject', hidden: true, name: 'Ops', label: 'Ops', flex: 0.5, sortable: true, filterable: true, filterType: 'set'             },
-        { id: 'projectActive', field: 'projectActive', hidden: true, name: 'project active', label: 'project active', sortable: true, filterable: true             },
-        { id: 'gpuEnabled', field: 'gpuEnabled', hidden: true, name: 'GPU enabled', label: 'GPU enabled', sortable: true, filterable: true             },
-        { id: 'vllmEnabled', field: 'vllmEnabled', hidden: true, name: 'VLLM enabled', label: 'VLLM enabled', sortable: true, filterable: true             },
-        { id: 'projectDisplayName', field: 'projectDisplayName', hidden: true, name: 'project display name', label: 'project display name', sortable: true, filterable: true             },
-        { id: 'projectTitle', field: 'projectTitle', hidden: true, name: 'project title', label: 'project title', sortable: true, filterable: true             },
-        { id: 'description', field: 'description', hidden: true, name: 'description', label: 'description', sortable: true, filterable: true             },
-        { id: 'defaultOpenShiftProject', field: 'defaultOpenShiftProject', hidden: true, name: 'K8S', label: 'K8S', flex: 0.5, sortable: true, filterable: true, filterType: 'set'             },
-        { id: 'podRestartCount', field: 'podRestartCount', hidden: true, name: 'pod restarts', label: 'pod restarts', sortable: true, filterable: true             },
-        { id: 'podsRestarting', field: 'podsRestarting', hidden: true, name: 'pods restarting', label: 'pods restarting', sortable: true, filterable: true             },
-        { id: 'podTerminatingCount', field: 'podTerminatingCount', hidden: true, name: 'pods terminating', label: 'pods terminating', sortable: true, filterable: true             },
         { id: 'podsTerminating', field: 'podsTerminating', hidden: true, name: 'pods terminating', label: 'pods terminating', sortable: true, filterable: true             },
         { id: 'fullPvcsCount', field: 'fullPvcsCount', hidden: true, name: 'Full PVCs count', label: 'Full PVCs count', sortable: true, filterable: true             },
         { id: 'fullPvcs', field: 'fullPvcs', hidden: true, name: 'pods restarting', label: 'pods restarting', sortable: true, filterable: true             },
+        { id: 'tenantResource', field: 'tenantResource', hidden: true, name: 'tenant auth resource', label: 'tenant auth resource', sortable: true, filterable: true             },
+        { id: 'projectDisplayName', field: 'projectDisplayName', hidden: true, name: 'project display name', label: 'project display name', sortable: true, filterable: true             },
+        { id: 'projectTitle', field: 'projectTitle', hidden: true, name: 'project title', label: 'project title', sortable: true, filterable: true             },
+        { id: 'description', field: 'description', hidden: true, name: 'description', label: 'description', sortable: true, filterable: true             },
+        { id: 'projectFieldOfScience', field: 'projectFieldOfScience', hidden: true, name: 'field of science', label: 'field of science', sortable: true, filterable: true             },
+        { id: 'defaultOpenShiftProject', field: 'defaultOpenShiftProject', hidden: true, name: 'K8S', label: 'K8S', flex: 0.5, sortable: true, filterable: true, filterType: 'set'             },
+        { id: 'projectActive', field: 'projectActive', hidden: true, name: 'project active', label: 'project active', sortable: true, filterable: true             },
+        { id: 'gpuEnabled', field: 'gpuEnabled', hidden: true, name: 'GPU enabled', label: 'GPU enabled', sortable: true, filterable: true             },
+        { id: 'vllmEnabled', field: 'vllmEnabled', hidden: true, name: 'VLLM enabled', label: 'VLLM enabled', sortable: true, filterable: true             },
+        { id: 'podRestartCount', field: 'podRestartCount', hidden: true, name: 'pod restarts', label: 'pod restarts', sortable: true, filterable: true             },
+        { id: 'podsRestarting', field: 'podsRestarting', hidden: true, name: 'pods restarting', label: 'pods restarting', sortable: true, filterable: true             },
+        { id: 'podTerminatingCount', field: 'podTerminatingCount', hidden: true, name: 'pods terminating', label: 'pods terminating', sortable: true, filterable: true             },
         { id: 'namespaceTerminating', field: 'namespaceTerminating', hidden: true, name: 'namespace terminating', label: 'namespace terminating', sortable: true, filterable: true             },
       ];
       initialDeparams.filter(q => q.name === 'q' && q.value.startsWith('objectSuggest:')).forEach(q => {
@@ -746,27 +746,23 @@
                 <div>
                 </div>
               {% endif %}
-              {% if getColumnTenantResource is defined %}
-                <div>
-                </div>
-              {% endif %}
-              {% if getColumnProjectFieldOfScience is defined %}
-                <div>
-                </div>
-              {% endif %}
               {% if getColumnDefaultOpsProject is defined %}
                 <div>
                 </div>
               {% endif %}
-              {% if getColumnProjectActive is defined %}
+              {% if getColumnPodsTerminating is defined %}
                 <div>
                 </div>
               {% endif %}
-              {% if getColumnGpuEnabled is defined %}
+              {% if getColumnFullPvcsCount is defined %}
                 <div>
                 </div>
               {% endif %}
-              {% if getColumnVllmEnabled is defined %}
+              {% if getColumnFullPvcs is defined %}
+                <div>
+                </div>
+              {% endif %}
+              {% if getColumnTenantResource is defined %}
                 <div>
                 </div>
               {% endif %}
@@ -782,7 +778,23 @@
                 <div>
                 </div>
               {% endif %}
+              {% if getColumnProjectFieldOfScience is defined %}
+                <div>
+                </div>
+              {% endif %}
               {% if getColumnDefaultOpenShiftProject is defined %}
+                <div>
+                </div>
+              {% endif %}
+              {% if getColumnProjectActive is defined %}
+                <div>
+                </div>
+              {% endif %}
+              {% if getColumnGpuEnabled is defined %}
+                <div>
+                </div>
+              {% endif %}
+              {% if getColumnVllmEnabled is defined %}
                 <div>
                 </div>
               {% endif %}
@@ -795,18 +807,6 @@
                 </div>
               {% endif %}
               {% if getColumnPodTerminatingCount is defined %}
-                <div>
-                </div>
-              {% endif %}
-              {% if getColumnPodsTerminating is defined %}
-                <div>
-                </div>
-              {% endif %}
-              {% if getColumnFullPvcsCount is defined %}
-                <div>
-                </div>
-              {% endif %}
-              {% if getColumnFullPvcs is defined %}
                 <div>
                 </div>
               {% endif %}

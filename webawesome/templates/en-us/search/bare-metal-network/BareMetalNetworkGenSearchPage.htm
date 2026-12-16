@@ -1,61 +1,61 @@
 {% extends "en-us/PageLayout.htm" %}
 
-{%- block htmTitlePageLayout %}
-{%- block htmTitleBareMetalNetworkPage %}
+    {% block htmTitlePageLayout -%}
+    {% block htmTitleBareMetalNetworkPage -%}
     <title>{% if resultCount == 0 %}no bare metal network found{% else %}bare metal networks{% endif %}</title>
-{%- endblock htmTitleBareMetalNetworkPage %}
-{%- endblock htmTitlePageLayout %}
+    {% endblock htmTitleBareMetalNetworkPage -%}
+    {% endblock htmTitlePageLayout -%}
 
-{%- block htmStylesPageLayout %}
-{{ super() }}
+    {% block htmStylesPageLayout -%}
+    {{ super() -}}
     <link rel="stylesheet" href="{{ staticBaseUrl }}/css/en-us/search/bare-metal-network/BareMetalNetwork.css"/>
-{%- block htmStylesBareMetalNetworkPage %}
-{%- endblock htmStylesBareMetalNetworkPage %}
-{%- endblock htmStylesPageLayout %}
+    {% block htmStylesBareMetalNetworkPage -%}
+    {% endblock htmStylesBareMetalNetworkPage -%}
+    {% endblock htmStylesPageLayout -%}
 
-{%- block htmStylePageLayout %}
+    {% block htmStylePageLayout -%}
       :root {
-        --site-results-number-of-columns: 2;
+        --site-results-number-of-columns: 38;
       }
-{{ super() }}
-{%- block htmStyleBareMetalNetworkPage %}
-{%- endblock htmStyleBareMetalNetworkPage %}
-{%- endblock htmStylePageLayout %}
+    {{ super() -}}
+    {% block htmStyleBareMetalNetworkPage -%}
+    {% endblock htmStyleBareMetalNetworkPage -%}
+    {% endblock htmStylePageLayout -%}
 
-{%- block htmScriptsPageLayout %}
-{{ super() }}
-{%- block htmScriptsBareMetalNetworkPage %}
+    {% block htmScriptsPageLayout -%}
+    {{ super() -}}
+    {% block htmScriptsBareMetalNetworkPage -%}
     <script src="{{staticBaseUrl}}/js/en-us/search/bare-metal-network/BareMetalNetwork.js"></script>
     <script type="module" src="{{staticBaseUrl}}/js/en-us/search/bare-metal-network/BareMetalNetworkSearchPage.js"></script>
-{%- endblock htmScriptsBareMetalNetworkPage %}
-{%- endblock htmScriptsPageLayout %}
+    {% endblock htmScriptsBareMetalNetworkPage -%}
+    {% endblock htmScriptsPageLayout -%}
 
-{%- block htmScriptPageLayout %}
-{%- block htmScriptBareMetalNetworkPage %}
+    {% block htmScriptPageLayout -%}
+    {% block htmScriptBareMetalNetworkPage -%}
     <script>
 
       function jsWebsocketBareMetalNetwork(id, vars, $response) {
-{%- block jsWebsocketBareMetalNetworkPage %}{%- endblock %}
+        {% block jsWebsocketBareMetalNetworkPage %}{% endblock -%}
       }
 
       function jsTooltipBareMetalNetwork(e, feature) {
-{%- block jsTooltipBareMetalNetworkPage %}{%- endblock %}
+        {% block jsTooltipBareMetalNetworkPage %}{% endblock -%}
       }
 
       function htmTooltipBareMetalNetwork(feature, layer) {
-        return `{%- block htmTooltipBareMetalNetworkPage %}
+        return `{% block htmTooltipBareMetalNetworkPage %}
 <h3><i class="{{ classIconCssClasses }}  "></i><a href="${quoteattr(feature.properties.editPage)}">${feature.properties.objectTitle}</a></h3>
-{%- endblock htmTooltipBareMetalNetworkPage %}`;
+        {% endblock htmTooltipBareMetalNetworkPage -%}{{''}}`;
       }
 
       function facetChangeBareMetalNetworkSuccess(e) {
         var l = e.querySelector('.pageForm .listBareMetalNetwork')?.value;
         if(l)
-          window.listBareMetalNetwork = JSON.parse(l);
-{% block facetChangeBareMetalNetworkSuccess %}{%- endblock facetBareMetalNetworkSuccess %}
+          window.listBareMetalNetworkPage = JSON.parse(l);
+        {% block facetChangeBareMetalNetworkSuccess %}{% endblock facetBareMetalNetworkSuccess -%}{{''}}
       }
       function facetChangeBareMetalNetworkError(e) {
-{% block facetChangeBareMetalNetworkError %}{%- endblock facetBareMetalNetworkError %}
+        {% block facetChangeBareMetalNetworkError %}{% endblock facetBareMetalNetworkError %}{{''}}
       }
 
       function facetSimpleRangeBareMetalNetworkSuccess(e) {
@@ -72,7 +72,7 @@
 {% block facetRangeTimeZoneBareMetalNetworkSuccess %}      facetChangeBareMetalNetworkSuccess(e);{% endblock facetRangeTimeZoneBareMetalNetworkSuccess %}
       }
       function facetRangeTimeZoneBareMetalNetworkError(e) {
-{% block facetRangeTimeZoneBareMetalNetworkError %}      facetChangeBareMetalNetworkError(e);{%- endblock facetRangeTimeZoneBareMetalNetworkError %}
+{% block facetRangeTimeZoneBareMetalNetworkError %}      facetChangeBareMetalNetworkError(e);{% endblock facetRangeTimeZoneBareMetalNetworkError %}
       }
       function facetRangeTimeZoneBareMetalNetwork(e) {
         facetRangeTimeZone(e, facetRangeTimeZoneBareMetalNetworkSuccess, facetRangeTimeZoneBareMetalNetworkError);
@@ -82,7 +82,7 @@
 {% block facetRangeGapChangeBareMetalNetworkSuccess %}      facetChangeBareMetalNetworkSuccess(e);{% endblock facetRangeGapChangeBareMetalNetworkSuccess %}
       }
       function facetRangeGapChangeBareMetalNetworkError(e) {
-{% block facetRangeGapChangeBareMetalNetworkError %}      facetChangeBareMetalNetworkError(e);{%- endblock facetRangeGapChangeBareMetalNetworkError %}
+{% block facetRangeGapChangeBareMetalNetworkError %}      facetChangeBareMetalNetworkError(e);{% endblock facetRangeGapChangeBareMetalNetworkError %}
       }
       function facetRangeGapChangeBareMetalNetwork(classSimpleName, event) {
         facetRangeGapChange(classSimpleName, event, facetRangeGapChangeBareMetalNetworkSuccess, facetRangeGapChangeBareMetalNetworkError);
@@ -92,7 +92,7 @@
 {% block facetRangeStartChangeBareMetalNetworkSuccess %}      facetChangeBareMetalNetworkSuccess(e);{% endblock facetRangeStartChangeBareMetalNetworkSuccess %}
       }
       function facetRangeStartChangeBareMetalNetworkError(e) {
-{% block facetRangeStartChangeBareMetalNetworkError %}      facetChangeBareMetalNetworkError(e);{%- endblock facetRangeStartChangeBareMetalNetworkError %}
+{% block facetRangeStartChangeBareMetalNetworkError %}      facetChangeBareMetalNetworkError(e);{% endblock facetRangeStartChangeBareMetalNetworkError %}
       }
       function facetRangeStartChangeBareMetalNetwork(classSimpleName, event) {
         facetRangeStartChange(classSimpleName, event, facetRangeStartChangeBareMetalNetworkSuccess, facetRangeStartChangeBareMetalNetworkError);
@@ -102,7 +102,7 @@
 {% block facetRangeEndChangeBareMetalNetworkSuccess %}      facetChangeBareMetalNetworkSuccess(e);{% endblock facetRangeEndChangeBareMetalNetworkSuccess %}
       }
       function facetRangeEndChangeBareMetalNetworkError(e) {
-{% block facetRangeEndChangeBareMetalNetworkError %}      facetChangeBareMetalNetworkError(e);{%- endblock facetRangeEndChangeBareMetalNetworkError %}
+{% block facetRangeEndChangeBareMetalNetworkError %}      facetChangeBareMetalNetworkError(e);{% endblock facetRangeEndChangeBareMetalNetworkError %}
       }
       function facetRangeEndChangeBareMetalNetwork(classSimpleName, event) {
         facetRangeEndChange(classSimpleName, event, facetRangeEndChangeBareMetalNetworkSuccess, facetRangeEndChangeBareMetalNetworkError);
@@ -114,10 +114,46 @@
       await customElements.whenDefined('wa-data-grid');
       await grid.updateComplete;
       var initialDeparams = deparam(window.location.search ? window.location.search.substring(1) : window.location.search);
-      grid.data = window.listBareMetalNetwork;
+      grid.data = window.listBareMetalNetworkPage;
       grid.columns = [
-        { id: 'name', field: 'name', name: 'network name', label: 'network name', sortable: true, filterable: true             },
-        { id: 'providerSegmentationId', field: 'providerSegmentationId', name: 'provider segmentation ID', label: 'provider segmentation ID', sortable: true, filterable: true             },
+        { id: 'name', field: 'name', hidden: false, name: 'network name', label: 'network name', sortable: true, filterable: true             },
+        { id: 'providerSegmentationId', field: 'providerSegmentationId', hidden: false, name: 'provider segmentation ID', label: 'provider segmentation ID', sortable: true, filterable: true             },
+        { id: 'pk', field: 'pk', hidden: true, name: 'primary key', label: 'primary key', sortable: true, filterable: true             },
+        { id: 'created', field: 'created', hidden: true, name: 'created', label: 'created', sortable: true, filterable: true             },
+        { id: 'modified', field: 'modified', hidden: true, name: 'modified', label: 'modified', sortable: true, filterable: true             },
+        { id: 'archived', field: 'archived', hidden: true, name: 'archive', label: 'archive', sortable: true, filterable: true             },
+        { id: 'id', field: 'id', hidden: true, name: 'network ID', label: 'network ID', sortable: true, filterable: true             },
+        { id: 'description', field: 'description', hidden: true, name: 'network description', label: 'network description', sortable: true, filterable: true             },
+        { id: 'availabilityZoneHints', field: 'availabilityZoneHints', hidden: true, name: 'availability zone hints', label: 'availability zone hints', sortable: true, filterable: true             },
+        { id: 'availabilityZones', field: 'availabilityZones', hidden: true, name: 'availability zones', label: 'availability zones', sortable: true, filterable: true             },
+        { id: 'createdAt', field: 'createdAt', hidden: true, name: 'created at', label: 'created at', sortable: true, filterable: true             },
+        { id: 'dnsDomain', field: 'dnsDomain', hidden: true, name: 'DNS domain', label: 'DNS domain', sortable: true, filterable: true             },
+        { id: 'mtu', field: 'mtu', hidden: true, name: 'MTU', label: 'MTU', sortable: true, filterable: true             },
+        { id: 'projectId', field: 'projectId', hidden: true, name: 'project ID', label: 'project ID', sortable: true, filterable: true             },
+        { id: 'providerNetworkType', field: 'providerNetworkType', hidden: true, name: 'provider network type', label: 'provider network type', sortable: true, filterable: true             },
+        { id: 'providerPhysicalNetwork', field: 'providerPhysicalNetwork', hidden: true, name: 'provider physical network', label: 'provider physical network', sortable: true, filterable: true             },
+        { id: 'qosPolicyId', field: 'qosPolicyId', hidden: true, name: 'QOS policy ID', label: 'QOS policy ID', sortable: true, filterable: true             },
+        { id: 'revisionNumber', field: 'revisionNumber', hidden: true, name: 'revision number', label: 'revision number', sortable: true, filterable: true             },
+        { id: 'status', field: 'status', hidden: true, name: 'status', label: 'status', sortable: true, filterable: true             },
+        { id: 'subnetIds', field: 'subnetIds', hidden: true, name: 'subnetIds', label: 'subnetIds', sortable: true, filterable: true             },
+        { id: 'tags', field: 'tags', hidden: true, name: 'tags', label: 'tags', sortable: true, filterable: true             },
+        { id: 'tenantId', field: 'tenantId', hidden: true, name: 'tenantId', label: 'tenantId', sortable: true, filterable: true             },
+        { id: 'updatedAt', field: 'updatedAt', hidden: true, name: 'updatedAt', label: 'updatedAt', sortable: true, filterable: true             },
+        { id: 'isAdminStateUp', field: 'isAdminStateUp', hidden: true, name: 'is admin state up', label: 'is admin state up', sortable: true, filterable: true             },
+        { id: 'isDefault', field: 'isDefault', hidden: true, name: 'is default', label: 'is default', sortable: true, filterable: true             },
+        { id: 'isPortSecurityEnabled', field: 'isPortSecurityEnabled', hidden: true, name: 'is port security enabled', label: 'is port security enabled', sortable: true, filterable: true             },
+        { id: 'isRouterExternal', field: 'isRouterExternal', hidden: true, name: 'is router external', label: 'is router external', sortable: true, filterable: true             },
+        { id: 'isShared', field: 'isShared', hidden: true, name: 'is shared', label: 'is shared', sortable: true, filterable: true             },
+        { id: 'isVlanQueing', field: 'isVlanQueing', hidden: true, name: 'is VLAN queing', label: 'is VLAN queing', sortable: true, filterable: true             },
+        { id: 'isVlanTransparent', field: 'isVlanTransparent', hidden: true, name: 'is VLAN transparent', label: 'is VLAN transparent', sortable: true, filterable: true             },
+        { id: 'l2Adjacency', field: 'l2Adjacency', hidden: true, name: 'l2Adjecency', label: 'l2Adjecency', sortable: true, filterable: true             },
+        { id: 'locationCloud', field: 'locationCloud', hidden: true, name: 'location cloud', label: 'location cloud', sortable: true, filterable: true             },
+        { id: 'locationProjectDomainId', field: 'locationProjectDomainId', hidden: true, name: 'location project domain ID', label: 'location project domain ID', sortable: true, filterable: true             },
+        { id: 'locationProjectDomainName', field: 'locationProjectDomainName', hidden: true, name: 'location project domain name', label: 'location project domain name', sortable: true, filterable: true             },
+        { id: 'locationProjectId', field: 'locationProjectId', hidden: true, name: 'location project ID', label: 'location project ID', sortable: true, filterable: true             },
+        { id: 'locationProjectName', field: 'locationProjectName', hidden: true, name: 'location project name', label: 'location project name', sortable: true, filterable: true             },
+        { id: 'locationRegionName', field: 'locationRegionName', hidden: true, name: 'location region name', label: 'location region name', sortable: true, filterable: true             },
+        { id: 'locationZone', field: 'locationZone', hidden: true, name: 'location zone', label: 'location zone', sortable: true, filterable: true             },
       ];
       initialDeparams.filter(q => q.name === 'q' && q.value.startsWith('objectSuggest:')).forEach(q => {
         grid.searchTerm = q.value.slice(q.value.indexOf(':') + 1);
@@ -197,8 +233,15 @@
     <script type="module">
       window.STATIC_BASE_URL = '{{ STATIC_BASE_URL }}';
       window.DEFAULT_ZONE_ID = '{{ defaultZoneId }}';
+      window.DEFAULT_MAP_ZOOM = '{{ DEFAULT_MAP_ZOOM }}';
+      window.DEFAULT_MAP_PITCH = '{{ DEFAULT_MAP_PITCH }}';
+      window.DEFAULT_MAP_LOCATION = {{ DEFAULT_MAP_LOCATION }};
+      var l = document.querySelector('.pageForm .listBareMetalNetwork')?.value;
+      if(l)
+        window.listBareMetalNetworkPage = JSON.parse(l);
       {% if location is defined -%}
       import * as maplibregl from 'maplibre-gl';
+      window.maplibregl = maplibregl;
       import mapboxgl from 'mapbox-gl';
       window.mapboxgl = mapboxgl;
       import * as THREE from 'three';
@@ -206,35 +249,10 @@
       import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
       window.GLTFLoader = GLTFLoader;
       import { ThreeDManager } from 'maplibre-gl-three';
-      window.mapBareMetalNetwork = new maplibregl.Map({
-        style: 'https://tiles.openfreemap.org/styles/liberty'
-        , terrainSkirtLength: 'none'
-        , container: 'htmBodyGraphLocationBareMetalNetworkPage'
-        {% if zoom is defined -%}
-        , zoom: {{ zoom }}
-        {% endif -%}
-        , center: [ {{ location.coordinates[0] }}, {{ location.coordinates[1] }} ]
-        {% if pitch is defined -%}
-        , pitch: {{ pitch }}
-        {% endif -%}
-        {% if yaw is defined -%}
-        , bearing: {{ yaw }}
-        {% endif -%}
-        , maxPitch: 90
-        , canvasContextAttributes: { antialias: true }
-      });
-
-      window.mapBareMetalNetwork.addControl(new maplibregl.NavigationControl({ visualizePitch: true }));
-      window.mapBareMetalNetwork.on('load', async () => {
-        window.threeDManager = new ThreeDManager();
-        await window.threeDManager.init();
-        window.mapBareMetalNetwork.on('remove', () => window.threeDManager.destroy());
-
-        const layer = window.threeDManager.createLayer();
-        window.mapBareMetalNetwork.addLayer(layer);
-
-        await pageGraphBareMetalNetwork();
-      });
+      window.ThreeDManager = ThreeDManager;
+      import { MaplibreTerradrawControl } from 'maplibre-gl-terradraw';
+      window.MaplibreTerradrawControl = MaplibreTerradrawControl;
+      await pageGraphBareMetalNetwork();
       {% endif -%}
       Promise.all([
         customElements.whenDefined('wa-button')
@@ -268,9 +286,6 @@
         {% if result.id is defined %}
         {% endif %}
         }
-        var l = document.querySelector('.pageForm .listBareMetalNetwork')?.value;
-        if(l)
-          window.listBareMetalNetwork = JSON.parse(l);
         window.varsFq = JSON.parse('{{ toJsonObjectStringInApostrophes(varsFq) }}');
         window.varsRange = JSON.parse('{{ toJsonObjectStringInApostrophes(varsRange) }}');
         window.defaultRangeVar = '{{ defaultRangeVar }}';
@@ -449,7 +464,7 @@
           });
           return false;
         });
-{%- block htmScriptInitBareMetalNetworkPage %}{%- endblock htmScriptInitBareMetalNetworkPage %}
+        {% block htmScriptInitBareMetalNetworkPage %}{% endblock htmScriptInitBareMetalNetworkPage -%}{{''}}
       });
     </script>
     {% endblock htmScriptBareMetalNetworkPage -%}
@@ -465,9 +480,9 @@
       {% endblock websocketBareMetalNetworkPage -%}
       {% endblock websocketPageLayout -%}
 
-{%- block htmUrlBareMetalNetworkPage %}{{pageUri}}?q={{query.q}}&amp;rows={% if rows is defined %}{{rows}}{% else %}{{pagination.rows}}{% endif %}&amp;rows={% if start is defined %}{{start}}{% else %}{{pagination.start}}{% endif %}{% for item query.fq %}{% if fq == item %}{% else %}&fq={{fq}}:{{val}}{% endif %}{% endfor %}{% for item in query.sort %}{% if sort == item %}{% else %}&sort={{var}} {{order}}{% endif %}{% endfor %}{%- endblock htmUrlBareMetalNetworkPage %}
-{%- if pageBreadcrumb is not defined %}
-{%- set pageBreadcrumb %}
+{% block htmUrlBareMetalNetworkPage %}{{pageUri}}?q={{query.q}}&amp;rows={% if rows is defined %}{{rows}}{% else %}{{pagination.rows}}{% endif %}&amp;rows={% if start is defined %}{{start}}{% else %}{{pagination.start}}{% endif %}{% for item query.fq %}{% if fq == item %}{% else %}&fq={{fq}}:{{val}}{% endif %}{% endfor %}{% for item in query.sort %}{% if sort == item %}{% else %}&sort={{var}} {{order}}{% endif %}{% endfor %}{% endblock htmUrlBareMetalNetworkPage %}
+              {% if pageBreadcrumb is not defined -%}
+              {% set pageBreadcrumb -%}
               <wa-tooltip for="return-to-BareMetalNetwork">back to all bare metal networks</wa-tooltip>
               <wa-breadcrumb>
                 <wa-breadcrumb-item id="return-to-BareMetalNetwork" variant="brand" href="{{ SITE_BASE_URL }}{{ pageUri }}">
@@ -478,14 +493,14 @@
                   search bare metal networks
                 </wa-breadcrumb-item>
               </wa-breadcrumb>
-{%- endset pageBreadcrumb %}
-{%- endif  %}
+              {% endset pageBreadcrumb -%}
+              {% endif  -%}
 
-{%- block htmBodyStartPageLayout %}
-{{ super() }}
-{%- block htmBodyStartBareMetalNetworkPage %}
-{% include en-us/search/bare-metal-network/BareMetalNetworkSidebar.htm %}
-{% if resultCount == 0 %}
+          {% block htmBodyStartPageLayout -%}
+          {{ super() -}}
+          {% block htmBodyStartBareMetalNetworkPage -%}
+          {% include en-us/search/bare-metal-network/BareMetalNetworkSidebar.htm -%}
+          {% if resultCount == 0 -%}
         <div class="wa-stack ">
           <wa-tooltip for="return-to-BareMetalNetwork">back to all bare metal networks</wa-tooltip></wa-tooltip>
           <wa-breadcrumb>
@@ -505,49 +520,49 @@
             <p class="wa-caption-l ">An OpenStack bare metal network</p>
           </div>
         </div>
-{% else %}
-{% include en-us/search/bare-metal-network/BareMetalNetworkSuggestedSearch.htm %}
-          <div class="pageContent ">
-            <form action="/en-us/api/bare-metal-network" id="BareMetalNetworkForm" class="pageForm " onsubmit="event.preventDefault(); return false; ">
-              <input name="FONTAWESOME_STYLE" class="FONTAWESOME_STYLE" type="hidden" value="{{ FONTAWESOME_STYLE }}"/>
-              <input name="focusId" type="hidden"/>
-              <input name="pageResponse" id="pageResponse" class="pageResponse"  value='{{ toJsonObjectStringInApostrophes(pageResponse) }}' type="hidden"/>
-              <input name="listBareMetalNetwork" id="listBareMetalNetwork" class="listBareMetalNetwork"  value='{{ toJsonArrayStringInApostrophes(listBareMetalNetwork) }}' type="hidden"/>
-            </form>
-            <div id="site-calendar-box">
-              <div id="site-calendar"><!-- // --></div>
-            </div>
-            <div class="wa-stack wa-gap-m ">
-{% endif %}
-{% include en-us/search/bare-metal-network/BareMetalNetworkSearchForm.htm %}
-{%- endblock htmBodyStartBareMetalNetworkPage %}
-{%- endblock htmBodyStartPageLayout %}
-{%- if pageSearchButtons is not defined %}
-{%- set pageSearchButtons %}
-{% include en-us/search/bare-metal-network/BareMetalNetworkSearchButtons.htm %}
-{%- endset pageSearchButtons %}
-{%- endif %}
-{%- if pageSearchFormButtons is not defined %}
-{%- set pageSearchFormButtons %}
-{% include en-us/search/bare-metal-network/BareMetalNetworkSearchFormButtons.htm %}
-{%- endset pageSearchFormButtons %}
-{%- endif %}
+          {% else -%}
+          {% include en-us/search/bare-metal-network/BareMetalNetworkSuggestedSearch.htm %}
+        <div class="pageContent ">
+          <form action="/en-us/api/bare-metal-network" id="BareMetalNetworkForm" class="pageForm " onsubmit="event.preventDefault(); return false; ">
+            <input name="FONTAWESOME_STYLE" class="FONTAWESOME_STYLE" type="hidden" value="{{ FONTAWESOME_STYLE }}"/>
+            <input name="focusId" type="hidden"/>
+            <input name="pageResponse" id="pageResponse" class="pageResponse"  value='{{ toJsonObjectStringInApostrophes(pageResponse) }}' type="hidden"/>
+            <input name="listBareMetalNetwork" id="listBareMetalNetwork" class="listBareMetalNetwork"  value='{{ toJsonArrayStringInApostrophes(listBareMetalNetwork) }}' type="hidden"/>
+          </form>
+          <div id="site-calendar-box">
+            <div id="site-calendar"><!-- // --></div>
+          </div>
+          <div class="wa-stack wa-gap-m ">
+            {% endif -%}{{''}}
+            {% include en-us/search/bare-metal-network/BareMetalNetworkSearchForm.htm -%}
+            {% endblock htmBodyStartBareMetalNetworkPage -%}
+            {% endblock htmBodyStartPageLayout -%}
+            {% if pageSearchButtons is not defined -%}
+            {% set pageSearchButtons -%}
+            {% include en-us/search/bare-metal-network/BareMetalNetworkSearchButtons.htm -%}
+            {% endset pageSearchButtons -%}
+            {% endif -%}
+            {% if pageSearchFormButtons is not defined -%}
+            {% set pageSearchFormButtons -%}
+            {% include en-us/search/bare-metal-network/BareMetalNetworkSearchFormButtons.htm -%}
+            {% endset pageSearchFormButtons -%}
+            {% endif -%}
 
-{%- block htmBodyMiddlePageLayout %}
-{%- block htmBodyMiddleBareMetalNetworkPage %}
-{% if resultCount > 0 %}
-              <div class="wa-stack wa-gap-0 ">
-                <div class="wa-cluster" style="margin-block-end: var(--wa-space-m);">
-                  <wa-button id="grid-csv-button" appearance="filled" variant="brand">
-                    <wa-icon slot="start" name="download"></wa-icon>
-                    Export CSV
-                  </wa-button>
-                  <wa-button id="grid-copy-button" appearance="filled" variant="brand">
-                    <wa-icon slot="start" name="copy"></wa-icon>
-                    Copy Selected Rows
-                  </wa-button>
-                </div>
-                <wa-data-grid id="site-results-grid" row-key="solrId" selectable with-search with-columns-menu with-column-menu reorderable resizable paginate>
+            {% block htmBodyMiddlePageLayout -%}
+            {% block htmBodyMiddleBareMetalNetworkPage -%}
+            {% if resultCount > 0 -%}
+            <div class="wa-stack wa-gap-0 ">
+              <div class="wa-cluster" style="margin-block-end: var(--wa-space-m);">
+                <wa-button id="grid-csv-button" appearance="filled" variant="brand">
+                  <wa-icon slot="start" name="download"></wa-icon>
+                  Export CSV
+                </wa-button>
+                <wa-button id="grid-copy-button" appearance="filled" variant="brand">
+                  <wa-icon slot="start" name="copy"></wa-icon>
+                  Copy Selected Rows
+                </wa-button>
+              </div>
+              <wa-data-grid id="site-results-grid" row-key="solrId" selectable with-search with-columns-menu with-column-menu reorderable resizable paginate>
               {% if getColumnName is defined %}
                 <div>
                 </div>
@@ -556,17 +571,161 @@
                 <div>
                 </div>
               {% endif %}
-                </wa-data-grid>
-              </div>
-{% endif %}
-{%- endblock htmBodyMiddleBareMetalNetworkPage %}
-{%- endblock htmBodyMiddlePageLayout %}
-
-{%- block htmBodyEndPageLayout %}
-{%- block htmBodyEndBareMetalNetworkPage %}
-{%- include en-us/search/bare-metal-network/BareMetalNetworkLocation.htm %}
+              {% if getColumnPk is defined %}
+                <div>
+                </div>
+              {% endif %}
+              {% if getColumnCreated is defined %}
+                <div>
+                </div>
+              {% endif %}
+              {% if getColumnModified is defined %}
+                <div>
+                </div>
+              {% endif %}
+              {% if getColumnArchived is defined %}
+                <div>
+                </div>
+              {% endif %}
+              {% if getColumnId is defined %}
+                <div>
+                </div>
+              {% endif %}
+              {% if getColumnDescription is defined %}
+                <div>
+                </div>
+              {% endif %}
+              {% if getColumnAvailabilityZoneHints is defined %}
+                <div>
+                </div>
+              {% endif %}
+              {% if getColumnAvailabilityZones is defined %}
+                <div>
+                </div>
+              {% endif %}
+              {% if getColumnCreatedAt is defined %}
+                <div>
+                </div>
+              {% endif %}
+              {% if getColumnDnsDomain is defined %}
+                <div>
+                </div>
+              {% endif %}
+              {% if getColumnMtu is defined %}
+                <div>
+                </div>
+              {% endif %}
+              {% if getColumnProjectId is defined %}
+                <div>
+                </div>
+              {% endif %}
+              {% if getColumnProviderNetworkType is defined %}
+                <div>
+                </div>
+              {% endif %}
+              {% if getColumnProviderPhysicalNetwork is defined %}
+                <div>
+                </div>
+              {% endif %}
+              {% if getColumnQosPolicyId is defined %}
+                <div>
+                </div>
+              {% endif %}
+              {% if getColumnRevisionNumber is defined %}
+                <div>
+                </div>
+              {% endif %}
+              {% if getColumnStatus is defined %}
+                <div>
+                </div>
+              {% endif %}
+              {% if getColumnSubnetIds is defined %}
+                <div>
+                </div>
+              {% endif %}
+              {% if getColumnTags is defined %}
+                <div>
+                </div>
+              {% endif %}
+              {% if getColumnTenantId is defined %}
+                <div>
+                </div>
+              {% endif %}
+              {% if getColumnUpdatedAt is defined %}
+                <div>
+                </div>
+              {% endif %}
+              {% if getColumnIsAdminStateUp is defined %}
+                <div>
+                </div>
+              {% endif %}
+              {% if getColumnIsDefault is defined %}
+                <div>
+                </div>
+              {% endif %}
+              {% if getColumnIsPortSecurityEnabled is defined %}
+                <div>
+                </div>
+              {% endif %}
+              {% if getColumnIsRouterExternal is defined %}
+                <div>
+                </div>
+              {% endif %}
+              {% if getColumnIsShared is defined %}
+                <div>
+                </div>
+              {% endif %}
+              {% if getColumnIsVlanQueing is defined %}
+                <div>
+                </div>
+              {% endif %}
+              {% if getColumnIsVlanTransparent is defined %}
+                <div>
+                </div>
+              {% endif %}
+              {% if getColumnL2Adjacency is defined %}
+                <div>
+                </div>
+              {% endif %}
+              {% if getColumnLocationCloud is defined %}
+                <div>
+                </div>
+              {% endif %}
+              {% if getColumnLocationProjectDomainId is defined %}
+                <div>
+                </div>
+              {% endif %}
+              {% if getColumnLocationProjectDomainName is defined %}
+                <div>
+                </div>
+              {% endif %}
+              {% if getColumnLocationProjectId is defined %}
+                <div>
+                </div>
+              {% endif %}
+              {% if getColumnLocationProjectName is defined %}
+                <div>
+                </div>
+              {% endif %}
+              {% if getColumnLocationRegionName is defined %}
+                <div>
+                </div>
+              {% endif %}
+              {% if getColumnLocationZone is defined %}
+                <div>
+                </div>
+              {% endif %}
+              </wa-data-grid>
             </div>
+            {% endif -%}
+            {% endblock htmBodyMiddleBareMetalNetworkPage -%}
+            {% endblock htmBodyMiddlePageLayout -%}
+
+            {% block htmBodyEndPageLayout -%}
+            {% block htmBodyEndBareMetalNetworkPage -%}
+            {% include en-us/search/bare-metal-network/BareMetalNetworkLocation.htm -%}{{''}}
           </div>
-{%- endblock htmBodyEndBareMetalNetworkPage %}
-  {{ super() }}
-{%- endblock htmBodyEndPageLayout %}
+        </div>
+        {% endblock htmBodyEndBareMetalNetworkPage -%}
+        {{ super() -}}
+        {% endblock htmBodyEndPageLayout -%}

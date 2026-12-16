@@ -165,7 +165,7 @@ async function websocketBareMetalNodeInner(apiRequest) {
         inputSolrId = $response.querySelector('.BareMetalNode_Page_solrId');
 
       window.result = JSON.parse($response.querySelector('.pageForm .result')?.value);
-      window.listBareMetalNode = JSON.parse($response.querySelector('.pageForm .listBareMetalNode')?.value);
+      window.listBareMetalNodePage = JSON.parse($response.querySelector('.pageForm .listBareMetalNode')?.value);
       jsWebsocketBareMetalNode(nodeId, vars, $response);
 
 

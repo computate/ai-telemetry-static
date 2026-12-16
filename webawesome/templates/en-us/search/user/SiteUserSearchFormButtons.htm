@@ -22,12 +22,12 @@
                 </wa-button>
                 {% endif -%}
                 {% endif -%}
-                {%- if 'PATCH' in scopes -%}
-                {%- if resultCount > 0 -%}
+                {% if 'PATCH' in scopes -%}
+                {% if resultCount > 0 -%}
                 {{ htmButton_patchSiteUser() -}}
                 {% endif -%}
                 {% endif -%}
-                {%- if 'POST' in scopes -%}
+                {% if 'POST' in scopes -%}
                 {{ htmButton_postSiteUser() -}}
                 {% endif -%}
 

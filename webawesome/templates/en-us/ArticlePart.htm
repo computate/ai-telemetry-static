@@ -26,7 +26,7 @@
       </div>
 {%- endmacro %}
 {%- macro articleImage(result) -%}
-    <div class="wa-frame:landscape wa-border-radius-l "{% if result.pageImageWidth %} style="aspect-ratio: {{ result.pageImageWidth }} / {{ result.pageImageHeight }}; "{% endif %}>
+    <div class="wa-frame wa-border-radius-l "{% if result.pageImageWidth %} style="aspect-ratio: {{ result.pageImageWidth }} / {{ result.pageImageHeight }}; "{% endif %}>
       <img
           src="{{ STATIC_BASE_URL }}{{ result.pageImageUri }}"
 {% if result.pageImageAlt is defined %}
@@ -66,7 +66,7 @@
         <wa-carousel-item>
           <a href="{{ prerequisiteArticle.displayPage }}" class="wa-link-plain">
             <wa-card with-image>
-              <div class="wa-frame:landscape" slot="media"{% if prerequisiteArticle.pageImageWidth %} style="aspect-ratio: {{ prerequisiteArticle.pageImageWidth }} / {{ prerequisiteArticle.pageImageHeight }}; "{% endif %}>
+              <div class="wa-frame" slot="media"{% if prerequisiteArticle.pageImageWidth %} style="aspect-ratio: {{ prerequisiteArticle.pageImageWidth }} / {{ prerequisiteArticle.pageImageHeight }}; "{% endif %}>
                 <wa-frame>
                   <img
                       src="{{ STATIC_BASE_URL }}{{ prerequisiteArticle.pageImageUri }}"
@@ -96,7 +96,7 @@
         <wa-carousel-item>
           <a href="{{ nextArticle.displayPage }}" class="wa-link-plain">
             <wa-card with-image>
-              <div class="wa-frame:landscape" slot="media"{% if nextArticle.pageImageWidth %} style="aspect-ratio: {{ nextArticle.pageImageWidth }} / {{ nextArticle.pageImageHeight }}; "{% endif %}>
+              <div class="wa-frame" slot="media"{% if nextArticle.pageImageWidth %} style="aspect-ratio: {{ nextArticle.pageImageWidth }} / {{ nextArticle.pageImageHeight }}; "{% endif %}>
                 <wa-frame>
                   <img
                       src="{{ STATIC_BASE_URL }}{{ nextArticle.pageImageUri }}"
@@ -126,7 +126,7 @@
         <wa-carousel-item>
           <a href="{{ relatedArticle.displayPage }}" class="wa-link-plain">
             <wa-card with-image>
-              <div class="wa-frame:landscape" slot="media"{% if relatedArticle.pageImageWidth %} style="aspect-ratio: {{ relatedArticle.pageImageWidth }} / {{ relatedArticle.pageImageHeight }}; "{% endif %}>
+              <div class="wa-frame" slot="media"{% if relatedArticle.pageImageWidth %} style="aspect-ratio: {{ relatedArticle.pageImageWidth }} / {{ relatedArticle.pageImageHeight }}; "{% endif %}>
                 <wa-frame>
                   <img
                       src="{{ STATIC_BASE_URL }}{{ relatedArticle.pageImageUri }}"

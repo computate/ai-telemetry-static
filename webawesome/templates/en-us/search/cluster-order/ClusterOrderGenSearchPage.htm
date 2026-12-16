@@ -1,62 +1,62 @@
 {% extends "en-us/PageLayout.htm" %}
 
-{%- block htmTitlePageLayout %}
-{%- block htmTitleClusterOrderPage %}
+    {% block htmTitlePageLayout -%}
+    {% block htmTitleClusterOrderPage -%}
     <title>{% if resultCount == 0 %}no OpenShift cluster order found{% else %}OpenShift cluster orders{% endif %}</title>
-{%- endblock htmTitleClusterOrderPage %}
-{%- endblock htmTitlePageLayout %}
+    {% endblock htmTitleClusterOrderPage -%}
+    {% endblock htmTitlePageLayout -%}
 
-{%- block htmStylesPageLayout %}
-{{ super() }}
+    {% block htmStylesPageLayout -%}
+    {{ super() -}}
     <link rel="stylesheet" href="{{ staticBaseUrl }}/css/en-us/search/cluster-order/ClusterOrder.css"/>
-{%- block htmStylesClusterOrderPage %}
-{%- endblock htmStylesClusterOrderPage %}
-{%- endblock htmStylesPageLayout %}
+    {% block htmStylesClusterOrderPage -%}
+    {% endblock htmStylesClusterOrderPage -%}
+    {% endblock htmStylesPageLayout -%}
 
-{%- block htmStylePageLayout %}
+    {% block htmStylePageLayout -%}
       :root {
-        --site-results-number-of-columns: 4;
+        --site-results-number-of-columns: 8;
       }
-{{ super() }}
-{%- block htmStyleClusterOrderPage %}
-{%- endblock htmStyleClusterOrderPage %}
-{%- endblock htmStylePageLayout %}
+    {{ super() -}}
+    {% block htmStyleClusterOrderPage -%}
+    {% endblock htmStyleClusterOrderPage -%}
+    {% endblock htmStylePageLayout -%}
 
-{%- block htmScriptsPageLayout %}
-{{ super() }}
-{%- block htmScriptsClusterOrderPage %}
+    {% block htmScriptsPageLayout -%}
+    {{ super() -}}
+    {% block htmScriptsClusterOrderPage -%}
     <script src="{{staticBaseUrl}}/js/en-us/search/cluster-order/ClusterOrder.js"></script>
     <script type="module" src="{{staticBaseUrl}}/js/en-us/search/cluster-order/ClusterOrderSearchPage.js"></script>
     <script src="{{staticBaseUrl}}/js/en-us/search/cluster-template/ClusterTemplate.js"></script>
-{%- endblock htmScriptsClusterOrderPage %}
-{%- endblock htmScriptsPageLayout %}
+    {% endblock htmScriptsClusterOrderPage -%}
+    {% endblock htmScriptsPageLayout -%}
 
-{%- block htmScriptPageLayout %}
-{%- block htmScriptClusterOrderPage %}
+    {% block htmScriptPageLayout -%}
+    {% block htmScriptClusterOrderPage -%}
     <script>
 
       function jsWebsocketClusterOrder(id, vars, $response) {
-{%- block jsWebsocketClusterOrderPage %}{%- endblock %}
+        {% block jsWebsocketClusterOrderPage %}{% endblock -%}
       }
 
       function jsTooltipClusterOrder(e, feature) {
-{%- block jsTooltipClusterOrderPage %}{%- endblock %}
+        {% block jsTooltipClusterOrderPage %}{% endblock -%}
       }
 
       function htmTooltipClusterOrder(feature, layer) {
-        return `{%- block htmTooltipClusterOrderPage %}
+        return `{% block htmTooltipClusterOrderPage %}
 <h3><i class="{{ classIconCssClasses }}  "></i><a href="${quoteattr(feature.properties.editPage)}">${feature.properties.objectTitle}</a></h3>
-{%- endblock htmTooltipClusterOrderPage %}`;
+        {% endblock htmTooltipClusterOrderPage -%}{{''}}`;
       }
 
       function facetChangeClusterOrderSuccess(e) {
         var l = e.querySelector('.pageForm .listClusterOrder')?.value;
         if(l)
-          window.listClusterOrder = JSON.parse(l);
-{% block facetChangeClusterOrderSuccess %}{%- endblock facetClusterOrderSuccess %}
+          window.listClusterOrderPage = JSON.parse(l);
+        {% block facetChangeClusterOrderSuccess %}{% endblock facetClusterOrderSuccess -%}{{''}}
       }
       function facetChangeClusterOrderError(e) {
-{% block facetChangeClusterOrderError %}{%- endblock facetClusterOrderError %}
+        {% block facetChangeClusterOrderError %}{% endblock facetClusterOrderError %}{{''}}
       }
 
       function facetSimpleRangeClusterOrderSuccess(e) {
@@ -73,7 +73,7 @@
 {% block facetRangeTimeZoneClusterOrderSuccess %}      facetChangeClusterOrderSuccess(e);{% endblock facetRangeTimeZoneClusterOrderSuccess %}
       }
       function facetRangeTimeZoneClusterOrderError(e) {
-{% block facetRangeTimeZoneClusterOrderError %}      facetChangeClusterOrderError(e);{%- endblock facetRangeTimeZoneClusterOrderError %}
+{% block facetRangeTimeZoneClusterOrderError %}      facetChangeClusterOrderError(e);{% endblock facetRangeTimeZoneClusterOrderError %}
       }
       function facetRangeTimeZoneClusterOrder(e) {
         facetRangeTimeZone(e, facetRangeTimeZoneClusterOrderSuccess, facetRangeTimeZoneClusterOrderError);
@@ -83,7 +83,7 @@
 {% block facetRangeGapChangeClusterOrderSuccess %}      facetChangeClusterOrderSuccess(e);{% endblock facetRangeGapChangeClusterOrderSuccess %}
       }
       function facetRangeGapChangeClusterOrderError(e) {
-{% block facetRangeGapChangeClusterOrderError %}      facetChangeClusterOrderError(e);{%- endblock facetRangeGapChangeClusterOrderError %}
+{% block facetRangeGapChangeClusterOrderError %}      facetChangeClusterOrderError(e);{% endblock facetRangeGapChangeClusterOrderError %}
       }
       function facetRangeGapChangeClusterOrder(classSimpleName, event) {
         facetRangeGapChange(classSimpleName, event, facetRangeGapChangeClusterOrderSuccess, facetRangeGapChangeClusterOrderError);
@@ -93,7 +93,7 @@
 {% block facetRangeStartChangeClusterOrderSuccess %}      facetChangeClusterOrderSuccess(e);{% endblock facetRangeStartChangeClusterOrderSuccess %}
       }
       function facetRangeStartChangeClusterOrderError(e) {
-{% block facetRangeStartChangeClusterOrderError %}      facetChangeClusterOrderError(e);{%- endblock facetRangeStartChangeClusterOrderError %}
+{% block facetRangeStartChangeClusterOrderError %}      facetChangeClusterOrderError(e);{% endblock facetRangeStartChangeClusterOrderError %}
       }
       function facetRangeStartChangeClusterOrder(classSimpleName, event) {
         facetRangeStartChange(classSimpleName, event, facetRangeStartChangeClusterOrderSuccess, facetRangeStartChangeClusterOrderError);
@@ -103,7 +103,7 @@
 {% block facetRangeEndChangeClusterOrderSuccess %}      facetChangeClusterOrderSuccess(e);{% endblock facetRangeEndChangeClusterOrderSuccess %}
       }
       function facetRangeEndChangeClusterOrderError(e) {
-{% block facetRangeEndChangeClusterOrderError %}      facetChangeClusterOrderError(e);{%- endblock facetRangeEndChangeClusterOrderError %}
+{% block facetRangeEndChangeClusterOrderError %}      facetChangeClusterOrderError(e);{% endblock facetRangeEndChangeClusterOrderError %}
       }
       function facetRangeEndChangeClusterOrder(classSimpleName, event) {
         facetRangeEndChange(classSimpleName, event, facetRangeEndChangeClusterOrderSuccess, facetRangeEndChangeClusterOrderError);
@@ -115,12 +115,16 @@
       await customElements.whenDefined('wa-data-grid');
       await grid.updateComplete;
       var initialDeparams = deparam(window.location.search ? window.location.search.substring(1) : window.location.search);
-      grid.data = window.listClusterOrder;
+      grid.data = window.listClusterOrderPage;
       grid.columns = [
-        { id: 'id', field: 'id', name: 'order ID', label: 'order ID', sortable: true, filterable: true             },
-        { id: 'templateId', field: 'templateId', name: 'order template id', label: 'order template id', sortable: true, filterable: true             },
-        { id: 'state', field: 'state', name: 'order state', label: 'order state', sortable: true, filterable: true             },
-        { id: 'clusterId', field: 'clusterId', name: 'order cluster id', label: 'order cluster id', sortable: true, filterable: true             },
+        { id: 'id', field: 'id', hidden: false, name: 'order ID', label: 'order ID', sortable: true, filterable: true             },
+        { id: 'templateId', field: 'templateId', hidden: false, name: 'order template id', label: 'order template id', sortable: true, filterable: true             },
+        { id: 'state', field: 'state', hidden: false, name: 'order state', label: 'order state', sortable: true, filterable: true             },
+        { id: 'clusterId', field: 'clusterId', hidden: false, name: 'order cluster id', label: 'order cluster id', sortable: true, filterable: true             },
+        { id: 'pk', field: 'pk', hidden: true, name: 'primary key', label: 'primary key', sortable: true, filterable: true             },
+        { id: 'created', field: 'created', hidden: true, name: 'created', label: 'created', sortable: true, filterable: true             },
+        { id: 'modified', field: 'modified', hidden: true, name: 'modified', label: 'modified', sortable: true, filterable: true             },
+        { id: 'archived', field: 'archived', hidden: true, name: 'archive', label: 'archive', sortable: true, filterable: true             },
       ];
       initialDeparams.filter(q => q.name === 'q' && q.value.startsWith('objectSuggest:')).forEach(q => {
         grid.searchTerm = q.value.slice(q.value.indexOf(':') + 1);
@@ -200,8 +204,15 @@
     <script type="module">
       window.STATIC_BASE_URL = '{{ STATIC_BASE_URL }}';
       window.DEFAULT_ZONE_ID = '{{ defaultZoneId }}';
+      window.DEFAULT_MAP_ZOOM = '{{ DEFAULT_MAP_ZOOM }}';
+      window.DEFAULT_MAP_PITCH = '{{ DEFAULT_MAP_PITCH }}';
+      window.DEFAULT_MAP_LOCATION = {{ DEFAULT_MAP_LOCATION }};
+      var l = document.querySelector('.pageForm .listClusterOrder')?.value;
+      if(l)
+        window.listClusterOrderPage = JSON.parse(l);
       {% if location is defined -%}
       import * as maplibregl from 'maplibre-gl';
+      window.maplibregl = maplibregl;
       import mapboxgl from 'mapbox-gl';
       window.mapboxgl = mapboxgl;
       import * as THREE from 'three';
@@ -209,35 +220,10 @@
       import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
       window.GLTFLoader = GLTFLoader;
       import { ThreeDManager } from 'maplibre-gl-three';
-      window.mapClusterOrder = new maplibregl.Map({
-        style: 'https://tiles.openfreemap.org/styles/liberty'
-        , terrainSkirtLength: 'none'
-        , container: 'htmBodyGraphLocationClusterOrderPage'
-        {% if zoom is defined -%}
-        , zoom: {{ zoom }}
-        {% endif -%}
-        , center: [ {{ location.coordinates[0] }}, {{ location.coordinates[1] }} ]
-        {% if pitch is defined -%}
-        , pitch: {{ pitch }}
-        {% endif -%}
-        {% if yaw is defined -%}
-        , bearing: {{ yaw }}
-        {% endif -%}
-        , maxPitch: 90
-        , canvasContextAttributes: { antialias: true }
-      });
-
-      window.mapClusterOrder.addControl(new maplibregl.NavigationControl({ visualizePitch: true }));
-      window.mapClusterOrder.on('load', async () => {
-        window.threeDManager = new ThreeDManager();
-        await window.threeDManager.init();
-        window.mapClusterOrder.on('remove', () => window.threeDManager.destroy());
-
-        const layer = window.threeDManager.createLayer();
-        window.mapClusterOrder.addLayer(layer);
-
-        await pageGraphClusterOrder();
-      });
+      window.ThreeDManager = ThreeDManager;
+      import { MaplibreTerradrawControl } from 'maplibre-gl-terradraw';
+      window.MaplibreTerradrawControl = MaplibreTerradrawControl;
+      await pageGraphClusterOrder();
       {% endif -%}
       Promise.all([
         customElements.whenDefined('wa-button')
@@ -255,7 +241,7 @@
             suggestClusterOrderTemplateId(
                 event.target.value ? [ { 'name': 'q', 'value': 'objectSuggest:' + (event.target.value ? event.target.value : '') }
                 , { 'name': 'rows', 'value': '10' }
-                , { 'name': 'fl', 'value': 'classCanonicalName,id,id,pk,editPage,objectTitle' } ] : [{%- if result.templateId is defined %}{'name':'fq','value':'id:{{ result.templateId }}'}{%- else %}{%- endif %}]
+                , { 'name': 'fl', 'value': 'classCanonicalName,id,id,pk,editPage,objectTitle' } ] : [{% if result.templateId is defined %}{'name':'fq','value':'id:{{ result.templateId }}'}{% else %}{% endif %}]
                 , document.querySelector('#' + event.target.getAttribute('data-list'))
                 , null
                 , null
@@ -287,9 +273,6 @@
         {% if result.id is defined %}
         {% endif %}
         }
-        var l = document.querySelector('.pageForm .listClusterOrder')?.value;
-        if(l)
-          window.listClusterOrder = JSON.parse(l);
         window.varsFq = JSON.parse('{{ toJsonObjectStringInApostrophes(varsFq) }}');
         window.varsRange = JSON.parse('{{ toJsonObjectStringInApostrophes(varsRange) }}');
         window.defaultRangeVar = '{{ defaultRangeVar }}';
@@ -499,7 +482,7 @@
             }
           });
         });
-{%- block htmScriptInitClusterOrderPage %}{%- endblock htmScriptInitClusterOrderPage %}
+        {% block htmScriptInitClusterOrderPage %}{% endblock htmScriptInitClusterOrderPage -%}{{''}}
       });
     </script>
     {% endblock htmScriptClusterOrderPage -%}
@@ -515,9 +498,9 @@
       {% endblock websocketClusterOrderPage -%}
       {% endblock websocketPageLayout -%}
 
-{%- block htmUrlClusterOrderPage %}{{pageUri}}?q={{query.q}}&amp;rows={% if rows is defined %}{{rows}}{% else %}{{pagination.rows}}{% endif %}&amp;rows={% if start is defined %}{{start}}{% else %}{{pagination.start}}{% endif %}{% for item query.fq %}{% if fq == item %}{% else %}&fq={{fq}}:{{val}}{% endif %}{% endfor %}{% for item in query.sort %}{% if sort == item %}{% else %}&sort={{var}} {{order}}{% endif %}{% endfor %}{%- endblock htmUrlClusterOrderPage %}
-{%- if pageBreadcrumb is not defined %}
-{%- set pageBreadcrumb %}
+{% block htmUrlClusterOrderPage %}{{pageUri}}?q={{query.q}}&amp;rows={% if rows is defined %}{{rows}}{% else %}{{pagination.rows}}{% endif %}&amp;rows={% if start is defined %}{{start}}{% else %}{{pagination.start}}{% endif %}{% for item query.fq %}{% if fq == item %}{% else %}&fq={{fq}}:{{val}}{% endif %}{% endfor %}{% for item in query.sort %}{% if sort == item %}{% else %}&sort={{var}} {{order}}{% endif %}{% endfor %}{% endblock htmUrlClusterOrderPage %}
+              {% if pageBreadcrumb is not defined -%}
+              {% set pageBreadcrumb -%}
               <wa-tooltip for="return-to-ClusterOrder">back to all OpenShift cluster orders</wa-tooltip>
               <wa-breadcrumb>
                 <wa-breadcrumb-item id="return-to-ClusterOrder" variant="brand" href="{{ SITE_BASE_URL }}{{ pageUri }}">
@@ -528,14 +511,14 @@
                   search OpenShift cluster orders
                 </wa-breadcrumb-item>
               </wa-breadcrumb>
-{%- endset pageBreadcrumb %}
-{%- endif  %}
+              {% endset pageBreadcrumb -%}
+              {% endif  -%}
 
-{%- block htmBodyStartPageLayout %}
-{{ super() }}
-{%- block htmBodyStartClusterOrderPage %}
-{% include en-us/search/cluster-order/ClusterOrderSidebar.htm %}
-{% if resultCount == 0 %}
+          {% block htmBodyStartPageLayout -%}
+          {{ super() -}}
+          {% block htmBodyStartClusterOrderPage -%}
+          {% include en-us/search/cluster-order/ClusterOrderSidebar.htm -%}
+          {% if resultCount == 0 -%}
         <div class="wa-stack ">
           <wa-tooltip for="return-to-ClusterOrder">back to all OpenShift cluster orders</wa-tooltip></wa-tooltip>
           <wa-breadcrumb>
@@ -555,49 +538,49 @@
             <p class="wa-caption-l ">Manage your own Red Hat OpenShift cluster in the cloud. </p>
           </div>
         </div>
-{% else %}
-{% include en-us/search/cluster-order/ClusterOrderSuggestedSearch.htm %}
-          <div class="pageContent ">
-            <form action="/en-us/api/cluster-order" id="ClusterOrderForm" class="pageForm " onsubmit="event.preventDefault(); return false; ">
-              <input name="FONTAWESOME_STYLE" class="FONTAWESOME_STYLE" type="hidden" value="{{ FONTAWESOME_STYLE }}"/>
-              <input name="focusId" type="hidden"/>
-              <input name="pageResponse" id="pageResponse" class="pageResponse"  value='{{ toJsonObjectStringInApostrophes(pageResponse) }}' type="hidden"/>
-              <input name="listClusterOrder" id="listClusterOrder" class="listClusterOrder"  value='{{ toJsonArrayStringInApostrophes(listClusterOrder) }}' type="hidden"/>
-            </form>
-            <div id="site-calendar-box">
-              <div id="site-calendar"><!-- // --></div>
-            </div>
-            <div class="wa-stack wa-gap-m ">
-{% endif %}
-{% include en-us/search/cluster-order/ClusterOrderSearchForm.htm %}
-{%- endblock htmBodyStartClusterOrderPage %}
-{%- endblock htmBodyStartPageLayout %}
-{%- if pageSearchButtons is not defined %}
-{%- set pageSearchButtons %}
-{% include en-us/search/cluster-order/ClusterOrderSearchButtons.htm %}
-{%- endset pageSearchButtons %}
-{%- endif %}
-{%- if pageSearchFormButtons is not defined %}
-{%- set pageSearchFormButtons %}
-{% include en-us/search/cluster-order/ClusterOrderSearchFormButtons.htm %}
-{%- endset pageSearchFormButtons %}
-{%- endif %}
+          {% else -%}
+          {% include en-us/search/cluster-order/ClusterOrderSuggestedSearch.htm %}
+        <div class="pageContent ">
+          <form action="/en-us/api/cluster-order" id="ClusterOrderForm" class="pageForm " onsubmit="event.preventDefault(); return false; ">
+            <input name="FONTAWESOME_STYLE" class="FONTAWESOME_STYLE" type="hidden" value="{{ FONTAWESOME_STYLE }}"/>
+            <input name="focusId" type="hidden"/>
+            <input name="pageResponse" id="pageResponse" class="pageResponse"  value='{{ toJsonObjectStringInApostrophes(pageResponse) }}' type="hidden"/>
+            <input name="listClusterOrder" id="listClusterOrder" class="listClusterOrder"  value='{{ toJsonArrayStringInApostrophes(listClusterOrder) }}' type="hidden"/>
+          </form>
+          <div id="site-calendar-box">
+            <div id="site-calendar"><!-- // --></div>
+          </div>
+          <div class="wa-stack wa-gap-m ">
+            {% endif -%}{{''}}
+            {% include en-us/search/cluster-order/ClusterOrderSearchForm.htm -%}
+            {% endblock htmBodyStartClusterOrderPage -%}
+            {% endblock htmBodyStartPageLayout -%}
+            {% if pageSearchButtons is not defined -%}
+            {% set pageSearchButtons -%}
+            {% include en-us/search/cluster-order/ClusterOrderSearchButtons.htm -%}
+            {% endset pageSearchButtons -%}
+            {% endif -%}
+            {% if pageSearchFormButtons is not defined -%}
+            {% set pageSearchFormButtons -%}
+            {% include en-us/search/cluster-order/ClusterOrderSearchFormButtons.htm -%}
+            {% endset pageSearchFormButtons -%}
+            {% endif -%}
 
-{%- block htmBodyMiddlePageLayout %}
-{%- block htmBodyMiddleClusterOrderPage %}
-{% if resultCount > 0 %}
-              <div class="wa-stack wa-gap-0 ">
-                <div class="wa-cluster" style="margin-block-end: var(--wa-space-m);">
-                  <wa-button id="grid-csv-button" appearance="filled" variant="brand">
-                    <wa-icon slot="start" name="download"></wa-icon>
-                    Export CSV
-                  </wa-button>
-                  <wa-button id="grid-copy-button" appearance="filled" variant="brand">
-                    <wa-icon slot="start" name="copy"></wa-icon>
-                    Copy Selected Rows
-                  </wa-button>
-                </div>
-                <wa-data-grid id="site-results-grid" row-key="solrId" selectable with-search with-columns-menu with-column-menu reorderable resizable paginate>
+            {% block htmBodyMiddlePageLayout -%}
+            {% block htmBodyMiddleClusterOrderPage -%}
+            {% if resultCount > 0 -%}
+            <div class="wa-stack wa-gap-0 ">
+              <div class="wa-cluster" style="margin-block-end: var(--wa-space-m);">
+                <wa-button id="grid-csv-button" appearance="filled" variant="brand">
+                  <wa-icon slot="start" name="download"></wa-icon>
+                  Export CSV
+                </wa-button>
+                <wa-button id="grid-copy-button" appearance="filled" variant="brand">
+                  <wa-icon slot="start" name="copy"></wa-icon>
+                  Copy Selected Rows
+                </wa-button>
+              </div>
+              <wa-data-grid id="site-results-grid" row-key="solrId" selectable with-search with-columns-menu with-column-menu reorderable resizable paginate>
               {% if getColumnId is defined %}
                 <div>
                 </div>
@@ -614,17 +597,33 @@
                 <div>
                 </div>
               {% endif %}
-                </wa-data-grid>
-              </div>
-{% endif %}
-{%- endblock htmBodyMiddleClusterOrderPage %}
-{%- endblock htmBodyMiddlePageLayout %}
-
-{%- block htmBodyEndPageLayout %}
-{%- block htmBodyEndClusterOrderPage %}
-{%- include en-us/search/cluster-order/ClusterOrderLocation.htm %}
+              {% if getColumnPk is defined %}
+                <div>
+                </div>
+              {% endif %}
+              {% if getColumnCreated is defined %}
+                <div>
+                </div>
+              {% endif %}
+              {% if getColumnModified is defined %}
+                <div>
+                </div>
+              {% endif %}
+              {% if getColumnArchived is defined %}
+                <div>
+                </div>
+              {% endif %}
+              </wa-data-grid>
             </div>
+            {% endif -%}
+            {% endblock htmBodyMiddleClusterOrderPage -%}
+            {% endblock htmBodyMiddlePageLayout -%}
+
+            {% block htmBodyEndPageLayout -%}
+            {% block htmBodyEndClusterOrderPage -%}
+            {% include en-us/search/cluster-order/ClusterOrderLocation.htm -%}{{''}}
           </div>
-{%- endblock htmBodyEndClusterOrderPage %}
-  {{ super() }}
-{%- endblock htmBodyEndPageLayout %}
+        </div>
+        {% endblock htmBodyEndClusterOrderPage -%}
+        {{ super() -}}
+        {% endblock htmBodyEndPageLayout -%}

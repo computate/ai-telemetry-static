@@ -1,61 +1,61 @@
 {% extends "en-us/PageLayout.htm" %}
-{%- block htmTitlePageLayout %}
-{%- block htmTitleTenantPage %}
-    <title>{{ result.objectTitle }}</title>
-{%- endblock htmTitleTenantPage %}
-{%- endblock htmTitlePageLayout %}
+    {% block htmTitlePageLayout -%}
+    {% block htmTitleTenantPage -%}
+    <title>{{ result.objectTitle -}}</title>
+    {% endblock htmTitleTenantPage -%}
+    {% endblock htmTitlePageLayout -%}
 
-{%- block htmStylesPageLayout %}
-{{ super() }}
+    {% block htmStylesPageLayout -%}
+    {{ super() -}}
     <link rel="stylesheet" href="{{ staticBaseUrl }}/css/en-us/search/tenant/Tenant.css"/>
-{%- block htmStylesTenantPage %}
-{%- endblock htmStylesTenantPage %}
-{%- endblock htmStylesPageLayout %}
+    {% block htmStylesTenantPage -%}
+    {% endblock htmStylesTenantPage -%}
+    {% endblock htmStylesPageLayout -%}
 
-{%- block htmStylePageLayout %}
+    {% block htmStylePageLayout -%}
       :root {
-        --site-results-number-of-columns: 2;
+        --site-results-number-of-columns: 8;
       }
-{{ super() }}
-{%- block htmStyleTenantPage %}
-{%- endblock htmStyleTenantPage %}
-{%- endblock htmStylePageLayout %}
+    {{ super() -}}
+    {% block htmStyleTenantPage -%}
+    {% endblock htmStyleTenantPage -%}
+    {% endblock htmStylePageLayout -%}
 
-{%- block htmScriptsPageLayout %}
-{{ super() }}
-{%- block htmScriptsTenantPage %}
+    {% block htmScriptsPageLayout -%}
+    {{ super() -}}
+    {% block htmScriptsTenantPage -%}
     <script src="{{staticBaseUrl}}/js/en-us/search/tenant/Tenant.js"></script>
     <script type="module" src="{{staticBaseUrl}}/js/en-us/search/tenant/TenantSearchPage.js"></script>
     <script type="module" src="{{staticBaseUrl}}/js/en-us/search/tenant/TenantEditPage.js"></script>
-{%- endblock htmScriptsTenantPage %}
-{%- endblock htmScriptsPageLayout %}
+    {% endblock htmScriptsTenantPage -%}
+    {% endblock htmScriptsPageLayout -%}
 
-{%- block htmScriptPageLayout %}
-{%- block htmScriptTenantPage %}
+    {% block htmScriptPageLayout -%}
+    {% block htmScriptTenantPage -%}
     <script>
 
       function jsWebsocketTenant(tenantId, vars, $response) {
-{%- block jsWebsocketTenantPage %}{%- endblock %}
+        {% block jsWebsocketTenantPage %}{% endblock -%}
       }
 
       function jsTooltipTenant(e, feature) {
-{%- block jsTooltipTenantPage %}{%- endblock %}
+        {% block jsTooltipTenantPage %}{% endblock -%}
       }
 
       function htmTooltipTenant(feature, layer) {
-        return `{%- block htmTooltipTenantPage %}
+        return `{% block htmTooltipTenantPage %}
 <h3><i class="{{ classIconCssClasses }}  "></i><a href="${quoteattr(feature.properties.editPage)}">${feature.properties.objectTitle}</a></h3>
-{%- endblock htmTooltipTenantPage %}`;
+        {% endblock htmTooltipTenantPage -%}{{''}}`;
       }
 
       function facetChangeTenantSuccess(e) {
         var l = e.querySelector('.pageForm .listTenant')?.value;
         if(l)
-          window.listTenant = JSON.parse(l);
-{% block facetChangeTenantSuccess %}{%- endblock facetTenantSuccess %}
+          window.listTenantPage = JSON.parse(l);
+        {% block facetChangeTenantSuccess %}{% endblock facetTenantSuccess -%}{{''}}
       }
       function facetChangeTenantError(e) {
-{% block facetChangeTenantError %}{%- endblock facetTenantError %}
+        {% block facetChangeTenantError %}{% endblock facetTenantError %}{{''}}
       }
 
       function facetSimpleRangeTenantSuccess(e) {
@@ -72,7 +72,7 @@
 {% block facetRangeTimeZoneTenantSuccess %}      facetChangeTenantSuccess(e);{% endblock facetRangeTimeZoneTenantSuccess %}
       }
       function facetRangeTimeZoneTenantError(e) {
-{% block facetRangeTimeZoneTenantError %}      facetChangeTenantError(e);{%- endblock facetRangeTimeZoneTenantError %}
+{% block facetRangeTimeZoneTenantError %}      facetChangeTenantError(e);{% endblock facetRangeTimeZoneTenantError %}
       }
       function facetRangeTimeZoneTenant(e) {
         facetRangeTimeZone(e, facetRangeTimeZoneTenantSuccess, facetRangeTimeZoneTenantError);
@@ -82,7 +82,7 @@
 {% block facetRangeGapChangeTenantSuccess %}      facetChangeTenantSuccess(e);{% endblock facetRangeGapChangeTenantSuccess %}
       }
       function facetRangeGapChangeTenantError(e) {
-{% block facetRangeGapChangeTenantError %}      facetChangeTenantError(e);{%- endblock facetRangeGapChangeTenantError %}
+{% block facetRangeGapChangeTenantError %}      facetChangeTenantError(e);{% endblock facetRangeGapChangeTenantError %}
       }
       function facetRangeGapChangeTenant(classSimpleName, event) {
         facetRangeGapChange(classSimpleName, event, facetRangeGapChangeTenantSuccess, facetRangeGapChangeTenantError);
@@ -92,7 +92,7 @@
 {% block facetRangeStartChangeTenantSuccess %}      facetChangeTenantSuccess(e);{% endblock facetRangeStartChangeTenantSuccess %}
       }
       function facetRangeStartChangeTenantError(e) {
-{% block facetRangeStartChangeTenantError %}      facetChangeTenantError(e);{%- endblock facetRangeStartChangeTenantError %}
+{% block facetRangeStartChangeTenantError %}      facetChangeTenantError(e);{% endblock facetRangeStartChangeTenantError %}
       }
       function facetRangeStartChangeTenant(classSimpleName, event) {
         facetRangeStartChange(classSimpleName, event, facetRangeStartChangeTenantSuccess, facetRangeStartChangeTenantError);
@@ -102,7 +102,7 @@
 {% block facetRangeEndChangeTenantSuccess %}      facetChangeTenantSuccess(e);{% endblock facetRangeEndChangeTenantSuccess %}
       }
       function facetRangeEndChangeTenantError(e) {
-{% block facetRangeEndChangeTenantError %}      facetChangeTenantError(e);{%- endblock facetRangeEndChangeTenantError %}
+{% block facetRangeEndChangeTenantError %}      facetChangeTenantError(e);{% endblock facetRangeEndChangeTenantError %}
       }
       function facetRangeEndChangeTenant(classSimpleName, event) {
         facetRangeEndChange(classSimpleName, event, facetRangeEndChangeTenantSuccess, facetRangeEndChangeTenantError);
@@ -114,10 +114,16 @@
       await customElements.whenDefined('wa-data-grid');
       await grid.updateComplete;
       var initialDeparams = deparam(window.location.search ? window.location.search.substring(1) : window.location.search);
-      grid.data = window.listTenant;
+      grid.data = window.listTenantPage;
       grid.columns = [
-        { id: 'tenantName', field: 'tenantName', name: 'tenant name', label: 'tenant name', sortable: true, filterable: true             },
-        { id: 'description', field: 'description', name: 'description', label: 'description', sortable: true, filterable: true             },
+        { id: 'tenantName', field: 'tenantName', hidden: false, name: 'tenant name', label: 'tenant name', sortable: true, filterable: true             },
+        { id: 'description', field: 'description', hidden: false, name: 'description', label: 'description', sortable: true, filterable: true             },
+        { id: 'pk', field: 'pk', hidden: true, name: 'primary key', label: 'primary key', sortable: true, filterable: true             },
+        { id: 'created', field: 'created', hidden: true, name: 'created', label: 'created', sortable: true, filterable: true             },
+        { id: 'modified', field: 'modified', hidden: true, name: 'modified', label: 'modified', sortable: true, filterable: true             },
+        { id: 'archived', field: 'archived', hidden: true, name: 'archive', label: 'archive', sortable: true, filterable: true             },
+        { id: 'tenantId', field: 'tenantId', hidden: true, name: 'tenant ID', label: 'tenant ID', sortable: true, filterable: true, filterType: 'set'             },
+        { id: 'pageId', field: 'pageId', hidden: true, name: 'Page ID', label: 'Page ID', sortable: true, filterable: true             },
       ];
       initialDeparams.filter(q => q.name === 'q' && q.value.startsWith('objectSuggest:')).forEach(q => {
         grid.searchTerm = q.value.slice(q.value.indexOf(':') + 1);
@@ -197,8 +203,15 @@
     <script type="module">
       window.STATIC_BASE_URL = '{{ STATIC_BASE_URL }}';
       window.DEFAULT_ZONE_ID = '{{ defaultZoneId }}';
+      window.DEFAULT_MAP_ZOOM = '{{ DEFAULT_MAP_ZOOM }}';
+      window.DEFAULT_MAP_PITCH = '{{ DEFAULT_MAP_PITCH }}';
+      window.DEFAULT_MAP_LOCATION = {{ DEFAULT_MAP_LOCATION }};
+      var l = document.querySelector('.pageForm .listTenant')?.value;
+      if(l)
+        window.listTenantPage = JSON.parse(l);
       {% if location is defined -%}
       import * as maplibregl from 'maplibre-gl';
+      window.maplibregl = maplibregl;
       import mapboxgl from 'mapbox-gl';
       window.mapboxgl = mapboxgl;
       import * as THREE from 'three';
@@ -206,35 +219,10 @@
       import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
       window.GLTFLoader = GLTFLoader;
       import { ThreeDManager } from 'maplibre-gl-three';
-      window.mapTenant = new maplibregl.Map({
-        style: 'https://tiles.openfreemap.org/styles/liberty'
-        , terrainSkirtLength: 'none'
-        , container: 'htmBodyGraphLocationTenantPage'
-        {% if zoom is defined -%}
-        , zoom: {{ zoom }}
-        {% endif -%}
-        , center: [ {{ location.coordinates[0] }}, {{ location.coordinates[1] }} ]
-        {% if pitch is defined -%}
-        , pitch: {{ pitch }}
-        {% endif -%}
-        {% if yaw is defined -%}
-        , bearing: {{ yaw }}
-        {% endif -%}
-        , maxPitch: 90
-        , canvasContextAttributes: { antialias: true }
-      });
-
-      window.mapTenant.addControl(new maplibregl.NavigationControl({ visualizePitch: true }));
-      window.mapTenant.on('load', async () => {
-        window.threeDManager = new ThreeDManager();
-        await window.threeDManager.init();
-        window.mapTenant.on('remove', () => window.threeDManager.destroy());
-
-        const layer = window.threeDManager.createLayer();
-        window.mapTenant.addLayer(layer);
-
-        await pageGraphTenant();
-      });
+      window.ThreeDManager = ThreeDManager;
+      import { MaplibreTerradrawControl } from 'maplibre-gl-terradraw';
+      window.MaplibreTerradrawControl = MaplibreTerradrawControl;
+      await pageGraphTenant();
       {% endif -%}
       Promise.all([
         customElements.whenDefined('wa-button')
@@ -268,9 +256,6 @@
         {% if result.tenantId is defined %}
         {% endif %}
         }
-        var l = document.querySelector('.pageForm .listTenant')?.value;
-        if(l)
-          window.listTenant = JSON.parse(l);
         window.varsFq = JSON.parse('{{ toJsonObjectStringInApostrophes(varsFq) }}');
         window.varsRange = JSON.parse('{{ toJsonObjectStringInApostrophes(varsRange) }}');
         window.defaultRangeVar = '{{ defaultRangeVar }}';
@@ -449,7 +434,7 @@
           });
           return false;
         });
-{%- block htmScriptInitTenantPage %}{%- endblock htmScriptInitTenantPage %}
+        {% block htmScriptInitTenantPage %}{% endblock htmScriptInitTenantPage -%}{{''}}
       });
     </script>
     {% endblock htmScriptTenantPage -%}
@@ -465,20 +450,20 @@
       {% endblock websocketTenantPage -%}
       {% endblock websocketPageLayout -%}
 
-{%- block htmUrlTenantPage %}{{pageUri}}?q={{query.q}}&amp;rows={% if rows is defined %}{{rows}}{% else %}{{pagination.rows}}{% endif %}&amp;rows={% if start is defined %}{{start}}{% else %}{{pagination.start}}{% endif %}{% for item query.fq %}{% if fq == item %}{% else %}&fq={{fq}}:{{val}}{% endif %}{% endfor %}{% for item in query.sort %}{% if sort == item %}{% else %}&sort={{var}} {{order}}{% endif %}{% endfor %}{%- endblock htmUrlTenantPage %}
+{% block htmUrlTenantPage %}{{pageUri}}?q={{query.q}}&amp;rows={% if rows is defined %}{{rows}}{% else %}{{pagination.rows}}{% endif %}&amp;rows={% if start is defined %}{{start}}{% else %}{{pagination.start}}{% endif %}{% for item query.fq %}{% if fq == item %}{% else %}&fq={{fq}}:{{val}}{% endif %}{% endfor %}{% for item in query.sort %}{% if sort == item %}{% else %}&sort={{var}} {{order}}{% endif %}{% endfor %}{% endblock htmUrlTenantPage %}
 
-{%- if pageSearchButtons is not defined %}
-{%- set pageSearchButtons %}
-{% include en-us/search/tenant/TenantSearchButtons.htm %}
-{%- endset pageSearchButtons %}
-{%- endif %}
-{%- if pageSearchFormButtons is not defined %}
-{%- set pageSearchFormButtons %}
-{% include en-us/search/tenant/TenantSearchFormButtons.htm %}
-{%- endset pageSearchFormButtons %}
-{%- endif %}
-{%- if pageBreadcrumb is not defined %}
-{%- set pageBreadcrumb %}
+              {% if pageSearchButtons is not defined -%}
+              {% set pageSearchButtons -%}
+              {% include en-us/search/tenant/TenantSearchButtons.htm -%}
+              {% endset pageSearchButtons -%}
+              {% endif -%}
+              {% if pageSearchFormButtons is not defined -%}
+              {% set pageSearchFormButtons -%}
+              {% include en-us/search/tenant/TenantSearchFormButtons.htm -%}
+              {% endset pageSearchFormButtons -%}
+              {% endif -%}
+              {% if pageBreadcrumb is not defined -%}
+              {% set pageBreadcrumb -%}
               <wa-tooltip for="return-to-Tenant">back to all tenants</wa-tooltip>
               <wa-breadcrumb>
                 <wa-breadcrumb-item id="return-to-Tenant" variant="brand" href="{{ SITE_BASE_URL }}{{ pageUri }}">
@@ -489,29 +474,29 @@
                   a tenant
                 </wa-breadcrumb-item>
               </wa-breadcrumb>
-{%- endset pageBreadcrumb %}
-{%- endif  %}
+              {% endset pageBreadcrumb -%}
+              {% endif  -%}
 
-{%- block htmBodyStartPageLayout %}
-    {{ super() }}
-{%- block htmBodyStartTenantPage %}
-{% if resultCount > 0 %}
+              {% block htmBodyStartPageLayout -%}
+              {{ super() -}}
+              {% block htmBodyStartTenantPage -%}
+          {% if resultCount > 0 -%}
           <div class="wa-flank ">
             <h1 id="Page_objectTitle" class="Page_objectTitle">
               <i class="{{ FONTAWESOME_STYLE }} fa-buildings"></i>
                {{ result.objectTitle | e }}
             </h1>
           </div>
-{% endif %}
-{% include en-us/search/tenant/TenantSearchForm.htm %}
-{%- endblock htmBodyStartTenantPage %}
-{%- endblock htmBodyStartPageLayout %}
+          {% endif -%}
+          {% include en-us/search/tenant/TenantSearchForm.htm -%}
+          {% endblock htmBodyStartTenantPage -%}
+          {% endblock htmBodyStartPageLayout -%}
 
-{%- block htmBodyMiddlePageLayout %}
-{%- block htmBodyMiddleTenantPage %}
-{%- include en-us/search/tenant/TenantSidebar.htm %}
+        {% block htmBodyMiddlePageLayout -%}
+        {% block htmBodyMiddleTenantPage -%}
+        {% include en-us/search/tenant/TenantSidebar.htm -%}
         <div class="pageContent ">
-{% if resultCount == 0 %}
+          {% if resultCount == 0 -%}
         <div class="wa-stack ">
           <wa-tooltip for="return-to-Tenant">back to all tenants</wa-tooltip></wa-tooltip>
           <wa-breadcrumb>
@@ -531,31 +516,31 @@
             <p class="wa-caption-l ">Tenants are separate organizations sharing the same cloud resources. </p>
           </div>
         </div>
-{% else %}
-{%- include en-us/search/tenant/TenantSuggestedSearch.htm %}
-{% endif %}
-{%- block htmFormTenantPage %}
+          {% else -%}
+          {% include en-us/search/tenant/TenantSuggestedSearch.htm -%}
+          {% endif -%}
+          {% block htmFormTenantPage -%}
           <form action="/en-us/api/tenant" id="TenantForm" class="pageForm " onsubmit="event.preventDefault(); return false; ">
             <input name="FONTAWESOME_STYLE" class="FONTAWESOME_STYLE" type="hidden" value="{{ FONTAWESOME_STYLE }}"/>
-{% if result.tenantId is defined %}
+            {% if result.tenantId is defined -%}
             <input name="tenantId" class="valueTenantId" type="hidden" value="{{ result.tenantId }}"/>
-            {% endif %}
+            {% endif -%}
             <input name="focusId" type="hidden"/>
             <input name="pageResponse" id="pageResponse" class="pageResponse"  value='{{ toJsonObjectStringInApostrophes(pageResponse) }}' type="hidden"/>
             <input name="result" id="result" class="result"  value='{{ toJsonObjectStringInApostrophes(result) }}' type="hidden"/>
             <input name="listTenant" id="listTenant" class="listTenant"  value='{{ toJsonArrayStringInApostrophes(listTenant) }}' type="hidden"/>
           </form>
-{%- if resultCount >= 1 %}
-          {{ htmForm_searchpageTenant() }}
-{% endif -%}
-{%- endblock htmFormTenantPage %}
+          {% if resultCount >= 1 -%}
+          {{ htmForm_searchpageTenant() -}}
+          {% endif -%}
+          {% endblock htmFormTenantPage -%}
         </div>
-{%- endblock htmBodyMiddleTenantPage %}
-{%- endblock htmBodyMiddlePageLayout %}
+        {% endblock htmBodyMiddleTenantPage -%}
+        {% endblock htmBodyMiddlePageLayout -%}
 
-{%- block htmBodyEndPageLayout %}
-{%- block htmBodyEndTenantPage %}
-{%- include en-us/search/tenant/TenantLocation.htm %}
-{%- endblock htmBodyEndTenantPage %}
-      {{ super() }}
-{%- endblock htmBodyEndPageLayout %}
+        {% block htmBodyEndPageLayout -%}
+        {% block htmBodyEndTenantPage -%}
+        {% include en-us/search/tenant/TenantLocation.htm %}
+        {% endblock htmBodyEndTenantPage -%}
+      {{ super() -}}
+      {% endblock htmBodyEndPageLayout -%}

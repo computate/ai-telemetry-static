@@ -136,8 +136,8 @@
           divId='visualization-cluster-gpu-utilization'
           , classSimpleName='Cluster'
           , legendTitle='Clusters'
-          , metricPrefix='sum(DCGM_FI_DEV_GPU_UTIL{'
-          , metricSuffix='} / 100) by (cluster)'
+          , metricPrefix='sum(DCGM_FI_DEV_GPU_UTIL_RATIO{'
+          , metricSuffix='}) by (cluster)'
           , modelVar='clusterName'
           , timeZone=timeZone
           , formatPercent=true

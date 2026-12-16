@@ -99,6 +99,17 @@ Promise.all([
     facetStatsChange('TimeZone', 'displayPage', false);
   });
 
+  document.querySelector('#pageSelectSortTimeZone_displayName')?.addEventListener('change', (event) => {
+    sort('TimeZone', 'displayName', event.currentTarget.value);
+  });
+
+  document.querySelector('#pageStatsTimeZone_displayName')?.addEventListener('wa-show', (event) => {
+    facetStatsChange('TimeZone', 'displayName', true);
+  });
+  document.querySelector('#pageStatsTimeZone_displayName')?.addEventListener('wa-hide', (event) => {
+    facetStatsChange('TimeZone', 'displayName', false);
+  });
+
   document.querySelector('#pageSelectSortTimeZone_classCanonicalName')?.addEventListener('change', (event) => {
     sort('TimeZone', 'classCanonicalName', event.currentTarget.value);
   });
@@ -230,17 +241,6 @@ Promise.all([
   document.querySelector('#pageStatsTimeZone_solrId')?.addEventListener('wa-hide', (event) => {
     facetStatsChange('TimeZone', 'solrId', false);
   });
-
-  document.querySelector('#pageSelectSortTimeZone_displayName')?.addEventListener('change', (event) => {
-    sort('TimeZone', 'displayName', event.currentTarget.value);
-  });
-
-  document.querySelector('#pageStatsTimeZone_displayName')?.addEventListener('wa-show', (event) => {
-    facetStatsChange('TimeZone', 'displayName', true);
-  });
-  document.querySelector('#pageStatsTimeZone_displayName')?.addEventListener('wa-hide', (event) => {
-    facetStatsChange('TimeZone', 'displayName', false);
-  });
           document.querySelector('#fqTimeZone_created')?.addEventListener('change', (event) => {
             fqChange('TimeZone', event.currentTarget, facetChangeTimeZoneSuccess, facetChangeTimeZoneError);
           });
@@ -349,6 +349,24 @@ Promise.all([
           document.querySelector('#pageFacetRangeEndTimeZone_displayPage')?.addEventListener('change', (event) => {
             facetRangeEndChange('TimeZone', event.currentTarget);
           });
+          document.querySelector('#fqTimeZone_displayName')?.addEventListener('change', (event) => {
+            fqChange('TimeZone', event.currentTarget, facetChangeTimeZoneSuccess, facetChangeTimeZoneError);
+          });
+          document.querySelector('#buttonFacetTimeZone_displayName')?.addEventListener('click', (event) => {
+            facetFieldChange('TimeZone', event.currentTarget);
+          });
+          document.querySelector('#pageFacetPivotTimeZone_displayName')?.addEventListener('change', (event) => {
+            facetPivotChange('TimeZone', event.currentTarget);
+          });
+          document.querySelector('#pageFacetRangeGapTimeZone_displayName')?.addEventListener('change', (event) => {
+            facetRangeGapChange('TimeZone', event.currentTarget);
+          });
+          document.querySelector('#pageFacetRangeStartTimeZone_displayName')?.addEventListener('change', (event) => {
+            facetRangeStartChange('TimeZone', event.currentTarget);
+          });
+          document.querySelector('#pageFacetRangeEndTimeZone_displayName')?.addEventListener('change', (event) => {
+            facetRangeEndChange('TimeZone', event.currentTarget);
+          });
           document.querySelector('#fqTimeZone_apiUrl')?.addEventListener('change', (event) => {
             fqChange('TimeZone', event.currentTarget, facetChangeTimeZoneSuccess, facetChangeTimeZoneError);
           });
@@ -419,24 +437,6 @@ Promise.all([
             facetRangeStartChange('TimeZone', event.currentTarget);
           });
           document.querySelector('#pageFacetRangeEndTimeZone_download')?.addEventListener('change', (event) => {
-            facetRangeEndChange('TimeZone', event.currentTarget);
-          });
-          document.querySelector('#fqTimeZone_displayName')?.addEventListener('change', (event) => {
-            fqChange('TimeZone', event.currentTarget, facetChangeTimeZoneSuccess, facetChangeTimeZoneError);
-          });
-          document.querySelector('#buttonFacetTimeZone_displayName')?.addEventListener('click', (event) => {
-            facetFieldChange('TimeZone', event.currentTarget);
-          });
-          document.querySelector('#pageFacetPivotTimeZone_displayName')?.addEventListener('change', (event) => {
-            facetPivotChange('TimeZone', event.currentTarget);
-          });
-          document.querySelector('#pageFacetRangeGapTimeZone_displayName')?.addEventListener('change', (event) => {
-            facetRangeGapChange('TimeZone', event.currentTarget);
-          });
-          document.querySelector('#pageFacetRangeStartTimeZone_displayName')?.addEventListener('change', (event) => {
-            facetRangeStartChange('TimeZone', event.currentTarget);
-          });
-          document.querySelector('#pageFacetRangeEndTimeZone_displayName')?.addEventListener('change', (event) => {
             facetRangeEndChange('TimeZone', event.currentTarget);
           });
 });

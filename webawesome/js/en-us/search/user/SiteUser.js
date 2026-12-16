@@ -177,7 +177,7 @@ async function websocketSiteUserInner(apiRequest) {
         inputCustomerProfileId = $response.querySelector('.SiteUser_Page_customerProfileId');
 
       window.result = JSON.parse($response.querySelector('.pageForm .result')?.value);
-      window.listSiteUser = JSON.parse($response.querySelector('.pageForm .listSiteUser')?.value);
+      window.listSiteUserPage = JSON.parse($response.querySelector('.pageForm .listSiteUser')?.value);
       jsWebsocketSiteUser(userId, vars, $response);
 
 

@@ -538,55 +538,6 @@
                 {% macro htmDefaultOpsProjectProjectPage(classApiMethodMethod, authForWriteBool=false, authForReadBool=false) -%}
                 {{ inputDefaultOpsProjectProjectPage(classApiMethodMethod=classApiMethodMethod, authForWrite=authForWrite, authForRead=authForRead) }}
                 {% endmacro -%}
-                {% macro inputProjectActiveProjectPage(classApiMethodMethod, authForWrite=authForWrite, authForRead=authForRead, idPrefix='', idSuffix='', searchRelated=false) -%}
-                {% if 'Page' == classApiMethodMethod -%}
-                <form class="subgrid-2col " id="PageForm_projectActive">
-                  {% endif -%}
-                  {% if 'Page' == classApiMethodMethod -%}
-                  <wa-checkbox
-                      id="Project_{{classApiMethodMethod}}_projectActive"
-                      value="true"
-                      {% else -%}{{''}}
-                  <wa-select
-                      id="Project_{{classApiMethodMethod}}_projectActive"
-                      {% endif -%}
-                      {% if authForWriteBool == true %}clearable{% else %}readonly{% endif %}
-                      placeholder="project active"
-                      label="project active"
-                      hint="Whether the project is active or terminated. "
-                      {% if 'Page' == classApiMethodMethod -%}
-                      class="label-on-left Project_{{classApiMethodMethod}}_projectActive classProject inputProject{{ result.projectResource }}ProjectActive "
-                      name="setProjectActive"
-                      {% else -%}
-                      {% if 'Page' == classApiMethodMethod -%}
-                      class="label-on-left Project_{{classApiMethodMethod}}_projectActive classProject inputProject{{ result.projectResource }}ProjectActive "
-                      name="setProjectActive"
-                      {% else -%}
-                      class="label-on-left Project_{{classApiMethodMethod}}_projectActive setProjectActive valueProjectActive classProject inputProject{{ result.projectResource }}ProjectActive "
-                      name="setProjectActive"
-                      {% endif -%}
-                      {% endif -%}
-                      {% if 'Page' == classApiMethodMethod -%}
-                      {% if result.projectActive == true -%}
-                      checked
-                      {% endif -%}
-                      data-projectResource={{ result.projectResource | tojson }}
-                      >project active</wa-checkbox>
-                      {% else -%}
-                      >
-                    <wa-option value=""></wa-option>
-                    <wa-option value="true">true</wa-option>
-                    <wa-option value="false">false</wa-option>
-                  </wa-select>
-                  {% endif -%}{{''}}
-                  {% if 'Page' == classApiMethodMethod -%}
-                </form>
-                {% endif -%}{{''}}
-                {% endmacro -%}
-
-                {% macro htmProjectActiveProjectPage(classApiMethodMethod, authForWriteBool=false, authForReadBool=false) -%}
-                {{ inputProjectActiveProjectPage(classApiMethodMethod=classApiMethodMethod, authForWrite=authForWrite, authForRead=authForRead) }}
-                {% endmacro -%}
                 {% macro inputDefaultOpenShiftProjectProjectPage(classApiMethodMethod, authForWrite=authForWrite, authForRead=authForRead, idPrefix='', idSuffix='', searchRelated=false) -%}
                 {% if 'Page' == classApiMethodMethod -%}
                 <form class="subgrid-2col " id="PageForm_defaultOpenShiftProject">
@@ -635,6 +586,55 @@
 
                 {% macro htmDefaultOpenShiftProjectProjectPage(classApiMethodMethod, authForWriteBool=false, authForReadBool=false) -%}
                 {{ inputDefaultOpenShiftProjectProjectPage(classApiMethodMethod=classApiMethodMethod, authForWrite=authForWrite, authForRead=authForRead) }}
+                {% endmacro -%}
+                {% macro inputProjectActiveProjectPage(classApiMethodMethod, authForWrite=authForWrite, authForRead=authForRead, idPrefix='', idSuffix='', searchRelated=false) -%}
+                {% if 'Page' == classApiMethodMethod -%}
+                <form class="subgrid-2col " id="PageForm_projectActive">
+                  {% endif -%}
+                  {% if 'Page' == classApiMethodMethod -%}
+                  <wa-checkbox
+                      id="Project_{{classApiMethodMethod}}_projectActive"
+                      value="true"
+                      {% else -%}{{''}}
+                  <wa-select
+                      id="Project_{{classApiMethodMethod}}_projectActive"
+                      {% endif -%}
+                      {% if authForWriteBool == true %}clearable{% else %}readonly{% endif %}
+                      placeholder="project active"
+                      label="project active"
+                      hint="Whether the project is active or terminated. "
+                      {% if 'Page' == classApiMethodMethod -%}
+                      class="label-on-left Project_{{classApiMethodMethod}}_projectActive classProject inputProject{{ result.projectResource }}ProjectActive "
+                      name="setProjectActive"
+                      {% else -%}
+                      {% if 'Page' == classApiMethodMethod -%}
+                      class="label-on-left Project_{{classApiMethodMethod}}_projectActive classProject inputProject{{ result.projectResource }}ProjectActive "
+                      name="setProjectActive"
+                      {% else -%}
+                      class="label-on-left Project_{{classApiMethodMethod}}_projectActive setProjectActive valueProjectActive classProject inputProject{{ result.projectResource }}ProjectActive "
+                      name="setProjectActive"
+                      {% endif -%}
+                      {% endif -%}
+                      {% if 'Page' == classApiMethodMethod -%}
+                      {% if result.projectActive == true -%}
+                      checked
+                      {% endif -%}
+                      data-projectResource={{ result.projectResource | tojson }}
+                      >project active</wa-checkbox>
+                      {% else -%}
+                      >
+                    <wa-option value=""></wa-option>
+                    <wa-option value="true">true</wa-option>
+                    <wa-option value="false">false</wa-option>
+                  </wa-select>
+                  {% endif -%}{{''}}
+                  {% if 'Page' == classApiMethodMethod -%}
+                </form>
+                {% endif -%}{{''}}
+                {% endmacro -%}
+
+                {% macro htmProjectActiveProjectPage(classApiMethodMethod, authForWriteBool=false, authForReadBool=false) -%}
+                {{ inputProjectActiveProjectPage(classApiMethodMethod=classApiMethodMethod, authForWrite=authForWrite, authForRead=authForRead) }}
                 {% endmacro -%}
                 {% macro inputGpuEnabledProjectPage(classApiMethodMethod, authForWrite=authForWrite, authForRead=authForRead, idPrefix='', idSuffix='', searchRelated=false) -%}
                 {% if 'Page' == classApiMethodMethod -%}
@@ -1090,8 +1090,8 @@
                 {{ htmDescriptionProjectPage(classApiMethodMethod='PATCH', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) -}}
                 {{ htmProjectFieldOfScienceProjectPage(classApiMethodMethod='PATCH', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) -}}
                 {{ htmDefaultOpsProjectProjectPage(classApiMethodMethod='PATCH', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) -}}
-                {{ htmProjectActiveProjectPage(classApiMethodMethod='PATCH', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) -}}
                 {{ htmDefaultOpenShiftProjectProjectPage(classApiMethodMethod='PATCH', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) -}}
+                {{ htmProjectActiveProjectPage(classApiMethodMethod='PATCH', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) -}}
                 {{ htmGpuEnabledProjectPage(classApiMethodMethod='PATCH', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) -}}
                 {{ htmVllmEnabledProjectPage(classApiMethodMethod='PATCH', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) -}}
               </div>
@@ -1147,8 +1147,8 @@
                 {{ htmDescriptionProjectPage(classApiMethodMethod='POST', authForWriteBool=("POST" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) -}}
                 {{ htmProjectFieldOfScienceProjectPage(classApiMethodMethod='POST', authForWriteBool=("POST" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) -}}
                 {{ htmDefaultOpsProjectProjectPage(classApiMethodMethod='POST', authForWriteBool=("POST" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) -}}
-                {{ htmProjectActiveProjectPage(classApiMethodMethod='POST', authForWriteBool=("POST" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) -}}
                 {{ htmDefaultOpenShiftProjectProjectPage(classApiMethodMethod='POST', authForWriteBool=("POST" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) -}}
+                {{ htmProjectActiveProjectPage(classApiMethodMethod='POST', authForWriteBool=("POST" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) -}}
                 {{ htmGpuEnabledProjectPage(classApiMethodMethod='POST', authForWriteBool=("POST" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) -}}
                 {{ htmVllmEnabledProjectPage(classApiMethodMethod='POST', authForWriteBool=("POST" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) -}}
               </div>
@@ -1251,8 +1251,8 @@
                 {{ htmDescriptionProjectPage(classApiMethodMethod='Page', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) -}}
                 {{ htmProjectFieldOfScienceProjectPage(classApiMethodMethod='Page', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) -}}
                 {{ htmDefaultOpsProjectProjectPage(classApiMethodMethod='Page', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) -}}
-                {{ htmProjectActiveProjectPage(classApiMethodMethod='Page', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) -}}
                 {{ htmDefaultOpenShiftProjectProjectPage(classApiMethodMethod='Page', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) -}}
+                {{ htmProjectActiveProjectPage(classApiMethodMethod='Page', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) -}}
                 {{ htmGpuEnabledProjectPage(classApiMethodMethod='Page', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) -}}
                 {{ htmVllmEnabledProjectPage(classApiMethodMethod='Page', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) -}}
               </div>

@@ -26,21 +26,21 @@
                 </wa-button>
                 {% endif -%}
                 {% endif -%}
-                {%- if 'PATCH' in scopes -%}
-                {%- if resultCount > 0 -%}
+                {% if 'PATCH' in scopes -%}
+                {% if resultCount > 0 -%}
                 {{ htmButton_patchBareMetalOrder() -}}
                 {% endif -%}
                 {% endif -%}
-                {%- if 'POST' in scopes -%}
+                {% if 'POST' in scopes -%}
                 {{ htmButton_postBareMetalOrder() -}}
                 {% endif -%}
-                {%- if 'DELETE' in scopes -%}
-                {%- if result is defined -%}
+                {% if 'DELETE' in scopes -%}
+                {% if result is defined -%}
                 {{ htmButton_deleteBareMetalOrder() -}}
                 {% endif -%}
                 {% endif -%}
-                {%- if 'DELETE' in scopes -%}
-                {%- if result is not defined -%}
+                {% if 'DELETE' in scopes -%}
+                {% if result is not defined -%}
                 {{ htmButton_deletefilterBareMetalOrder() -}}
                 {% endif -%}
                 {% endif -%}

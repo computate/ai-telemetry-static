@@ -256,22 +256,22 @@
           divId='visualization-tenant-gpu-utilization'
           , classSimpleName='Project'
           , legendTitle='Projects'
-          , metricPrefix='sum(DCGM_FI_DEV_GPU_UTIL{'
-          , metricSuffix='} / 100) by (cluster,exported_namespace,Hostname,modelName,UUID)'
+          , metricPrefix='sum(DCGM_FI_DEV_GPU_UTIL_RATIO{'
+          , metricSuffix='}) by (cluster,exported_namespace,hostname,modelName,UUID)'
           , modelVar='projectName'
           , timeZone=timeZone
           , modelPrefixLabel='exported_namespace'
           , yLabelSuffix='GPU utilization'
           , datasetLabel='${result.metric.exported_namespace} in ${result.metric.cluster} in ${hubId}'
-          , metricLabels=['exported_namespace', 'Hostname', 'modelName']
+          , metricLabels=['exported_namespace', 'hostname', 'modelName']
           , displayLabels=['project', 'GPU node', 'GPU model']
         ) }}
         {{ hubClusterProjectDashboardAsyncFunction(
           divId='visualization-project-gpu-utilization'
           , classSimpleName='Project'
           , legendTitle='Projects'
-          , metricPrefix='sum(DCGM_FI_DEV_GPU_UTIL{'
-          , metricSuffix='} / 100) by (cluster,exported_namespace)'
+          , metricPrefix='sum(DCGM_FI_DEV_GPU_UTIL_RATIO{'
+          , metricSuffix='}) by (cluster,exported_namespace)'
           , modelVar='projectName'
           , timeZone=timeZone
           , modelPrefixLabel='exported_namespace'
@@ -283,13 +283,13 @@
           , classSimpleName='Project'
           , legendTitle='Projects'
           , metricPrefix='sum(DCGM_FI_DEV_MEMORY_TEMP{'
-          , metricSuffix='} * 1.8 + 32) by (cluster,exported_namespace,Hostname,modelName,UUID)'
+          , metricSuffix='} * 1.8 + 32) by (cluster,exported_namespace,hostname,modelName,UUID)'
           , modelVar='projectName'
           , timeZone=timeZone
           , modelPrefixLabel='exported_namespace'
           , yLabelSuffix='GPU temperature in F°'
           , datasetLabel='${result.metric.exported_namespace} in ${result.metric.cluster} in ${hubId}'
-          , metricLabels=['exported_namespace', 'Hostname', 'modelName']
+          , metricLabels=['exported_namespace', 'hostname', 'modelName']
           , displayLabels=['project', 'GPU node', 'GPU model']
         ) }}
   </script>

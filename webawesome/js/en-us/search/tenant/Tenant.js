@@ -159,7 +159,7 @@ async function websocketTenantInner(apiRequest) {
         inputClusterName = $response.querySelector('.Tenant_Page_clusterName');
 
       window.result = JSON.parse($response.querySelector('.pageForm .result')?.value);
-      window.listTenant = JSON.parse($response.querySelector('.pageForm .listTenant')?.value);
+      window.listTenantPage = JSON.parse($response.querySelector('.pageForm .listTenant')?.value);
       jsWebsocketTenant(tenantId, vars, $response);
 
 

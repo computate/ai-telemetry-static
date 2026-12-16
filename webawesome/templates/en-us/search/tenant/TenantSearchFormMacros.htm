@@ -1,3 +1,4 @@
+
                 {% macro inputPkTenantPage(classApiMethodMethod, authForWrite=authForWrite, authForRead=authForRead, idPrefix='', idSuffix='', searchRelated=false) -%}
                 {% if 'Page' == classApiMethodMethod -%}
                 <form class="subgrid-2col " id="PageForm_pk">
@@ -31,11 +32,11 @@
 
                   {% if 'Page' == classApiMethodMethod -%}
                 </form>
-                {%- endif %}{{''}}
+                {% endif -%}{{''}}
                 {% endmacro -%}
 
                 {% macro htmPkTenantPage(classApiMethodMethod, authForWriteBool=false, authForReadBool=false) -%}
-                {{ inputPkTenantPage(classApiMethodMethod=classApiMethodMethod, authForWrite=authForWrite, authForRead=authForRead) }}
+                {{ inputPkTenantPage(classApiMethodMethod=classApiMethodMethod, authForWrite=authForWrite, authForRead=authForRead) -}}
                 {% endmacro -%}
                 {% macro inputCreatedTenantPage(classApiMethodMethod, authForWrite=authForWrite, authForRead=authForRead, idPrefix='', idSuffix='', searchRelated=false) -%}
                 {% if 'Page' == classApiMethodMethod -%}
@@ -51,7 +52,7 @@
                       data-timeformat="MM/dd/yyyy h:mm a '['VV']'"
                       id="Tenant_{{classApiMethodMethod}}_created"
                       {% if 'Page' == classApiMethodMethod -%}
-                      value="{%- if "Page" == classApiMethodMethod and result.created is defined %}{{ formatZonedDateTime(result.created, "yyyy-MM-dd'T'HH:mm", defaultLocaleId, defaultZoneId) | e }}{%- endif %}"
+                      value="{% if "Page" == classApiMethodMethod and result.created is defined %}{{ formatZonedDateTime(result.created, "yyyy-MM-dd'T'HH:mm", defaultLocaleId, defaultZoneId) | e }}{% endif %}"
                       {% endif -%}
                       data-tenantId={{ result.tenantId | tojson }}
                       data-zone="{{ defaultZoneId }}"
@@ -59,7 +60,7 @@
                   </wa-input>
                   {% if 'Page' == classApiMethodMethod -%}
                 </form>
-                {%- endif %}{{''}}
+                {% endif -%}{{''}}
                 {% endmacro -%}
 
                 {% macro htmCreatedTenantPage(classApiMethodMethod, authForWriteBool=false, authForReadBool=false) -%}
@@ -79,7 +80,7 @@
                       data-timeformat="MM/dd/yyyy h:mm a '['VV']'"
                       id="Tenant_{{classApiMethodMethod}}_modified"
                       {% if 'Page' == classApiMethodMethod -%}
-                      value="{%- if "Page" == classApiMethodMethod and result.modified is defined %}{{ formatZonedDateTime(result.modified, "yyyy-MM-dd'T'HH:mm", defaultLocaleId, defaultZoneId) | e }}{%- endif %}"
+                      value="{% if "Page" == classApiMethodMethod and result.modified is defined %}{{ formatZonedDateTime(result.modified, "yyyy-MM-dd'T'HH:mm", defaultLocaleId, defaultZoneId) | e }}{% endif %}"
                       {% endif -%}
                       data-tenantId={{ result.tenantId | tojson }}
                       data-zone="{{ defaultZoneId }}"
@@ -87,7 +88,7 @@
                   </wa-input>
                   {% if 'Page' == classApiMethodMethod -%}
                 </form>
-                {%- endif %}{{''}}
+                {% endif -%}{{''}}
                 {% endmacro -%}
 
                 {% macro htmModifiedTenantPage(classApiMethodMethod, authForWriteBool=false, authForReadBool=false) -%}
@@ -113,7 +114,7 @@
                   <wa-checkbox
                       id="Tenant_{{classApiMethodMethod}}_archived"
                       value="true"
-                      {%- else %}{{''}}
+                      {% else -%}{{''}}
                   <wa-select
                       id="Tenant_{{classApiMethodMethod}}_archived"
                       {% endif -%}
@@ -145,11 +146,11 @@
                     <wa-option value="true">true</wa-option>
                     <wa-option value="false">false</wa-option>
                   </wa-select>
-                  {%- endif %}{{''}}
-                  {% endif %}{{''}}
+                  {% endif -%}{{''}}
+                  {% endif -%}{{''}}
                   {% if 'Page' == classApiMethodMethod -%}
                 </form>
-                {%- endif %}{{''}}
+                {% endif -%}{{''}}
                 {% endmacro -%}
 
                 {% macro htmArchivedTenantPage(classApiMethodMethod, authForWriteBool=false, authForReadBool=false) -%}
@@ -186,11 +187,11 @@
 
                   {% if 'Page' == classApiMethodMethod -%}
                 </form>
-                {%- endif %}{{''}}
+                {% endif -%}{{''}}
                 {% endmacro -%}
 
                 {% macro htmTenantNameTenantPage(classApiMethodMethod, authForWriteBool=false, authForReadBool=false) -%}
-                {{ inputTenantNameTenantPage(classApiMethodMethod=classApiMethodMethod, authForWrite=authForWrite, authForRead=authForRead) }}
+                {{ inputTenantNameTenantPage(classApiMethodMethod=classApiMethodMethod, authForWrite=authForWrite, authForRead=authForRead) -}}
                 {% endmacro -%}
                 {% macro inputTenantIdTenantPage(classApiMethodMethod, authForWrite=authForWrite, authForRead=authForRead, idPrefix='', idSuffix='', searchRelated=false) -%}
                 {% if 'Page' == classApiMethodMethod -%}
@@ -223,11 +224,11 @@
 
                   {% if 'Page' == classApiMethodMethod -%}
                 </form>
-                {%- endif %}{{''}}
+                {% endif -%}{{''}}
                 {% endmacro -%}
 
                 {% macro htmTenantIdTenantPage(classApiMethodMethod, authForWriteBool=false, authForReadBool=false) -%}
-                {{ inputTenantIdTenantPage(classApiMethodMethod=classApiMethodMethod, authForWrite=authForWrite, authForRead=authForRead) }}
+                {{ inputTenantIdTenantPage(classApiMethodMethod=classApiMethodMethod, authForWrite=authForWrite, authForRead=authForRead) -}}
                 {% endmacro -%}
                 {% macro inputDescriptionTenantPage(classApiMethodMethod, authForWrite=authForWrite, authForRead=authForRead, idPrefix='', idSuffix='', searchRelated=false) -%}
                 {% if 'Page' == classApiMethodMethod -%}
@@ -260,11 +261,11 @@
 
                   {% if 'Page' == classApiMethodMethod -%}
                 </form>
-                {%- endif %}{{''}}
+                {% endif -%}{{''}}
                 {% endmacro -%}
 
                 {% macro htmDescriptionTenantPage(classApiMethodMethod, authForWriteBool=false, authForReadBool=false) -%}
-                {{ inputDescriptionTenantPage(classApiMethodMethod=classApiMethodMethod, authForWrite=authForWrite, authForRead=authForRead) }}
+                {{ inputDescriptionTenantPage(classApiMethodMethod=classApiMethodMethod, authForWrite=authForWrite, authForRead=authForRead) -}}
                 {% endmacro -%}
                 {% macro inputPageIdTenantPage(classApiMethodMethod, authForWrite=authForWrite, authForRead=authForRead, idPrefix='', idSuffix='', searchRelated=false) -%}
                 {% if 'Page' == classApiMethodMethod -%}
@@ -297,34 +298,34 @@
 
                   {% if 'Page' == classApiMethodMethod -%}
                 </form>
-                {%- endif %}{{''}}
+                {% endif -%}{{''}}
                 {% endmacro -%}
 
                 {% macro htmPageIdTenantPage(classApiMethodMethod, authForWriteBool=false, authForReadBool=false) -%}
-                {{ inputPageIdTenantPage(classApiMethodMethod=classApiMethodMethod, authForWrite=authForWrite, authForRead=authForRead) }}
+                {{ inputPageIdTenantPage(classApiMethodMethod=classApiMethodMethod, authForWrite=authForWrite, authForRead=authForRead) -}}
                 {% endmacro -%}
 
-          {% macro htmFormButton_patchTenant() -%}
-          <wa-popup  auto-size="both" placement="top" id="alertButton_patchTenant" duration="5000" closable class="wa-header-l ">
-            <wa-button slot="anchor" variant="brand" slot="footer" type="submit"
-                 id="htmFormButton_patchTenant"
-                >Modify tenant</wa-button>
-            <wa-badge class="alertPopup" id="alertPopupButton_patchTenant"></wa-badge>
-          </wa-popup>
-          {% endmacro -%}
+                  {% macro htmFormButton_patchTenant() -%}
+                  <wa-popup  auto-size="both" placement="top" id="alertButton_patchTenant" duration="5000" closable class="wa-header-l ">
+                    <wa-button slot="anchor" variant="brand" slot="footer" type="submit"
+                         id="htmFormButton_patchTenant"
+                        >Modify tenant</wa-button>
+                    <wa-badge class="alertPopup" id="alertPopupButton_patchTenant"></wa-badge>
+                  </wa-popup>
+                  {% endmacro -%}
 
-        {% macro htmForm_patchTenant(idSuffix='', searchRelated=false) -%}
-        <wa-dialog with-header with-footer style="--width: min(64rem, 100vw); " id="patchTenantDialog" label="Modify tenant">
-          <form id="htmForm_patchTenant" class="wa-stack round-row primary-smart-border-radius ">
+            {% macro htmForm_patchTenant(idSuffix='', searchRelated=false) -%}
+            <wa-dialog with-header with-footer style="--width: min(64rem, 100vw); " id="patchTenantDialog" label="Modify tenant">
+              <form id="htmForm_patchTenant" class="wa-stack round-row primary-smart-border-radius ">
 
             <wa-details open class="pdf-page-break-after HtmRow HtmRow-3 " id="tenant-details">
               <div slot="summary">
                 <span>tenant details</span>
               </div>
               <div class="grid-with-subgrid-2col ">
-                {{ htmTenantNameTenantPage(classApiMethodMethod='PATCH', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) }}
-                {{ htmTenantIdTenantPage(classApiMethodMethod='PATCH', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) }}
-                {{ htmDescriptionTenantPage(classApiMethodMethod='PATCH', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) }}
+                {{ htmTenantNameTenantPage(classApiMethodMethod='PATCH', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) -}}
+                {{ htmTenantIdTenantPage(classApiMethodMethod='PATCH', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) -}}
+                {{ htmDescriptionTenantPage(classApiMethodMethod='PATCH', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) -}}
               </div>
             </wa-details>
 
@@ -333,36 +334,36 @@
                 <span>Useful URLs</span>
               </div>
               <div class="grid-with-subgrid-2col ">
-                {{ htmPageIdTenantPage(classApiMethodMethod='PATCH', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) }}
+                {{ htmPageIdTenantPage(classApiMethodMethod='PATCH', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) -}}
               </div>
             </wa-details>
-            {{ htmFormButton_patchTenant() }}
-          </form>
-        </wa-dialog>
-        {%- endmacro -%}
+                {{ htmFormButton_patchTenant() }}
+              </form>
+            </wa-dialog>
+            {% endmacro -%}
 
-          {% macro htmFormButton_postTenant() -%}
-          <wa-popup  auto-size="both" placement="top" id="alertButton_postTenant" duration="5000" closable class="wa-header-l ">
-            <wa-button slot="anchor" variant="brand" slot="footer" type="submit"
-                 id="htmFormButton_postTenant"
-                >Create a tenant</wa-button>
-            <wa-badge class="alertPopup" id="alertPopupButton_postTenant"></wa-badge>
-          </wa-popup>
-          {% endmacro -%}
+                  {% macro htmFormButton_postTenant() -%}
+                  <wa-popup  auto-size="both" placement="top" id="alertButton_postTenant" duration="5000" closable class="wa-header-l ">
+                    <wa-button slot="anchor" variant="brand" slot="footer" type="submit"
+                         id="htmFormButton_postTenant"
+                        >Create a tenant</wa-button>
+                    <wa-badge class="alertPopup" id="alertPopupButton_postTenant"></wa-badge>
+                  </wa-popup>
+                  {% endmacro -%}
 
-        {% macro htmForm_postTenant(idSuffix='', searchRelated=false) -%}
-        <wa-dialog with-header with-footer style="--width: min(64rem, 100vw); " id="postTenantDialog" label="Create a tenant">
-          <form id="htmForm_postTenant" class="wa-stack round-row primary-smart-border-radius ">
-            <div>You can override any default values below: </div>
+            {% macro htmForm_postTenant(idSuffix='', searchRelated=false) -%}
+            <wa-dialog with-header with-footer style="--width: min(64rem, 100vw); " id="postTenantDialog" label="Create a tenant">
+              <form id="htmForm_postTenant" class="wa-stack round-row primary-smart-border-radius ">
+                <div>You can override any default values below: </div>
 
             <wa-details open class="pdf-page-break-after HtmRow HtmRow-3 " id="tenant-details">
               <div slot="summary">
                 <span>tenant details</span>
               </div>
               <div class="grid-with-subgrid-2col ">
-                {{ htmTenantNameTenantPage(classApiMethodMethod='POST', authForWriteBool=("POST" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) }}
-                {{ htmTenantIdTenantPage(classApiMethodMethod='POST', authForWriteBool=("POST" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) }}
-                {{ htmDescriptionTenantPage(classApiMethodMethod='POST', authForWriteBool=("POST" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) }}
+                {{ htmTenantNameTenantPage(classApiMethodMethod='POST', authForWriteBool=("POST" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) -}}
+                {{ htmTenantIdTenantPage(classApiMethodMethod='POST', authForWriteBool=("POST" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) -}}
+                {{ htmDescriptionTenantPage(classApiMethodMethod='POST', authForWriteBool=("POST" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) -}}
               </div>
             </wa-details>
 
@@ -371,72 +372,72 @@
                 <span>Useful URLs</span>
               </div>
               <div class="grid-with-subgrid-2col ">
-                {{ htmPageIdTenantPage(classApiMethodMethod='POST', authForWriteBool=("POST" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) }}
+                {{ htmPageIdTenantPage(classApiMethodMethod='POST', authForWriteBool=("POST" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) -}}
               </div>
             </wa-details>
-            {{ htmFormButton_postTenant() }}
-          </form>
-        </wa-dialog>
-        {%- endmacro -%}
+                {{ htmFormButton_postTenant() }}
+              </form>
+            </wa-dialog>
+            {% endmacro -%}
 
-          {% macro htmFormButton_deleteTenant() -%}
-          <wa-popup  auto-size="both" placement="top" id="alertButton_deleteTenant" duration="5000" closable class="wa-header-l ">
-            <wa-button slot="anchor" variant="brand" slot="footer" type="submit"
-                 id="htmFormButton_deleteTenant"
-                >Delete tenant</wa-button>
-            <wa-badge class="alertPopup" id="alertPopupButton_deleteTenant"></wa-badge>
-          </wa-popup>
-          {% endmacro -%}
+                  {% macro htmFormButton_deleteTenant() -%}
+                  <wa-popup  auto-size="both" placement="top" id="alertButton_deleteTenant" duration="5000" closable class="wa-header-l ">
+                    <wa-button slot="anchor" variant="brand" slot="footer" type="submit"
+                         id="htmFormButton_deleteTenant"
+                        >Delete tenant</wa-button>
+                    <wa-badge class="alertPopup" id="alertPopupButton_deleteTenant"></wa-badge>
+                  </wa-popup>
+                  {% endmacro -%}
 
-        {% macro htmForm_deleteTenant(idSuffix='', searchRelated=false) -%}
-        <wa-dialog with-header with-footer style="--width: min(64rem, 100vw); " id="deleteTenantDialog" label="Delete tenant">
-          <form id="htmForm_deleteTenant" class="wa-stack round-row primary-smart-border-radius ">
-            {{ htmFormButton_deleteTenant() }}
-          </form>
-        </wa-dialog>
-        {%- endmacro -%}
+            {% macro htmForm_deleteTenant(idSuffix='', searchRelated=false) -%}
+            <wa-dialog with-header with-footer style="--width: min(64rem, 100vw); " id="deleteTenantDialog" label="Delete tenant">
+              <form id="htmForm_deleteTenant" class="wa-stack round-row primary-smart-border-radius ">
+                {{ htmFormButton_deleteTenant() }}
+              </form>
+            </wa-dialog>
+            {% endmacro -%}
 
-          {% macro htmFormButton_putimportTenant() -%}
-          <wa-popup  auto-size="both" placement="top" id="alertButton_putimportTenant" duration="5000" closable class="wa-header-l ">
-            <wa-button slot="anchor" variant="brand" slot="footer" type="submit"
-                 id="htmFormButton_putimportTenant"
-                >Import tenants</wa-button>
-            <wa-badge class="alertPopup" id="alertPopupButton_putimportTenant"></wa-badge>
-          </wa-popup>
-          {% endmacro -%}
+                  {% macro htmFormButton_putimportTenant() -%}
+                  <wa-popup  auto-size="both" placement="top" id="alertButton_putimportTenant" duration="5000" closable class="wa-header-l ">
+                    <wa-button slot="anchor" variant="brand" slot="footer" type="submit"
+                         id="htmFormButton_putimportTenant"
+                        >Import tenants</wa-button>
+                    <wa-badge class="alertPopup" id="alertPopupButton_putimportTenant"></wa-badge>
+                  </wa-popup>
+                  {% endmacro -%}
 
-        {% macro htmForm_putimportTenant(idSuffix='', searchRelated=false) -%}
-        <wa-dialog with-header with-footer style="--width: min(64rem, 100vw); " id="putimportTenantDialog" label="Import tenants">
-          <form id="htmForm_putimportTenant" class="wa-stack round-row primary-smart-border-radius ">
-            <div>
-              <wa-textarea
-                  class="PUTImport_searchList "
-                  style="height: 300px; "
-                  placeholder="{ 'searchList': [ { 'tenantId': ... , 'saves': [ ... ] }, ... ] }"
-                  >
-              </wa-textarea>
-            </div>
-            {{ htmFormButton_putimportTenant() }}
-          </form>
-        </wa-dialog>
-        {%- endmacro -%}
+            {% macro htmForm_putimportTenant(idSuffix='', searchRelated=false) -%}
+            <wa-dialog with-header with-footer style="--width: min(64rem, 100vw); " id="putimportTenantDialog" label="Import tenants">
+              <form id="htmForm_putimportTenant" class="wa-stack round-row primary-smart-border-radius ">
+                <div>
+                  <wa-textarea
+                      class="PUTImport_searchList "
+                      style="height: 300px; "
+                      placeholder="{ 'searchList': [ { 'tenantId': ... , 'saves': [ ... ] }, ... ] }"
+                      >
+                  </wa-textarea>
+                </div>
+                {{ htmFormButton_putimportTenant() }}
+              </form>
+            </wa-dialog>
+            {% endmacro -%}
 
-        {% macro htmForm_searchpageTenant(idSuffix='', searchRelated=false) -%}
-        <div with-header with-footer style="--width: min(64rem, 100vw); " id="searchpageTenantDialog" label="Search tenants">
-          <div id="htmForm_searchpageTenant" class="wa-stack round-row primary-smart-border-radius ">
+            {% macro htmForm_searchpageTenant(idSuffix='', searchRelated=false) -%}
+            <div with-header with-footer style="--width: min(64rem, 100vw); " id="searchpageTenantDialog" label="Search tenants">
+              <div id="htmForm_searchpageTenant" class="wa-stack round-row primary-smart-border-radius ">
 
             <wa-details class="{% if CONTENT_TYPE_PDF is defined and CONTENT_TYPE_PDF %}display-none {% endif %}{% if CONTENT_TYPE_PDF is defined and CONTENT_TYPE_PDF %}display-none {% endif %}HtmRow HtmRow-1 " id="primary-key-id-created-modified-archive-details">
               <div slot="summary">
                 <span>primary key, ID, created, modified, archive details</span>
               </div>
               <div class="grid-with-subgrid-2col ">
-                {{ htmPkTenantPage(classApiMethodMethod='Page', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) }}
-                {{ htmCreatedTenantPage(classApiMethodMethod='Page', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) }}
-                {{ htmModifiedTenantPage(classApiMethodMethod='Page', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) }}
+                {{ htmPkTenantPage(classApiMethodMethod='Page', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) -}}
+                {{ htmCreatedTenantPage(classApiMethodMethod='Page', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) -}}
+                {{ htmModifiedTenantPage(classApiMethodMethod='Page', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) -}}
               </div>
 
               <div class="grid-with-subgrid-2col ">
-                {{ htmArchivedTenantPage(classApiMethodMethod='Page', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) }}
+                {{ htmArchivedTenantPage(classApiMethodMethod='Page', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) -}}
               </div>
             </wa-details>
 
@@ -445,9 +446,9 @@
                 <span>tenant details</span>
               </div>
               <div class="grid-with-subgrid-2col ">
-                {{ htmTenantNameTenantPage(classApiMethodMethod='Page', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) }}
-                {{ htmTenantIdTenantPage(classApiMethodMethod='Page', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) }}
-                {{ htmDescriptionTenantPage(classApiMethodMethod='Page', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) }}
+                {{ htmTenantNameTenantPage(classApiMethodMethod='Page', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) -}}
+                {{ htmTenantIdTenantPage(classApiMethodMethod='Page', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) -}}
+                {{ htmDescriptionTenantPage(classApiMethodMethod='Page', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) -}}
               </div>
             </wa-details>
 
@@ -456,26 +457,26 @@
                 <span>Useful URLs</span>
               </div>
               <div class="grid-with-subgrid-2col ">
-                {{ htmPageIdTenantPage(classApiMethodMethod='Page', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) }}
+                {{ htmPageIdTenantPage(classApiMethodMethod='Page', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) -}}
               </div>
             </wa-details>
-          </div>
-        </div>
-        {%- endmacro -%}
+              </div>
+            </div>
+            {% endmacro -%}
 
-          {% macro htmFormButton_deletefilterTenant() -%}
-          <wa-popup  auto-size="both" placement="top" id="alertButton_deletefilterTenant" duration="5000" closable class="wa-header-l ">
-            <wa-button slot="anchor" variant="brand" slot="footer" type="submit"
-                 id="htmFormButton_deletefilterTenant"
-                >Delete tenant</wa-button>
-            <wa-badge class="alertPopup" id="alertPopupButton_deletefilterTenant"></wa-badge>
-          </wa-popup>
-          {% endmacro -%}
+                  {% macro htmFormButton_deletefilterTenant() -%}
+                  <wa-popup  auto-size="both" placement="top" id="alertButton_deletefilterTenant" duration="5000" closable class="wa-header-l ">
+                    <wa-button slot="anchor" variant="brand" slot="footer" type="submit"
+                         id="htmFormButton_deletefilterTenant"
+                        >Delete tenant</wa-button>
+                    <wa-badge class="alertPopup" id="alertPopupButton_deletefilterTenant"></wa-badge>
+                  </wa-popup>
+                  {% endmacro -%}
 
-        {% macro htmForm_deletefilterTenant(idSuffix='', searchRelated=false) -%}
-        <wa-dialog with-header with-footer style="--width: min(64rem, 100vw); " id="deletefilterTenantDialog" label="Delete tenant">
-          <form id="htmForm_deletefilterTenant" class="wa-stack round-row primary-smart-border-radius ">
-            {{ htmFormButton_deletefilterTenant() }}
-          </form>
-        </wa-dialog>
-        {%- endmacro -%}
+            {% macro htmForm_deletefilterTenant(idSuffix='', searchRelated=false) -%}
+            <wa-dialog with-header with-footer style="--width: min(64rem, 100vw); " id="deletefilterTenantDialog" label="Delete tenant">
+              <form id="htmForm_deletefilterTenant" class="wa-stack round-row primary-smart-border-radius ">
+                {{ htmFormButton_deletefilterTenant() }}
+              </form>
+            </wa-dialog>
+            {% endmacro -%}

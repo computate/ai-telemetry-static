@@ -1,61 +1,61 @@
 {% extends "en-us/PageLayout.htm" %}
-{%- block htmTitlePageLayout %}
-{%- block htmTitleClusterTemplatePage %}
-    <title>{{ result.objectTitle }}</title>
-{%- endblock htmTitleClusterTemplatePage %}
-{%- endblock htmTitlePageLayout %}
+    {% block htmTitlePageLayout -%}
+    {% block htmTitleClusterTemplatePage -%}
+    <title>{{ result.objectTitle -}}</title>
+    {% endblock htmTitleClusterTemplatePage -%}
+    {% endblock htmTitlePageLayout -%}
 
-{%- block htmStylesPageLayout %}
-{{ super() }}
+    {% block htmStylesPageLayout -%}
+    {{ super() -}}
     <link rel="stylesheet" href="{{ staticBaseUrl }}/css/en-us/search/cluster-template/ClusterTemplate.css"/>
-{%- block htmStylesClusterTemplatePage %}
-{%- endblock htmStylesClusterTemplatePage %}
-{%- endblock htmStylesPageLayout %}
+    {% block htmStylesClusterTemplatePage -%}
+    {% endblock htmStylesClusterTemplatePage -%}
+    {% endblock htmStylesPageLayout -%}
 
-{%- block htmStylePageLayout %}
+    {% block htmStylePageLayout -%}
       :root {
-        --site-results-number-of-columns: 2;
+        --site-results-number-of-columns: 8;
       }
-{{ super() }}
-{%- block htmStyleClusterTemplatePage %}
-{%- endblock htmStyleClusterTemplatePage %}
-{%- endblock htmStylePageLayout %}
+    {{ super() -}}
+    {% block htmStyleClusterTemplatePage -%}
+    {% endblock htmStyleClusterTemplatePage -%}
+    {% endblock htmStylePageLayout -%}
 
-{%- block htmScriptsPageLayout %}
-{{ super() }}
-{%- block htmScriptsClusterTemplatePage %}
+    {% block htmScriptsPageLayout -%}
+    {{ super() -}}
+    {% block htmScriptsClusterTemplatePage -%}
     <script src="{{staticBaseUrl}}/js/en-us/search/cluster-template/ClusterTemplate.js"></script>
     <script type="module" src="{{staticBaseUrl}}/js/en-us/search/cluster-template/ClusterTemplateSearchPage.js"></script>
     <script type="module" src="{{staticBaseUrl}}/js/en-us/search/cluster-template/ClusterTemplateEditPage.js"></script>
-{%- endblock htmScriptsClusterTemplatePage %}
-{%- endblock htmScriptsPageLayout %}
+    {% endblock htmScriptsClusterTemplatePage -%}
+    {% endblock htmScriptsPageLayout -%}
 
-{%- block htmScriptPageLayout %}
-{%- block htmScriptClusterTemplatePage %}
+    {% block htmScriptPageLayout -%}
+    {% block htmScriptClusterTemplatePage -%}
     <script>
 
       function jsWebsocketClusterTemplate(id, vars, $response) {
-{%- block jsWebsocketClusterTemplatePage %}{%- endblock %}
+        {% block jsWebsocketClusterTemplatePage %}{% endblock -%}
       }
 
       function jsTooltipClusterTemplate(e, feature) {
-{%- block jsTooltipClusterTemplatePage %}{%- endblock %}
+        {% block jsTooltipClusterTemplatePage %}{% endblock -%}
       }
 
       function htmTooltipClusterTemplate(feature, layer) {
-        return `{%- block htmTooltipClusterTemplatePage %}
+        return `{% block htmTooltipClusterTemplatePage %}
 <h3><i class="{{ classIconCssClasses }}  "></i><a href="${quoteattr(feature.properties.editPage)}">${feature.properties.objectTitle}</a></h3>
-{%- endblock htmTooltipClusterTemplatePage %}`;
+        {% endblock htmTooltipClusterTemplatePage -%}{{''}}`;
       }
 
       function facetChangeClusterTemplateSuccess(e) {
         var l = e.querySelector('.pageForm .listClusterTemplate')?.value;
         if(l)
-          window.listClusterTemplate = JSON.parse(l);
-{% block facetChangeClusterTemplateSuccess %}{%- endblock facetClusterTemplateSuccess %}
+          window.listClusterTemplatePage = JSON.parse(l);
+        {% block facetChangeClusterTemplateSuccess %}{% endblock facetClusterTemplateSuccess -%}{{''}}
       }
       function facetChangeClusterTemplateError(e) {
-{% block facetChangeClusterTemplateError %}{%- endblock facetClusterTemplateError %}
+        {% block facetChangeClusterTemplateError %}{% endblock facetClusterTemplateError %}{{''}}
       }
 
       function facetSimpleRangeClusterTemplateSuccess(e) {
@@ -72,7 +72,7 @@
 {% block facetRangeTimeZoneClusterTemplateSuccess %}      facetChangeClusterTemplateSuccess(e);{% endblock facetRangeTimeZoneClusterTemplateSuccess %}
       }
       function facetRangeTimeZoneClusterTemplateError(e) {
-{% block facetRangeTimeZoneClusterTemplateError %}      facetChangeClusterTemplateError(e);{%- endblock facetRangeTimeZoneClusterTemplateError %}
+{% block facetRangeTimeZoneClusterTemplateError %}      facetChangeClusterTemplateError(e);{% endblock facetRangeTimeZoneClusterTemplateError %}
       }
       function facetRangeTimeZoneClusterTemplate(e) {
         facetRangeTimeZone(e, facetRangeTimeZoneClusterTemplateSuccess, facetRangeTimeZoneClusterTemplateError);
@@ -82,7 +82,7 @@
 {% block facetRangeGapChangeClusterTemplateSuccess %}      facetChangeClusterTemplateSuccess(e);{% endblock facetRangeGapChangeClusterTemplateSuccess %}
       }
       function facetRangeGapChangeClusterTemplateError(e) {
-{% block facetRangeGapChangeClusterTemplateError %}      facetChangeClusterTemplateError(e);{%- endblock facetRangeGapChangeClusterTemplateError %}
+{% block facetRangeGapChangeClusterTemplateError %}      facetChangeClusterTemplateError(e);{% endblock facetRangeGapChangeClusterTemplateError %}
       }
       function facetRangeGapChangeClusterTemplate(classSimpleName, event) {
         facetRangeGapChange(classSimpleName, event, facetRangeGapChangeClusterTemplateSuccess, facetRangeGapChangeClusterTemplateError);
@@ -92,7 +92,7 @@
 {% block facetRangeStartChangeClusterTemplateSuccess %}      facetChangeClusterTemplateSuccess(e);{% endblock facetRangeStartChangeClusterTemplateSuccess %}
       }
       function facetRangeStartChangeClusterTemplateError(e) {
-{% block facetRangeStartChangeClusterTemplateError %}      facetChangeClusterTemplateError(e);{%- endblock facetRangeStartChangeClusterTemplateError %}
+{% block facetRangeStartChangeClusterTemplateError %}      facetChangeClusterTemplateError(e);{% endblock facetRangeStartChangeClusterTemplateError %}
       }
       function facetRangeStartChangeClusterTemplate(classSimpleName, event) {
         facetRangeStartChange(classSimpleName, event, facetRangeStartChangeClusterTemplateSuccess, facetRangeStartChangeClusterTemplateError);
@@ -102,7 +102,7 @@
 {% block facetRangeEndChangeClusterTemplateSuccess %}      facetChangeClusterTemplateSuccess(e);{% endblock facetRangeEndChangeClusterTemplateSuccess %}
       }
       function facetRangeEndChangeClusterTemplateError(e) {
-{% block facetRangeEndChangeClusterTemplateError %}      facetChangeClusterTemplateError(e);{%- endblock facetRangeEndChangeClusterTemplateError %}
+{% block facetRangeEndChangeClusterTemplateError %}      facetChangeClusterTemplateError(e);{% endblock facetRangeEndChangeClusterTemplateError %}
       }
       function facetRangeEndChangeClusterTemplate(classSimpleName, event) {
         facetRangeEndChange(classSimpleName, event, facetRangeEndChangeClusterTemplateSuccess, facetRangeEndChangeClusterTemplateError);
@@ -114,10 +114,16 @@
       await customElements.whenDefined('wa-data-grid');
       await grid.updateComplete;
       var initialDeparams = deparam(window.location.search ? window.location.search.substring(1) : window.location.search);
-      grid.data = window.listClusterTemplate;
+      grid.data = window.listClusterTemplatePage;
       grid.columns = [
-        { id: 'title', field: 'title', name: 'template title', label: 'template title', sortable: true, filterable: true             },
-        { id: 'description', field: 'description', name: 'template description', label: 'template description', sortable: true, filterable: true             },
+        { id: 'title', field: 'title', hidden: false, name: 'template title', label: 'template title', sortable: true, filterable: true             },
+        { id: 'description', field: 'description', hidden: false, name: 'template description', label: 'template description', sortable: true, filterable: true             },
+        { id: 'pk', field: 'pk', hidden: true, name: 'primary key', label: 'primary key', sortable: true, filterable: true             },
+        { id: 'created', field: 'created', hidden: true, name: 'created', label: 'created', sortable: true, filterable: true             },
+        { id: 'modified', field: 'modified', hidden: true, name: 'modified', label: 'modified', sortable: true, filterable: true             },
+        { id: 'archived', field: 'archived', hidden: true, name: 'archive', label: 'archive', sortable: true, filterable: true             },
+        { id: 'id', field: 'id', hidden: true, name: 'template ID', label: 'template ID', sortable: true, filterable: true             },
+        { id: 'parameters', field: 'parameters', hidden: true, name: 'template parameters', label: 'template parameters', sortable: true, filterable: true             },
       ];
       initialDeparams.filter(q => q.name === 'q' && q.value.startsWith('objectSuggest:')).forEach(q => {
         grid.searchTerm = q.value.slice(q.value.indexOf(':') + 1);
@@ -197,8 +203,15 @@
     <script type="module">
       window.STATIC_BASE_URL = '{{ STATIC_BASE_URL }}';
       window.DEFAULT_ZONE_ID = '{{ defaultZoneId }}';
+      window.DEFAULT_MAP_ZOOM = '{{ DEFAULT_MAP_ZOOM }}';
+      window.DEFAULT_MAP_PITCH = '{{ DEFAULT_MAP_PITCH }}';
+      window.DEFAULT_MAP_LOCATION = {{ DEFAULT_MAP_LOCATION }};
+      var l = document.querySelector('.pageForm .listClusterTemplate')?.value;
+      if(l)
+        window.listClusterTemplatePage = JSON.parse(l);
       {% if location is defined -%}
       import * as maplibregl from 'maplibre-gl';
+      window.maplibregl = maplibregl;
       import mapboxgl from 'mapbox-gl';
       window.mapboxgl = mapboxgl;
       import * as THREE from 'three';
@@ -206,35 +219,10 @@
       import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
       window.GLTFLoader = GLTFLoader;
       import { ThreeDManager } from 'maplibre-gl-three';
-      window.mapClusterTemplate = new maplibregl.Map({
-        style: 'https://tiles.openfreemap.org/styles/liberty'
-        , terrainSkirtLength: 'none'
-        , container: 'htmBodyGraphLocationClusterTemplatePage'
-        {% if zoom is defined -%}
-        , zoom: {{ zoom }}
-        {% endif -%}
-        , center: [ {{ location.coordinates[0] }}, {{ location.coordinates[1] }} ]
-        {% if pitch is defined -%}
-        , pitch: {{ pitch }}
-        {% endif -%}
-        {% if yaw is defined -%}
-        , bearing: {{ yaw }}
-        {% endif -%}
-        , maxPitch: 90
-        , canvasContextAttributes: { antialias: true }
-      });
-
-      window.mapClusterTemplate.addControl(new maplibregl.NavigationControl({ visualizePitch: true }));
-      window.mapClusterTemplate.on('load', async () => {
-        window.threeDManager = new ThreeDManager();
-        await window.threeDManager.init();
-        window.mapClusterTemplate.on('remove', () => window.threeDManager.destroy());
-
-        const layer = window.threeDManager.createLayer();
-        window.mapClusterTemplate.addLayer(layer);
-
-        await pageGraphClusterTemplate();
-      });
+      window.ThreeDManager = ThreeDManager;
+      import { MaplibreTerradrawControl } from 'maplibre-gl-terradraw';
+      window.MaplibreTerradrawControl = MaplibreTerradrawControl;
+      await pageGraphClusterTemplate();
       {% endif -%}
       Promise.all([
         customElements.whenDefined('wa-button')
@@ -268,9 +256,6 @@
         {% if result.id is defined %}
         {% endif %}
         }
-        var l = document.querySelector('.pageForm .listClusterTemplate')?.value;
-        if(l)
-          window.listClusterTemplate = JSON.parse(l);
         window.varsFq = JSON.parse('{{ toJsonObjectStringInApostrophes(varsFq) }}');
         window.varsRange = JSON.parse('{{ toJsonObjectStringInApostrophes(varsRange) }}');
         window.defaultRangeVar = '{{ defaultRangeVar }}';
@@ -449,7 +434,7 @@
           });
           return false;
         });
-{%- block htmScriptInitClusterTemplatePage %}{%- endblock htmScriptInitClusterTemplatePage %}
+        {% block htmScriptInitClusterTemplatePage %}{% endblock htmScriptInitClusterTemplatePage -%}{{''}}
       });
     </script>
     {% endblock htmScriptClusterTemplatePage -%}
@@ -465,20 +450,20 @@
       {% endblock websocketClusterTemplatePage -%}
       {% endblock websocketPageLayout -%}
 
-{%- block htmUrlClusterTemplatePage %}{{pageUri}}?q={{query.q}}&amp;rows={% if rows is defined %}{{rows}}{% else %}{{pagination.rows}}{% endif %}&amp;rows={% if start is defined %}{{start}}{% else %}{{pagination.start}}{% endif %}{% for item query.fq %}{% if fq == item %}{% else %}&fq={{fq}}:{{val}}{% endif %}{% endfor %}{% for item in query.sort %}{% if sort == item %}{% else %}&sort={{var}} {{order}}{% endif %}{% endfor %}{%- endblock htmUrlClusterTemplatePage %}
+{% block htmUrlClusterTemplatePage %}{{pageUri}}?q={{query.q}}&amp;rows={% if rows is defined %}{{rows}}{% else %}{{pagination.rows}}{% endif %}&amp;rows={% if start is defined %}{{start}}{% else %}{{pagination.start}}{% endif %}{% for item query.fq %}{% if fq == item %}{% else %}&fq={{fq}}:{{val}}{% endif %}{% endfor %}{% for item in query.sort %}{% if sort == item %}{% else %}&sort={{var}} {{order}}{% endif %}{% endfor %}{% endblock htmUrlClusterTemplatePage %}
 
-{%- if pageSearchButtons is not defined %}
-{%- set pageSearchButtons %}
-{% include en-us/search/cluster-template/ClusterTemplateSearchButtons.htm %}
-{%- endset pageSearchButtons %}
-{%- endif %}
-{%- if pageSearchFormButtons is not defined %}
-{%- set pageSearchFormButtons %}
-{% include en-us/search/cluster-template/ClusterTemplateSearchFormButtons.htm %}
-{%- endset pageSearchFormButtons %}
-{%- endif %}
-{%- if pageBreadcrumb is not defined %}
-{%- set pageBreadcrumb %}
+              {% if pageSearchButtons is not defined -%}
+              {% set pageSearchButtons -%}
+              {% include en-us/search/cluster-template/ClusterTemplateSearchButtons.htm -%}
+              {% endset pageSearchButtons -%}
+              {% endif -%}
+              {% if pageSearchFormButtons is not defined -%}
+              {% set pageSearchFormButtons -%}
+              {% include en-us/search/cluster-template/ClusterTemplateSearchFormButtons.htm -%}
+              {% endset pageSearchFormButtons -%}
+              {% endif -%}
+              {% if pageBreadcrumb is not defined -%}
+              {% set pageBreadcrumb -%}
               <wa-tooltip for="return-to-ClusterTemplate">back to all OpenShift cluster templates</wa-tooltip>
               <wa-breadcrumb>
                 <wa-breadcrumb-item id="return-to-ClusterTemplate" variant="brand" href="{{ SITE_BASE_URL }}{{ pageUri }}">
@@ -489,29 +474,29 @@
                   an OpenShift cluster template
                 </wa-breadcrumb-item>
               </wa-breadcrumb>
-{%- endset pageBreadcrumb %}
-{%- endif  %}
+              {% endset pageBreadcrumb -%}
+              {% endif  -%}
 
-{%- block htmBodyStartPageLayout %}
-    {{ super() }}
-{%- block htmBodyStartClusterTemplatePage %}
-{% if resultCount > 0 %}
+              {% block htmBodyStartPageLayout -%}
+              {{ super() -}}
+              {% block htmBodyStartClusterTemplatePage -%}
+          {% if resultCount > 0 -%}
           <div class="wa-flank ">
             <h1 id="Page_objectTitle" class="Page_objectTitle">
               <i class="{{ FONTAWESOME_STYLE }} fa-server"></i>
                {{ result.objectTitle | e }}
             </h1>
           </div>
-{% endif %}
-{% include en-us/search/cluster-template/ClusterTemplateSearchForm.htm %}
-{%- endblock htmBodyStartClusterTemplatePage %}
-{%- endblock htmBodyStartPageLayout %}
+          {% endif -%}
+          {% include en-us/search/cluster-template/ClusterTemplateSearchForm.htm -%}
+          {% endblock htmBodyStartClusterTemplatePage -%}
+          {% endblock htmBodyStartPageLayout -%}
 
-{%- block htmBodyMiddlePageLayout %}
-{%- block htmBodyMiddleClusterTemplatePage %}
-{%- include en-us/search/cluster-template/ClusterTemplateSidebar.htm %}
+        {% block htmBodyMiddlePageLayout -%}
+        {% block htmBodyMiddleClusterTemplatePage -%}
+        {% include en-us/search/cluster-template/ClusterTemplateSidebar.htm -%}
         <div class="pageContent ">
-{% if resultCount == 0 %}
+          {% if resultCount == 0 -%}
         <div class="wa-stack ">
           <wa-tooltip for="return-to-ClusterTemplate">back to all OpenShift cluster templates</wa-tooltip></wa-tooltip>
           <wa-breadcrumb>
@@ -531,31 +516,31 @@
             <p class="wa-caption-l ">An OpenShift cluster template</p>
           </div>
         </div>
-{% else %}
-{%- include en-us/search/cluster-template/ClusterTemplateSuggestedSearch.htm %}
-{% endif %}
-{%- block htmFormClusterTemplatePage %}
+          {% else -%}
+          {% include en-us/search/cluster-template/ClusterTemplateSuggestedSearch.htm -%}
+          {% endif -%}
+          {% block htmFormClusterTemplatePage -%}
           <form action="/en-us/api/cluster-template" id="ClusterTemplateForm" class="pageForm " onsubmit="event.preventDefault(); return false; ">
             <input name="FONTAWESOME_STYLE" class="FONTAWESOME_STYLE" type="hidden" value="{{ FONTAWESOME_STYLE }}"/>
-{% if result.id is defined %}
+            {% if result.id is defined -%}
             <input name="id" class="valueId" type="hidden" value="{{ result.id }}"/>
-            {% endif %}
+            {% endif -%}
             <input name="focusId" type="hidden"/>
             <input name="pageResponse" id="pageResponse" class="pageResponse"  value='{{ toJsonObjectStringInApostrophes(pageResponse) }}' type="hidden"/>
             <input name="result" id="result" class="result"  value='{{ toJsonObjectStringInApostrophes(result) }}' type="hidden"/>
             <input name="listClusterTemplate" id="listClusterTemplate" class="listClusterTemplate"  value='{{ toJsonArrayStringInApostrophes(listClusterTemplate) }}' type="hidden"/>
           </form>
-{%- if resultCount >= 1 %}
-          {{ htmForm_searchpageClusterTemplate() }}
-{% endif -%}
-{%- endblock htmFormClusterTemplatePage %}
+          {% if resultCount >= 1 -%}
+          {{ htmForm_searchpageClusterTemplate() -}}
+          {% endif -%}
+          {% endblock htmFormClusterTemplatePage -%}
         </div>
-{%- endblock htmBodyMiddleClusterTemplatePage %}
-{%- endblock htmBodyMiddlePageLayout %}
+        {% endblock htmBodyMiddleClusterTemplatePage -%}
+        {% endblock htmBodyMiddlePageLayout -%}
 
-{%- block htmBodyEndPageLayout %}
-{%- block htmBodyEndClusterTemplatePage %}
-{%- include en-us/search/cluster-template/ClusterTemplateLocation.htm %}
-{%- endblock htmBodyEndClusterTemplatePage %}
-      {{ super() }}
-{%- endblock htmBodyEndPageLayout %}
+        {% block htmBodyEndPageLayout -%}
+        {% block htmBodyEndClusterTemplatePage -%}
+        {% include en-us/search/cluster-template/ClusterTemplateLocation.htm %}
+        {% endblock htmBodyEndClusterTemplatePage -%}
+      {{ super() -}}
+      {% endblock htmBodyEndPageLayout -%}

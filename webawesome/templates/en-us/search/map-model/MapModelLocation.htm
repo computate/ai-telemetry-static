@@ -4,11 +4,11 @@
 
           {% block htmBodyGraphLocationMapModelPage -%}
           {% if resultCount > 0 -%}
-          {%- if result is defined -%}
+          {% if result is defined -%}
             <wa-button onclick="flyToModel(window.mapMapModel, window.result.location.coordinates[0], window.result.location.coordinates[1], parseFloat(window.result.altitudeMeters), 50); ">
               fly to the map model
             </wa-button>
-          {%- endif -%}
+          {% endif -%}
           <div id="htmBodyGraphLocationMapModelPage" class="openfreemap-div htmBodyGraphLocation "></div>
           {% endif -%}
           {% endblock htmBodyGraphLocationMapModelPage -%}

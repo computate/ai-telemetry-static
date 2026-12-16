@@ -86,6 +86,7 @@ async function websocketTimeZoneInner(apiRequest) {
       var inputName = null;
       var inputId = null;
       var inputDisplayPage = null;
+      var inputDisplayName = null;
       var inputClassCanonicalName = null;
       var inputClassSimpleName = null;
       var inputClassCanonicalNames = null;
@@ -98,7 +99,6 @@ async function websocketTimeZoneInner(apiRequest) {
       var inputObjectSuggest = null;
       var inputObjectText = null;
       var inputSolrId = null;
-      var inputDisplayName = null;
 
       if(vars.includes('created'))
         inputCreated = $response.querySelector('.TimeZone_Page_created');
@@ -116,6 +116,8 @@ async function websocketTimeZoneInner(apiRequest) {
         inputId = $response.querySelector('.TimeZone_Page_id');
       if(vars.includes('displayPage'))
         inputDisplayPage = $response.querySelector('.TimeZone_Page_displayPage');
+      if(vars.includes('displayName'))
+        inputDisplayName = $response.querySelector('.TimeZone_Page_displayName');
       if(vars.includes('classCanonicalName'))
         inputClassCanonicalName = $response.querySelector('.TimeZone_Page_classCanonicalName');
       if(vars.includes('classSimpleName'))
@@ -140,11 +142,9 @@ async function websocketTimeZoneInner(apiRequest) {
         inputObjectText = $response.querySelector('.TimeZone_Page_objectText');
       if(vars.includes('solrId'))
         inputSolrId = $response.querySelector('.TimeZone_Page_solrId');
-      if(vars.includes('displayName'))
-        inputDisplayName = $response.querySelector('.TimeZone_Page_displayName');
 
       window.result = JSON.parse($response.querySelector('.pageForm .result')?.value);
-      window.listTimeZone = JSON.parse($response.querySelector('.pageForm .listTimeZone')?.value);
+      window.listTimeZonePage = JSON.parse($response.querySelector('.pageForm .listTimeZone')?.value);
       jsWebsocketTimeZone(id, vars, $response);
 
 
@@ -258,6 +258,20 @@ async function websocketTimeZoneInner(apiRequest) {
             item.textContent = inputDisplayPage.textContent;
         });
         addGlow(document.querySelector('.TimeZone_Page_displayPage'));
+      }
+
+      if(inputDisplayName) {
+        document.querySelectorAll('.TimeZone_Page_displayName').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputDisplayName.getAttribute('value');
+          else
+            item.textContent = inputDisplayName.textContent;
+        });
+        addGlow(document.querySelector('.TimeZone_Page_displayName'));
       }
 
       if(inputClassCanonicalName) {
@@ -426,20 +440,6 @@ async function websocketTimeZoneInner(apiRequest) {
             item.textContent = inputSolrId.textContent;
         });
         addGlow(document.querySelector('.TimeZone_Page_solrId'));
-      }
-
-      if(inputDisplayName) {
-        document.querySelectorAll('.TimeZone_Page_displayName').forEach((item, index) => {
-          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-            item.removeAttribute('readonly');
-          }
-          if(typeof item.value !== 'undefined')
-            item.value = inputDisplayName.getAttribute('value');
-          else
-            item.textContent = inputDisplayName.textContent;
-        });
-        addGlow(document.querySelector('.TimeZone_Page_displayName'));
       }
 
       await pageGraphTimeZone();
@@ -624,6 +624,10 @@ function searchTimeZoneFilters($formFilters) {
     if(filterDisplayPage != null && filterDisplayPage !== '')
       filters.push({ name: 'fq', value: 'displayPage:' + filterDisplayPage });
 
+    var filterDisplayName = $formFilters.querySelector('.valueDisplayName')?.value;
+    if(filterDisplayName != null && filterDisplayName !== '')
+      filters.push({ name: 'fq', value: 'displayName:' + filterDisplayName });
+
     var filterClassCanonicalName = $formFilters.querySelector('.valueClassCanonicalName')?.value;
     if(filterClassCanonicalName != null && filterClassCanonicalName !== '')
       filters.push({ name: 'fq', value: 'classCanonicalName:' + filterClassCanonicalName });
@@ -671,10 +675,6 @@ function searchTimeZoneFilters($formFilters) {
     var filterSolrId = $formFilters.querySelector('.valueSolrId')?.value;
     if(filterSolrId != null && filterSolrId !== '')
       filters.push({ name: 'fq', value: 'solrId:' + filterSolrId });
-
-    var filterDisplayName = $formFilters.querySelector('.valueDisplayName')?.value;
-    if(filterDisplayName != null && filterDisplayName !== '')
-      filters.push({ name: 'fq', value: 'displayName:' + filterDisplayName });
   }
   return filters;
 }
@@ -849,6 +849,18 @@ async function patchTimeZone($formFilters, $formValues, target, id, success, err
   if(removeDisplayPage != null && removeDisplayPage !== '')
     vals['removeDisplayPage'] = removeDisplayPage;
 
+  var valueDisplayName = $formValues.querySelector('.valueDisplayName')?.value;
+  var removeDisplayName = $formValues.querySelector('.removeDisplayName')?.value === 'true';
+  var setDisplayName = removeDisplayName ? null : $formValues.querySelector('.setDisplayName')?.value;
+  var addDisplayName = $formValues.querySelector('.addDisplayName')?.value;
+  if(removeDisplayName || setDisplayName != null && setDisplayName !== '')
+    vals['setDisplayName'] = setDisplayName;
+  if(addDisplayName != null && addDisplayName !== '')
+    vals['addDisplayName'] = addDisplayName;
+  var removeDisplayName = $formValues.querySelector('.removeDisplayName')?.value;
+  if(removeDisplayName != null && removeDisplayName !== '')
+    vals['removeDisplayName'] = removeDisplayName;
+
   var valueObjectTitle = $formValues.querySelector('.valueObjectTitle')?.value;
   var removeObjectTitle = $formValues.querySelector('.removeObjectTitle')?.value === 'true';
   var setObjectTitle = removeObjectTitle ? null : $formValues.querySelector('.setObjectTitle')?.value;
@@ -921,18 +933,6 @@ async function patchTimeZone($formFilters, $formValues, target, id, success, err
   if(removeSolrId != null && removeSolrId !== '')
     vals['removeSolrId'] = removeSolrId;
 
-  var valueDisplayName = $formValues.querySelector('.valueDisplayName')?.value;
-  var removeDisplayName = $formValues.querySelector('.removeDisplayName')?.value === 'true';
-  var setDisplayName = removeDisplayName ? null : $formValues.querySelector('.setDisplayName')?.value;
-  var addDisplayName = $formValues.querySelector('.addDisplayName')?.value;
-  if(removeDisplayName || setDisplayName != null && setDisplayName !== '')
-    vals['setDisplayName'] = setDisplayName;
-  if(addDisplayName != null && addDisplayName !== '')
-    vals['addDisplayName'] = addDisplayName;
-  var removeDisplayName = $formValues.querySelector('.removeDisplayName')?.value;
-  if(removeDisplayName != null && removeDisplayName !== '')
-    vals['removeDisplayName'] = removeDisplayName;
-
   patchTimeZoneVals(id == null ? deparam(window.location.search ? window.location.search.substring(1) : window.location.search) : [{name:'fq', value:'id:' + id}], vals, target, success, error);
 }
 
@@ -978,6 +978,10 @@ function patchTimeZoneFilters($formFilters) {
     var filterDisplayPage = $formFilters.querySelector('.valueDisplayPage')?.value;
     if(filterDisplayPage != null && filterDisplayPage !== '')
       filters.push({ name: 'fq', value: 'displayPage:' + filterDisplayPage });
+
+    var filterDisplayName = $formFilters.querySelector('.valueDisplayName')?.value;
+    if(filterDisplayName != null && filterDisplayName !== '')
+      filters.push({ name: 'fq', value: 'displayName:' + filterDisplayName });
 
     var filterClassCanonicalName = $formFilters.querySelector('.valueClassCanonicalName')?.value;
     if(filterClassCanonicalName != null && filterClassCanonicalName !== '')
@@ -1026,10 +1030,6 @@ function patchTimeZoneFilters($formFilters) {
     var filterSolrId = $formFilters.querySelector('.valueSolrId')?.value;
     if(filterSolrId != null && filterSolrId !== '')
       filters.push({ name: 'fq', value: 'solrId:' + filterSolrId });
-
-    var filterDisplayName = $formFilters.querySelector('.valueDisplayName')?.value;
-    if(filterDisplayName != null && filterDisplayName !== '')
-      filters.push({ name: 'fq', value: 'displayName:' + filterDisplayName });
   }
   return filters;
 }
@@ -1125,6 +1125,10 @@ async function postTimeZone($formValues, target, success, error) {
   if(valueDisplayPage != null && valueDisplayPage !== '')
     vals['displayPage'] = valueDisplayPage;
 
+  var valueDisplayName = $formValues.querySelector('.valueDisplayName')?.value;
+  if(valueDisplayName != null && valueDisplayName !== '')
+    vals['displayName'] = valueDisplayName;
+
   var valueObjectTitle = $formValues.querySelector('.valueObjectTitle')?.value;
   if(valueObjectTitle != null && valueObjectTitle !== '')
     vals['objectTitle'] = valueObjectTitle;
@@ -1148,10 +1152,6 @@ async function postTimeZone($formValues, target, success, error) {
   var valueSolrId = $formValues.querySelector('.valueSolrId')?.value;
   if(valueSolrId != null && valueSolrId !== '')
     vals['solrId'] = valueSolrId;
-
-  var valueDisplayName = $formValues.querySelector('.valueDisplayName')?.value;
-  if(valueDisplayName != null && valueDisplayName !== '')
-    vals['displayName'] = valueDisplayName;
 
   fetch(
     '/en-us/api/time-zone'
@@ -1356,6 +1356,10 @@ function deletefilterTimeZoneFilters($formFilters) {
     if(filterDisplayPage != null && filterDisplayPage !== '')
       filters.push({ name: 'fq', value: 'displayPage:' + filterDisplayPage });
 
+    var filterDisplayName = $formFilters.querySelector('.valueDisplayName')?.value;
+    if(filterDisplayName != null && filterDisplayName !== '')
+      filters.push({ name: 'fq', value: 'displayName:' + filterDisplayName });
+
     var filterClassCanonicalName = $formFilters.querySelector('.valueClassCanonicalName')?.value;
     if(filterClassCanonicalName != null && filterClassCanonicalName !== '')
       filters.push({ name: 'fq', value: 'classCanonicalName:' + filterClassCanonicalName });
@@ -1403,10 +1407,6 @@ function deletefilterTimeZoneFilters($formFilters) {
     var filterSolrId = $formFilters.querySelector('.valueSolrId')?.value;
     if(filterSolrId != null && filterSolrId !== '')
       filters.push({ name: 'fq', value: 'solrId:' + filterSolrId });
-
-    var filterDisplayName = $formFilters.querySelector('.valueDisplayName')?.value;
-    if(filterDisplayName != null && filterDisplayName !== '')
-      filters.push({ name: 'fq', value: 'displayName:' + filterDisplayName });
   }
   return filters;
 }

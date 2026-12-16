@@ -77,6 +77,17 @@ Promise.all([
     facetStatsChange('Cluster', 'statusNodes', false);
   });
 
+  document.querySelector('#pageSelectSortCluster_statusRetired')?.addEventListener('change', (event) => {
+    sort('Cluster', 'statusRetired', event.currentTarget.value);
+  });
+
+  document.querySelector('#pageStatsCluster_statusRetired')?.addEventListener('wa-show', (event) => {
+    facetStatsChange('Cluster', 'statusRetired', true);
+  });
+  document.querySelector('#pageStatsCluster_statusRetired')?.addEventListener('wa-hide', (event) => {
+    facetStatsChange('Cluster', 'statusRetired', false);
+  });
+
   document.querySelector('#pageSelectSortCluster_hubId')?.addEventListener('change', (event) => {
     sort('Cluster', 'hubId', event.currentTarget.value);
   });
@@ -174,6 +185,17 @@ Promise.all([
   });
   document.querySelector('#pageStatsCluster_nodesNotReadyTotal')?.addEventListener('wa-hide', (event) => {
     facetStatsChange('Cluster', 'nodesNotReadyTotal', false);
+  });
+
+  document.querySelector('#pageSelectSortCluster_retired')?.addEventListener('change', (event) => {
+    sort('Cluster', 'retired', event.currentTarget.value);
+  });
+
+  document.querySelector('#pageStatsCluster_retired')?.addEventListener('wa-show', (event) => {
+    facetStatsChange('Cluster', 'retired', true);
+  });
+  document.querySelector('#pageStatsCluster_retired')?.addEventListener('wa-hide', (event) => {
+    facetStatsChange('Cluster', 'retired', false);
   });
 
   document.querySelector('#pageSelectSortCluster_aiNodesTotal')?.addEventListener('change', (event) => {
@@ -567,6 +589,24 @@ Promise.all([
           document.querySelector('#pageFacetRangeEndCluster_created')?.addEventListener('change', (event) => {
             facetRangeEndChange('Cluster', event.currentTarget);
           });
+          document.querySelector('#fqCluster_modified')?.addEventListener('change', (event) => {
+            fqChange('Cluster', event.currentTarget, facetChangeClusterSuccess, facetChangeClusterError);
+          });
+          document.querySelector('#buttonFacetCluster_modified')?.addEventListener('click', (event) => {
+            facetFieldChange('Cluster', event.currentTarget);
+          });
+          document.querySelector('#pageFacetPivotCluster_modified')?.addEventListener('change', (event) => {
+            facetPivotChange('Cluster', event.currentTarget);
+          });
+          document.querySelector('#pageFacetRangeGapCluster_modified')?.addEventListener('change', (event) => {
+            facetRangeGapChange('Cluster', event.currentTarget);
+          });
+          document.querySelector('#pageFacetRangeStartCluster_modified')?.addEventListener('change', (event) => {
+            facetRangeStartChange('Cluster', event.currentTarget);
+          });
+          document.querySelector('#pageFacetRangeEndCluster_modified')?.addEventListener('change', (event) => {
+            facetRangeEndChange('Cluster', event.currentTarget);
+          });
           document.querySelector('#fqCluster_archived')?.addEventListener('change', (event) => {
             fqChange('Cluster', event.currentTarget, facetChangeClusterSuccess, facetChangeClusterError);
           });
@@ -691,6 +731,24 @@ Promise.all([
             facetRangeStartChange('Cluster', event.currentTarget);
           });
           document.querySelector('#pageFacetRangeEndCluster_nodesNotReadyTotal')?.addEventListener('change', (event) => {
+            facetRangeEndChange('Cluster', event.currentTarget);
+          });
+          document.querySelector('#fqCluster_retired')?.addEventListener('change', (event) => {
+            fqChange('Cluster', event.currentTarget, facetChangeClusterSuccess, facetChangeClusterError);
+          });
+          document.querySelector('#buttonFacetCluster_retired')?.addEventListener('click', (event) => {
+            facetFieldChange('Cluster', event.currentTarget);
+          });
+          document.querySelector('#pageFacetPivotCluster_retired')?.addEventListener('change', (event) => {
+            facetPivotChange('Cluster', event.currentTarget);
+          });
+          document.querySelector('#pageFacetRangeGapCluster_retired')?.addEventListener('change', (event) => {
+            facetRangeGapChange('Cluster', event.currentTarget);
+          });
+          document.querySelector('#pageFacetRangeStartCluster_retired')?.addEventListener('change', (event) => {
+            facetRangeStartChange('Cluster', event.currentTarget);
+          });
+          document.querySelector('#pageFacetRangeEndCluster_retired')?.addEventListener('change', (event) => {
             facetRangeEndChange('Cluster', event.currentTarget);
           });
           document.querySelector('#fqCluster_aiNodesTotal')?.addEventListener('change', (event) => {

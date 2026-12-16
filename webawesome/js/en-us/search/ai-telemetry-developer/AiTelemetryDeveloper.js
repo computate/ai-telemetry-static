@@ -186,7 +186,7 @@ async function websocketAiTelemetryDeveloperInner(apiRequest) {
         inputRelatedArticles = $response.querySelector('.AiTelemetryDeveloper_Page_relatedArticles');
 
       window.result = JSON.parse($response.querySelector('.pageForm .result')?.value);
-      window.listAiTelemetryDeveloper = JSON.parse($response.querySelector('.pageForm .listAiTelemetryDeveloper')?.value);
+      window.listAiTelemetryDeveloperPage = JSON.parse($response.querySelector('.pageForm .listAiTelemetryDeveloper')?.value);
       jsWebsocketAiTelemetryDeveloper(pageId, vars, $response);
 
 

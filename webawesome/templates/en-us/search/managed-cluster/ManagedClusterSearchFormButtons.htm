@@ -28,24 +28,24 @@
                 </wa-button>
                 {% endif -%}
                 {% endif -%}
-                {%- if 'PATCH' in scopes -%}
-                {%- if resultCount > 0 -%}
+                {% if 'PATCH' in scopes -%}
+                {% if resultCount > 0 -%}
                 {{ htmButton_patchManagedCluster() -}}
                 {% endif -%}
                 {% endif -%}
-                {%- if 'POST' in scopes -%}
+                {% if 'POST' in scopes -%}
                 {{ htmButton_postManagedCluster() -}}
                 {% endif -%}
-                {%- if 'DELETE' in scopes -%}
-                {%- if result is defined -%}
+                {% if 'DELETE' in scopes -%}
+                {% if result is defined -%}
                 {{ htmButton_deleteManagedCluster() -}}
                 {% endif -%}
                 {% endif -%}
-                {%- if 'PUT' in scopes -%}
+                {% if 'PUT' in scopes -%}
                 {{ htmButton_putimportManagedCluster() -}}
                 {% endif -%}
-                {%- if 'DELETE' in scopes -%}
-                {%- if result is not defined -%}
+                {% if 'DELETE' in scopes -%}
+                {% if result is not defined -%}
                 {{ htmButton_deletefilterManagedCluster() -}}
                 {% endif -%}
                 {% endif -%}

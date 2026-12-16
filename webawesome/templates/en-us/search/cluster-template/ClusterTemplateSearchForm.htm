@@ -1,24 +1,25 @@
-{% include en-us/search/cluster-template/ClusterTemplateSearchFormMacros.htm %}
-        {% if 'PATCH' in scopes -%}
-        {{ htmForm_patchClusterTemplate() -}}
-        {% endif -%}
-        {% if 'POST' in scopes -%}
-        {% if resultCount >= 1 -%}
-        {{ htmForm_postClusterTemplate() -}}
-        {% else -%}
-        {{ htmForm_postClusterTemplate() -}}
-        {% endif -%}
-        {% endif -%}
-        {% if 'DELETE' in scopes -%}
-        {% if resultCount >= 1 -%}
-        {{ htmForm_deleteClusterTemplate() -}}
-        {% else -%}
-        {% endif -%}
-        {% endif -%}
-        {{ htmForm_putimportClusterTemplate() -}}
-        {% if 'DELETE' in scopes -%}
-        {% if resultCount >= 1 -%}
-        {{ htmForm_deletefilterClusterTemplate() -}}
-        {% else -%}
-        {% endif -%}
-        {% endif -%}
+
+            {% include en-us/search/cluster-template/ClusterTemplateSearchFormMacros.htm -%}
+            {% if 'PATCH' in scopes -%}
+            {{ htmForm_patchClusterTemplate() -}}
+            {% endif -%}
+            {% if 'POST' in scopes -%}
+            {% if resultCount >= 1 -%}
+            {{ htmForm_postClusterTemplate() -}}
+            {% else -%}
+            {{ htmForm_postClusterTemplate() -}}
+            {% endif -%}
+            {% endif -%}
+            {% if 'DELETE' in scopes -%}
+            {% if resultCount >= 1 -%}
+            {{ htmForm_deleteClusterTemplate() -}}
+            {% else -%}
+            {% endif -%}
+            {% endif -%}
+            {{ htmForm_putimportClusterTemplate() -}}
+            {% if 'DELETE' in scopes -%}
+            {% if resultCount >= 1 -%}
+            {{ htmForm_deletefilterClusterTemplate() -}}
+            {% else -%}
+            {% endif -%}
+            {% endif -%}

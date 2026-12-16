@@ -1,24 +1,25 @@
-{% include en-us/search/article/SitePageSearchFormMacros.htm %}
-        {% if 'PATCH' in scopes -%}
-        {{ htmForm_patchSitePage() -}}
-        {% endif -%}
-        {% if 'POST' in scopes -%}
-        {% if resultCount >= 1 -%}
-        {{ htmForm_postSitePage() -}}
-        {% else -%}
-        {{ htmForm_postSitePage() -}}
-        {% endif -%}
-        {% endif -%}
-        {{ htmForm_putimportSitePage() -}}
-        {% if 'DELETE' in scopes -%}
-        {% if resultCount >= 1 -%}
-        {{ htmForm_deleteSitePage() -}}
-        {% else -%}
-        {% endif -%}
-        {% endif -%}
-        {% if 'DELETE' in scopes -%}
-        {% if resultCount >= 1 -%}
-        {{ htmForm_deletefilterSitePage() -}}
-        {% else -%}
-        {% endif -%}
-        {% endif -%}
+
+            {% include en-us/search/article/SitePageSearchFormMacros.htm -%}
+            {% if 'PATCH' in scopes -%}
+            {{ htmForm_patchSitePage() -}}
+            {% endif -%}
+            {% if 'POST' in scopes -%}
+            {% if resultCount >= 1 -%}
+            {{ htmForm_postSitePage() -}}
+            {% else -%}
+            {{ htmForm_postSitePage() -}}
+            {% endif -%}
+            {% endif -%}
+            {{ htmForm_putimportSitePage() -}}
+            {% if 'DELETE' in scopes -%}
+            {% if resultCount >= 1 -%}
+            {{ htmForm_deleteSitePage() -}}
+            {% else -%}
+            {% endif -%}
+            {% endif -%}
+            {% if 'DELETE' in scopes -%}
+            {% if resultCount >= 1 -%}
+            {{ htmForm_deletefilterSitePage() -}}
+            {% else -%}
+            {% endif -%}
+            {% endif -%}

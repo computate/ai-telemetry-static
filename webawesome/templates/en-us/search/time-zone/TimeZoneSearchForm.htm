@@ -1,24 +1,25 @@
-{% include en-us/search/time-zone/TimeZoneSearchFormMacros.htm %}
-        {% if 'PATCH' in scopes -%}
-        {{ htmForm_patchTimeZone() -}}
-        {% endif -%}
-        {% if 'POST' in scopes -%}
-        {% if resultCount >= 1 -%}
-        {{ htmForm_postTimeZone() -}}
-        {% else -%}
-        {{ htmForm_postTimeZone() -}}
-        {% endif -%}
-        {% endif -%}
-        {% if 'DELETE' in scopes -%}
-        {% if resultCount >= 1 -%}
-        {{ htmForm_deleteTimeZone() -}}
-        {% else -%}
-        {% endif -%}
-        {% endif -%}
-        {{ htmForm_putimportTimeZone() -}}
-        {% if 'DELETE' in scopes -%}
-        {% if resultCount >= 1 -%}
-        {{ htmForm_deletefilterTimeZone() -}}
-        {% else -%}
-        {% endif -%}
-        {% endif -%}
+
+            {% include en-us/search/time-zone/TimeZoneSearchFormMacros.htm -%}
+            {% if 'PATCH' in scopes -%}
+            {{ htmForm_patchTimeZone() -}}
+            {% endif -%}
+            {% if 'POST' in scopes -%}
+            {% if resultCount >= 1 -%}
+            {{ htmForm_postTimeZone() -}}
+            {% else -%}
+            {{ htmForm_postTimeZone() -}}
+            {% endif -%}
+            {% endif -%}
+            {% if 'DELETE' in scopes -%}
+            {% if resultCount >= 1 -%}
+            {{ htmForm_deleteTimeZone() -}}
+            {% else -%}
+            {% endif -%}
+            {% endif -%}
+            {{ htmForm_putimportTimeZone() -}}
+            {% if 'DELETE' in scopes -%}
+            {% if resultCount >= 1 -%}
+            {{ htmForm_deletefilterTimeZone() -}}
+            {% else -%}
+            {% endif -%}
+            {% endif -%}

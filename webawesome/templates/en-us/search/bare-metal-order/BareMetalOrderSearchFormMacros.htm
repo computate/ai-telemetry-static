@@ -1,3 +1,4 @@
+
                 {% macro inputPkBareMetalOrderPage(classApiMethodMethod, authForWrite=authForWrite, authForRead=authForRead, idPrefix='', idSuffix='', searchRelated=false) -%}
                 {% if 'Page' == classApiMethodMethod -%}
                 <form class="subgrid-2col " id="PageForm_pk">
@@ -31,11 +32,11 @@
 
                   {% if 'Page' == classApiMethodMethod -%}
                 </form>
-                {%- endif %}{{''}}
+                {% endif -%}{{''}}
                 {% endmacro -%}
 
                 {% macro htmPkBareMetalOrderPage(classApiMethodMethod, authForWriteBool=false, authForReadBool=false) -%}
-                {{ inputPkBareMetalOrderPage(classApiMethodMethod=classApiMethodMethod, authForWrite=authForWrite, authForRead=authForRead) }}
+                {{ inputPkBareMetalOrderPage(classApiMethodMethod=classApiMethodMethod, authForWrite=authForWrite, authForRead=authForRead) -}}
                 {% endmacro -%}
                 {% macro inputCreatedBareMetalOrderPage(classApiMethodMethod, authForWrite=authForWrite, authForRead=authForRead, idPrefix='', idSuffix='', searchRelated=false) -%}
                 {% if 'Page' == classApiMethodMethod -%}
@@ -51,7 +52,7 @@
                       data-timeformat="MM/dd/yyyy h:mm a '['VV']'"
                       id="BareMetalOrder_{{classApiMethodMethod}}_created"
                       {% if 'Page' == classApiMethodMethod -%}
-                      value="{%- if "Page" == classApiMethodMethod and result.created is defined %}{{ formatZonedDateTime(result.created, "yyyy-MM-dd'T'HH:mm", defaultLocaleId, defaultZoneId) | e }}{%- endif %}"
+                      value="{% if "Page" == classApiMethodMethod and result.created is defined %}{{ formatZonedDateTime(result.created, "yyyy-MM-dd'T'HH:mm", defaultLocaleId, defaultZoneId) | e }}{% endif %}"
                       {% endif -%}
                       data-pk={{ result.pk | tojson }}
                       data-zone="{{ defaultZoneId }}"
@@ -59,7 +60,7 @@
                   </wa-input>
                   {% if 'Page' == classApiMethodMethod -%}
                 </form>
-                {%- endif %}{{''}}
+                {% endif -%}{{''}}
                 {% endmacro -%}
 
                 {% macro htmCreatedBareMetalOrderPage(classApiMethodMethod, authForWriteBool=false, authForReadBool=false) -%}
@@ -79,7 +80,7 @@
                       data-timeformat="MM/dd/yyyy h:mm a '['VV']'"
                       id="BareMetalOrder_{{classApiMethodMethod}}_modified"
                       {% if 'Page' == classApiMethodMethod -%}
-                      value="{%- if "Page" == classApiMethodMethod and result.modified is defined %}{{ formatZonedDateTime(result.modified, "yyyy-MM-dd'T'HH:mm", defaultLocaleId, defaultZoneId) | e }}{%- endif %}"
+                      value="{% if "Page" == classApiMethodMethod and result.modified is defined %}{{ formatZonedDateTime(result.modified, "yyyy-MM-dd'T'HH:mm", defaultLocaleId, defaultZoneId) | e }}{% endif %}"
                       {% endif -%}
                       data-pk={{ result.pk | tojson }}
                       data-zone="{{ defaultZoneId }}"
@@ -87,7 +88,7 @@
                   </wa-input>
                   {% if 'Page' == classApiMethodMethod -%}
                 </form>
-                {%- endif %}{{''}}
+                {% endif -%}{{''}}
                 {% endmacro -%}
 
                 {% macro htmModifiedBareMetalOrderPage(classApiMethodMethod, authForWriteBool=false, authForReadBool=false) -%}
@@ -113,7 +114,7 @@
                   <wa-checkbox
                       id="BareMetalOrder_{{classApiMethodMethod}}_archived"
                       value="true"
-                      {%- else %}{{''}}
+                      {% else -%}{{''}}
                   <wa-select
                       id="BareMetalOrder_{{classApiMethodMethod}}_archived"
                       {% endif -%}
@@ -145,11 +146,11 @@
                     <wa-option value="true">true</wa-option>
                     <wa-option value="false">false</wa-option>
                   </wa-select>
-                  {%- endif %}{{''}}
-                  {% endif %}{{''}}
+                  {% endif -%}{{''}}
+                  {% endif -%}{{''}}
                   {% if 'Page' == classApiMethodMethod -%}
                 </form>
-                {%- endif %}{{''}}
+                {% endif -%}{{''}}
                 {% endmacro -%}
 
                 {% macro htmArchivedBareMetalOrderPage(classApiMethodMethod, authForWriteBool=false, authForReadBool=false) -%}
@@ -186,11 +187,11 @@
 
                   {% if 'Page' == classApiMethodMethod -%}
                 </form>
-                {%- endif %}{{''}}
+                {% endif -%}{{''}}
                 {% endmacro -%}
 
                 {% macro htmDescriptionBareMetalOrderPage(classApiMethodMethod, authForWriteBool=false, authForReadBool=false) -%}
-                {{ inputDescriptionBareMetalOrderPage(classApiMethodMethod=classApiMethodMethod, authForWrite=authForWrite, authForRead=authForRead) }}
+                {{ inputDescriptionBareMetalOrderPage(classApiMethodMethod=classApiMethodMethod, authForWrite=authForWrite, authForRead=authForRead) -}}
                 {% endmacro -%}
                 {% macro inputNetworkIdBareMetalOrderPage(classApiMethodMethod, authForWrite=authForWrite, authForRead=authForRead, idPrefix='', idSuffix='', searchRelated=false) -%}
                 {% if 'Page' == classApiMethodMethod -%}
@@ -226,7 +227,7 @@
 
                   {% if 'Page' == classApiMethodMethod -%}
                 </form>
-                {%- endif %}{{''}}
+                {% endif -%}{{''}}
                 {% endmacro -%}
 
                 {% macro htmNetworkIdBareMetalOrderPage(classApiMethodMethod, authForWriteBool=false, authForReadBool=false) -%}
@@ -284,11 +285,11 @@
 
                   {% if 'Page' == classApiMethodMethod -%}
                 </form>
-                {%- endif %}{{''}}
+                {% endif -%}{{''}}
                 {% endmacro -%}
 
                 {% macro htmNumberOfFc430BareMetalOrderPage(classApiMethodMethod, authForWriteBool=false, authForReadBool=false, min=0, max=100) -%}
-                {{ inputNumberOfFc430BareMetalOrderPage(classApiMethodMethod=classApiMethodMethod, authForWrite=authForWrite, authForRead=authForRead, min=min, max=max) }}
+                {{ inputNumberOfFc430BareMetalOrderPage(classApiMethodMethod=classApiMethodMethod, authForWrite=authForWrite, authForRead=authForRead, min=min, max=max) -}}
                 {% endmacro -%}
                 {% macro inputNumberOfFc830BareMetalOrderPage(classApiMethodMethod, authForWrite=authForWrite, authForRead=authForRead, idPrefix='', idSuffix='', min=0, max=100, searchRelated=false) -%}
                 {% if 'Page' == classApiMethodMethod -%}
@@ -325,11 +326,11 @@
 
                   {% if 'Page' == classApiMethodMethod -%}
                 </form>
-                {%- endif %}{{''}}
+                {% endif -%}{{''}}
                 {% endmacro -%}
 
                 {% macro htmNumberOfFc830BareMetalOrderPage(classApiMethodMethod, authForWriteBool=false, authForReadBool=false, min=0, max=100) -%}
-                {{ inputNumberOfFc830BareMetalOrderPage(classApiMethodMethod=classApiMethodMethod, authForWrite=authForWrite, authForRead=authForRead, min=min, max=max) }}
+                {{ inputNumberOfFc830BareMetalOrderPage(classApiMethodMethod=classApiMethodMethod, authForWrite=authForWrite, authForRead=authForRead, min=min, max=max) -}}
                 {% endmacro -%}
                 {% macro inputNumberOfR730xdBareMetalOrderPage(classApiMethodMethod, authForWrite=authForWrite, authForRead=authForRead, idPrefix='', idSuffix='', min=0, max=100, searchRelated=false) -%}
                 {% if 'Page' == classApiMethodMethod -%}
@@ -366,11 +367,11 @@
 
                   {% if 'Page' == classApiMethodMethod -%}
                 </form>
-                {%- endif %}{{''}}
+                {% endif -%}{{''}}
                 {% endmacro -%}
 
                 {% macro htmNumberOfR730xdBareMetalOrderPage(classApiMethodMethod, authForWriteBool=false, authForReadBool=false, min=0, max=100) -%}
-                {{ inputNumberOfR730xdBareMetalOrderPage(classApiMethodMethod=classApiMethodMethod, authForWrite=authForWrite, authForRead=authForRead, min=min, max=max) }}
+                {{ inputNumberOfR730xdBareMetalOrderPage(classApiMethodMethod=classApiMethodMethod, authForWrite=authForWrite, authForRead=authForRead, min=min, max=max) -}}
                 {% endmacro -%}
                 {% macro inputNumberOfWhiteboxFlax1BareMetalOrderPage(classApiMethodMethod, authForWrite=authForWrite, authForRead=authForRead, idPrefix='', idSuffix='', min=0, max=100, searchRelated=false) -%}
                 {% if 'Page' == classApiMethodMethod -%}
@@ -407,11 +408,11 @@
 
                   {% if 'Page' == classApiMethodMethod -%}
                 </form>
-                {%- endif %}{{''}}
+                {% endif -%}{{''}}
                 {% endmacro -%}
 
                 {% macro htmNumberOfWhiteboxFlax1BareMetalOrderPage(classApiMethodMethod, authForWriteBool=false, authForReadBool=false, min=0, max=100) -%}
-                {{ inputNumberOfWhiteboxFlax1BareMetalOrderPage(classApiMethodMethod=classApiMethodMethod, authForWrite=authForWrite, authForRead=authForRead, min=min, max=max) }}
+                {{ inputNumberOfWhiteboxFlax1BareMetalOrderPage(classApiMethodMethod=classApiMethodMethod, authForWrite=authForWrite, authForRead=authForRead, min=min, max=max) -}}
                 {% endmacro -%}
                 {% macro inputNumberOfLenovoSd650nv2A100BareMetalOrderPage(classApiMethodMethod, authForWrite=authForWrite, authForRead=authForRead, idPrefix='', idSuffix='', min=0, max=100, searchRelated=false) -%}
                 {% if 'Page' == classApiMethodMethod -%}
@@ -448,11 +449,11 @@
 
                   {% if 'Page' == classApiMethodMethod -%}
                 </form>
-                {%- endif %}{{''}}
+                {% endif -%}{{''}}
                 {% endmacro -%}
 
                 {% macro htmNumberOfLenovoSd650nv2A100BareMetalOrderPage(classApiMethodMethod, authForWriteBool=false, authForReadBool=false, min=0, max=100) -%}
-                {{ inputNumberOfLenovoSd650nv2A100BareMetalOrderPage(classApiMethodMethod=classApiMethodMethod, authForWrite=authForWrite, authForRead=authForRead, min=min, max=max) }}
+                {{ inputNumberOfLenovoSd650nv2A100BareMetalOrderPage(classApiMethodMethod=classApiMethodMethod, authForWrite=authForWrite, authForRead=authForRead, min=min, max=max) -}}
                 {% endmacro -%}
                 {% macro inputNumberOfLenovoSd665nv3H100BareMetalOrderPage(classApiMethodMethod, authForWrite=authForWrite, authForRead=authForRead, idPrefix='', idSuffix='', min=0, max=100, searchRelated=false) -%}
                 {% if 'Page' == classApiMethodMethod -%}
@@ -489,11 +490,11 @@
 
                   {% if 'Page' == classApiMethodMethod -%}
                 </form>
-                {%- endif %}{{''}}
+                {% endif -%}{{''}}
                 {% endmacro -%}
 
                 {% macro htmNumberOfLenovoSd665nv3H100BareMetalOrderPage(classApiMethodMethod, authForWriteBool=false, authForReadBool=false, min=0, max=100) -%}
-                {{ inputNumberOfLenovoSd665nv3H100BareMetalOrderPage(classApiMethodMethod=classApiMethodMethod, authForWrite=authForWrite, authForRead=authForRead, min=min, max=max) }}
+                {{ inputNumberOfLenovoSd665nv3H100BareMetalOrderPage(classApiMethodMethod=classApiMethodMethod, authForWrite=authForWrite, authForRead=authForRead, min=min, max=max) -}}
                 {% endmacro -%}
                 {% macro inputImageBareMetalOrderPage(classApiMethodMethod, authForWrite=authForWrite, authForRead=authForRead, idPrefix='', idSuffix='', searchRelated=false) -%}
                 {% if 'Page' == classApiMethodMethod -%}
@@ -528,11 +529,11 @@
 
                   {% if 'Page' == classApiMethodMethod -%}
                 </form>
-                {%- endif %}{{''}}
+                {% endif -%}{{''}}
                 {% endmacro -%}
 
                 {% macro htmImageBareMetalOrderPage(classApiMethodMethod, authForWriteBool=false, authForReadBool=false) -%}
-                {{ inputImageBareMetalOrderPage(classApiMethodMethod=classApiMethodMethod, authForWrite=authForWrite, authForRead=authForRead) }}
+                {{ inputImageBareMetalOrderPage(classApiMethodMethod=classApiMethodMethod, authForWrite=authForWrite, authForRead=authForRead) -}}
                 {% endmacro -%}
                 {% macro inputSshPublicKeyBareMetalOrderPage(classApiMethodMethod, authForWrite=authForWrite, authForRead=authForRead, idPrefix='', idSuffix='', searchRelated=false) -%}
                 {% if 'Page' == classApiMethodMethod -%}
@@ -565,11 +566,11 @@
 
                   {% if 'Page' == classApiMethodMethod -%}
                 </form>
-                {%- endif %}{{''}}
+                {% endif -%}{{''}}
                 {% endmacro -%}
 
                 {% macro htmSshPublicKeyBareMetalOrderPage(classApiMethodMethod, authForWriteBool=false, authForReadBool=false) -%}
-                {{ inputSshPublicKeyBareMetalOrderPage(classApiMethodMethod=classApiMethodMethod, authForWrite=authForWrite, authForRead=authForRead) }}
+                {{ inputSshPublicKeyBareMetalOrderPage(classApiMethodMethod=classApiMethodMethod, authForWrite=authForWrite, authForRead=authForRead) -}}
                 {% endmacro -%}
                 {% macro inputFloatingIpBareMetalOrderPage(classApiMethodMethod, authForWrite=authForWrite, authForRead=authForRead, idPrefix='', idSuffix='', default=false, searchRelated=false) -%}
                 {% if 'Page' == classApiMethodMethod -%}
@@ -579,7 +580,7 @@
                   <wa-checkbox
                       id="BareMetalOrder_{{classApiMethodMethod}}_floatingIp"
                       value="true"
-                      {%- else %}{{''}}
+                      {% else -%}{{''}}
                   <wa-select
                       value="
 false"
@@ -612,10 +613,10 @@ false"
                     <wa-option value="true">true</wa-option>
                     <wa-option value="false">false</wa-option>
                   </wa-select>
-                  {%- endif %}{{''}}
+                  {% endif -%}{{''}}
                   {% if 'Page' == classApiMethodMethod -%}
                 </form>
-                {%- endif %}{{''}}
+                {% endif -%}{{''}}
                 {% endmacro -%}
 
                 {% macro htmFloatingIpBareMetalOrderPage(classApiMethodMethod, authForWriteBool=false, authForReadBool=false, default=false) -%}
@@ -652,33 +653,33 @@ false"
 
                   {% if 'Page' == classApiMethodMethod -%}
                 </form>
-                {%- endif %}{{''}}
+                {% endif -%}{{''}}
                 {% endmacro -%}
 
                 {% macro htmStatusBareMetalOrderPage(classApiMethodMethod, authForWriteBool=false, authForReadBool=false) -%}
-                {{ inputStatusBareMetalOrderPage(classApiMethodMethod=classApiMethodMethod, authForWrite=authForWrite, authForRead=authForRead) }}
+                {{ inputStatusBareMetalOrderPage(classApiMethodMethod=classApiMethodMethod, authForWrite=authForWrite, authForRead=authForRead) -}}
                 {% endmacro -%}
 
-          {% macro htmFormButton_patchBareMetalOrder() -%}
-          <wa-popup  auto-size="both" placement="top" id="alertButton_patchBareMetalOrder" duration="5000" closable class="wa-header-l ">
-            <wa-button slot="anchor" variant="brand" slot="footer" type="submit"
-                 id="htmFormButton_patchBareMetalOrder"
-                >Modify bare metal order</wa-button>
-            <wa-badge class="alertPopup" id="alertPopupButton_patchBareMetalOrder"></wa-badge>
-          </wa-popup>
-          {% endmacro -%}
+                  {% macro htmFormButton_patchBareMetalOrder() -%}
+                  <wa-popup  auto-size="both" placement="top" id="alertButton_patchBareMetalOrder" duration="5000" closable class="wa-header-l ">
+                    <wa-button slot="anchor" variant="brand" slot="footer" type="submit"
+                         id="htmFormButton_patchBareMetalOrder"
+                        >Modify bare metal order</wa-button>
+                    <wa-badge class="alertPopup" id="alertPopupButton_patchBareMetalOrder"></wa-badge>
+                  </wa-popup>
+                  {% endmacro -%}
 
-        {% macro htmForm_patchBareMetalOrder(idSuffix='', searchRelated=false) -%}
-        <wa-dialog with-header with-footer style="--width: min(64rem, 100vw); " id="patchBareMetalOrderDialog" label="Modify bare metal order">
-          <form id="htmForm_patchBareMetalOrder" class="wa-stack round-row primary-smart-border-radius ">
+            {% macro htmForm_patchBareMetalOrder(idSuffix='', searchRelated=false) -%}
+            <wa-dialog with-header with-footer style="--width: min(64rem, 100vw); " id="patchBareMetalOrderDialog" label="Modify bare metal order">
+              <form id="htmForm_patchBareMetalOrder" class="wa-stack round-row primary-smart-border-radius ">
 
             <wa-details open class="pdf-page-break-after HtmRow HtmRow-3 " id="bare-metal-order-details">
               <div slot="summary">
                 <span>bare metal order details</span>
               </div>
               <div class="grid-with-subgrid-2col ">
-                {{ htmDescriptionBareMetalOrderPage(classApiMethodMethod='PATCH', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) }}
-                {{ htmNetworkIdBareMetalOrderPage(classApiMethodMethod='PATCH', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) }}
+                {{ htmDescriptionBareMetalOrderPage(classApiMethodMethod='PATCH', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) -}}
+                {{ htmNetworkIdBareMetalOrderPage(classApiMethodMethod='PATCH', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) -}}
               </div>
             </wa-details>
 
@@ -688,23 +689,23 @@ false"
               </div>
               <div class="grid-with-subgrid-2col ">
                 {% if resourceClasses | selectattr('name', 'equalto', 'fc430') | list | count -%}
-                {{ htmNumberOfFc430BareMetalOrderPage(classApiMethodMethod='PATCH', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), min=0, max=(resourceClasses | selectattr('name', 'equalto', 'fc430') | list | first).count, idSuffix=idSuffix) }}
-                {%- endif %}
+                {{ htmNumberOfFc430BareMetalOrderPage(classApiMethodMethod='PATCH', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), min=0, max=(resourceClasses | selectattr('name', 'equalto', 'fc430') | list | first).count, idSuffix=idSuffix) -}}
+                {% endif -%}
                 {% if resourceClasses | selectattr('name', 'equalto', 'fc830') | list | count -%}
-                {{ htmNumberOfFc830BareMetalOrderPage(classApiMethodMethod='PATCH', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), min=0, max=(resourceClasses | selectattr('name', 'equalto', 'fc830') | list | first).count, idSuffix=idSuffix) }}
-                {%- endif %}
+                {{ htmNumberOfFc830BareMetalOrderPage(classApiMethodMethod='PATCH', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), min=0, max=(resourceClasses | selectattr('name', 'equalto', 'fc830') | list | first).count, idSuffix=idSuffix) -}}
+                {% endif -%}
                 {% if resourceClasses | selectattr('name', 'equalto', 'r730xd') | list | count -%}
-                {{ htmNumberOfR730xdBareMetalOrderPage(classApiMethodMethod='PATCH', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), min=0, max=(resourceClasses | selectattr('name', 'equalto', 'r730xd') | list | first).count, idSuffix=idSuffix) }}
-                {%- endif %}
+                {{ htmNumberOfR730xdBareMetalOrderPage(classApiMethodMethod='PATCH', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), min=0, max=(resourceClasses | selectattr('name', 'equalto', 'r730xd') | list | first).count, idSuffix=idSuffix) -}}
+                {% endif -%}
                 {% if resourceClasses | selectattr('name', 'equalto', 'whitebox-flax-1') | list | count -%}
-                {{ htmNumberOfWhiteboxFlax1BareMetalOrderPage(classApiMethodMethod='PATCH', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), min=0, max=(resourceClasses | selectattr('name', 'equalto', 'whitebox-flax-1') | list | first).count, idSuffix=idSuffix) }}
-                {%- endif %}
+                {{ htmNumberOfWhiteboxFlax1BareMetalOrderPage(classApiMethodMethod='PATCH', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), min=0, max=(resourceClasses | selectattr('name', 'equalto', 'whitebox-flax-1') | list | first).count, idSuffix=idSuffix) -}}
+                {% endif -%}
                 {% if resourceClasses | selectattr('name', 'equalto', 'lenovo-sd650nv2-a100') | list | count -%}
-                {{ htmNumberOfLenovoSd650nv2A100BareMetalOrderPage(classApiMethodMethod='PATCH', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), min=0, max=(resourceClasses | selectattr('name', 'equalto', 'lenovo-sd650nv2-a100') | list | first).count, idSuffix=idSuffix) }}
-                {%- endif %}
+                {{ htmNumberOfLenovoSd650nv2A100BareMetalOrderPage(classApiMethodMethod='PATCH', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), min=0, max=(resourceClasses | selectattr('name', 'equalto', 'lenovo-sd650nv2-a100') | list | first).count, idSuffix=idSuffix) -}}
+                {% endif -%}
                 {% if resourceClasses | selectattr('name', 'equalto', 'lenovo-sd665nv3-h100') | list | count -%}
-                {{ htmNumberOfLenovoSd665nv3H100BareMetalOrderPage(classApiMethodMethod='PATCH', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), min=0, max=(resourceClasses | selectattr('name', 'equalto', 'lenovo-sd665nv3-h100') | list | first).count, idSuffix=idSuffix) }}
-                {%- endif %}
+                {{ htmNumberOfLenovoSd665nv3H100BareMetalOrderPage(classApiMethodMethod='PATCH', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), min=0, max=(resourceClasses | selectattr('name', 'equalto', 'lenovo-sd665nv3-h100') | list | first).count, idSuffix=idSuffix) -}}
+                {% endif -%}
               </div>
             </wa-details>
 
@@ -713,7 +714,7 @@ false"
                 <span>operating system image</span>
               </div>
               <div class="grid-with-subgrid-2col ">
-                {{ htmImageBareMetalOrderPage(classApiMethodMethod='PATCH', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) }}
+                {{ htmImageBareMetalOrderPage(classApiMethodMethod='PATCH', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) -}}
               </div>
             </wa-details>
 
@@ -722,7 +723,7 @@ false"
                 <span>credentials</span>
               </div>
               <div class="grid-with-subgrid-2col ">
-                {{ htmSshPublicKeyBareMetalOrderPage(classApiMethodMethod='PATCH', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) }}
+                {{ htmSshPublicKeyBareMetalOrderPage(classApiMethodMethod='PATCH', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) -}}
               </div>
             </wa-details>
 
@@ -731,35 +732,35 @@ false"
                 <span>networking</span>
               </div>
               <div class="grid-with-subgrid-2col ">
-                {{ htmFloatingIpBareMetalOrderPage(classApiMethodMethod='PATCH', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), default=false, idSuffix=idSuffix) }}
+                {{ htmFloatingIpBareMetalOrderPage(classApiMethodMethod='PATCH', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), default=false, idSuffix=idSuffix) -}}
               </div>
             </wa-details>
-            {{ htmFormButton_patchBareMetalOrder() }}
-          </form>
-        </wa-dialog>
-        {%- endmacro -%}
+                {{ htmFormButton_patchBareMetalOrder() }}
+              </form>
+            </wa-dialog>
+            {% endmacro -%}
 
-          {% macro htmFormButton_postBareMetalOrder() -%}
-          <wa-popup  auto-size="both" placement="top" id="alertButton_postBareMetalOrder" duration="5000" closable class="wa-header-l ">
-            <wa-button slot="anchor" variant="brand" slot="footer" type="submit"
-                 id="htmFormButton_postBareMetalOrder"
-                >Create a bare metal order</wa-button>
-            <wa-badge class="alertPopup" id="alertPopupButton_postBareMetalOrder"></wa-badge>
-          </wa-popup>
-          {% endmacro -%}
+                  {% macro htmFormButton_postBareMetalOrder() -%}
+                  <wa-popup  auto-size="both" placement="top" id="alertButton_postBareMetalOrder" duration="5000" closable class="wa-header-l ">
+                    <wa-button slot="anchor" variant="brand" slot="footer" type="submit"
+                         id="htmFormButton_postBareMetalOrder"
+                        >Create a bare metal order</wa-button>
+                    <wa-badge class="alertPopup" id="alertPopupButton_postBareMetalOrder"></wa-badge>
+                  </wa-popup>
+                  {% endmacro -%}
 
-        {% macro htmForm_postBareMetalOrder(idSuffix='', searchRelated=false) -%}
-        <wa-dialog with-header with-footer style="--width: min(64rem, 100vw); " id="postBareMetalOrderDialog" label="Create a bare metal order">
-          <form id="htmForm_postBareMetalOrder" class="wa-stack round-row primary-smart-border-radius ">
-            <div>You can override any default values below: </div>
+            {% macro htmForm_postBareMetalOrder(idSuffix='', searchRelated=false) -%}
+            <wa-dialog with-header with-footer style="--width: min(64rem, 100vw); " id="postBareMetalOrderDialog" label="Create a bare metal order">
+              <form id="htmForm_postBareMetalOrder" class="wa-stack round-row primary-smart-border-radius ">
+                <div>You can override any default values below: </div>
 
             <wa-details open class="pdf-page-break-after HtmRow HtmRow-3 " id="bare-metal-order-details">
               <div slot="summary">
                 <span>bare metal order details</span>
               </div>
               <div class="grid-with-subgrid-2col ">
-                {{ htmDescriptionBareMetalOrderPage(classApiMethodMethod='POST', authForWriteBool=("POST" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) }}
-                {{ htmNetworkIdBareMetalOrderPage(classApiMethodMethod='POST', authForWriteBool=("POST" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) }}
+                {{ htmDescriptionBareMetalOrderPage(classApiMethodMethod='POST', authForWriteBool=("POST" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) -}}
+                {{ htmNetworkIdBareMetalOrderPage(classApiMethodMethod='POST', authForWriteBool=("POST" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) -}}
               </div>
             </wa-details>
 
@@ -769,23 +770,23 @@ false"
               </div>
               <div class="grid-with-subgrid-2col ">
                 {% if resourceClasses | selectattr('name', 'equalto', 'fc430') | list | count -%}
-                {{ htmNumberOfFc430BareMetalOrderPage(classApiMethodMethod='POST', authForWriteBool=("POST" in scopes), authForReadBool=("GET" in scopes), min=0, max=(resourceClasses | selectattr('name', 'equalto', 'fc430') | list | first).count, idSuffix=idSuffix) }}
-                {%- endif %}
+                {{ htmNumberOfFc430BareMetalOrderPage(classApiMethodMethod='POST', authForWriteBool=("POST" in scopes), authForReadBool=("GET" in scopes), min=0, max=(resourceClasses | selectattr('name', 'equalto', 'fc430') | list | first).count, idSuffix=idSuffix) -}}
+                {% endif -%}
                 {% if resourceClasses | selectattr('name', 'equalto', 'fc830') | list | count -%}
-                {{ htmNumberOfFc830BareMetalOrderPage(classApiMethodMethod='POST', authForWriteBool=("POST" in scopes), authForReadBool=("GET" in scopes), min=0, max=(resourceClasses | selectattr('name', 'equalto', 'fc830') | list | first).count, idSuffix=idSuffix) }}
-                {%- endif %}
+                {{ htmNumberOfFc830BareMetalOrderPage(classApiMethodMethod='POST', authForWriteBool=("POST" in scopes), authForReadBool=("GET" in scopes), min=0, max=(resourceClasses | selectattr('name', 'equalto', 'fc830') | list | first).count, idSuffix=idSuffix) -}}
+                {% endif -%}
                 {% if resourceClasses | selectattr('name', 'equalto', 'r730xd') | list | count -%}
-                {{ htmNumberOfR730xdBareMetalOrderPage(classApiMethodMethod='POST', authForWriteBool=("POST" in scopes), authForReadBool=("GET" in scopes), min=0, max=(resourceClasses | selectattr('name', 'equalto', 'r730xd') | list | first).count, idSuffix=idSuffix) }}
-                {%- endif %}
+                {{ htmNumberOfR730xdBareMetalOrderPage(classApiMethodMethod='POST', authForWriteBool=("POST" in scopes), authForReadBool=("GET" in scopes), min=0, max=(resourceClasses | selectattr('name', 'equalto', 'r730xd') | list | first).count, idSuffix=idSuffix) -}}
+                {% endif -%}
                 {% if resourceClasses | selectattr('name', 'equalto', 'whitebox-flax-1') | list | count -%}
-                {{ htmNumberOfWhiteboxFlax1BareMetalOrderPage(classApiMethodMethod='POST', authForWriteBool=("POST" in scopes), authForReadBool=("GET" in scopes), min=0, max=(resourceClasses | selectattr('name', 'equalto', 'whitebox-flax-1') | list | first).count, idSuffix=idSuffix) }}
-                {%- endif %}
+                {{ htmNumberOfWhiteboxFlax1BareMetalOrderPage(classApiMethodMethod='POST', authForWriteBool=("POST" in scopes), authForReadBool=("GET" in scopes), min=0, max=(resourceClasses | selectattr('name', 'equalto', 'whitebox-flax-1') | list | first).count, idSuffix=idSuffix) -}}
+                {% endif -%}
                 {% if resourceClasses | selectattr('name', 'equalto', 'lenovo-sd650nv2-a100') | list | count -%}
-                {{ htmNumberOfLenovoSd650nv2A100BareMetalOrderPage(classApiMethodMethod='POST', authForWriteBool=("POST" in scopes), authForReadBool=("GET" in scopes), min=0, max=(resourceClasses | selectattr('name', 'equalto', 'lenovo-sd650nv2-a100') | list | first).count, idSuffix=idSuffix) }}
-                {%- endif %}
+                {{ htmNumberOfLenovoSd650nv2A100BareMetalOrderPage(classApiMethodMethod='POST', authForWriteBool=("POST" in scopes), authForReadBool=("GET" in scopes), min=0, max=(resourceClasses | selectattr('name', 'equalto', 'lenovo-sd650nv2-a100') | list | first).count, idSuffix=idSuffix) -}}
+                {% endif -%}
                 {% if resourceClasses | selectattr('name', 'equalto', 'lenovo-sd665nv3-h100') | list | count -%}
-                {{ htmNumberOfLenovoSd665nv3H100BareMetalOrderPage(classApiMethodMethod='POST', authForWriteBool=("POST" in scopes), authForReadBool=("GET" in scopes), min=0, max=(resourceClasses | selectattr('name', 'equalto', 'lenovo-sd665nv3-h100') | list | first).count, idSuffix=idSuffix) }}
-                {%- endif %}
+                {{ htmNumberOfLenovoSd665nv3H100BareMetalOrderPage(classApiMethodMethod='POST', authForWriteBool=("POST" in scopes), authForReadBool=("GET" in scopes), min=0, max=(resourceClasses | selectattr('name', 'equalto', 'lenovo-sd665nv3-h100') | list | first).count, idSuffix=idSuffix) -}}
+                {% endif -%}
               </div>
             </wa-details>
 
@@ -794,7 +795,7 @@ false"
                 <span>operating system image</span>
               </div>
               <div class="grid-with-subgrid-2col ">
-                {{ htmImageBareMetalOrderPage(classApiMethodMethod='POST', authForWriteBool=("POST" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) }}
+                {{ htmImageBareMetalOrderPage(classApiMethodMethod='POST', authForWriteBool=("POST" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) -}}
               </div>
             </wa-details>
 
@@ -803,7 +804,7 @@ false"
                 <span>credentials</span>
               </div>
               <div class="grid-with-subgrid-2col ">
-                {{ htmSshPublicKeyBareMetalOrderPage(classApiMethodMethod='POST', authForWriteBool=("POST" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) }}
+                {{ htmSshPublicKeyBareMetalOrderPage(classApiMethodMethod='POST', authForWriteBool=("POST" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) -}}
               </div>
             </wa-details>
 
@@ -812,47 +813,47 @@ false"
                 <span>networking</span>
               </div>
               <div class="grid-with-subgrid-2col ">
-                {{ htmFloatingIpBareMetalOrderPage(classApiMethodMethod='POST', authForWriteBool=("POST" in scopes), authForReadBool=("GET" in scopes), default=false, idSuffix=idSuffix) }}
+                {{ htmFloatingIpBareMetalOrderPage(classApiMethodMethod='POST', authForWriteBool=("POST" in scopes), authForReadBool=("GET" in scopes), default=false, idSuffix=idSuffix) -}}
               </div>
             </wa-details>
-            {{ htmFormButton_postBareMetalOrder() }}
-          </form>
-        </wa-dialog>
-        {%- endmacro -%}
+                {{ htmFormButton_postBareMetalOrder() }}
+              </form>
+            </wa-dialog>
+            {% endmacro -%}
 
-          {% macro htmFormButton_deleteBareMetalOrder() -%}
-          <wa-popup  auto-size="both" placement="top" id="alertButton_deleteBareMetalOrder" duration="5000" closable class="wa-header-l ">
-            <wa-button slot="anchor" variant="brand" slot="footer" type="submit"
-                 id="htmFormButton_deleteBareMetalOrder"
-                >Delete bare metal order</wa-button>
-            <wa-badge class="alertPopup" id="alertPopupButton_deleteBareMetalOrder"></wa-badge>
-          </wa-popup>
-          {% endmacro -%}
+                  {% macro htmFormButton_deleteBareMetalOrder() -%}
+                  <wa-popup  auto-size="both" placement="top" id="alertButton_deleteBareMetalOrder" duration="5000" closable class="wa-header-l ">
+                    <wa-button slot="anchor" variant="brand" slot="footer" type="submit"
+                         id="htmFormButton_deleteBareMetalOrder"
+                        >Delete bare metal order</wa-button>
+                    <wa-badge class="alertPopup" id="alertPopupButton_deleteBareMetalOrder"></wa-badge>
+                  </wa-popup>
+                  {% endmacro -%}
 
-        {% macro htmForm_deleteBareMetalOrder(idSuffix='', searchRelated=false) -%}
-        <wa-dialog with-header with-footer style="--width: min(64rem, 100vw); " id="deleteBareMetalOrderDialog" label="Delete bare metal order">
-          <form id="htmForm_deleteBareMetalOrder" class="wa-stack round-row primary-smart-border-radius ">
-            {{ htmFormButton_deleteBareMetalOrder() }}
-          </form>
-        </wa-dialog>
-        {%- endmacro -%}
+            {% macro htmForm_deleteBareMetalOrder(idSuffix='', searchRelated=false) -%}
+            <wa-dialog with-header with-footer style="--width: min(64rem, 100vw); " id="deleteBareMetalOrderDialog" label="Delete bare metal order">
+              <form id="htmForm_deleteBareMetalOrder" class="wa-stack round-row primary-smart-border-radius ">
+                {{ htmFormButton_deleteBareMetalOrder() }}
+              </form>
+            </wa-dialog>
+            {% endmacro -%}
 
-        {% macro htmForm_searchpageBareMetalOrder(idSuffix='', searchRelated=false) -%}
-        <div with-header with-footer style="--width: min(64rem, 100vw); " id="searchpageBareMetalOrderDialog" label="Search bare metal orders">
-          <div id="htmForm_searchpageBareMetalOrder" class="wa-stack round-row primary-smart-border-radius ">
+            {% macro htmForm_searchpageBareMetalOrder(idSuffix='', searchRelated=false) -%}
+            <div with-header with-footer style="--width: min(64rem, 100vw); " id="searchpageBareMetalOrderDialog" label="Search bare metal orders">
+              <div id="htmForm_searchpageBareMetalOrder" class="wa-stack round-row primary-smart-border-radius ">
 
             <wa-details class="{% if CONTENT_TYPE_PDF is defined and CONTENT_TYPE_PDF %}display-none {% endif %}{% if CONTENT_TYPE_PDF is defined and CONTENT_TYPE_PDF %}display-none {% endif %}HtmRow HtmRow-1 " id="primary-key-id-created-modified-archive-details">
               <div slot="summary">
                 <span>primary key, ID, created, modified, archive details</span>
               </div>
               <div class="grid-with-subgrid-2col ">
-                {{ htmPkBareMetalOrderPage(classApiMethodMethod='Page', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) }}
-                {{ htmCreatedBareMetalOrderPage(classApiMethodMethod='Page', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) }}
-                {{ htmModifiedBareMetalOrderPage(classApiMethodMethod='Page', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) }}
+                {{ htmPkBareMetalOrderPage(classApiMethodMethod='Page', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) -}}
+                {{ htmCreatedBareMetalOrderPage(classApiMethodMethod='Page', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) -}}
+                {{ htmModifiedBareMetalOrderPage(classApiMethodMethod='Page', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) -}}
               </div>
 
               <div class="grid-with-subgrid-2col ">
-                {{ htmArchivedBareMetalOrderPage(classApiMethodMethod='Page', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) }}
+                {{ htmArchivedBareMetalOrderPage(classApiMethodMethod='Page', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) -}}
               </div>
             </wa-details>
 
@@ -861,8 +862,8 @@ false"
                 <span>bare metal order details</span>
               </div>
               <div class="grid-with-subgrid-2col ">
-                {{ htmDescriptionBareMetalOrderPage(classApiMethodMethod='Page', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) }}
-                {{ htmNetworkIdBareMetalOrderPage(classApiMethodMethod='Page', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) }}
+                {{ htmDescriptionBareMetalOrderPage(classApiMethodMethod='Page', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) -}}
+                {{ htmNetworkIdBareMetalOrderPage(classApiMethodMethod='Page', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) -}}
               </div>
             </wa-details>
 
@@ -872,23 +873,23 @@ false"
               </div>
               <div class="grid-with-subgrid-2col ">
                 {% if resourceClasses | selectattr('name', 'equalto', 'fc430') | list | count -%}
-                {{ htmNumberOfFc430BareMetalOrderPage(classApiMethodMethod='Page', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), min=0, max=(resourceClasses | selectattr('name', 'equalto', 'fc430') | list | first).count, idSuffix=idSuffix) }}
-                {%- endif %}
+                {{ htmNumberOfFc430BareMetalOrderPage(classApiMethodMethod='Page', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), min=0, max=(resourceClasses | selectattr('name', 'equalto', 'fc430') | list | first).count, idSuffix=idSuffix) -}}
+                {% endif -%}
                 {% if resourceClasses | selectattr('name', 'equalto', 'fc830') | list | count -%}
-                {{ htmNumberOfFc830BareMetalOrderPage(classApiMethodMethod='Page', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), min=0, max=(resourceClasses | selectattr('name', 'equalto', 'fc830') | list | first).count, idSuffix=idSuffix) }}
-                {%- endif %}
+                {{ htmNumberOfFc830BareMetalOrderPage(classApiMethodMethod='Page', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), min=0, max=(resourceClasses | selectattr('name', 'equalto', 'fc830') | list | first).count, idSuffix=idSuffix) -}}
+                {% endif -%}
                 {% if resourceClasses | selectattr('name', 'equalto', 'r730xd') | list | count -%}
-                {{ htmNumberOfR730xdBareMetalOrderPage(classApiMethodMethod='Page', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), min=0, max=(resourceClasses | selectattr('name', 'equalto', 'r730xd') | list | first).count, idSuffix=idSuffix) }}
-                {%- endif %}
+                {{ htmNumberOfR730xdBareMetalOrderPage(classApiMethodMethod='Page', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), min=0, max=(resourceClasses | selectattr('name', 'equalto', 'r730xd') | list | first).count, idSuffix=idSuffix) -}}
+                {% endif -%}
                 {% if resourceClasses | selectattr('name', 'equalto', 'whitebox-flax-1') | list | count -%}
-                {{ htmNumberOfWhiteboxFlax1BareMetalOrderPage(classApiMethodMethod='Page', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), min=0, max=(resourceClasses | selectattr('name', 'equalto', 'whitebox-flax-1') | list | first).count, idSuffix=idSuffix) }}
-                {%- endif %}
+                {{ htmNumberOfWhiteboxFlax1BareMetalOrderPage(classApiMethodMethod='Page', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), min=0, max=(resourceClasses | selectattr('name', 'equalto', 'whitebox-flax-1') | list | first).count, idSuffix=idSuffix) -}}
+                {% endif -%}
                 {% if resourceClasses | selectattr('name', 'equalto', 'lenovo-sd650nv2-a100') | list | count -%}
-                {{ htmNumberOfLenovoSd650nv2A100BareMetalOrderPage(classApiMethodMethod='Page', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), min=0, max=(resourceClasses | selectattr('name', 'equalto', 'lenovo-sd650nv2-a100') | list | first).count, idSuffix=idSuffix) }}
-                {%- endif %}
+                {{ htmNumberOfLenovoSd650nv2A100BareMetalOrderPage(classApiMethodMethod='Page', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), min=0, max=(resourceClasses | selectattr('name', 'equalto', 'lenovo-sd650nv2-a100') | list | first).count, idSuffix=idSuffix) -}}
+                {% endif -%}
                 {% if resourceClasses | selectattr('name', 'equalto', 'lenovo-sd665nv3-h100') | list | count -%}
-                {{ htmNumberOfLenovoSd665nv3H100BareMetalOrderPage(classApiMethodMethod='Page', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), min=0, max=(resourceClasses | selectattr('name', 'equalto', 'lenovo-sd665nv3-h100') | list | first).count, idSuffix=idSuffix) }}
-                {%- endif %}
+                {{ htmNumberOfLenovoSd665nv3H100BareMetalOrderPage(classApiMethodMethod='Page', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), min=0, max=(resourceClasses | selectattr('name', 'equalto', 'lenovo-sd665nv3-h100') | list | first).count, idSuffix=idSuffix) -}}
+                {% endif -%}
               </div>
             </wa-details>
 
@@ -897,7 +898,7 @@ false"
                 <span>operating system image</span>
               </div>
               <div class="grid-with-subgrid-2col ">
-                {{ htmImageBareMetalOrderPage(classApiMethodMethod='Page', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) }}
+                {{ htmImageBareMetalOrderPage(classApiMethodMethod='Page', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) -}}
               </div>
             </wa-details>
 
@@ -906,7 +907,7 @@ false"
                 <span>credentials</span>
               </div>
               <div class="grid-with-subgrid-2col ">
-                {{ htmSshPublicKeyBareMetalOrderPage(classApiMethodMethod='Page', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) }}
+                {{ htmSshPublicKeyBareMetalOrderPage(classApiMethodMethod='Page', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) -}}
               </div>
             </wa-details>
 
@@ -915,7 +916,7 @@ false"
                 <span>networking</span>
               </div>
               <div class="grid-with-subgrid-2col ">
-                {{ htmFloatingIpBareMetalOrderPage(classApiMethodMethod='Page', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), default=false, idSuffix=idSuffix) }}
+                {{ htmFloatingIpBareMetalOrderPage(classApiMethodMethod='Page', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), default=false, idSuffix=idSuffix) -}}
               </div>
             </wa-details>
 
@@ -924,26 +925,26 @@ false"
                 <span>status</span>
               </div>
               <div class="grid-with-subgrid-2col ">
-                {{ htmStatusBareMetalOrderPage(classApiMethodMethod='Page', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) }}
+                {{ htmStatusBareMetalOrderPage(classApiMethodMethod='Page', authForWriteBool=("PATCH" in scopes), authForReadBool=("GET" in scopes), idSuffix=idSuffix) -}}
               </div>
             </wa-details>
-          </div>
-        </div>
-        {%- endmacro -%}
+              </div>
+            </div>
+            {% endmacro -%}
 
-          {% macro htmFormButton_deletefilterBareMetalOrder() -%}
-          <wa-popup  auto-size="both" placement="top" id="alertButton_deletefilterBareMetalOrder" duration="5000" closable class="wa-header-l ">
-            <wa-button slot="anchor" variant="brand" slot="footer" type="submit"
-                 id="htmFormButton_deletefilterBareMetalOrder"
-                >Delete bare metal order</wa-button>
-            <wa-badge class="alertPopup" id="alertPopupButton_deletefilterBareMetalOrder"></wa-badge>
-          </wa-popup>
-          {% endmacro -%}
+                  {% macro htmFormButton_deletefilterBareMetalOrder() -%}
+                  <wa-popup  auto-size="both" placement="top" id="alertButton_deletefilterBareMetalOrder" duration="5000" closable class="wa-header-l ">
+                    <wa-button slot="anchor" variant="brand" slot="footer" type="submit"
+                         id="htmFormButton_deletefilterBareMetalOrder"
+                        >Delete bare metal order</wa-button>
+                    <wa-badge class="alertPopup" id="alertPopupButton_deletefilterBareMetalOrder"></wa-badge>
+                  </wa-popup>
+                  {% endmacro -%}
 
-        {% macro htmForm_deletefilterBareMetalOrder(idSuffix='', searchRelated=false) -%}
-        <wa-dialog with-header with-footer style="--width: min(64rem, 100vw); " id="deletefilterBareMetalOrderDialog" label="Delete bare metal order">
-          <form id="htmForm_deletefilterBareMetalOrder" class="wa-stack round-row primary-smart-border-radius ">
-            {{ htmFormButton_deletefilterBareMetalOrder() }}
-          </form>
-        </wa-dialog>
-        {%- endmacro -%}
+            {% macro htmForm_deletefilterBareMetalOrder(idSuffix='', searchRelated=false) -%}
+            <wa-dialog with-header with-footer style="--width: min(64rem, 100vw); " id="deletefilterBareMetalOrderDialog" label="Delete bare metal order">
+              <form id="htmForm_deletefilterBareMetalOrder" class="wa-stack round-row primary-smart-border-radius ">
+                {{ htmFormButton_deletefilterBareMetalOrder() }}
+              </form>
+            </wa-dialog>
+            {% endmacro -%}

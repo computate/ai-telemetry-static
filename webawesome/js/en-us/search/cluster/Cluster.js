@@ -84,6 +84,7 @@ async function websocketClusterInner(apiRequest) {
       var inputArchived = null;
       var inputStatusStorage = null;
       var inputStatusNodes = null;
+      var inputStatusRetired = null;
       var inputHubId = null;
       var inputClusterName = null;
       var inputHubCluster = null;
@@ -93,6 +94,7 @@ async function websocketClusterInner(apiRequest) {
       var inputLocation = null;
       var inputNodesReadyTotal = null;
       var inputNodesNotReadyTotal = null;
+      var inputRetired = null;
       var inputAiNodesTotal = null;
       var inputGpuDevicesTotal = null;
       var inputVmsTotal = null;
@@ -140,6 +142,8 @@ async function websocketClusterInner(apiRequest) {
         inputStatusStorage = $response.querySelector('.Cluster_Page_statusStorage');
       if(vars.includes('statusNodes'))
         inputStatusNodes = $response.querySelector('.Cluster_Page_statusNodes');
+      if(vars.includes('statusRetired'))
+        inputStatusRetired = $response.querySelector('.Cluster_Page_statusRetired');
       if(vars.includes('hubId'))
         inputHubId = $response.querySelector('.Cluster_Page_hubId');
       if(vars.includes('clusterName'))
@@ -158,6 +162,8 @@ async function websocketClusterInner(apiRequest) {
         inputNodesReadyTotal = $response.querySelector('.Cluster_Page_nodesReadyTotal');
       if(vars.includes('nodesNotReadyTotal'))
         inputNodesNotReadyTotal = $response.querySelector('.Cluster_Page_nodesNotReadyTotal');
+      if(vars.includes('retired'))
+        inputRetired = $response.querySelector('.Cluster_Page_retired');
       if(vars.includes('aiNodesTotal'))
         inputAiNodesTotal = $response.querySelector('.Cluster_Page_aiNodesTotal');
       if(vars.includes('gpuDevicesTotal'))
@@ -310,6 +316,17 @@ async function websocketClusterInner(apiRequest) {
         addGlow(document.querySelector('.Cluster_Page_statusNodes'));
       }
 
+      if(inputStatusRetired) {
+        document.querySelectorAll('.Cluster_Page_statusRetired').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          item.replaceWith(inputStatusRetired);
+        });
+        addGlow(document.querySelector('.Cluster_Page_statusRetired'));
+      }
+
       if(inputHubId) {
         document.querySelectorAll('.Cluster_Page_hubId').forEach((item, index) => {
           if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
@@ -434,6 +451,20 @@ async function websocketClusterInner(apiRequest) {
             item.textContent = inputNodesNotReadyTotal.textContent;
         });
         addGlow(document.querySelector('.Cluster_Page_nodesNotReadyTotal'));
+      }
+
+      if(inputRetired) {
+        document.querySelectorAll('.Cluster_Page_retired').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputRetired.getAttribute('value');
+          else
+            item.textContent = inputRetired.textContent;
+        });
+        addGlow(document.querySelector('.Cluster_Page_retired'));
       }
 
       if(inputAiNodesTotal) {
@@ -1019,6 +1050,7 @@ async function pageGraphCluster() {
 
     // Graph Location
     window.mapLayers = {};
+
     window.bounds = null;
     if(window.listClusterPage.filter(o => o.location)) {
       const coordinates = window.listClusterPage.filter(o => o.location).map((c) => {
@@ -1059,14 +1091,13 @@ async function pageGraphCluster() {
         window.threeDManager = new window.ThreeDManager();
         await window.threeDManager.init();
         window.mapCluster.on('remove', () => window.threeDManager.destroy());
-
-        const layer = window.threeDManager.createLayer();
-        window.mapCluster.addLayer(layer);
+        window.mapCluster.setProjection({ type: 'globe' });
 
         await pageGraphCluster();
       });
     } else if(window.mapCluster) {
-      window.listClusterPage.forEach((result, index) => {
+      await Promise.all(
+      window.listClusterPage.map(async (result, index) => {
         if(result.location) {
           var shapes = [];
           if(Array.isArray(result.location))
@@ -1083,18 +1114,20 @@ async function pageGraphCluster() {
             });
           });
           const featureCollection = { type: 'FeatureCollection', features: features };
-          const sourceId = result.clusterResource;
+
+          // 2D
+    const layer2dId = result.clusterResource + '_2D';
           const paint = jsStyleCluster(features[0]);
-          if(window.mapCluster.getSource(sourceId)) {
-            window.mapCluster.getSource(sourceId).setData(featureCollection);
+          if(window.mapCluster.getSource(layer2dId)) {
+            window.mapCluster.getSource(layer2dId).setData(featureCollection);
           } else {
-            window.mapCluster.addSource(sourceId, {
+            window.mapCluster.addSource(layer2dId, {
               type: 'geojson'
               , data: featureCollection
             });
-            window.mapCluster.addLayer({ id: sourceId, type: 'circle', source: sourceId, paint: paint});
+            window.mapCluster.addLayer({ id: layer2dId, type: 'circle', source: layer2dId, paint: paint});
           }
-          window.mapCluster.on('contextmenu', sourceId, (e) => {
+          window.mapCluster.on('contextmenu', layer2dId, (e) => {
             e.preventDefault();
             if(window.pointMenuPopup)
               window.pointMenuPopup.remove();
@@ -1121,22 +1154,23 @@ async function pageGraphCluster() {
                 .setLngLat(coordinates)
                 .setDOMContent(menu)
                 .addTo(window.mapCluster);
-        if(event.layerType == 'marker') {
-          contextmenuItems.push({
-            text: 'Set location of ' + result.objectTitle
-            , callback: function(event2) {
+            if(event.layerType == 'marker') {
+              contextmenuItems.push({
+                text: 'Set location of ' + result.objectTitle
+                , callback: function(event2) {
+                }
+              });
             }
           });
-        }
-          });
-          window.mapCluster.on('mouseenter', sourceId, () => {
+          window.mapCluster.on('mouseenter', layer2dId, () => {
             window.mapCluster.getCanvas().style.cursor = 'pointer';
           });
-          window.mapCluster.on('mouseleave', sourceId, () => {
+          window.mapCluster.on('mouseleave', layer2dId, () => {
             window.mapCluster.getCanvas().style.cursor = '';
           });
         }
-      });
+      }));
+      window.mapCluster.triggerRepaint();
     }
   }
 }
@@ -1216,6 +1250,10 @@ function searchClusterFilters($formFilters) {
     if(filterStatusNodes != null && filterStatusNodes !== '')
       filters.push({ name: 'fq', value: 'statusNodes:' + filterStatusNodes });
 
+    var filterStatusRetired = $formFilters.querySelector('.valueStatusRetired')?.value;
+    if(filterStatusRetired != null && filterStatusRetired !== '')
+      filters.push({ name: 'fq', value: 'statusRetired:' + filterStatusRetired });
+
     var filterHubId = $formFilters.querySelector('.valueHubId')?.value;
     if(filterHubId != null && filterHubId !== '')
       filters.push({ name: 'fq', value: 'hubId:' + filterHubId });
@@ -1257,6 +1295,16 @@ function searchClusterFilters($formFilters) {
     var filterNodesNotReadyTotal = $formFilters.querySelector('.valueNodesNotReadyTotal')?.value;
     if(filterNodesNotReadyTotal != null && filterNodesNotReadyTotal !== '')
       filters.push({ name: 'fq', value: 'nodesNotReadyTotal:' + filterNodesNotReadyTotal });
+
+    var $filterRetiredCheckbox = $formFilters.querySelector('input.valueRetired[type = "checkbox"]');
+    var $filterRetiredSelect = $formFilters.querySelector('select.valueRetired');
+    var filterRetired = $filterRetiredSelect.length ? $filterRetiredSelect.value : $filterRetiredCheckbox.checked;
+    var filterRetiredSelectVal = $formFilters.querySelector('select.filterRetired')?.value;
+    var filterRetired = null;
+    if(filterRetiredSelectVal !== '')
+      filterRetired = filterRetiredSelectVal == 'true';
+    if(filterRetired != null && filterRetired === true)
+      filters.push({ name: 'fq', value: 'retired:' + filterRetired });
 
     var filterAiNodesTotal = $formFilters.querySelector('.valueAiNodesTotal')?.value;
     if(filterAiNodesTotal != null && filterAiNodesTotal !== '')
@@ -1607,6 +1655,18 @@ async function patchCluster($formFilters, $formValues, target, clusterResource, 
   if(removeStatusNodes != null && removeStatusNodes !== '')
     vals['removeStatusNodes'] = removeStatusNodes;
 
+  var valueStatusRetired = $formValues.querySelector('.valueStatusRetired')?.value;
+  var removeStatusRetired = $formValues.querySelector('.removeStatusRetired')?.value === 'true';
+  var setStatusRetired = removeStatusRetired ? null : $formValues.querySelector('.setStatusRetired')?.value;
+  var addStatusRetired = $formValues.querySelector('.addStatusRetired')?.value;
+  if(removeStatusRetired || setStatusRetired != null && setStatusRetired !== '')
+    vals['setStatusRetired'] = setStatusRetired;
+  if(addStatusRetired != null && addStatusRetired !== '')
+    vals['addStatusRetired'] = addStatusRetired;
+  var removeStatusRetired = $formValues.querySelector('.removeStatusRetired')?.value;
+  if(removeStatusRetired != null && removeStatusRetired !== '')
+    vals['removeStatusRetired'] = removeStatusRetired;
+
   var valueHubId = $formValues.querySelector('.valueHubId')?.value;
   var removeHubId = $formValues.querySelector('.removeHubId')?.value === 'true';
   var setHubId = removeHubId ? null : $formValues.querySelector('.setHubId')?.value;
@@ -1721,6 +1781,25 @@ async function patchCluster($formFilters, $formValues, target, clusterResource, 
   var removeNodesNotReadyTotal = $formValues.querySelector('.removeNodesNotReadyTotal')?.value;
   if(removeNodesNotReadyTotal != null && removeNodesNotReadyTotal !== '')
     vals['removeNodesNotReadyTotal'] = removeNodesNotReadyTotal;
+
+  var valueRetired = $formValues.querySelector('.valueRetired')?.value;
+  var removeRetired = $formValues.querySelector('.removeRetired')?.value === 'true';
+  if(valueRetired != null)
+    valueRetired = valueRetired === 'true';
+  var valueRetiredSelectVal = $formValues.querySelector('select.setRetired')?.value;
+  if(valueRetiredSelectVal != null)
+    valueRetiredSelectVal = valueRetiredSelectVal === 'true';
+  if(valueRetiredSelectVal != null && valueRetiredSelectVal !== '')
+    valueRetired = valueRetiredSelectVal == 'true';
+  var setRetired = removeRetired ? null : valueRetired;
+  var addRetired = $formValues.querySelector('.addRetired')?.checked;
+  if(removeRetired || setRetired != null && setRetired !== '')
+    vals['setRetired'] = setRetired;
+  if(addRetired != null && addRetired !== '')
+    vals['addRetired'] = addRetired;
+  var removeRetired = $formValues.querySelector('.removeRetired')?.checked;
+  if(removeRetired != null && removeRetired !== '')
+    vals['removeRetired'] = removeRetired;
 
   var valueAiNodesTotal = $formValues.querySelector('.valueAiNodesTotal')?.value;
   var removeAiNodesTotal = $formValues.querySelector('.removeAiNodesTotal')?.value === 'true';
@@ -2028,6 +2107,10 @@ function patchClusterFilters($formFilters) {
     if(filterStatusNodes != null && filterStatusNodes !== '')
       filters.push({ name: 'fq', value: 'statusNodes:' + filterStatusNodes });
 
+    var filterStatusRetired = $formFilters.querySelector('.valueStatusRetired')?.value;
+    if(filterStatusRetired != null && filterStatusRetired !== '')
+      filters.push({ name: 'fq', value: 'statusRetired:' + filterStatusRetired });
+
     var filterHubId = $formFilters.querySelector('.valueHubId')?.value;
     if(filterHubId != null && filterHubId !== '')
       filters.push({ name: 'fq', value: 'hubId:' + filterHubId });
@@ -2069,6 +2152,16 @@ function patchClusterFilters($formFilters) {
     var filterNodesNotReadyTotal = $formFilters.querySelector('.valueNodesNotReadyTotal')?.value;
     if(filterNodesNotReadyTotal != null && filterNodesNotReadyTotal !== '')
       filters.push({ name: 'fq', value: 'nodesNotReadyTotal:' + filterNodesNotReadyTotal });
+
+    var $filterRetiredCheckbox = $formFilters.querySelector('input.valueRetired[type = "checkbox"]');
+    var $filterRetiredSelect = $formFilters.querySelector('select.valueRetired');
+    var filterRetired = $filterRetiredSelect.length ? $filterRetiredSelect.value : $filterRetiredCheckbox.checked;
+    var filterRetiredSelectVal = $formFilters.querySelector('select.filterRetired')?.value;
+    var filterRetired = null;
+    if(filterRetiredSelectVal !== '')
+      filterRetired = filterRetiredSelectVal == 'true';
+    if(filterRetired != null && filterRetired === true)
+      filters.push({ name: 'fq', value: 'retired:' + filterRetired });
 
     var filterAiNodesTotal = $formFilters.querySelector('.valueAiNodesTotal')?.value;
     if(filterAiNodesTotal != null && filterAiNodesTotal !== '')
@@ -2292,6 +2385,10 @@ async function postCluster($formValues, target, success, error) {
   if(valueStatusNodes != null && valueStatusNodes !== '')
     vals['statusNodes'] = valueStatusNodes;
 
+  var valueStatusRetired = $formValues.querySelector('.valueStatusRetired')?.value;
+  if(valueStatusRetired != null && valueStatusRetired !== '')
+    vals['statusRetired'] = valueStatusRetired;
+
   var valueHubId = $formValues.querySelector('.valueHubId')?.value;
   if(valueHubId != null && valueHubId !== '')
     vals['hubId'] = valueHubId;
@@ -2327,6 +2424,10 @@ async function postCluster($formValues, target, success, error) {
   var valueNodesNotReadyTotal = $formValues.querySelector('.valueNodesNotReadyTotal')?.value;
   if(valueNodesNotReadyTotal != null && valueNodesNotReadyTotal !== '')
     vals['nodesNotReadyTotal'] = valueNodesNotReadyTotal;
+
+  var valueRetired = $formValues.querySelector('.valueRetired')?.value;
+  if(valueRetired != null && valueRetired !== '')
+    vals['retired'] = valueRetired == 'true';
 
   var valueAiNodesTotal = $formValues.querySelector('.valueAiNodesTotal')?.value;
   if(valueAiNodesTotal != null && valueAiNodesTotal !== '')
@@ -2615,6 +2716,10 @@ function deletefilterClusterFilters($formFilters) {
     if(filterStatusNodes != null && filterStatusNodes !== '')
       filters.push({ name: 'fq', value: 'statusNodes:' + filterStatusNodes });
 
+    var filterStatusRetired = $formFilters.querySelector('.valueStatusRetired')?.value;
+    if(filterStatusRetired != null && filterStatusRetired !== '')
+      filters.push({ name: 'fq', value: 'statusRetired:' + filterStatusRetired });
+
     var filterHubId = $formFilters.querySelector('.valueHubId')?.value;
     if(filterHubId != null && filterHubId !== '')
       filters.push({ name: 'fq', value: 'hubId:' + filterHubId });
@@ -2656,6 +2761,16 @@ function deletefilterClusterFilters($formFilters) {
     var filterNodesNotReadyTotal = $formFilters.querySelector('.valueNodesNotReadyTotal')?.value;
     if(filterNodesNotReadyTotal != null && filterNodesNotReadyTotal !== '')
       filters.push({ name: 'fq', value: 'nodesNotReadyTotal:' + filterNodesNotReadyTotal });
+
+    var $filterRetiredCheckbox = $formFilters.querySelector('input.valueRetired[type = "checkbox"]');
+    var $filterRetiredSelect = $formFilters.querySelector('select.valueRetired');
+    var filterRetired = $filterRetiredSelect.length ? $filterRetiredSelect.value : $filterRetiredCheckbox.checked;
+    var filterRetiredSelectVal = $formFilters.querySelector('select.filterRetired')?.value;
+    var filterRetired = null;
+    if(filterRetiredSelectVal !== '')
+      filterRetired = filterRetiredSelectVal == 'true';
+    if(filterRetired != null && filterRetired === true)
+      filters.push({ name: 'fq', value: 'retired:' + filterRetired });
 
     var filterAiNodesTotal = $formFilters.querySelector('.valueAiNodesTotal')?.value;
     if(filterAiNodesTotal != null && filterAiNodesTotal !== '')

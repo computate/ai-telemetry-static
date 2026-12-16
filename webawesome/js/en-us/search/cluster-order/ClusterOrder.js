@@ -150,7 +150,7 @@ async function websocketClusterOrderInner(apiRequest) {
         inputSolrId = $response.querySelector('.ClusterOrder_Page_solrId');
 
       window.result = JSON.parse($response.querySelector('.pageForm .result')?.value);
-      window.listClusterOrder = JSON.parse($response.querySelector('.pageForm .listClusterOrder')?.value);
+      window.listClusterOrderPage = JSON.parse($response.querySelector('.pageForm .listClusterOrder')?.value);
       jsWebsocketClusterOrder(id, vars, $response);
 
 

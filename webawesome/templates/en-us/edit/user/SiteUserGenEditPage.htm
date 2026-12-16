@@ -1,61 +1,61 @@
 {% extends "en-us/PageLayout.htm" %}
-{%- block htmTitlePageLayout %}
-{%- block htmTitleSiteUserPage %}
-    <title>{{ result.objectTitle }}</title>
-{%- endblock htmTitleSiteUserPage %}
-{%- endblock htmTitlePageLayout %}
+    {% block htmTitlePageLayout -%}
+    {% block htmTitleSiteUserPage -%}
+    <title>{{ result.objectTitle -}}</title>
+    {% endblock htmTitleSiteUserPage -%}
+    {% endblock htmTitlePageLayout -%}
 
-{%- block htmStylesPageLayout %}
-{{ super() }}
+    {% block htmStylesPageLayout -%}
+    {{ super() -}}
     <link rel="stylesheet" href="{{ staticBaseUrl }}/css/en-us/search/user/SiteUser.css"/>
-{%- block htmStylesSiteUserPage %}
-{%- endblock htmStylesSiteUserPage %}
-{%- endblock htmStylesPageLayout %}
+    {% block htmStylesSiteUserPage -%}
+    {% endblock htmStylesSiteUserPage -%}
+    {% endblock htmStylesPageLayout -%}
 
-{%- block htmStylePageLayout %}
+    {% block htmStylePageLayout -%}
       :root {
-        --site-results-number-of-columns: 2;
+        --site-results-number-of-columns: 10;
       }
-{{ super() }}
-{%- block htmStyleSiteUserPage %}
-{%- endblock htmStyleSiteUserPage %}
-{%- endblock htmStylePageLayout %}
+    {{ super() -}}
+    {% block htmStyleSiteUserPage -%}
+    {% endblock htmStyleSiteUserPage -%}
+    {% endblock htmStylePageLayout -%}
 
-{%- block htmScriptsPageLayout %}
-{{ super() }}
-{%- block htmScriptsSiteUserPage %}
+    {% block htmScriptsPageLayout -%}
+    {{ super() -}}
+    {% block htmScriptsSiteUserPage -%}
     <script src="{{staticBaseUrl}}/js/en-us/search/user/SiteUser.js"></script>
     <script type="module" src="{{staticBaseUrl}}/js/en-us/search/user/SiteUserSearchPage.js"></script>
     <script type="module" src="{{staticBaseUrl}}/js/en-us/search/user/SiteUserEditPage.js"></script>
-{%- endblock htmScriptsSiteUserPage %}
-{%- endblock htmScriptsPageLayout %}
+    {% endblock htmScriptsSiteUserPage -%}
+    {% endblock htmScriptsPageLayout -%}
 
-{%- block htmScriptPageLayout %}
-{%- block htmScriptSiteUserPage %}
+    {% block htmScriptPageLayout -%}
+    {% block htmScriptSiteUserPage -%}
     <script>
 
       function jsWebsocketSiteUser(userId, vars, $response) {
-{%- block jsWebsocketSiteUserPage %}{%- endblock %}
+        {% block jsWebsocketSiteUserPage %}{% endblock -%}
       }
 
       function jsTooltipSiteUser(e, feature) {
-{%- block jsTooltipSiteUserPage %}{%- endblock %}
+        {% block jsTooltipSiteUserPage %}{% endblock -%}
       }
 
       function htmTooltipSiteUser(feature, layer) {
-        return `{%- block htmTooltipSiteUserPage %}
+        return `{% block htmTooltipSiteUserPage %}
 <h3><i class="{{ classIconCssClasses }}  "></i><a href="${quoteattr(feature.properties.editPage)}">${feature.properties.objectTitle}</a></h3>
-{%- endblock htmTooltipSiteUserPage %}`;
+        {% endblock htmTooltipSiteUserPage -%}{{''}}`;
       }
 
       function facetChangeSiteUserSuccess(e) {
         var l = e.querySelector('.pageForm .listSiteUser')?.value;
         if(l)
-          window.listSiteUser = JSON.parse(l);
-{% block facetChangeSiteUserSuccess %}{%- endblock facetSiteUserSuccess %}
+          window.listSiteUserPage = JSON.parse(l);
+        {% block facetChangeSiteUserSuccess %}{% endblock facetSiteUserSuccess -%}{{''}}
       }
       function facetChangeSiteUserError(e) {
-{% block facetChangeSiteUserError %}{%- endblock facetSiteUserError %}
+        {% block facetChangeSiteUserError %}{% endblock facetSiteUserError %}{{''}}
       }
 
       function facetSimpleRangeSiteUserSuccess(e) {
@@ -72,7 +72,7 @@
 {% block facetRangeTimeZoneSiteUserSuccess %}      facetChangeSiteUserSuccess(e);{% endblock facetRangeTimeZoneSiteUserSuccess %}
       }
       function facetRangeTimeZoneSiteUserError(e) {
-{% block facetRangeTimeZoneSiteUserError %}      facetChangeSiteUserError(e);{%- endblock facetRangeTimeZoneSiteUserError %}
+{% block facetRangeTimeZoneSiteUserError %}      facetChangeSiteUserError(e);{% endblock facetRangeTimeZoneSiteUserError %}
       }
       function facetRangeTimeZoneSiteUser(e) {
         facetRangeTimeZone(e, facetRangeTimeZoneSiteUserSuccess, facetRangeTimeZoneSiteUserError);
@@ -82,7 +82,7 @@
 {% block facetRangeGapChangeSiteUserSuccess %}      facetChangeSiteUserSuccess(e);{% endblock facetRangeGapChangeSiteUserSuccess %}
       }
       function facetRangeGapChangeSiteUserError(e) {
-{% block facetRangeGapChangeSiteUserError %}      facetChangeSiteUserError(e);{%- endblock facetRangeGapChangeSiteUserError %}
+{% block facetRangeGapChangeSiteUserError %}      facetChangeSiteUserError(e);{% endblock facetRangeGapChangeSiteUserError %}
       }
       function facetRangeGapChangeSiteUser(classSimpleName, event) {
         facetRangeGapChange(classSimpleName, event, facetRangeGapChangeSiteUserSuccess, facetRangeGapChangeSiteUserError);
@@ -92,7 +92,7 @@
 {% block facetRangeStartChangeSiteUserSuccess %}      facetChangeSiteUserSuccess(e);{% endblock facetRangeStartChangeSiteUserSuccess %}
       }
       function facetRangeStartChangeSiteUserError(e) {
-{% block facetRangeStartChangeSiteUserError %}      facetChangeSiteUserError(e);{%- endblock facetRangeStartChangeSiteUserError %}
+{% block facetRangeStartChangeSiteUserError %}      facetChangeSiteUserError(e);{% endblock facetRangeStartChangeSiteUserError %}
       }
       function facetRangeStartChangeSiteUser(classSimpleName, event) {
         facetRangeStartChange(classSimpleName, event, facetRangeStartChangeSiteUserSuccess, facetRangeStartChangeSiteUserError);
@@ -102,7 +102,7 @@
 {% block facetRangeEndChangeSiteUserSuccess %}      facetChangeSiteUserSuccess(e);{% endblock facetRangeEndChangeSiteUserSuccess %}
       }
       function facetRangeEndChangeSiteUserError(e) {
-{% block facetRangeEndChangeSiteUserError %}      facetChangeSiteUserError(e);{%- endblock facetRangeEndChangeSiteUserError %}
+{% block facetRangeEndChangeSiteUserError %}      facetChangeSiteUserError(e);{% endblock facetRangeEndChangeSiteUserError %}
       }
       function facetRangeEndChangeSiteUser(classSimpleName, event) {
         facetRangeEndChange(classSimpleName, event, facetRangeEndChangeSiteUserSuccess, facetRangeEndChangeSiteUserError);
@@ -114,10 +114,27 @@
       await customElements.whenDefined('wa-data-grid');
       await grid.updateComplete;
       var initialDeparams = deparam(window.location.search ? window.location.search.substring(1) : window.location.search);
-      grid.data = window.listSiteUser;
+      grid.data = window.listSiteUserPage;
       grid.columns = [
-        { id: 'userFullName', field: 'userFullName', name: 'full name', label: 'full name', sortable: true, filterable: true             },
-        { id: 'userName', field: 'userName', name: 'user name', label: 'user name', sortable: true, filterable: true             },
+        { id: 'userFullName', field: 'userFullName', hidden: false, name: 'full name', label: 'full name', sortable: true, filterable: true             },
+        { id: 'userName', field: 'userName', hidden: false, name: 'user name', label: 'user name', sortable: true, filterable: true             },
+        { id: 'pk', field: 'pk', hidden: true, name: 'primary key', label: 'primary key', sortable: true, filterable: true             },
+        { id: 'created', field: 'created', hidden: true, name: 'created', label: 'created', sortable: true, filterable: true             },
+        { id: 'modified', field: 'modified', hidden: true, name: 'modified', label: 'modified', sortable: true, filterable: true             },
+        { id: 'archived', field: 'archived', hidden: true, name: 'archive', label: 'archive', sortable: true, filterable: true             },
+        { id: 'userProfileUrl', field: 'userProfileUrl', hidden: true, name: 'Keycloak user profile', label: 'Keycloak user profile', filterable: true,
+            formatter: (_value, result) => html`
+              <a
+                  class="SiteUser_{{classApiMethodMethod}}_userProfileUrl classSiteUser inputSiteUser${result.userId}UserProfileUrl "
+                  href="${result.userProfileUrl}"
+                  >
+                ${result.userProfileUrl}
+              </a>
+            `
+             },
+        { id: 'seeArchived', field: 'seeArchived', hidden: true, name: 'see archived', label: 'see archived', sortable: true, filterable: true             },
+        { id: 'siteFontSize', field: 'siteFontSize', hidden: true, name: 'font size', label: 'font size', sortable: true, filterable: true             },
+        { id: 'siteTheme', field: 'siteTheme', hidden: true, name: 'site theme', label: 'site theme', sortable: true, filterable: true             },
       ];
       initialDeparams.filter(q => q.name === 'q' && q.value.startsWith('objectSuggest:')).forEach(q => {
         grid.searchTerm = q.value.slice(q.value.indexOf(':') + 1);
@@ -197,8 +214,15 @@
     <script type="module">
       window.STATIC_BASE_URL = '{{ STATIC_BASE_URL }}';
       window.DEFAULT_ZONE_ID = '{{ defaultZoneId }}';
+      window.DEFAULT_MAP_ZOOM = '{{ DEFAULT_MAP_ZOOM }}';
+      window.DEFAULT_MAP_PITCH = '{{ DEFAULT_MAP_PITCH }}';
+      window.DEFAULT_MAP_LOCATION = {{ DEFAULT_MAP_LOCATION }};
+      var l = document.querySelector('.pageForm .listSiteUser')?.value;
+      if(l)
+        window.listSiteUserPage = JSON.parse(l);
       {% if location is defined -%}
       import * as maplibregl from 'maplibre-gl';
+      window.maplibregl = maplibregl;
       import mapboxgl from 'mapbox-gl';
       window.mapboxgl = mapboxgl;
       import * as THREE from 'three';
@@ -206,35 +230,10 @@
       import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
       window.GLTFLoader = GLTFLoader;
       import { ThreeDManager } from 'maplibre-gl-three';
-      window.mapSiteUser = new maplibregl.Map({
-        style: 'https://tiles.openfreemap.org/styles/liberty'
-        , terrainSkirtLength: 'none'
-        , container: 'htmBodyGraphLocationSiteUserPage'
-        {% if zoom is defined -%}
-        , zoom: {{ zoom }}
-        {% endif -%}
-        , center: [ {{ location.coordinates[0] }}, {{ location.coordinates[1] }} ]
-        {% if pitch is defined -%}
-        , pitch: {{ pitch }}
-        {% endif -%}
-        {% if yaw is defined -%}
-        , bearing: {{ yaw }}
-        {% endif -%}
-        , maxPitch: 90
-        , canvasContextAttributes: { antialias: true }
-      });
-
-      window.mapSiteUser.addControl(new maplibregl.NavigationControl({ visualizePitch: true }));
-      window.mapSiteUser.on('load', async () => {
-        window.threeDManager = new ThreeDManager();
-        await window.threeDManager.init();
-        window.mapSiteUser.on('remove', () => window.threeDManager.destroy());
-
-        const layer = window.threeDManager.createLayer();
-        window.mapSiteUser.addLayer(layer);
-
-        await pageGraphSiteUser();
-      });
+      window.ThreeDManager = ThreeDManager;
+      import { MaplibreTerradrawControl } from 'maplibre-gl-terradraw';
+      window.MaplibreTerradrawControl = MaplibreTerradrawControl;
+      await pageGraphSiteUser();
       {% endif -%}
       Promise.all([
         customElements.whenDefined('wa-button')
@@ -268,9 +267,6 @@
         {% if result.userId is defined %}
         {% endif %}
         }
-        var l = document.querySelector('.pageForm .listSiteUser')?.value;
-        if(l)
-          window.listSiteUser = JSON.parse(l);
         window.varsFq = JSON.parse('{{ toJsonObjectStringInApostrophes(varsFq) }}');
         window.varsRange = JSON.parse('{{ toJsonObjectStringInApostrophes(varsRange) }}');
         window.defaultRangeVar = '{{ defaultRangeVar }}';
@@ -357,7 +353,7 @@
           });
           return false;
         });
-{%- block htmScriptInitSiteUserPage %}{%- endblock htmScriptInitSiteUserPage %}
+        {% block htmScriptInitSiteUserPage %}{% endblock htmScriptInitSiteUserPage -%}{{''}}
       });
     </script>
     {% endblock htmScriptSiteUserPage -%}
@@ -373,20 +369,20 @@
       {% endblock websocketSiteUserPage -%}
       {% endblock websocketPageLayout -%}
 
-{%- block htmUrlSiteUserPage %}{{pageUri}}?q={{query.q}}&amp;rows={% if rows is defined %}{{rows}}{% else %}{{pagination.rows}}{% endif %}&amp;rows={% if start is defined %}{{start}}{% else %}{{pagination.start}}{% endif %}{% for item query.fq %}{% if fq == item %}{% else %}&fq={{fq}}:{{val}}{% endif %}{% endfor %}{% for item in query.sort %}{% if sort == item %}{% else %}&sort={{var}} {{order}}{% endif %}{% endfor %}{%- endblock htmUrlSiteUserPage %}
+{% block htmUrlSiteUserPage %}{{pageUri}}?q={{query.q}}&amp;rows={% if rows is defined %}{{rows}}{% else %}{{pagination.rows}}{% endif %}&amp;rows={% if start is defined %}{{start}}{% else %}{{pagination.start}}{% endif %}{% for item query.fq %}{% if fq == item %}{% else %}&fq={{fq}}:{{val}}{% endif %}{% endfor %}{% for item in query.sort %}{% if sort == item %}{% else %}&sort={{var}} {{order}}{% endif %}{% endfor %}{% endblock htmUrlSiteUserPage %}
 
-{%- if pageSearchButtons is not defined %}
-{%- set pageSearchButtons %}
-{% include en-us/search/user/SiteUserSearchButtons.htm %}
-{%- endset pageSearchButtons %}
-{%- endif %}
-{%- if pageSearchFormButtons is not defined %}
-{%- set pageSearchFormButtons %}
-{% include en-us/search/user/SiteUserSearchFormButtons.htm %}
-{%- endset pageSearchFormButtons %}
-{%- endif %}
-{%- if pageBreadcrumb is not defined %}
-{%- set pageBreadcrumb %}
+              {% if pageSearchButtons is not defined -%}
+              {% set pageSearchButtons -%}
+              {% include en-us/search/user/SiteUserSearchButtons.htm -%}
+              {% endset pageSearchButtons -%}
+              {% endif -%}
+              {% if pageSearchFormButtons is not defined -%}
+              {% set pageSearchFormButtons -%}
+              {% include en-us/search/user/SiteUserSearchFormButtons.htm -%}
+              {% endset pageSearchFormButtons -%}
+              {% endif -%}
+              {% if pageBreadcrumb is not defined -%}
+              {% set pageBreadcrumb -%}
               <wa-tooltip for="return-to-SiteUser">back to all site users</wa-tooltip>
               <wa-breadcrumb>
                 <wa-breadcrumb-item id="return-to-SiteUser" variant="brand" href="{{ SITE_BASE_URL }}{{ pageUri }}">
@@ -397,29 +393,29 @@
                   a site user
                 </wa-breadcrumb-item>
               </wa-breadcrumb>
-{%- endset pageBreadcrumb %}
-{%- endif  %}
+              {% endset pageBreadcrumb -%}
+              {% endif  -%}
 
-{%- block htmBodyStartPageLayout %}
-    {{ super() }}
-{%- block htmBodyStartSiteUserPage %}
-{% if resultCount > 0 %}
+              {% block htmBodyStartPageLayout -%}
+              {{ super() -}}
+              {% block htmBodyStartSiteUserPage -%}
+          {% if resultCount > 0 -%}
           <div class="wa-flank ">
             <h1 id="Page_objectTitle" class="Page_objectTitle">
               <i class="{{ FONTAWESOME_STYLE }}  fa-user-gear"></i>
                {{ result.objectTitle | e }}
             </h1>
           </div>
-{% endif %}
-{% include en-us/search/user/SiteUserSearchForm.htm %}
-{%- endblock htmBodyStartSiteUserPage %}
-{%- endblock htmBodyStartPageLayout %}
+          {% endif -%}
+          {% include en-us/search/user/SiteUserSearchForm.htm -%}
+          {% endblock htmBodyStartSiteUserPage -%}
+          {% endblock htmBodyStartPageLayout -%}
 
-{%- block htmBodyMiddlePageLayout %}
-{%- block htmBodyMiddleSiteUserPage %}
-{%- include en-us/search/user/SiteUserSidebar.htm %}
+        {% block htmBodyMiddlePageLayout -%}
+        {% block htmBodyMiddleSiteUserPage -%}
+        {% include en-us/search/user/SiteUserSidebar.htm -%}
         <div class="pageContent ">
-{% if resultCount == 0 %}
+          {% if resultCount == 0 -%}
         <div class="wa-stack ">
           <wa-tooltip for="return-to-SiteUser">back to all site users</wa-tooltip></wa-tooltip>
           <wa-breadcrumb>
@@ -439,31 +435,31 @@
             <p class="wa-caption-l ">A user record for each site user</p>
           </div>
         </div>
-{% else %}
-{%- include en-us/search/user/SiteUserSuggestedSearch.htm %}
-{% endif %}
-{%- block htmFormSiteUserPage %}
+          {% else -%}
+          {% include en-us/search/user/SiteUserSuggestedSearch.htm -%}
+          {% endif -%}
+          {% block htmFormSiteUserPage -%}
           <form action="/en-us/api/user" id="SiteUserForm" class="pageForm " onsubmit="event.preventDefault(); return false; ">
             <input name="FONTAWESOME_STYLE" class="FONTAWESOME_STYLE" type="hidden" value="{{ FONTAWESOME_STYLE }}"/>
-{% if result.userId is defined %}
+            {% if result.userId is defined -%}
             <input name="userId" class="valueUserId" type="hidden" value="{{ result.userId }}"/>
-            {% endif %}
+            {% endif -%}
             <input name="focusId" type="hidden"/>
             <input name="pageResponse" id="pageResponse" class="pageResponse"  value='{{ toJsonObjectStringInApostrophes(pageResponse) }}' type="hidden"/>
             <input name="result" id="result" class="result"  value='{{ toJsonObjectStringInApostrophes(result) }}' type="hidden"/>
             <input name="listSiteUser" id="listSiteUser" class="listSiteUser"  value='{{ toJsonArrayStringInApostrophes(listSiteUser) }}' type="hidden"/>
           </form>
-{%- if resultCount >= 1 %}
-          {{ htmForm_searchpageSiteUser() }}
-{% endif -%}
-{%- endblock htmFormSiteUserPage %}
+          {% if resultCount >= 1 -%}
+          {{ htmForm_searchpageSiteUser() -}}
+          {% endif -%}
+          {% endblock htmFormSiteUserPage -%}
         </div>
-{%- endblock htmBodyMiddleSiteUserPage %}
-{%- endblock htmBodyMiddlePageLayout %}
+        {% endblock htmBodyMiddleSiteUserPage -%}
+        {% endblock htmBodyMiddlePageLayout -%}
 
-{%- block htmBodyEndPageLayout %}
-{%- block htmBodyEndSiteUserPage %}
-{%- include en-us/search/user/SiteUserLocation.htm %}
-{%- endblock htmBodyEndSiteUserPage %}
-      {{ super() }}
-{%- endblock htmBodyEndPageLayout %}
+        {% block htmBodyEndPageLayout -%}
+        {% block htmBodyEndSiteUserPage -%}
+        {% include en-us/search/user/SiteUserLocation.htm %}
+        {% endblock htmBodyEndSiteUserPage -%}
+      {{ super() -}}
+      {% endblock htmBodyEndPageLayout -%}

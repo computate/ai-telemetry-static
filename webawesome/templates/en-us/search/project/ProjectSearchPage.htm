@@ -264,8 +264,8 @@
           divId='visualization-project-gpu-utilization'
           , classSimpleName='Project'
           , legendTitle='Projects'
-          , metricPrefix='sum by (cluster, exported_namespace) (DCGM_FI_DEV_GPU_UTIL{'
-          , metricSuffix='} / 100)'
+          , metricPrefix='sum by (cluster, exported_namespace) (DCGM_FI_DEV_GPU_UTIL_RATIO{'
+          , metricSuffix='})'
           , modelVar='projectName'
           , timeZone=timeZone
           , tickFormat='.0%'
@@ -277,8 +277,8 @@
           divId='visualization-quota-gpu-utilization'
           , classSimpleName='Project'
           , legendTitle='Projects'
-          , metricPrefix='sum by (cluster, exported_namespace) (DCGM_FI_DEV_GPU_UTIL{'
-          , metricMiddle='} / 100 / on(cluster, exported_namespace) group_left() label_replace(kube_resourcequota{resource="requests.nvidia.com/gpu", type="hard", '
+          , metricPrefix='sum by (cluster, exported_namespace) (DCGM_FI_DEV_GPU_UTIL_RATIO{'
+          , metricMiddle='} / on(cluster, exported_namespace) group_left() label_replace(kube_resourcequota{resource="requests.nvidia.com/gpu", type="hard", '
           , metricSuffix='}, "exported_namespace", "$1", "namespace", "(.*)"))'
           , modelVar='projectName'
           , timeZone=timeZone
@@ -304,7 +304,7 @@
           divId='visualization-project-gpu-temperature'
           , classSimpleName='Project'
           , legendTitle='Projects'
-          , metricPrefix='sum by (cluster, exported_namespace) (DCGM_FI_DEV_GPU_TEMP{'
+          , metricPrefix='sum by (cluster, exported_namespace) (DCGM_FI_DEV_GPU_TEMP_CELSIUS{'
           , metricSuffix='})'
           , modelVar='projectName'
           , timeZone=timeZone

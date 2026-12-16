@@ -91,8 +91,8 @@ async function websocketProjectInner(apiRequest) {
       var inputDescription = null;
       var inputProjectFieldOfScience = null;
       var inputDefaultOpsProject = null;
-      var inputProjectActive = null;
       var inputDefaultOpenShiftProject = null;
+      var inputProjectActive = null;
       var inputGpuEnabled = null;
       var inputVllmEnabled = null;
       var inputPodRestartCount = null;
@@ -149,10 +149,10 @@ async function websocketProjectInner(apiRequest) {
         inputProjectFieldOfScience = $response.querySelector('.Project_Page_projectFieldOfScience');
       if(vars.includes('defaultOpsProject'))
         inputDefaultOpsProject = $response.querySelector('.Project_Page_defaultOpsProject');
-      if(vars.includes('projectActive'))
-        inputProjectActive = $response.querySelector('.Project_Page_projectActive');
       if(vars.includes('defaultOpenShiftProject'))
         inputDefaultOpenShiftProject = $response.querySelector('.Project_Page_defaultOpenShiftProject');
+      if(vars.includes('projectActive'))
+        inputProjectActive = $response.querySelector('.Project_Page_projectActive');
       if(vars.includes('gpuEnabled'))
         inputGpuEnabled = $response.querySelector('.Project_Page_gpuEnabled');
       if(vars.includes('vllmEnabled'))
@@ -399,20 +399,6 @@ async function websocketProjectInner(apiRequest) {
         addGlow(document.querySelector('.Project_Page_defaultOpsProject'));
       }
 
-      if(inputProjectActive) {
-        document.querySelectorAll('.Project_Page_projectActive').forEach((item, index) => {
-          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
-            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
-            item.removeAttribute('readonly');
-          }
-          if(typeof item.value !== 'undefined')
-            item.value = inputProjectActive.getAttribute('value');
-          else
-            item.textContent = inputProjectActive.textContent;
-        });
-        addGlow(document.querySelector('.Project_Page_projectActive'));
-      }
-
       if(inputDefaultOpenShiftProject) {
         document.querySelectorAll('.Project_Page_defaultOpenShiftProject').forEach((item, index) => {
           if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
@@ -425,6 +411,20 @@ async function websocketProjectInner(apiRequest) {
             item.textContent = inputDefaultOpenShiftProject.textContent;
         });
         addGlow(document.querySelector('.Project_Page_defaultOpenShiftProject'));
+      }
+
+      if(inputProjectActive) {
+        document.querySelectorAll('.Project_Page_projectActive').forEach((item, index) => {
+          if(item.shadowRoot.querySelector('div.site-message-response-overlay')) {
+            item.shadowRoot.querySelector('div.site-message-response-overlay')?.remove();
+            item.removeAttribute('readonly');
+          }
+          if(typeof item.value !== 'undefined')
+            item.value = inputProjectActive.getAttribute('value');
+          else
+            item.textContent = inputProjectActive.textContent;
+        });
+        addGlow(document.querySelector('.Project_Page_projectActive'));
       }
 
       if(inputGpuEnabled) {
@@ -1041,16 +1041,6 @@ function searchProjectFilters($formFilters) {
     if(filterDefaultOpsProject != null && filterDefaultOpsProject === true)
       filters.push({ name: 'fq', value: 'defaultOpsProject:' + filterDefaultOpsProject });
 
-    var $filterProjectActiveCheckbox = $formFilters.querySelector('input.valueProjectActive[type = "checkbox"]');
-    var $filterProjectActiveSelect = $formFilters.querySelector('select.valueProjectActive');
-    var filterProjectActive = $filterProjectActiveSelect.length ? $filterProjectActiveSelect.value : $filterProjectActiveCheckbox.checked;
-    var filterProjectActiveSelectVal = $formFilters.querySelector('select.filterProjectActive')?.value;
-    var filterProjectActive = null;
-    if(filterProjectActiveSelectVal !== '')
-      filterProjectActive = filterProjectActiveSelectVal == 'true';
-    if(filterProjectActive != null && filterProjectActive === true)
-      filters.push({ name: 'fq', value: 'projectActive:' + filterProjectActive });
-
     var $filterDefaultOpenShiftProjectCheckbox = $formFilters.querySelector('input.valueDefaultOpenShiftProject[type = "checkbox"]');
     var $filterDefaultOpenShiftProjectSelect = $formFilters.querySelector('select.valueDefaultOpenShiftProject');
     var filterDefaultOpenShiftProject = $filterDefaultOpenShiftProjectSelect.length ? $filterDefaultOpenShiftProjectSelect.value : $filterDefaultOpenShiftProjectCheckbox.checked;
@@ -1060,6 +1050,16 @@ function searchProjectFilters($formFilters) {
       filterDefaultOpenShiftProject = filterDefaultOpenShiftProjectSelectVal == 'true';
     if(filterDefaultOpenShiftProject != null && filterDefaultOpenShiftProject === true)
       filters.push({ name: 'fq', value: 'defaultOpenShiftProject:' + filterDefaultOpenShiftProject });
+
+    var $filterProjectActiveCheckbox = $formFilters.querySelector('input.valueProjectActive[type = "checkbox"]');
+    var $filterProjectActiveSelect = $formFilters.querySelector('select.valueProjectActive');
+    var filterProjectActive = $filterProjectActiveSelect.length ? $filterProjectActiveSelect.value : $filterProjectActiveCheckbox.checked;
+    var filterProjectActiveSelectVal = $formFilters.querySelector('select.filterProjectActive')?.value;
+    var filterProjectActive = null;
+    if(filterProjectActiveSelectVal !== '')
+      filterProjectActive = filterProjectActiveSelectVal == 'true';
+    if(filterProjectActive != null && filterProjectActive === true)
+      filters.push({ name: 'fq', value: 'projectActive:' + filterProjectActive });
 
     var $filterGpuEnabledCheckbox = $formFilters.querySelector('input.valueGpuEnabled[type = "checkbox"]');
     var $filterGpuEnabledSelect = $formFilters.querySelector('select.valueGpuEnabled');
@@ -1619,25 +1619,6 @@ async function patchProject($formFilters, $formValues, target, projectResource, 
   if(removeDefaultOpsProject != null && removeDefaultOpsProject !== '')
     vals['removeDefaultOpsProject'] = removeDefaultOpsProject;
 
-  var valueProjectActive = $formValues.querySelector('.valueProjectActive')?.value;
-  var removeProjectActive = $formValues.querySelector('.removeProjectActive')?.value === 'true';
-  if(valueProjectActive != null)
-    valueProjectActive = valueProjectActive === 'true';
-  var valueProjectActiveSelectVal = $formValues.querySelector('select.setProjectActive')?.value;
-  if(valueProjectActiveSelectVal != null)
-    valueProjectActiveSelectVal = valueProjectActiveSelectVal === 'true';
-  if(valueProjectActiveSelectVal != null && valueProjectActiveSelectVal !== '')
-    valueProjectActive = valueProjectActiveSelectVal == 'true';
-  var setProjectActive = removeProjectActive ? null : valueProjectActive;
-  var addProjectActive = $formValues.querySelector('.addProjectActive')?.checked;
-  if(removeProjectActive || setProjectActive != null && setProjectActive !== '')
-    vals['setProjectActive'] = setProjectActive;
-  if(addProjectActive != null && addProjectActive !== '')
-    vals['addProjectActive'] = addProjectActive;
-  var removeProjectActive = $formValues.querySelector('.removeProjectActive')?.checked;
-  if(removeProjectActive != null && removeProjectActive !== '')
-    vals['removeProjectActive'] = removeProjectActive;
-
   var valueDefaultOpenShiftProject = $formValues.querySelector('.valueDefaultOpenShiftProject')?.value;
   var removeDefaultOpenShiftProject = $formValues.querySelector('.removeDefaultOpenShiftProject')?.value === 'true';
   if(valueDefaultOpenShiftProject != null)
@@ -1656,6 +1637,25 @@ async function patchProject($formFilters, $formValues, target, projectResource, 
   var removeDefaultOpenShiftProject = $formValues.querySelector('.removeDefaultOpenShiftProject')?.checked;
   if(removeDefaultOpenShiftProject != null && removeDefaultOpenShiftProject !== '')
     vals['removeDefaultOpenShiftProject'] = removeDefaultOpenShiftProject;
+
+  var valueProjectActive = $formValues.querySelector('.valueProjectActive')?.value;
+  var removeProjectActive = $formValues.querySelector('.removeProjectActive')?.value === 'true';
+  if(valueProjectActive != null)
+    valueProjectActive = valueProjectActive === 'true';
+  var valueProjectActiveSelectVal = $formValues.querySelector('select.setProjectActive')?.value;
+  if(valueProjectActiveSelectVal != null)
+    valueProjectActiveSelectVal = valueProjectActiveSelectVal === 'true';
+  if(valueProjectActiveSelectVal != null && valueProjectActiveSelectVal !== '')
+    valueProjectActive = valueProjectActiveSelectVal == 'true';
+  var setProjectActive = removeProjectActive ? null : valueProjectActive;
+  var addProjectActive = $formValues.querySelector('.addProjectActive')?.checked;
+  if(removeProjectActive || setProjectActive != null && setProjectActive !== '')
+    vals['setProjectActive'] = setProjectActive;
+  if(addProjectActive != null && addProjectActive !== '')
+    vals['addProjectActive'] = addProjectActive;
+  var removeProjectActive = $formValues.querySelector('.removeProjectActive')?.checked;
+  if(removeProjectActive != null && removeProjectActive !== '')
+    vals['removeProjectActive'] = removeProjectActive;
 
   var valueGpuEnabled = $formValues.querySelector('.valueGpuEnabled')?.value;
   var removeGpuEnabled = $formValues.querySelector('.removeGpuEnabled')?.value === 'true';
@@ -1998,16 +1998,6 @@ function patchProjectFilters($formFilters) {
     if(filterDefaultOpsProject != null && filterDefaultOpsProject === true)
       filters.push({ name: 'fq', value: 'defaultOpsProject:' + filterDefaultOpsProject });
 
-    var $filterProjectActiveCheckbox = $formFilters.querySelector('input.valueProjectActive[type = "checkbox"]');
-    var $filterProjectActiveSelect = $formFilters.querySelector('select.valueProjectActive');
-    var filterProjectActive = $filterProjectActiveSelect.length ? $filterProjectActiveSelect.value : $filterProjectActiveCheckbox.checked;
-    var filterProjectActiveSelectVal = $formFilters.querySelector('select.filterProjectActive')?.value;
-    var filterProjectActive = null;
-    if(filterProjectActiveSelectVal !== '')
-      filterProjectActive = filterProjectActiveSelectVal == 'true';
-    if(filterProjectActive != null && filterProjectActive === true)
-      filters.push({ name: 'fq', value: 'projectActive:' + filterProjectActive });
-
     var $filterDefaultOpenShiftProjectCheckbox = $formFilters.querySelector('input.valueDefaultOpenShiftProject[type = "checkbox"]');
     var $filterDefaultOpenShiftProjectSelect = $formFilters.querySelector('select.valueDefaultOpenShiftProject');
     var filterDefaultOpenShiftProject = $filterDefaultOpenShiftProjectSelect.length ? $filterDefaultOpenShiftProjectSelect.value : $filterDefaultOpenShiftProjectCheckbox.checked;
@@ -2017,6 +2007,16 @@ function patchProjectFilters($formFilters) {
       filterDefaultOpenShiftProject = filterDefaultOpenShiftProjectSelectVal == 'true';
     if(filterDefaultOpenShiftProject != null && filterDefaultOpenShiftProject === true)
       filters.push({ name: 'fq', value: 'defaultOpenShiftProject:' + filterDefaultOpenShiftProject });
+
+    var $filterProjectActiveCheckbox = $formFilters.querySelector('input.valueProjectActive[type = "checkbox"]');
+    var $filterProjectActiveSelect = $formFilters.querySelector('select.valueProjectActive');
+    var filterProjectActive = $filterProjectActiveSelect.length ? $filterProjectActiveSelect.value : $filterProjectActiveCheckbox.checked;
+    var filterProjectActiveSelectVal = $formFilters.querySelector('select.filterProjectActive')?.value;
+    var filterProjectActive = null;
+    if(filterProjectActiveSelectVal !== '')
+      filterProjectActive = filterProjectActiveSelectVal == 'true';
+    if(filterProjectActive != null && filterProjectActive === true)
+      filters.push({ name: 'fq', value: 'projectActive:' + filterProjectActive });
 
     var $filterGpuEnabledCheckbox = $formFilters.querySelector('input.valueGpuEnabled[type = "checkbox"]');
     var $filterGpuEnabledSelect = $formFilters.querySelector('select.valueGpuEnabled');
@@ -2266,13 +2266,13 @@ async function postProject($formValues, target, success, error) {
   if(valueDefaultOpsProject != null && valueDefaultOpsProject !== '')
     vals['defaultOpsProject'] = valueDefaultOpsProject == 'true';
 
-  var valueProjectActive = $formValues.querySelector('.valueProjectActive')?.value;
-  if(valueProjectActive != null && valueProjectActive !== '')
-    vals['projectActive'] = valueProjectActive == 'true';
-
   var valueDefaultOpenShiftProject = $formValues.querySelector('.valueDefaultOpenShiftProject')?.value;
   if(valueDefaultOpenShiftProject != null && valueDefaultOpenShiftProject !== '')
     vals['defaultOpenShiftProject'] = valueDefaultOpenShiftProject == 'true';
+
+  var valueProjectActive = $formValues.querySelector('.valueProjectActive')?.value;
+  if(valueProjectActive != null && valueProjectActive !== '')
+    vals['projectActive'] = valueProjectActive == 'true';
 
   var valueGpuEnabled = $formValues.querySelector('.valueGpuEnabled')?.value;
   if(valueGpuEnabled != null && valueGpuEnabled !== '')
@@ -2591,16 +2591,6 @@ function deletefilterProjectFilters($formFilters) {
     if(filterDefaultOpsProject != null && filterDefaultOpsProject === true)
       filters.push({ name: 'fq', value: 'defaultOpsProject:' + filterDefaultOpsProject });
 
-    var $filterProjectActiveCheckbox = $formFilters.querySelector('input.valueProjectActive[type = "checkbox"]');
-    var $filterProjectActiveSelect = $formFilters.querySelector('select.valueProjectActive');
-    var filterProjectActive = $filterProjectActiveSelect.length ? $filterProjectActiveSelect.value : $filterProjectActiveCheckbox.checked;
-    var filterProjectActiveSelectVal = $formFilters.querySelector('select.filterProjectActive')?.value;
-    var filterProjectActive = null;
-    if(filterProjectActiveSelectVal !== '')
-      filterProjectActive = filterProjectActiveSelectVal == 'true';
-    if(filterProjectActive != null && filterProjectActive === true)
-      filters.push({ name: 'fq', value: 'projectActive:' + filterProjectActive });
-
     var $filterDefaultOpenShiftProjectCheckbox = $formFilters.querySelector('input.valueDefaultOpenShiftProject[type = "checkbox"]');
     var $filterDefaultOpenShiftProjectSelect = $formFilters.querySelector('select.valueDefaultOpenShiftProject');
     var filterDefaultOpenShiftProject = $filterDefaultOpenShiftProjectSelect.length ? $filterDefaultOpenShiftProjectSelect.value : $filterDefaultOpenShiftProjectCheckbox.checked;
@@ -2610,6 +2600,16 @@ function deletefilterProjectFilters($formFilters) {
       filterDefaultOpenShiftProject = filterDefaultOpenShiftProjectSelectVal == 'true';
     if(filterDefaultOpenShiftProject != null && filterDefaultOpenShiftProject === true)
       filters.push({ name: 'fq', value: 'defaultOpenShiftProject:' + filterDefaultOpenShiftProject });
+
+    var $filterProjectActiveCheckbox = $formFilters.querySelector('input.valueProjectActive[type = "checkbox"]');
+    var $filterProjectActiveSelect = $formFilters.querySelector('select.valueProjectActive');
+    var filterProjectActive = $filterProjectActiveSelect.length ? $filterProjectActiveSelect.value : $filterProjectActiveCheckbox.checked;
+    var filterProjectActiveSelectVal = $formFilters.querySelector('select.filterProjectActive')?.value;
+    var filterProjectActive = null;
+    if(filterProjectActiveSelectVal !== '')
+      filterProjectActive = filterProjectActiveSelectVal == 'true';
+    if(filterProjectActive != null && filterProjectActive === true)
+      filters.push({ name: 'fq', value: 'projectActive:' + filterProjectActive });
 
     var $filterGpuEnabledCheckbox = $formFilters.querySelector('input.valueGpuEnabled[type = "checkbox"]');
     var $filterGpuEnabledSelect = $formFilters.querySelector('select.valueGpuEnabled');

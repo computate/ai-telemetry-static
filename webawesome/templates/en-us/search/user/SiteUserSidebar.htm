@@ -1,14 +1,15 @@
+
         <div class="htmBodySidebarSiteUserPage ">
-{%- block htmBodySidebarSiteUserPage %}
+          {% block htmBodySidebarSiteUserPage -%}
           <wa-drawer with-header light-dismiss placement="end" id="siteSidebarToggleSearch">
             <div slot="label">
               <i class="{{ FONTAWESOME_STYLE }} fa-magnifying-glass "></i>
               search
             </div>
             <div>
-              {%- block htmBodySearchSiteUserPage %}
+              {% block htmBodySearchSiteUserPage -%}
               <div>
-                {% for key, value in varsQ.items() %}
+                {% for key, value in varsQ.items() -%}
                 <div>
                   <div>
                     <label for="qSiteUser_{{ key }}">{{ value.displayName }}<sup> ({{ value.classSimpleName }})</sup></label>
@@ -20,7 +21,7 @@
                     <div id="qSiteUserDiv_{{ key }}" class="pageSearchVal "></div>
                   </div>
                 </div>
-                {% endfor %}
+                {% endfor -%}
                 <div>
                   <div>
                     <label for="qSiteUser_Start">start<sup> (Long)</sup></label>
@@ -44,7 +45,7 @@
                   </div>
                 </div>
               </div>
-              {%- endblock htmBodySearchSiteUserPage %}
+              {% endblock htmBodySearchSiteUserPage -%}
             </div>
           </wa-drawer>
           <wa-drawer with-header light-dismiss placement="end" id="siteSidebarToggleFilters">
@@ -53,7 +54,7 @@
               <i class="{{ FONTAWESOME_STYLE }} fa-filters "></i> filters</span>
             </div>
             <div>
-              {%- block htmBodyFiltersSiteUserPage %}
+              {% block htmBodyFiltersSiteUserPage -%}
               <div class="flex flex-column gap-l ">
                 {% for key, value in varsFq.items() %}
                 <div>
@@ -80,7 +81,7 @@
                 </div>
                 {% endfor %}
               </div>
-              {%- endblock htmBodyFiltersSiteUserPage %}
+              {% endblock htmBodyFiltersSiteUserPage -%}{{''}}
             </div>
           </wa-drawer>
           <wa-drawer with-header light-dismiss placement="end" id="siteSidebarToggleSort">
@@ -89,13 +90,13 @@
               sort
             </div>
             <div>
-              {%- block htmBodySortSiteUserPage %}
+              {% block htmBodySortSiteUserPage -%}
               <div id="pageSearchVal-pageSort-SiteUser">
-              {% for key, value in varsFq.items() %}
+              {% for key, value in varsFq.items() -%}
               {% if defaultSortVars is defined and ((key + ' asc') in defaultSortVars or (key + ' desc') in defaultSortVars) %}
-                  <div class="pageSearchVal pageSearchVal-pageSort-SiteUser pageSearchVal-pageSort-SiteUser-{{ key }} " id="pageSearchVal-pageSort-SiteUser-{{ key }}">{% if defaultSortVars is defined and (key + ' asc') in defaultSortVars %}sort={{ key }} asc{% else %}{% if defaultSortVars is defined and (key + ' desc') in defaultSortVars %}sort={{ key }} desc{% endif %}{% endif %}</div>
-              {% endif %}
-              {% endfor %}
+                  <div class="pageSearchVal pageSearchVal-pageSort-SiteUser pageSearchVal-pageSort-SiteUser-{{ key }} " id="pageSearchVal-pageSort-SiteUser-{{ key }}">{% if defaultSortVars is defined and (key + ' asc') in defaultSortVars -%}sort={{ key }} asc{% else %}{% if defaultSortVars is defined and (key + ' desc') in defaultSortVars -%}sort={{ key }} desc{% endif -%}{% endif -%}</div>
+              {% endif -%}
+              {% endfor -%}{{''}}
               </div>
               <div>
                 {% for key, value in varsFq.items() %}
@@ -120,7 +121,7 @@
                 </wa-details>
                 {% endfor %}
               </div>
-              {%- endblock htmBodySortSiteUserPage %}
+              {% endblock htmBodySortSiteUserPage -%}{{''}}
             </div>
           </wa-drawer>
           <wa-drawer with-header light-dismiss placement="end" id="siteSidebarToggleRange">
@@ -129,7 +130,7 @@
               <i class="{{ FONTAWESOME_STYLE }} fa-calendar-range "></i> range</span>
             </div>
             <div>
-              {%- block htmBodyRangeSiteUserPage %}
+              {% block htmBodyRangeSiteUserPage -%}
               <table>
                 <tr>
                   <td colspan="2">
@@ -259,11 +260,11 @@
                   </td>
                 </tr>
               </table>
-              <wa-radio-group id="pageFacetRangeSiteUser">                {% for key, value in varsRange.items() %}
+              <wa-radio-group id="pageFacetRangeSiteUser">                {% for key, value in varsRange.items() -%}
                 <wa-radio name="pageFacetRange" class="pageFacetRange " id="pageFacetRangeSiteUser_{{ key }}" value="{{ value.var }}"{% if defaultRangeVar == var %} checked="checked"{% endif %}>{{ value.displayName }}</wa-radio>
-                {% endfor %}
+                {% endfor -%}{{''}}
               </wa-radio-group>
-              {%- endblock htmBodyRangeSiteUserPage %}
+              {% endblock htmBodyRangeSiteUserPage -%}
             </div>
           </wa-drawer>
           <wa-drawer with-header light-dismiss placement="end" id="siteSidebarTogglePivot">
@@ -272,7 +273,7 @@
               <i class="{{ FONTAWESOME_STYLE }} fa-table-pivot "></i> pivot</span>
             </div>
             <div>
-              {%- block htmBodyPivotSiteUserPage %}
+              {% block htmBodyPivotSiteUserPage -%}
               <div style="display: none; " id="pageSearchVal-PivotSiteUserHidden">
                 {% for item in defaultPivotVars %}
                   <div class="pageSearchVal-PivotSiteUserHidden " id="pageSearchVal-PivotSiteUserHidden_{{ item }}">{{ item }}</div>
@@ -288,7 +289,7 @@
                 <wa-checkbox name="pageFacetPivot" class="pageFacetPivot " id="pageFacetPivotSiteUser_{{ key }}" value="{{ value.var }}"{% if pivot is defined %} checked="checked"{% endif %}>{{ value.displayName }}</wa-checkbox>
               </div>
               {% endfor %}
-              {%- endblock htmBodyPivotSiteUserPage %}
+              {% endblock htmBodyPivotSiteUserPage -%}{{''}}
             </div>
           </wa-drawer>
           <wa-drawer with-header light-dismiss placement="end" id="siteSidebarToggleFieldList">
@@ -297,25 +298,25 @@
               <i class="{{ FONTAWESOME_STYLE }} fa-list-ul "></i> field list</span>
             </div>
             <div>
-{%- block htmBodyFieldListSiteUserPage %}
+              {% block htmBodyFieldListSiteUserPage -%}
               <div style="display: none; " id="pageSearchVal-FieldListSiteUserHidden">
-                {% for item in defaultFieldListVars %}
+                {% for item in defaultFieldListVars -%}
                   <div class="pageSearchVal-FieldListSiteUserHidden " id="pageSearchVal-FieldListSiteUserHidden_{{ item }}">{{ item }}</div>
-                {% endfor %}
+                {% endfor -%}{{''}}
               </div>
-              {% if defaultFieldListVars is defined and defaultFieldListVars.length > 0 %}
+              {% if defaultFieldListVars is defined and defaultFieldListVars.length > 0 -%}
               <div id="pageSearchVal-FieldListSiteUser">
-                {% if defaultFieldListVars is defined %}
+                {% if defaultFieldListVars is defined -%}
                   <div class="pageSearchVal pageSearchVal-FieldListSiteUser " id="pageSearchVal-FieldListSiteUser_1">fl={% for item in defaultFieldListVars %}{% if loop.index > 0 %},{% endif %}{{ item }}{% endfor %}</div>
-                {% endif %}
+                {% endif -%}{{''}}
               </div>
-              {% endif %}
-              {% for key, value in varsFq.items() %}
+              {% endif -%}
+              {% for key, value in varsFq.items() -%}
               <div>
                 <wa-checkbox name="pageFieldList" class="pageFieldList " id="pageFieldListSiteUser_{{ key }}" value="{{ value.var }}"{% if fieldList is defined %} checked="checked"{% endif %} onclick="facetFieldListChange('SiteUser', value); ">{{ value.displayName }}</wa-checkbox>
               </div>
-                {% endfor %}
-{%- endblock htmBodyFieldListSiteUserPage %}
+                {% endfor -%}{{''}}
+              {% endblock htmBodyFieldListSiteUserPage -%}{{''}}
             </div>
           </wa-drawer>
           <wa-drawer with-header light-dismiss placement="end" id="siteSidebarToggleStats">
@@ -324,52 +325,52 @@
               stats
             </div>
             <div>
-{%- block htmBodyStatsSiteUserPage %}
+{% block htmBodyStatsSiteUserPage -%}
               <div style="display: none; " id="pageSearchVal-StatsSiteUserHidden">
-                {% for item in defaultStatsVars %}
-                  <div class="pageSearchVal-StatsSiteUserHidden " id="pageSearchVal-StatsSiteUserHidden_{{ item }}">{{ item }}</div>
-                {% endfor %}
+                {% for item in defaultStatsVars -%}
+                <div class="pageSearchVal-StatsSiteUserHidden " id="pageSearchVal-StatsSiteUserHidden_{{ item }}">{{ item }}</div>
+                {% endfor -%}{{''}}
               </div>
               <div id="pageSearchVal-StatsSiteUser">
-                {% if defaultStatsVars is defined %}
-                  {% for item in defaultStatsVars %}
-                    <div class="pageSearchVal pageSearchVal-StatsSiteUser_{{ item }} " id="pageSearchVal-StatsSiteUser_{{ item }}">stats.field={{ item }}                    </div>
-                  {% endfor %}
-                {% endif %}
+                {% if defaultStatsVars is defined -%}
+                {% for item in defaultStatsVars -%}
+                <div class="pageSearchVal pageSearchVal-StatsSiteUser_{{ item }} " id="pageSearchVal-StatsSiteUser_{{ item }}">stats.field={{ item }}</div>
+                {% endfor -%}
+                {% endif -%}{{''}}
               </div>
               <div>
-                {% for key, value in varsFq.items() %}
-                  {% if value.enableStats is defined %}
-                    <wa-details
-                        summary="{{ value.displayName | e }}"
-                        class="pageStats "
-                        id="pageStatsSiteUser_{{ key }}"
-                        data-value="{{ value.var | e }}"
-                        {% if value.stats is defined %}open{% endif %}
+                {% for key, value in varsFq.items() -%}
+                {% if value.enableStats is defined -%}
+                <wa-details
+                    summary="{{ value.displayName | e }}"
+                    class="pageStats "
+                    id="pageStatsSiteUser_{{ key }}"
+                    data-value="{{ value.var | e }}"
+                    {% if value.stats is defined %}open{% endif %}
+                    >
+                  <div class="wa-stack pageStatsField pageStatsFieldSiteUser_{{ key }} " id="pageStatsFieldSiteUser_{{ key }}">
+                    {% if value.stats is defined -%}
+                    {% for itemKey, itemValue in value.stats.items() -%}
+                    {% if itemKey == 'name' %}{% else -%}
+                    <div
+                         class="wa-split "
+                         data-class="SiteUser"
+                         data-var="{{ itemKey }}"
+                         data-val="{{ itemValue }}"
                         >
-                      <div class="wa-stack pageStatsField pageStatsFieldSiteUser_{{ key }} " id="pageStatsFieldSiteUser_{{ key }}">
-                        {% if value.stats is defined %}
-                          {% for itemKey, itemValue in value.stats.items() %}
-                            {% if itemKey == 'name' %}{% else %}
-                              <div
-                                   class="wa-split "
-                                   data-class="SiteUser"
-                                   data-var="{{ itemKey }}"
-                                   data-val="{{ itemValue }}"
-                                  >
-                                <span>{{ itemKey | e }}</span>
-                                <span>{{ itemValue | e }}</span>
-                              </div>
-                            {% endif %}
-                          {% endfor %}
-                        {% endif %}
-                      </div>
-                    </wa-details>
-                  {% endif %}
-                {% endfor %}
+                      <span>{{ itemKey | e }}</span>
+                      <span>{{ itemValue | e }}</span>
+                    </div>
+                    {% endif -%}
+                    {% endfor -%}
+                    {% endif -%}{{''}}
+                  </div>
+                </wa-details>
+                {% endif -%}
+                {% endfor -%}{{''}}
               </div>
-{%- endblock htmBodyStatsSiteUserPage %}
+              {% endblock htmBodyStatsSiteUserPage -%}{{''}}
             </div>
           </wa-drawer>
-{%- endblock htmBodySidebarSiteUserPage %}
+          {% endblock htmBodySidebarSiteUserPage -%}{{''}}
         </div>

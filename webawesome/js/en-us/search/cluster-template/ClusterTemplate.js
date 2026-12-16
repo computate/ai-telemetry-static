@@ -150,7 +150,7 @@ async function websocketClusterTemplateInner(apiRequest) {
         inputSolrId = $response.querySelector('.ClusterTemplate_Page_solrId');
 
       window.result = JSON.parse($response.querySelector('.pageForm .result')?.value);
-      window.listClusterTemplate = JSON.parse($response.querySelector('.pageForm .listClusterTemplate')?.value);
+      window.listClusterTemplatePage = JSON.parse($response.querySelector('.pageForm .listClusterTemplate')?.value);
       jsWebsocketClusterTemplate(id, vars, $response);
 
 

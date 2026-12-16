@@ -1,60 +1,60 @@
 {% extends "en-us/PageLayout.htm" %}
 
-{%- block htmTitlePageLayout %}
-{%- block htmTitleAiNodePage %}
+    {% block htmTitlePageLayout -%}
+    {% block htmTitleAiNodePage -%}
     <title>{% if resultCount == 0 %}no AI node found{% else %}AI nodes{% endif %}</title>
-{%- endblock htmTitleAiNodePage %}
-{%- endblock htmTitlePageLayout %}
+    {% endblock htmTitleAiNodePage -%}
+    {% endblock htmTitlePageLayout -%}
 
-{%- block htmStylesPageLayout %}
-{{ super() }}
+    {% block htmStylesPageLayout -%}
+    {{ super() -}}
     <link rel="stylesheet" href="{{ staticBaseUrl }}/css/en-us/search/ai-node/AiNode.css"/>
-{%- block htmStylesAiNodePage %}
-{%- endblock htmStylesAiNodePage %}
-{%- endblock htmStylesPageLayout %}
+    {% block htmStylesAiNodePage -%}
+    {% endblock htmStylesAiNodePage -%}
+    {% endblock htmStylesPageLayout -%}
 
-{%- block htmStylePageLayout %}
+    {% block htmStylePageLayout -%}
       :root {
-        --site-results-number-of-columns: 3;
+        --site-results-number-of-columns: 15;
       }
-{{ super() }}
-{%- block htmStyleAiNodePage %}
-{%- endblock htmStyleAiNodePage %}
-{%- endblock htmStylePageLayout %}
+    {{ super() -}}
+    {% block htmStyleAiNodePage -%}
+    {% endblock htmStyleAiNodePage -%}
+    {% endblock htmStylePageLayout -%}
 
-{%- block htmScriptsPageLayout %}
-{{ super() }}
-{%- block htmScriptsAiNodePage %}
+    {% block htmScriptsPageLayout -%}
+    {{ super() -}}
+    {% block htmScriptsAiNodePage -%}
     <script src="{{staticBaseUrl}}/js/en-us/search/ai-node/AiNode.js"></script>
     <script type="module" src="{{staticBaseUrl}}/js/en-us/search/ai-node/AiNodeSearchPage.js"></script>
     <script src="{{staticBaseUrl}}/js/en-us/search/hub/Hub.js"></script>
     <script src="{{staticBaseUrl}}/js/en-us/search/cluster/Cluster.js"></script>
-{%- endblock htmScriptsAiNodePage %}
-{%- endblock htmScriptsPageLayout %}
+    {% endblock htmScriptsAiNodePage -%}
+    {% endblock htmScriptsPageLayout -%}
 
-{%- block htmScriptPageLayout %}
-{%- block htmScriptAiNodePage %}
+    {% block htmScriptPageLayout -%}
+    {% block htmScriptAiNodePage -%}
     <script>
 
       function jsWebsocketAiNode(nodeResource, vars, $response) {
-{%- block jsWebsocketAiNodePage %}{%- endblock %}
+        {% block jsWebsocketAiNodePage %}{% endblock -%}
       }
 
       function jsTooltipAiNode(e, feature) {
-{%- block jsTooltipAiNodePage %}{%- endblock %}
+        {% block jsTooltipAiNodePage %}{% endblock -%}
       }
 
       function htmTooltipAiNode(feature, layer) {
-        return `{%- block htmTooltipAiNodePage %}
+        return `{% block htmTooltipAiNodePage %}
 <h3><i class="{{ classIconCssClasses }}  "></i><a href="${quoteattr(feature.properties.editPage)}">${feature.properties.objectTitle}</a></h3>
-{%- endblock htmTooltipAiNodePage %}`;
+        {% endblock htmTooltipAiNodePage -%}{{''}}`;
       }
 
       function jsLegendAiNode(map) {
-{%- block jsLegendAiNodePage %}
+        {% block jsLegendAiNodePage -%}
         var div = L.DomUtil.create('div', 'info legend');
         var htm = '';
-        window.listAiNode.forEach((result, index) => {
+        window.listAiNodePage.forEach((result, index) => {
           if(result.location) {
             var shapes = [];
             if(Array.isArray(result.location))
@@ -68,7 +68,7 @@
         });
         div.innerHTML = htm;
         return div;
-{%- endblock jsLegendAiNodePage %}
+        {% endblock jsLegendAiNodePage -%}{{''}}
       }
 
       function htmLegendAiNode(map, shape, result, index, count) {
@@ -78,7 +78,7 @@
         var htm = '';
         htm += `<div class="cursor-pointer " style="max-width: 400px; ">
 `;
-        htm += `{%- block htmLegendAiNodePage %}
+        htm += `{% block htmLegendAiNodePage -%}
     <div title="${quoteattr(title)}">
     <div style="width: 20px; ">
       <i class="{{ FONTAWESOME_STYLE }} fa-circle" style="color: ${color}; "></i>
@@ -87,7 +87,7 @@
       <span class="" data-solrId="${result.solrId}" onclick="window.mapLayers[this.getAttribute('data-solrId')].openPopup(); return false;" href="">${title}</span>
     </div>
     </div>
-{%- endblock htmLegendAiNodePage %}`;
+{% endblock htmLegendAiNodePage -%}`;
         htm += `
 </div>
 `;
@@ -95,24 +95,15 @@
       }
 
       function jsStyleAiNode(feature) {
-{%- block jsStyleAiNodePage %}
+        {% block jsStyleAiNodePage -%}
         if(feature.geometry.type == 'Point') {
           return {
-            radius: 8
-            , fillColor: (feature.properties.locationColors && feature.properties.locationColors[feature.index] ? feature.properties.locationColors[feature.index] : (feature.properties.color ? feature.properties.color : '#000'))
-            , color: (feature.properties.locationColors && feature.properties.locationColors[feature.index] ? feature.properties.locationColors[feature.index] : (feature.properties.color ? feature.properties.color : '#000'))
-            , weight: 1
-            , opacity: 0.7
-            , fillOpacity: 0.7
-            , contextmenu: true
-            , contextmenuItems: [
-              {
-                text: 'Show coordinates'
-                , callback: function(event) {
-                  alert(event2.target.getLatLngs());
-                }
-              }
-            ]
+            "circle-radius": 8
+            , "circle-color": (feature.properties.locationColors && feature.properties.locationColors[feature.index] ? feature.properties.locationColors[feature.index] : (feature.properties.color ? feature.properties.color : '#000'))
+            , "circle-stroke-color": (feature.properties.locationColors && feature.properties.locationColors[feature.index] ? feature.properties.locationColors[feature.index] : (feature.properties.color ? feature.properties.color : '#000'))
+            , "circle-stroke-width": 1
+            , "circle-opacity": 0.7
+            , "circle-stroke-opacity": 0.7
           };
         } else if(feature.geometry.type == 'LineString') {
           return {
@@ -129,17 +120,17 @@
             , fillOpacity: 0.7
           };
         }
-{%- endblock jsStyleAiNodePage %}
+        {% endblock jsStyleAiNodePage -%}{{''}}
       }
 
       function facetChangeAiNodeSuccess(e) {
         var l = e.querySelector('.pageForm .listAiNode')?.value;
         if(l)
-          window.listAiNode = JSON.parse(l);
-{% block facetChangeAiNodeSuccess %}{%- endblock facetAiNodeSuccess %}
+          window.listAiNodePage = JSON.parse(l);
+        {% block facetChangeAiNodeSuccess %}{% endblock facetAiNodeSuccess -%}{{''}}
       }
       function facetChangeAiNodeError(e) {
-{% block facetChangeAiNodeError %}{%- endblock facetAiNodeError %}
+        {% block facetChangeAiNodeError %}{% endblock facetAiNodeError %}{{''}}
       }
 
       function facetSimpleRangeAiNodeSuccess(e) {
@@ -156,7 +147,7 @@
 {% block facetRangeTimeZoneAiNodeSuccess %}      facetChangeAiNodeSuccess(e);{% endblock facetRangeTimeZoneAiNodeSuccess %}
       }
       function facetRangeTimeZoneAiNodeError(e) {
-{% block facetRangeTimeZoneAiNodeError %}      facetChangeAiNodeError(e);{%- endblock facetRangeTimeZoneAiNodeError %}
+{% block facetRangeTimeZoneAiNodeError %}      facetChangeAiNodeError(e);{% endblock facetRangeTimeZoneAiNodeError %}
       }
       function facetRangeTimeZoneAiNode(e) {
         facetRangeTimeZone(e, facetRangeTimeZoneAiNodeSuccess, facetRangeTimeZoneAiNodeError);
@@ -166,7 +157,7 @@
 {% block facetRangeGapChangeAiNodeSuccess %}      facetChangeAiNodeSuccess(e);{% endblock facetRangeGapChangeAiNodeSuccess %}
       }
       function facetRangeGapChangeAiNodeError(e) {
-{% block facetRangeGapChangeAiNodeError %}      facetChangeAiNodeError(e);{%- endblock facetRangeGapChangeAiNodeError %}
+{% block facetRangeGapChangeAiNodeError %}      facetChangeAiNodeError(e);{% endblock facetRangeGapChangeAiNodeError %}
       }
       function facetRangeGapChangeAiNode(classSimpleName, event) {
         facetRangeGapChange(classSimpleName, event, facetRangeGapChangeAiNodeSuccess, facetRangeGapChangeAiNodeError);
@@ -176,7 +167,7 @@
 {% block facetRangeStartChangeAiNodeSuccess %}      facetChangeAiNodeSuccess(e);{% endblock facetRangeStartChangeAiNodeSuccess %}
       }
       function facetRangeStartChangeAiNodeError(e) {
-{% block facetRangeStartChangeAiNodeError %}      facetChangeAiNodeError(e);{%- endblock facetRangeStartChangeAiNodeError %}
+{% block facetRangeStartChangeAiNodeError %}      facetChangeAiNodeError(e);{% endblock facetRangeStartChangeAiNodeError %}
       }
       function facetRangeStartChangeAiNode(classSimpleName, event) {
         facetRangeStartChange(classSimpleName, event, facetRangeStartChangeAiNodeSuccess, facetRangeStartChangeAiNodeError);
@@ -186,7 +177,7 @@
 {% block facetRangeEndChangeAiNodeSuccess %}      facetChangeAiNodeSuccess(e);{% endblock facetRangeEndChangeAiNodeSuccess %}
       }
       function facetRangeEndChangeAiNodeError(e) {
-{% block facetRangeEndChangeAiNodeError %}      facetChangeAiNodeError(e);{%- endblock facetRangeEndChangeAiNodeError %}
+{% block facetRangeEndChangeAiNodeError %}      facetChangeAiNodeError(e);{% endblock facetRangeEndChangeAiNodeError %}
       }
       function facetRangeEndChangeAiNode(classSimpleName, event) {
         facetRangeEndChange(classSimpleName, event, facetRangeEndChangeAiNodeSuccess, facetRangeEndChangeAiNodeError);
@@ -198,11 +189,23 @@
       await customElements.whenDefined('wa-data-grid');
       await grid.updateComplete;
       var initialDeparams = deparam(window.location.search ? window.location.search.substring(1) : window.location.search);
-      grid.data = window.listAiNode;
+      grid.data = window.listAiNodePage;
       grid.columns = [
-        { id: 'hubId', field: 'hubId', name: 'ACM Hub', label: 'ACM Hub', sortable: true, filterable: true, filterType: 'set'             },
-        { id: 'clusterName', field: 'clusterName', name: 'cluster name', label: 'cluster name', sortable: true, filterable: true             },
-        { id: 'nodeName', field: 'nodeName', name: 'node name', label: 'node name', sortable: true, filterable: true             },
+        { id: 'hubId', field: 'hubId', hidden: false, name: 'ACM Hub', label: 'ACM Hub', sortable: true, filterable: true, filterType: 'set'             },
+        { id: 'clusterName', field: 'clusterName', hidden: false, name: 'cluster name', label: 'cluster name', sortable: true, filterable: true             },
+        { id: 'nodeName', field: 'nodeName', hidden: false, name: 'node name', label: 'node name', sortable: true, filterable: true             },
+        { id: 'pk', field: 'pk', hidden: true, name: 'primary key', label: 'primary key', sortable: true, filterable: true             },
+        { id: 'created', field: 'created', hidden: true, name: 'created', label: 'created', sortable: true, filterable: true             },
+        { id: 'modified', field: 'modified', hidden: true, name: 'modified', label: 'modified', sortable: true, filterable: true             },
+        { id: 'archived', field: 'archived', hidden: true, name: 'archive', label: 'archive', sortable: true, filterable: true             },
+        { id: 'description', field: 'description', hidden: true, name: 'description', label: 'description', sortable: true, filterable: true             },
+        { id: 'location', field: 'location', hidden: true, name: 'location', label: 'location', sortable: true, filterable: true             },
+        { id: 'gpuDevicesTotal', field: 'gpuDevicesTotal', hidden: true, name: 'GPU devices total', label: 'GPU devices total', sortable: true, filterable: true             },
+        { id: 'id', field: 'id', hidden: true, name: 'entity ID', label: 'entity ID', sortable: true, filterable: true             },
+        { id: 'ngsildTenant', field: 'ngsildTenant', hidden: true, name: 'NGSILD-Tenant', label: 'NGSILD-Tenant', sortable: true, filterable: true             },
+        { id: 'ngsildPath', field: 'ngsildPath', hidden: true, name: 'NGSILD-Path', label: 'NGSILD-Path', sortable: true, filterable: true             },
+        { id: 'ngsildContext', field: 'ngsildContext', hidden: true, name: 'NGSILD context', label: 'NGSILD context', sortable: true, filterable: true             },
+        { id: 'ngsildData', field: 'ngsildData', hidden: true, name: 'NGSILD data', label: 'NGSILD data', sortable: true, filterable: true             },
       ];
       initialDeparams.filter(q => q.name === 'q' && q.value.startsWith('objectSuggest:')).forEach(q => {
         grid.searchTerm = q.value.slice(q.value.indexOf(':') + 1);
@@ -282,8 +285,15 @@
     <script type="module">
       window.STATIC_BASE_URL = '{{ STATIC_BASE_URL }}';
       window.DEFAULT_ZONE_ID = '{{ defaultZoneId }}';
+      window.DEFAULT_MAP_ZOOM = '{{ DEFAULT_MAP_ZOOM }}';
+      window.DEFAULT_MAP_PITCH = '{{ DEFAULT_MAP_PITCH }}';
+      window.DEFAULT_MAP_LOCATION = {{ DEFAULT_MAP_LOCATION }};
+      var l = document.querySelector('.pageForm .listAiNode')?.value;
+      if(l)
+        window.listAiNodePage = JSON.parse(l);
       {% if location is defined -%}
       import * as maplibregl from 'maplibre-gl';
+      window.maplibregl = maplibregl;
       import mapboxgl from 'mapbox-gl';
       window.mapboxgl = mapboxgl;
       import * as THREE from 'three';
@@ -291,35 +301,10 @@
       import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
       window.GLTFLoader = GLTFLoader;
       import { ThreeDManager } from 'maplibre-gl-three';
-      window.mapAiNode = new maplibregl.Map({
-        style: 'https://tiles.openfreemap.org/styles/liberty'
-        , terrainSkirtLength: 'none'
-        , container: 'htmBodyGraphLocationAiNodePage'
-        {% if zoom is defined -%}
-        , zoom: {{ zoom }}
-        {% endif -%}
-        , center: [ {{ location.coordinates[0] }}, {{ location.coordinates[1] }} ]
-        {% if pitch is defined -%}
-        , pitch: {{ pitch }}
-        {% endif -%}
-        {% if yaw is defined -%}
-        , bearing: {{ yaw }}
-        {% endif -%}
-        , maxPitch: 90
-        , canvasContextAttributes: { antialias: true }
-      });
-
-      window.mapAiNode.addControl(new maplibregl.NavigationControl({ visualizePitch: true }));
-      window.mapAiNode.on('load', async () => {
-        window.threeDManager = new ThreeDManager();
-        await window.threeDManager.init();
-        window.mapAiNode.on('remove', () => window.threeDManager.destroy());
-
-        const layer = window.threeDManager.createLayer();
-        window.mapAiNode.addLayer(layer);
-
-        await pageGraphAiNode();
-      });
+      window.ThreeDManager = ThreeDManager;
+      import { MaplibreTerradrawControl } from 'maplibre-gl-terradraw';
+      window.MaplibreTerradrawControl = MaplibreTerradrawControl;
+      await pageGraphAiNode();
       {% endif -%}
       Promise.all([
         customElements.whenDefined('wa-button')
@@ -337,7 +322,7 @@
             suggestAiNodeHubResource(
                 event.target.value ? [ { 'name': 'q', 'value': 'objectSuggest:' + (event.target.value ? event.target.value : '') }
                 , { 'name': 'rows', 'value': '10' }
-                , { 'name': 'fl', 'value': 'classCanonicalName,hubId,hubResource,pk,editPage,objectTitle' } ] : [{%- if result.hubResource is defined %}{'name':'fq','value':'hubResource:{{ result.hubResource }}'}{%- else %}{%- endif %}]
+                , { 'name': 'fl', 'value': 'classCanonicalName,hubId,hubResource,pk,editPage,objectTitle' } ] : [{% if result.hubResource is defined %}{'name':'fq','value':'hubResource:{{ result.hubResource }}'}{% else %}{% endif %}]
                 , document.querySelector('#' + event.target.getAttribute('data-list'))
                 , null
                 , null
@@ -353,7 +338,7 @@
             suggestAiNodeClusterResource(
                 event.target.value ? [ { 'name': 'q', 'value': 'objectSuggest:' + (event.target.value ? event.target.value : '') }
                 , { 'name': 'rows', 'value': '10' }
-                , { 'name': 'fl', 'value': 'classCanonicalName,clusterResource,clusterResource,pk,editPage,objectTitle' } ] : [{%- if result.clusterResource is defined %}{'name':'fq','value':'clusterResource:{{ result.clusterResource }}'}{%- else %}{%- endif %}]
+                , { 'name': 'fl', 'value': 'classCanonicalName,clusterResource,clusterResource,pk,editPage,objectTitle' } ] : [{% if result.clusterResource is defined %}{'name':'fq','value':'clusterResource:{{ result.clusterResource }}'}{% else %}{% endif %}]
                 , document.querySelector('#' + event.target.getAttribute('data-list'))
                 , null
                 , null
@@ -385,9 +370,6 @@
         {% if result.nodeResource is defined %}
         {% endif %}
         }
-        var l = document.querySelector('.pageForm .listAiNode')?.value;
-        if(l)
-          window.listAiNode = JSON.parse(l);
         window.varsFq = JSON.parse('{{ toJsonObjectStringInApostrophes(varsFq) }}');
         window.varsRange = JSON.parse('{{ toJsonObjectStringInApostrophes(varsRange) }}');
         window.defaultRangeVar = '{{ defaultRangeVar }}';
@@ -628,7 +610,7 @@
             }
           });
         });
-{%- block htmScriptInitAiNodePage %}{%- endblock htmScriptInitAiNodePage %}
+        {% block htmScriptInitAiNodePage %}{% endblock htmScriptInitAiNodePage -%}{{''}}
       });
     </script>
     {% endblock htmScriptAiNodePage -%}
@@ -644,9 +626,9 @@
       {% endblock websocketAiNodePage -%}
       {% endblock websocketPageLayout -%}
 
-{%- block htmUrlAiNodePage %}{{pageUri}}?q={{query.q}}&amp;rows={% if rows is defined %}{{rows}}{% else %}{{pagination.rows}}{% endif %}&amp;rows={% if start is defined %}{{start}}{% else %}{{pagination.start}}{% endif %}{% for item query.fq %}{% if fq == item %}{% else %}&fq={{fq}}:{{val}}{% endif %}{% endfor %}{% for item in query.sort %}{% if sort == item %}{% else %}&sort={{var}} {{order}}{% endif %}{% endfor %}{%- endblock htmUrlAiNodePage %}
-{%- if pageBreadcrumb is not defined %}
-{%- set pageBreadcrumb %}
+{% block htmUrlAiNodePage %}{{pageUri}}?q={{query.q}}&amp;rows={% if rows is defined %}{{rows}}{% else %}{{pagination.rows}}{% endif %}&amp;rows={% if start is defined %}{{start}}{% else %}{{pagination.start}}{% endif %}{% for item query.fq %}{% if fq == item %}{% else %}&fq={{fq}}:{{val}}{% endif %}{% endfor %}{% for item in query.sort %}{% if sort == item %}{% else %}&sort={{var}} {{order}}{% endif %}{% endfor %}{% endblock htmUrlAiNodePage %}
+              {% if pageBreadcrumb is not defined -%}
+              {% set pageBreadcrumb -%}
               <wa-tooltip for="return-to-AiNode">back to all AI nodes</wa-tooltip>
               <wa-breadcrumb>
                 <wa-breadcrumb-item id="return-to-AiNode" variant="brand" href="{{ SITE_BASE_URL }}{{ pageUri }}">
@@ -657,14 +639,14 @@
                   search AI nodes
                 </wa-breadcrumb-item>
               </wa-breadcrumb>
-{%- endset pageBreadcrumb %}
-{%- endif  %}
+              {% endset pageBreadcrumb -%}
+              {% endif  -%}
 
-{%- block htmBodyStartPageLayout %}
-{{ super() }}
-{%- block htmBodyStartAiNodePage %}
-{% include en-us/search/ai-node/AiNodeSidebar.htm %}
-{% if resultCount == 0 %}
+          {% block htmBodyStartPageLayout -%}
+          {{ super() -}}
+          {% block htmBodyStartAiNodePage -%}
+          {% include en-us/search/ai-node/AiNodeSidebar.htm -%}
+          {% if resultCount == 0 -%}
         <div class="wa-stack ">
           <wa-tooltip for="return-to-AiNode">back to all AI nodes</wa-tooltip></wa-tooltip>
           <wa-breadcrumb>
@@ -684,49 +666,49 @@
             <p class="wa-caption-l ">A Red Hat OpenShift node containing GPUs</p>
           </div>
         </div>
-{% else %}
-{% include en-us/search/ai-node/AiNodeSuggestedSearch.htm %}
-          <div class="pageContent ">
-            <form action="/en-us/api/ai-node" id="AiNodeForm" class="pageForm " onsubmit="event.preventDefault(); return false; ">
-              <input name="FONTAWESOME_STYLE" class="FONTAWESOME_STYLE" type="hidden" value="{{ FONTAWESOME_STYLE }}"/>
-              <input name="focusId" type="hidden"/>
-              <input name="pageResponse" id="pageResponse" class="pageResponse"  value='{{ toJsonObjectStringInApostrophes(pageResponse) }}' type="hidden"/>
-              <input name="listAiNode" id="listAiNode" class="listAiNode"  value='{{ toJsonArrayStringInApostrophes(listAiNode) }}' type="hidden"/>
-            </form>
-            <div id="site-calendar-box">
-              <div id="site-calendar"><!-- // --></div>
-            </div>
-            <div class="wa-stack wa-gap-m ">
-{% endif %}
-{% include en-us/search/ai-node/AiNodeSearchForm.htm %}
-{%- endblock htmBodyStartAiNodePage %}
-{%- endblock htmBodyStartPageLayout %}
-{%- if pageSearchButtons is not defined %}
-{%- set pageSearchButtons %}
-{% include en-us/search/ai-node/AiNodeSearchButtons.htm %}
-{%- endset pageSearchButtons %}
-{%- endif %}
-{%- if pageSearchFormButtons is not defined %}
-{%- set pageSearchFormButtons %}
-{% include en-us/search/ai-node/AiNodeSearchFormButtons.htm %}
-{%- endset pageSearchFormButtons %}
-{%- endif %}
+          {% else -%}
+          {% include en-us/search/ai-node/AiNodeSuggestedSearch.htm %}
+        <div class="pageContent ">
+          <form action="/en-us/api/ai-node" id="AiNodeForm" class="pageForm " onsubmit="event.preventDefault(); return false; ">
+            <input name="FONTAWESOME_STYLE" class="FONTAWESOME_STYLE" type="hidden" value="{{ FONTAWESOME_STYLE }}"/>
+            <input name="focusId" type="hidden"/>
+            <input name="pageResponse" id="pageResponse" class="pageResponse"  value='{{ toJsonObjectStringInApostrophes(pageResponse) }}' type="hidden"/>
+            <input name="listAiNode" id="listAiNode" class="listAiNode"  value='{{ toJsonArrayStringInApostrophes(listAiNode) }}' type="hidden"/>
+          </form>
+          <div id="site-calendar-box">
+            <div id="site-calendar"><!-- // --></div>
+          </div>
+          <div class="wa-stack wa-gap-m ">
+            {% endif -%}{{''}}
+            {% include en-us/search/ai-node/AiNodeSearchForm.htm -%}
+            {% endblock htmBodyStartAiNodePage -%}
+            {% endblock htmBodyStartPageLayout -%}
+            {% if pageSearchButtons is not defined -%}
+            {% set pageSearchButtons -%}
+            {% include en-us/search/ai-node/AiNodeSearchButtons.htm -%}
+            {% endset pageSearchButtons -%}
+            {% endif -%}
+            {% if pageSearchFormButtons is not defined -%}
+            {% set pageSearchFormButtons -%}
+            {% include en-us/search/ai-node/AiNodeSearchFormButtons.htm -%}
+            {% endset pageSearchFormButtons -%}
+            {% endif -%}
 
-{%- block htmBodyMiddlePageLayout %}
-{%- block htmBodyMiddleAiNodePage %}
-{% if resultCount > 0 %}
-              <div class="wa-stack wa-gap-0 ">
-                <div class="wa-cluster" style="margin-block-end: var(--wa-space-m);">
-                  <wa-button id="grid-csv-button" appearance="filled" variant="brand">
-                    <wa-icon slot="start" name="download"></wa-icon>
-                    Export CSV
-                  </wa-button>
-                  <wa-button id="grid-copy-button" appearance="filled" variant="brand">
-                    <wa-icon slot="start" name="copy"></wa-icon>
-                    Copy Selected Rows
-                  </wa-button>
-                </div>
-                <wa-data-grid id="site-results-grid" row-key="solrId" selectable with-search with-columns-menu with-column-menu reorderable resizable paginate>
+            {% block htmBodyMiddlePageLayout -%}
+            {% block htmBodyMiddleAiNodePage -%}
+            {% if resultCount > 0 -%}
+            <div class="wa-stack wa-gap-0 ">
+              <div class="wa-cluster" style="margin-block-end: var(--wa-space-m);">
+                <wa-button id="grid-csv-button" appearance="filled" variant="brand">
+                  <wa-icon slot="start" name="download"></wa-icon>
+                  Export CSV
+                </wa-button>
+                <wa-button id="grid-copy-button" appearance="filled" variant="brand">
+                  <wa-icon slot="start" name="copy"></wa-icon>
+                  Copy Selected Rows
+                </wa-button>
+              </div>
+              <wa-data-grid id="site-results-grid" row-key="solrId" selectable with-search with-columns-menu with-column-menu reorderable resizable paginate>
               {% if getColumnHubId is defined %}
                 <div>
                 </div>
@@ -739,17 +721,65 @@
                 <div>
                 </div>
               {% endif %}
-                </wa-data-grid>
-              </div>
-{% endif %}
-{%- endblock htmBodyMiddleAiNodePage %}
-{%- endblock htmBodyMiddlePageLayout %}
-
-{%- block htmBodyEndPageLayout %}
-{%- block htmBodyEndAiNodePage %}
-{%- include en-us/search/ai-node/AiNodeLocation.htm %}
+              {% if getColumnPk is defined %}
+                <div>
+                </div>
+              {% endif %}
+              {% if getColumnCreated is defined %}
+                <div>
+                </div>
+              {% endif %}
+              {% if getColumnModified is defined %}
+                <div>
+                </div>
+              {% endif %}
+              {% if getColumnArchived is defined %}
+                <div>
+                </div>
+              {% endif %}
+              {% if getColumnDescription is defined %}
+                <div>
+                </div>
+              {% endif %}
+              {% if getColumnLocation is defined %}
+                <div>
+                </div>
+              {% endif %}
+              {% if getColumnGpuDevicesTotal is defined %}
+                <div>
+                </div>
+              {% endif %}
+              {% if getColumnId is defined %}
+                <div>
+                </div>
+              {% endif %}
+              {% if getColumnNgsildTenant is defined %}
+                <div>
+                </div>
+              {% endif %}
+              {% if getColumnNgsildPath is defined %}
+                <div>
+                </div>
+              {% endif %}
+              {% if getColumnNgsildContext is defined %}
+                <div>
+                </div>
+              {% endif %}
+              {% if getColumnNgsildData is defined %}
+                <div>
+                </div>
+              {% endif %}
+              </wa-data-grid>
             </div>
+            {% endif -%}
+            {% endblock htmBodyMiddleAiNodePage -%}
+            {% endblock htmBodyMiddlePageLayout -%}
+
+            {% block htmBodyEndPageLayout -%}
+            {% block htmBodyEndAiNodePage -%}
+            {% include en-us/search/ai-node/AiNodeLocation.htm -%}{{''}}
           </div>
-{%- endblock htmBodyEndAiNodePage %}
-  {{ super() }}
-{%- endblock htmBodyEndPageLayout %}
+        </div>
+        {% endblock htmBodyEndAiNodePage -%}
+        {{ super() -}}
+        {% endblock htmBodyEndPageLayout -%}

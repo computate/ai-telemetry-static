@@ -1,61 +1,61 @@
 {% extends "en-us/PageLayout.htm" %}
 
-{%- block htmTitlePageLayout %}
-{%- block htmTitleAiTelemetryDeveloperPage %}
+    {% block htmTitlePageLayout -%}
+    {% block htmTitleAiTelemetryDeveloperPage -%}
     <title>{% if resultCount == 0 %}no AI Telemetry developer found{% else %}AI Telemetry developers{% endif %}</title>
-{%- endblock htmTitleAiTelemetryDeveloperPage %}
-{%- endblock htmTitlePageLayout %}
+    {% endblock htmTitleAiTelemetryDeveloperPage -%}
+    {% endblock htmTitlePageLayout -%}
 
-{%- block htmStylesPageLayout %}
-{{ super() }}
+    {% block htmStylesPageLayout -%}
+    {{ super() -}}
     <link rel="stylesheet" href="{{ staticBaseUrl }}/css/en-us/search/ai-telemetry-developer/AiTelemetryDeveloper.css"/>
-{%- block htmStylesAiTelemetryDeveloperPage %}
-{%- endblock htmStylesAiTelemetryDeveloperPage %}
-{%- endblock htmStylesPageLayout %}
+    {% block htmStylesAiTelemetryDeveloperPage -%}
+    {% endblock htmStylesAiTelemetryDeveloperPage -%}
+    {% endblock htmStylesPageLayout -%}
 
-{%- block htmStylePageLayout %}
+    {% block htmStylePageLayout -%}
       :root {
-        --site-results-number-of-columns: 2;
+        --site-results-number-of-columns: 10;
       }
-{{ super() }}
-{%- block htmStyleAiTelemetryDeveloperPage %}
-{%- endblock htmStyleAiTelemetryDeveloperPage %}
-{%- endblock htmStylePageLayout %}
+    {{ super() -}}
+    {% block htmStyleAiTelemetryDeveloperPage -%}
+    {% endblock htmStyleAiTelemetryDeveloperPage -%}
+    {% endblock htmStylePageLayout -%}
 
-{%- block htmScriptsPageLayout %}
-{{ super() }}
-{%- block htmScriptsAiTelemetryDeveloperPage %}
+    {% block htmScriptsPageLayout -%}
+    {{ super() -}}
+    {% block htmScriptsAiTelemetryDeveloperPage -%}
     <script src="{{staticBaseUrl}}/js/en-us/search/ai-telemetry-developer/AiTelemetryDeveloper.js"></script>
     <script type="module" src="{{staticBaseUrl}}/js/en-us/search/ai-telemetry-developer/AiTelemetryDeveloperSearchPage.js"></script>
-{%- endblock htmScriptsAiTelemetryDeveloperPage %}
-{%- endblock htmScriptsPageLayout %}
+    {% endblock htmScriptsAiTelemetryDeveloperPage -%}
+    {% endblock htmScriptsPageLayout -%}
 
-{%- block htmScriptPageLayout %}
-{%- block htmScriptAiTelemetryDeveloperPage %}
+    {% block htmScriptPageLayout -%}
+    {% block htmScriptAiTelemetryDeveloperPage -%}
     <script>
 
       function jsWebsocketAiTelemetryDeveloper(pageId, vars, $response) {
-{%- block jsWebsocketAiTelemetryDeveloperPage %}{%- endblock %}
+        {% block jsWebsocketAiTelemetryDeveloperPage %}{% endblock -%}
       }
 
       function jsTooltipAiTelemetryDeveloper(e, feature) {
-{%- block jsTooltipAiTelemetryDeveloperPage %}{%- endblock %}
+        {% block jsTooltipAiTelemetryDeveloperPage %}{% endblock -%}
       }
 
       function htmTooltipAiTelemetryDeveloper(feature, layer) {
-        return `{%- block htmTooltipAiTelemetryDeveloperPage %}
+        return `{% block htmTooltipAiTelemetryDeveloperPage %}
 <h3><i class="{{ classIconCssClasses }}  "></i><a href="${quoteattr(feature.properties.editPage)}">${feature.properties.objectTitle}</a></h3>
-{%- endblock htmTooltipAiTelemetryDeveloperPage %}`;
+        {% endblock htmTooltipAiTelemetryDeveloperPage -%}{{''}}`;
       }
 
       function facetChangeAiTelemetryDeveloperSuccess(e) {
         var l = e.querySelector('.pageForm .listAiTelemetryDeveloper')?.value;
         if(l)
-          window.listAiTelemetryDeveloper = JSON.parse(l);
-{% block facetChangeAiTelemetryDeveloperSuccess %}{%- endblock facetAiTelemetryDeveloperSuccess %}
+          window.listAiTelemetryDeveloperPage = JSON.parse(l);
+        {% block facetChangeAiTelemetryDeveloperSuccess %}{% endblock facetAiTelemetryDeveloperSuccess -%}{{''}}
       }
       function facetChangeAiTelemetryDeveloperError(e) {
-{% block facetChangeAiTelemetryDeveloperError %}{%- endblock facetAiTelemetryDeveloperError %}
+        {% block facetChangeAiTelemetryDeveloperError %}{% endblock facetAiTelemetryDeveloperError %}{{''}}
       }
 
       function facetSimpleRangeAiTelemetryDeveloperSuccess(e) {
@@ -72,7 +72,7 @@
 {% block facetRangeTimeZoneAiTelemetryDeveloperSuccess %}      facetChangeAiTelemetryDeveloperSuccess(e);{% endblock facetRangeTimeZoneAiTelemetryDeveloperSuccess %}
       }
       function facetRangeTimeZoneAiTelemetryDeveloperError(e) {
-{% block facetRangeTimeZoneAiTelemetryDeveloperError %}      facetChangeAiTelemetryDeveloperError(e);{%- endblock facetRangeTimeZoneAiTelemetryDeveloperError %}
+{% block facetRangeTimeZoneAiTelemetryDeveloperError %}      facetChangeAiTelemetryDeveloperError(e);{% endblock facetRangeTimeZoneAiTelemetryDeveloperError %}
       }
       function facetRangeTimeZoneAiTelemetryDeveloper(e) {
         facetRangeTimeZone(e, facetRangeTimeZoneAiTelemetryDeveloperSuccess, facetRangeTimeZoneAiTelemetryDeveloperError);
@@ -82,7 +82,7 @@
 {% block facetRangeGapChangeAiTelemetryDeveloperSuccess %}      facetChangeAiTelemetryDeveloperSuccess(e);{% endblock facetRangeGapChangeAiTelemetryDeveloperSuccess %}
       }
       function facetRangeGapChangeAiTelemetryDeveloperError(e) {
-{% block facetRangeGapChangeAiTelemetryDeveloperError %}      facetChangeAiTelemetryDeveloperError(e);{%- endblock facetRangeGapChangeAiTelemetryDeveloperError %}
+{% block facetRangeGapChangeAiTelemetryDeveloperError %}      facetChangeAiTelemetryDeveloperError(e);{% endblock facetRangeGapChangeAiTelemetryDeveloperError %}
       }
       function facetRangeGapChangeAiTelemetryDeveloper(classSimpleName, event) {
         facetRangeGapChange(classSimpleName, event, facetRangeGapChangeAiTelemetryDeveloperSuccess, facetRangeGapChangeAiTelemetryDeveloperError);
@@ -92,7 +92,7 @@
 {% block facetRangeStartChangeAiTelemetryDeveloperSuccess %}      facetChangeAiTelemetryDeveloperSuccess(e);{% endblock facetRangeStartChangeAiTelemetryDeveloperSuccess %}
       }
       function facetRangeStartChangeAiTelemetryDeveloperError(e) {
-{% block facetRangeStartChangeAiTelemetryDeveloperError %}      facetChangeAiTelemetryDeveloperError(e);{%- endblock facetRangeStartChangeAiTelemetryDeveloperError %}
+{% block facetRangeStartChangeAiTelemetryDeveloperError %}      facetChangeAiTelemetryDeveloperError(e);{% endblock facetRangeStartChangeAiTelemetryDeveloperError %}
       }
       function facetRangeStartChangeAiTelemetryDeveloper(classSimpleName, event) {
         facetRangeStartChange(classSimpleName, event, facetRangeStartChangeAiTelemetryDeveloperSuccess, facetRangeStartChangeAiTelemetryDeveloperError);
@@ -102,7 +102,7 @@
 {% block facetRangeEndChangeAiTelemetryDeveloperSuccess %}      facetChangeAiTelemetryDeveloperSuccess(e);{% endblock facetRangeEndChangeAiTelemetryDeveloperSuccess %}
       }
       function facetRangeEndChangeAiTelemetryDeveloperError(e) {
-{% block facetRangeEndChangeAiTelemetryDeveloperError %}      facetChangeAiTelemetryDeveloperError(e);{%- endblock facetRangeEndChangeAiTelemetryDeveloperError %}
+{% block facetRangeEndChangeAiTelemetryDeveloperError %}      facetChangeAiTelemetryDeveloperError(e);{% endblock facetRangeEndChangeAiTelemetryDeveloperError %}
       }
       function facetRangeEndChangeAiTelemetryDeveloper(classSimpleName, event) {
         facetRangeEndChange(classSimpleName, event, facetRangeEndChangeAiTelemetryDeveloperSuccess, facetRangeEndChangeAiTelemetryDeveloperError);
@@ -114,10 +114,27 @@
       await customElements.whenDefined('wa-data-grid');
       await grid.updateComplete;
       var initialDeparams = deparam(window.location.search ? window.location.search.substring(1) : window.location.search);
-      grid.data = window.listAiTelemetryDeveloper;
+      grid.data = window.listAiTelemetryDeveloperPage;
       grid.columns = [
-        { id: 'name', field: 'name', name: 'course name', label: 'course name', filterable: true             },
-        { id: 'description', field: 'description', name: 'course description', label: 'course description', filterable: true             },
+        { id: 'name', field: 'name', hidden: false, name: 'course name', label: 'course name', filterable: true             },
+        { id: 'description', field: 'description', hidden: false, name: 'course description', label: 'course description', filterable: true             },
+        { id: 'created', field: 'created', hidden: true, name: 'created', label: 'created', filterable: true             },
+        { id: 'modified', field: 'modified', hidden: true, name: 'modified', label: 'modified', filterable: true             },
+        { id: 'archived', field: 'archived', hidden: true, name: 'archived', label: 'archived', filterable: true             },
+        { id: 'displayPage', field: 'displayPage', hidden: true, name: '', label: '', filterable: true,
+            formatter: (_value, result) => html`
+              <a
+                  class="AiTelemetryDeveloper_{{classApiMethodMethod}}_displayPage classAiTelemetryDeveloper inputAiTelemetryDeveloper${result.pageId}DisplayPage "
+                  href="${result.displayPage}"
+                  >
+                ${result.displayPage}
+              </a>
+            `
+             },
+        { id: 'pageId', field: 'pageId', hidden: true, name: 'page ID', label: 'page ID', filterable: true             },
+        { id: 'authorName', field: 'authorName', hidden: true, name: 'author name', label: 'author name', filterable: true             },
+        { id: 'authorUrl', field: 'authorUrl', hidden: true, name: 'author URL', label: 'author URL', filterable: true             },
+        { id: 'pageImageUri', field: 'pageImageUri', hidden: true, name: 'imageUri', label: 'imageUri', filterable: true             },
       ];
       initialDeparams.filter(q => q.name === 'q' && q.value.startsWith('objectSuggest:')).forEach(q => {
         grid.searchTerm = q.value.slice(q.value.indexOf(':') + 1);
@@ -197,8 +214,15 @@
     <script type="module">
       window.STATIC_BASE_URL = '{{ STATIC_BASE_URL }}';
       window.DEFAULT_ZONE_ID = '{{ defaultZoneId }}';
+      window.DEFAULT_MAP_ZOOM = '{{ DEFAULT_MAP_ZOOM }}';
+      window.DEFAULT_MAP_PITCH = '{{ DEFAULT_MAP_PITCH }}';
+      window.DEFAULT_MAP_LOCATION = {{ DEFAULT_MAP_LOCATION }};
+      var l = document.querySelector('.pageForm .listAiTelemetryDeveloper')?.value;
+      if(l)
+        window.listAiTelemetryDeveloperPage = JSON.parse(l);
       {% if location is defined -%}
       import * as maplibregl from 'maplibre-gl';
+      window.maplibregl = maplibregl;
       import mapboxgl from 'mapbox-gl';
       window.mapboxgl = mapboxgl;
       import * as THREE from 'three';
@@ -206,35 +230,10 @@
       import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
       window.GLTFLoader = GLTFLoader;
       import { ThreeDManager } from 'maplibre-gl-three';
-      window.mapAiTelemetryDeveloper = new maplibregl.Map({
-        style: 'https://tiles.openfreemap.org/styles/liberty'
-        , terrainSkirtLength: 'none'
-        , container: 'htmBodyGraphLocationAiTelemetryDeveloperPage'
-        {% if zoom is defined -%}
-        , zoom: {{ zoom }}
-        {% endif -%}
-        , center: [ {{ location.coordinates[0] }}, {{ location.coordinates[1] }} ]
-        {% if pitch is defined -%}
-        , pitch: {{ pitch }}
-        {% endif -%}
-        {% if yaw is defined -%}
-        , bearing: {{ yaw }}
-        {% endif -%}
-        , maxPitch: 90
-        , canvasContextAttributes: { antialias: true }
-      });
-
-      window.mapAiTelemetryDeveloper.addControl(new maplibregl.NavigationControl({ visualizePitch: true }));
-      window.mapAiTelemetryDeveloper.on('load', async () => {
-        window.threeDManager = new ThreeDManager();
-        await window.threeDManager.init();
-        window.mapAiTelemetryDeveloper.on('remove', () => window.threeDManager.destroy());
-
-        const layer = window.threeDManager.createLayer();
-        window.mapAiTelemetryDeveloper.addLayer(layer);
-
-        await pageGraphAiTelemetryDeveloper();
-      });
+      window.ThreeDManager = ThreeDManager;
+      import { MaplibreTerradrawControl } from 'maplibre-gl-terradraw';
+      window.MaplibreTerradrawControl = MaplibreTerradrawControl;
+      await pageGraphAiTelemetryDeveloper();
       {% endif -%}
       Promise.all([
         customElements.whenDefined('wa-button')
@@ -268,9 +267,6 @@
         {% if result.pageId is defined %}
         {% endif %}
         }
-        var l = document.querySelector('.pageForm .listAiTelemetryDeveloper')?.value;
-        if(l)
-          window.listAiTelemetryDeveloper = JSON.parse(l);
         window.varsFq = JSON.parse('{{ toJsonObjectStringInApostrophes(varsFq) }}');
         window.varsRange = JSON.parse('{{ toJsonObjectStringInApostrophes(varsRange) }}');
         window.defaultRangeVar = '{{ defaultRangeVar }}';
@@ -449,7 +445,7 @@
           });
           return false;
         });
-{%- block htmScriptInitAiTelemetryDeveloperPage %}{%- endblock htmScriptInitAiTelemetryDeveloperPage %}
+        {% block htmScriptInitAiTelemetryDeveloperPage %}{% endblock htmScriptInitAiTelemetryDeveloperPage -%}{{''}}
       });
     </script>
     {% endblock htmScriptAiTelemetryDeveloperPage -%}
@@ -465,9 +461,9 @@
       {% endblock websocketAiTelemetryDeveloperPage -%}
       {% endblock websocketPageLayout -%}
 
-{%- block htmUrlAiTelemetryDeveloperPage %}{{pageUri}}?q={{query.q}}&amp;rows={% if rows is defined %}{{rows}}{% else %}{{pagination.rows}}{% endif %}&amp;rows={% if start is defined %}{{start}}{% else %}{{pagination.start}}{% endif %}{% for item query.fq %}{% if fq == item %}{% else %}&fq={{fq}}:{{val}}{% endif %}{% endfor %}{% for item in query.sort %}{% if sort == item %}{% else %}&sort={{var}} {{order}}{% endif %}{% endfor %}{%- endblock htmUrlAiTelemetryDeveloperPage %}
-{%- if pageBreadcrumb is not defined %}
-{%- set pageBreadcrumb %}
+{% block htmUrlAiTelemetryDeveloperPage %}{{pageUri}}?q={{query.q}}&amp;rows={% if rows is defined %}{{rows}}{% else %}{{pagination.rows}}{% endif %}&amp;rows={% if start is defined %}{{start}}{% else %}{{pagination.start}}{% endif %}{% for item query.fq %}{% if fq == item %}{% else %}&fq={{fq}}:{{val}}{% endif %}{% endfor %}{% for item in query.sort %}{% if sort == item %}{% else %}&sort={{var}} {{order}}{% endif %}{% endfor %}{% endblock htmUrlAiTelemetryDeveloperPage %}
+              {% if pageBreadcrumb is not defined -%}
+              {% set pageBreadcrumb -%}
               <wa-tooltip for="return-to-AiTelemetryDeveloper">back to all AI Telemetry developers</wa-tooltip>
               <wa-breadcrumb>
                 <wa-breadcrumb-item id="return-to-AiTelemetryDeveloper" variant="brand" href="{{ SITE_BASE_URL }}{{ pageUri }}">
@@ -478,14 +474,14 @@
                   search AI Telemetry developers
                 </wa-breadcrumb-item>
               </wa-breadcrumb>
-{%- endset pageBreadcrumb %}
-{%- endif  %}
+              {% endset pageBreadcrumb -%}
+              {% endif  -%}
 
-{%- block htmBodyStartPageLayout %}
-{{ super() }}
-{%- block htmBodyStartAiTelemetryDeveloperPage %}
-{% include en-us/search/ai-telemetry-developer/AiTelemetryDeveloperSidebar.htm %}
-{% if resultCount == 0 %}
+          {% block htmBodyStartPageLayout -%}
+          {{ super() -}}
+          {% block htmBodyStartAiTelemetryDeveloperPage -%}
+          {% include en-us/search/ai-telemetry-developer/AiTelemetryDeveloperSidebar.htm -%}
+          {% if resultCount == 0 -%}
         <div class="wa-stack ">
           <wa-tooltip for="return-to-AiTelemetryDeveloper">back to all AI Telemetry developers</wa-tooltip></wa-tooltip>
           <wa-breadcrumb>
@@ -505,49 +501,49 @@
             <p class="wa-caption-l ">Learn how to become an AI Telemetry platform developer — Providing access control to observability metrics for cloud environments, ACM hubs, OpenShift Clusters, virtual machines, bare metal hardware, and cloud projects. </p>
           </div>
         </div>
-{% else %}
-{% include en-us/search/ai-telemetry-developer/AiTelemetryDeveloperSuggestedSearch.htm %}
-          <div class="pageContent ">
-            <form action="/en-us/api/ai-telemetry-developer" id="AiTelemetryDeveloperForm" class="pageForm " onsubmit="event.preventDefault(); return false; ">
-              <input name="FONTAWESOME_STYLE" class="FONTAWESOME_STYLE" type="hidden" value="{{ FONTAWESOME_STYLE }}"/>
-              <input name="focusId" type="hidden"/>
-              <input name="pageResponse" id="pageResponse" class="pageResponse"  value='{{ toJsonObjectStringInApostrophes(pageResponse) }}' type="hidden"/>
-              <input name="listAiTelemetryDeveloper" id="listAiTelemetryDeveloper" class="listAiTelemetryDeveloper"  value='{{ toJsonArrayStringInApostrophes(listAiTelemetryDeveloper) }}' type="hidden"/>
-            </form>
-            <div id="site-calendar-box">
-              <div id="site-calendar"><!-- // --></div>
-            </div>
-            <div class="wa-stack wa-gap-m ">
-{% endif %}
-{% include en-us/search/ai-telemetry-developer/AiTelemetryDeveloperSearchForm.htm %}
-{%- endblock htmBodyStartAiTelemetryDeveloperPage %}
-{%- endblock htmBodyStartPageLayout %}
-{%- if pageSearchButtons is not defined %}
-{%- set pageSearchButtons %}
-{% include en-us/search/ai-telemetry-developer/AiTelemetryDeveloperSearchButtons.htm %}
-{%- endset pageSearchButtons %}
-{%- endif %}
-{%- if pageSearchFormButtons is not defined %}
-{%- set pageSearchFormButtons %}
-{% include en-us/search/ai-telemetry-developer/AiTelemetryDeveloperSearchFormButtons.htm %}
-{%- endset pageSearchFormButtons %}
-{%- endif %}
+          {% else -%}
+          {% include en-us/search/ai-telemetry-developer/AiTelemetryDeveloperSuggestedSearch.htm %}
+        <div class="pageContent ">
+          <form action="/en-us/api/ai-telemetry-developer" id="AiTelemetryDeveloperForm" class="pageForm " onsubmit="event.preventDefault(); return false; ">
+            <input name="FONTAWESOME_STYLE" class="FONTAWESOME_STYLE" type="hidden" value="{{ FONTAWESOME_STYLE }}"/>
+            <input name="focusId" type="hidden"/>
+            <input name="pageResponse" id="pageResponse" class="pageResponse"  value='{{ toJsonObjectStringInApostrophes(pageResponse) }}' type="hidden"/>
+            <input name="listAiTelemetryDeveloper" id="listAiTelemetryDeveloper" class="listAiTelemetryDeveloper"  value='{{ toJsonArrayStringInApostrophes(listAiTelemetryDeveloper) }}' type="hidden"/>
+          </form>
+          <div id="site-calendar-box">
+            <div id="site-calendar"><!-- // --></div>
+          </div>
+          <div class="wa-stack wa-gap-m ">
+            {% endif -%}{{''}}
+            {% include en-us/search/ai-telemetry-developer/AiTelemetryDeveloperSearchForm.htm -%}
+            {% endblock htmBodyStartAiTelemetryDeveloperPage -%}
+            {% endblock htmBodyStartPageLayout -%}
+            {% if pageSearchButtons is not defined -%}
+            {% set pageSearchButtons -%}
+            {% include en-us/search/ai-telemetry-developer/AiTelemetryDeveloperSearchButtons.htm -%}
+            {% endset pageSearchButtons -%}
+            {% endif -%}
+            {% if pageSearchFormButtons is not defined -%}
+            {% set pageSearchFormButtons -%}
+            {% include en-us/search/ai-telemetry-developer/AiTelemetryDeveloperSearchFormButtons.htm -%}
+            {% endset pageSearchFormButtons -%}
+            {% endif -%}
 
-{%- block htmBodyMiddlePageLayout %}
-{%- block htmBodyMiddleAiTelemetryDeveloperPage %}
-{% if resultCount > 0 %}
-              <div class="wa-stack wa-gap-0 ">
-                <div class="wa-cluster" style="margin-block-end: var(--wa-space-m);">
-                  <wa-button id="grid-csv-button" appearance="filled" variant="brand">
-                    <wa-icon slot="start" name="download"></wa-icon>
-                    Export CSV
-                  </wa-button>
-                  <wa-button id="grid-copy-button" appearance="filled" variant="brand">
-                    <wa-icon slot="start" name="copy"></wa-icon>
-                    Copy Selected Rows
-                  </wa-button>
-                </div>
-                <wa-data-grid id="site-results-grid" row-key="solrId" selectable with-search with-columns-menu with-column-menu reorderable resizable paginate>
+            {% block htmBodyMiddlePageLayout -%}
+            {% block htmBodyMiddleAiTelemetryDeveloperPage -%}
+            {% if resultCount > 0 -%}
+            <div class="wa-stack wa-gap-0 ">
+              <div class="wa-cluster" style="margin-block-end: var(--wa-space-m);">
+                <wa-button id="grid-csv-button" appearance="filled" variant="brand">
+                  <wa-icon slot="start" name="download"></wa-icon>
+                  Export CSV
+                </wa-button>
+                <wa-button id="grid-copy-button" appearance="filled" variant="brand">
+                  <wa-icon slot="start" name="copy"></wa-icon>
+                  Copy Selected Rows
+                </wa-button>
+              </div>
+              <wa-data-grid id="site-results-grid" row-key="solrId" selectable with-search with-columns-menu with-column-menu reorderable resizable paginate>
               {% if getColumnName is defined %}
                 <div>
                 </div>
@@ -556,17 +552,49 @@
                 <div>
                 </div>
               {% endif %}
-                </wa-data-grid>
-              </div>
-{% endif %}
-{%- endblock htmBodyMiddleAiTelemetryDeveloperPage %}
-{%- endblock htmBodyMiddlePageLayout %}
-
-{%- block htmBodyEndPageLayout %}
-{%- block htmBodyEndAiTelemetryDeveloperPage %}
-{%- include en-us/search/ai-telemetry-developer/AiTelemetryDeveloperLocation.htm %}
+              {% if getColumnCreated is defined %}
+                <div>
+                </div>
+              {% endif %}
+              {% if getColumnModified is defined %}
+                <div>
+                </div>
+              {% endif %}
+              {% if getColumnArchived is defined %}
+                <div>
+                </div>
+              {% endif %}
+              {% if getColumnDisplayPage is defined %}
+                <div>
+                </div>
+              {% endif %}
+              {% if getColumnPageId is defined %}
+                <div>
+                </div>
+              {% endif %}
+              {% if getColumnAuthorName is defined %}
+                <div>
+                </div>
+              {% endif %}
+              {% if getColumnAuthorUrl is defined %}
+                <div>
+                </div>
+              {% endif %}
+              {% if getColumnPageImageUri is defined %}
+                <div>
+                </div>
+              {% endif %}
+              </wa-data-grid>
             </div>
+            {% endif -%}
+            {% endblock htmBodyMiddleAiTelemetryDeveloperPage -%}
+            {% endblock htmBodyMiddlePageLayout -%}
+
+            {% block htmBodyEndPageLayout -%}
+            {% block htmBodyEndAiTelemetryDeveloperPage -%}
+            {% include en-us/search/ai-telemetry-developer/AiTelemetryDeveloperLocation.htm -%}{{''}}
           </div>
-{%- endblock htmBodyEndAiTelemetryDeveloperPage %}
-  {{ super() }}
-{%- endblock htmBodyEndPageLayout %}
+        </div>
+        {% endblock htmBodyEndAiTelemetryDeveloperPage -%}
+        {{ super() -}}
+        {% endblock htmBodyEndPageLayout -%}

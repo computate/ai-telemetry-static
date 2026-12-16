@@ -1,61 +1,61 @@
 {% extends "en-us/PageLayout.htm" %}
 
-{%- block htmTitlePageLayout %}
-{%- block htmTitleManagedClusterPage %}
+    {% block htmTitlePageLayout -%}
+    {% block htmTitleManagedClusterPage -%}
     <title>{% if resultCount == 0 %}no tenant cluster found{% else %}tenant clusters{% endif %}</title>
-{%- endblock htmTitleManagedClusterPage %}
-{%- endblock htmTitlePageLayout %}
+    {% endblock htmTitleManagedClusterPage -%}
+    {% endblock htmTitlePageLayout -%}
 
-{%- block htmStylesPageLayout %}
-{{ super() }}
+    {% block htmStylesPageLayout -%}
+    {{ super() -}}
     <link rel="stylesheet" href="{{ staticBaseUrl }}/css/en-us/search/managed-cluster/ManagedCluster.css"/>
-{%- block htmStylesManagedClusterPage %}
-{%- endblock htmStylesManagedClusterPage %}
-{%- endblock htmStylesPageLayout %}
+    {% block htmStylesManagedClusterPage -%}
+    {% endblock htmStylesManagedClusterPage -%}
+    {% endblock htmStylesPageLayout -%}
 
-{%- block htmStylePageLayout %}
+    {% block htmStylePageLayout -%}
       :root {
-        --site-results-number-of-columns: 3;
+        --site-results-number-of-columns: 7;
       }
-{{ super() }}
-{%- block htmStyleManagedClusterPage %}
-{%- endblock htmStyleManagedClusterPage %}
-{%- endblock htmStylePageLayout %}
+    {{ super() -}}
+    {% block htmStyleManagedClusterPage -%}
+    {% endblock htmStyleManagedClusterPage -%}
+    {% endblock htmStylePageLayout -%}
 
-{%- block htmScriptsPageLayout %}
-{{ super() }}
-{%- block htmScriptsManagedClusterPage %}
+    {% block htmScriptsPageLayout -%}
+    {{ super() -}}
+    {% block htmScriptsManagedClusterPage -%}
     <script src="{{staticBaseUrl}}/js/en-us/search/managed-cluster/ManagedCluster.js"></script>
     <script type="module" src="{{staticBaseUrl}}/js/en-us/search/managed-cluster/ManagedClusterSearchPage.js"></script>
-{%- endblock htmScriptsManagedClusterPage %}
-{%- endblock htmScriptsPageLayout %}
+    {% endblock htmScriptsManagedClusterPage -%}
+    {% endblock htmScriptsPageLayout -%}
 
-{%- block htmScriptPageLayout %}
-{%- block htmScriptManagedClusterPage %}
+    {% block htmScriptPageLayout -%}
+    {% block htmScriptManagedClusterPage -%}
     <script>
 
       function jsWebsocketManagedCluster(id, vars, $response) {
-{%- block jsWebsocketManagedClusterPage %}{%- endblock %}
+        {% block jsWebsocketManagedClusterPage %}{% endblock -%}
       }
 
       function jsTooltipManagedCluster(e, feature) {
-{%- block jsTooltipManagedClusterPage %}{%- endblock %}
+        {% block jsTooltipManagedClusterPage %}{% endblock -%}
       }
 
       function htmTooltipManagedCluster(feature, layer) {
-        return `{%- block htmTooltipManagedClusterPage %}
+        return `{% block htmTooltipManagedClusterPage %}
 <h3><i class="{{ classIconCssClasses }}  "></i><a href="${quoteattr(feature.properties.editPage)}">${feature.properties.objectTitle}</a></h3>
-{%- endblock htmTooltipManagedClusterPage %}`;
+        {% endblock htmTooltipManagedClusterPage -%}{{''}}`;
       }
 
       function facetChangeManagedClusterSuccess(e) {
         var l = e.querySelector('.pageForm .listManagedCluster')?.value;
         if(l)
-          window.listManagedCluster = JSON.parse(l);
-{% block facetChangeManagedClusterSuccess %}{%- endblock facetManagedClusterSuccess %}
+          window.listManagedClusterPage = JSON.parse(l);
+        {% block facetChangeManagedClusterSuccess %}{% endblock facetManagedClusterSuccess -%}{{''}}
       }
       function facetChangeManagedClusterError(e) {
-{% block facetChangeManagedClusterError %}{%- endblock facetManagedClusterError %}
+        {% block facetChangeManagedClusterError %}{% endblock facetManagedClusterError %}{{''}}
       }
 
       function facetSimpleRangeManagedClusterSuccess(e) {
@@ -72,7 +72,7 @@
 {% block facetRangeTimeZoneManagedClusterSuccess %}      facetChangeManagedClusterSuccess(e);{% endblock facetRangeTimeZoneManagedClusterSuccess %}
       }
       function facetRangeTimeZoneManagedClusterError(e) {
-{% block facetRangeTimeZoneManagedClusterError %}      facetChangeManagedClusterError(e);{%- endblock facetRangeTimeZoneManagedClusterError %}
+{% block facetRangeTimeZoneManagedClusterError %}      facetChangeManagedClusterError(e);{% endblock facetRangeTimeZoneManagedClusterError %}
       }
       function facetRangeTimeZoneManagedCluster(e) {
         facetRangeTimeZone(e, facetRangeTimeZoneManagedClusterSuccess, facetRangeTimeZoneManagedClusterError);
@@ -82,7 +82,7 @@
 {% block facetRangeGapChangeManagedClusterSuccess %}      facetChangeManagedClusterSuccess(e);{% endblock facetRangeGapChangeManagedClusterSuccess %}
       }
       function facetRangeGapChangeManagedClusterError(e) {
-{% block facetRangeGapChangeManagedClusterError %}      facetChangeManagedClusterError(e);{%- endblock facetRangeGapChangeManagedClusterError %}
+{% block facetRangeGapChangeManagedClusterError %}      facetChangeManagedClusterError(e);{% endblock facetRangeGapChangeManagedClusterError %}
       }
       function facetRangeGapChangeManagedCluster(classSimpleName, event) {
         facetRangeGapChange(classSimpleName, event, facetRangeGapChangeManagedClusterSuccess, facetRangeGapChangeManagedClusterError);
@@ -92,7 +92,7 @@
 {% block facetRangeStartChangeManagedClusterSuccess %}      facetChangeManagedClusterSuccess(e);{% endblock facetRangeStartChangeManagedClusterSuccess %}
       }
       function facetRangeStartChangeManagedClusterError(e) {
-{% block facetRangeStartChangeManagedClusterError %}      facetChangeManagedClusterError(e);{%- endblock facetRangeStartChangeManagedClusterError %}
+{% block facetRangeStartChangeManagedClusterError %}      facetChangeManagedClusterError(e);{% endblock facetRangeStartChangeManagedClusterError %}
       }
       function facetRangeStartChangeManagedCluster(classSimpleName, event) {
         facetRangeStartChange(classSimpleName, event, facetRangeStartChangeManagedClusterSuccess, facetRangeStartChangeManagedClusterError);
@@ -102,7 +102,7 @@
 {% block facetRangeEndChangeManagedClusterSuccess %}      facetChangeManagedClusterSuccess(e);{% endblock facetRangeEndChangeManagedClusterSuccess %}
       }
       function facetRangeEndChangeManagedClusterError(e) {
-{% block facetRangeEndChangeManagedClusterError %}      facetChangeManagedClusterError(e);{%- endblock facetRangeEndChangeManagedClusterError %}
+{% block facetRangeEndChangeManagedClusterError %}      facetChangeManagedClusterError(e);{% endblock facetRangeEndChangeManagedClusterError %}
       }
       function facetRangeEndChangeManagedCluster(classSimpleName, event) {
         facetRangeEndChange(classSimpleName, event, facetRangeEndChangeManagedClusterSuccess, facetRangeEndChangeManagedClusterError);
@@ -114,11 +114,15 @@
       await customElements.whenDefined('wa-data-grid');
       await grid.updateComplete;
       var initialDeparams = deparam(window.location.search ? window.location.search.substring(1) : window.location.search);
-      grid.data = window.listManagedCluster;
+      grid.data = window.listManagedClusterPage;
       grid.columns = [
-        { id: 'id', field: 'id', name: 'cluster ID', label: 'cluster ID', sortable: true, filterable: true             },
-        { id: 'state', field: 'state', name: 'cluster state', label: 'cluster state', sortable: true, filterable: true             },
-        { id: 'consoleUrl', field: 'consoleUrl', name: 'cluster console URL', label: 'cluster console URL', sortable: true, filterable: true             },
+        { id: 'id', field: 'id', hidden: false, name: 'cluster ID', label: 'cluster ID', sortable: true, filterable: true             },
+        { id: 'state', field: 'state', hidden: false, name: 'cluster state', label: 'cluster state', sortable: true, filterable: true             },
+        { id: 'consoleUrl', field: 'consoleUrl', hidden: false, name: 'cluster console URL', label: 'cluster console URL', sortable: true, filterable: true             },
+        { id: 'pk', field: 'pk', hidden: true, name: 'primary key', label: 'primary key', sortable: true, filterable: true             },
+        { id: 'created', field: 'created', hidden: true, name: 'created', label: 'created', sortable: true, filterable: true             },
+        { id: 'modified', field: 'modified', hidden: true, name: 'modified', label: 'modified', sortable: true, filterable: true             },
+        { id: 'archived', field: 'archived', hidden: true, name: 'archive', label: 'archive', sortable: true, filterable: true             },
       ];
       initialDeparams.filter(q => q.name === 'q' && q.value.startsWith('objectSuggest:')).forEach(q => {
         grid.searchTerm = q.value.slice(q.value.indexOf(':') + 1);
@@ -198,8 +202,15 @@
     <script type="module">
       window.STATIC_BASE_URL = '{{ STATIC_BASE_URL }}';
       window.DEFAULT_ZONE_ID = '{{ defaultZoneId }}';
+      window.DEFAULT_MAP_ZOOM = '{{ DEFAULT_MAP_ZOOM }}';
+      window.DEFAULT_MAP_PITCH = '{{ DEFAULT_MAP_PITCH }}';
+      window.DEFAULT_MAP_LOCATION = {{ DEFAULT_MAP_LOCATION }};
+      var l = document.querySelector('.pageForm .listManagedCluster')?.value;
+      if(l)
+        window.listManagedClusterPage = JSON.parse(l);
       {% if location is defined -%}
       import * as maplibregl from 'maplibre-gl';
+      window.maplibregl = maplibregl;
       import mapboxgl from 'mapbox-gl';
       window.mapboxgl = mapboxgl;
       import * as THREE from 'three';
@@ -207,35 +218,10 @@
       import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
       window.GLTFLoader = GLTFLoader;
       import { ThreeDManager } from 'maplibre-gl-three';
-      window.mapManagedCluster = new maplibregl.Map({
-        style: 'https://tiles.openfreemap.org/styles/liberty'
-        , terrainSkirtLength: 'none'
-        , container: 'htmBodyGraphLocationManagedClusterPage'
-        {% if zoom is defined -%}
-        , zoom: {{ zoom }}
-        {% endif -%}
-        , center: [ {{ location.coordinates[0] }}, {{ location.coordinates[1] }} ]
-        {% if pitch is defined -%}
-        , pitch: {{ pitch }}
-        {% endif -%}
-        {% if yaw is defined -%}
-        , bearing: {{ yaw }}
-        {% endif -%}
-        , maxPitch: 90
-        , canvasContextAttributes: { antialias: true }
-      });
-
-      window.mapManagedCluster.addControl(new maplibregl.NavigationControl({ visualizePitch: true }));
-      window.mapManagedCluster.on('load', async () => {
-        window.threeDManager = new ThreeDManager();
-        await window.threeDManager.init();
-        window.mapManagedCluster.on('remove', () => window.threeDManager.destroy());
-
-        const layer = window.threeDManager.createLayer();
-        window.mapManagedCluster.addLayer(layer);
-
-        await pageGraphManagedCluster();
-      });
+      window.ThreeDManager = ThreeDManager;
+      import { MaplibreTerradrawControl } from 'maplibre-gl-terradraw';
+      window.MaplibreTerradrawControl = MaplibreTerradrawControl;
+      await pageGraphManagedCluster();
       {% endif -%}
       Promise.all([
         customElements.whenDefined('wa-button')
@@ -269,9 +255,6 @@
         {% if result.id is defined %}
         {% endif %}
         }
-        var l = document.querySelector('.pageForm .listManagedCluster')?.value;
-        if(l)
-          window.listManagedCluster = JSON.parse(l);
         window.varsFq = JSON.parse('{{ toJsonObjectStringInApostrophes(varsFq) }}');
         window.varsRange = JSON.parse('{{ toJsonObjectStringInApostrophes(varsRange) }}');
         window.defaultRangeVar = '{{ defaultRangeVar }}';
@@ -450,7 +433,7 @@
           });
           return false;
         });
-{%- block htmScriptInitManagedClusterPage %}{%- endblock htmScriptInitManagedClusterPage %}
+        {% block htmScriptInitManagedClusterPage %}{% endblock htmScriptInitManagedClusterPage -%}{{''}}
       });
     </script>
     {% endblock htmScriptManagedClusterPage -%}
@@ -466,9 +449,9 @@
       {% endblock websocketManagedClusterPage -%}
       {% endblock websocketPageLayout -%}
 
-{%- block htmUrlManagedClusterPage %}{{pageUri}}?q={{query.q}}&amp;rows={% if rows is defined %}{{rows}}{% else %}{{pagination.rows}}{% endif %}&amp;rows={% if start is defined %}{{start}}{% else %}{{pagination.start}}{% endif %}{% for item query.fq %}{% if fq == item %}{% else %}&fq={{fq}}:{{val}}{% endif %}{% endfor %}{% for item in query.sort %}{% if sort == item %}{% else %}&sort={{var}} {{order}}{% endif %}{% endfor %}{%- endblock htmUrlManagedClusterPage %}
-{%- if pageBreadcrumb is not defined %}
-{%- set pageBreadcrumb %}
+{% block htmUrlManagedClusterPage %}{{pageUri}}?q={{query.q}}&amp;rows={% if rows is defined %}{{rows}}{% else %}{{pagination.rows}}{% endif %}&amp;rows={% if start is defined %}{{start}}{% else %}{{pagination.start}}{% endif %}{% for item query.fq %}{% if fq == item %}{% else %}&fq={{fq}}:{{val}}{% endif %}{% endfor %}{% for item in query.sort %}{% if sort == item %}{% else %}&sort={{var}} {{order}}{% endif %}{% endfor %}{% endblock htmUrlManagedClusterPage %}
+              {% if pageBreadcrumb is not defined -%}
+              {% set pageBreadcrumb -%}
               <wa-tooltip for="return-to-ManagedCluster">back to all tenant clusters</wa-tooltip>
               <wa-breadcrumb>
                 <wa-breadcrumb-item id="return-to-ManagedCluster" variant="brand" href="{{ SITE_BASE_URL }}{{ pageUri }}">
@@ -479,14 +462,14 @@
                   search tenant clusters
                 </wa-breadcrumb-item>
               </wa-breadcrumb>
-{%- endset pageBreadcrumb %}
-{%- endif  %}
+              {% endset pageBreadcrumb -%}
+              {% endif  -%}
 
-{%- block htmBodyStartPageLayout %}
-{{ super() }}
-{%- block htmBodyStartManagedClusterPage %}
-{% include en-us/search/managed-cluster/ManagedClusterSidebar.htm %}
-{% if resultCount == 0 %}
+          {% block htmBodyStartPageLayout -%}
+          {{ super() -}}
+          {% block htmBodyStartManagedClusterPage -%}
+          {% include en-us/search/managed-cluster/ManagedClusterSidebar.htm -%}
+          {% if resultCount == 0 -%}
         <div class="wa-stack ">
           <wa-tooltip for="return-to-ManagedCluster">back to all tenant clusters</wa-tooltip></wa-tooltip>
           <wa-breadcrumb>
@@ -506,49 +489,49 @@
             <p class="wa-caption-l ">An OpenShift tenant cluster</p>
           </div>
         </div>
-{% else %}
-{% include en-us/search/managed-cluster/ManagedClusterSuggestedSearch.htm %}
-          <div class="pageContent ">
-            <form action="/en-us/api/managed-cluster" id="ManagedClusterForm" class="pageForm " onsubmit="event.preventDefault(); return false; ">
-              <input name="FONTAWESOME_STYLE" class="FONTAWESOME_STYLE" type="hidden" value="{{ FONTAWESOME_STYLE }}"/>
-              <input name="focusId" type="hidden"/>
-              <input name="pageResponse" id="pageResponse" class="pageResponse"  value='{{ toJsonObjectStringInApostrophes(pageResponse) }}' type="hidden"/>
-              <input name="listManagedCluster" id="listManagedCluster" class="listManagedCluster"  value='{{ toJsonArrayStringInApostrophes(listManagedCluster) }}' type="hidden"/>
-            </form>
-            <div id="site-calendar-box">
-              <div id="site-calendar"><!-- // --></div>
-            </div>
-            <div class="wa-stack wa-gap-m ">
-{% endif %}
-{% include en-us/search/managed-cluster/ManagedClusterSearchForm.htm %}
-{%- endblock htmBodyStartManagedClusterPage %}
-{%- endblock htmBodyStartPageLayout %}
-{%- if pageSearchButtons is not defined %}
-{%- set pageSearchButtons %}
-{% include en-us/search/managed-cluster/ManagedClusterSearchButtons.htm %}
-{%- endset pageSearchButtons %}
-{%- endif %}
-{%- if pageSearchFormButtons is not defined %}
-{%- set pageSearchFormButtons %}
-{% include en-us/search/managed-cluster/ManagedClusterSearchFormButtons.htm %}
-{%- endset pageSearchFormButtons %}
-{%- endif %}
+          {% else -%}
+          {% include en-us/search/managed-cluster/ManagedClusterSuggestedSearch.htm %}
+        <div class="pageContent ">
+          <form action="/en-us/api/managed-cluster" id="ManagedClusterForm" class="pageForm " onsubmit="event.preventDefault(); return false; ">
+            <input name="FONTAWESOME_STYLE" class="FONTAWESOME_STYLE" type="hidden" value="{{ FONTAWESOME_STYLE }}"/>
+            <input name="focusId" type="hidden"/>
+            <input name="pageResponse" id="pageResponse" class="pageResponse"  value='{{ toJsonObjectStringInApostrophes(pageResponse) }}' type="hidden"/>
+            <input name="listManagedCluster" id="listManagedCluster" class="listManagedCluster"  value='{{ toJsonArrayStringInApostrophes(listManagedCluster) }}' type="hidden"/>
+          </form>
+          <div id="site-calendar-box">
+            <div id="site-calendar"><!-- // --></div>
+          </div>
+          <div class="wa-stack wa-gap-m ">
+            {% endif -%}{{''}}
+            {% include en-us/search/managed-cluster/ManagedClusterSearchForm.htm -%}
+            {% endblock htmBodyStartManagedClusterPage -%}
+            {% endblock htmBodyStartPageLayout -%}
+            {% if pageSearchButtons is not defined -%}
+            {% set pageSearchButtons -%}
+            {% include en-us/search/managed-cluster/ManagedClusterSearchButtons.htm -%}
+            {% endset pageSearchButtons -%}
+            {% endif -%}
+            {% if pageSearchFormButtons is not defined -%}
+            {% set pageSearchFormButtons -%}
+            {% include en-us/search/managed-cluster/ManagedClusterSearchFormButtons.htm -%}
+            {% endset pageSearchFormButtons -%}
+            {% endif -%}
 
-{%- block htmBodyMiddlePageLayout %}
-{%- block htmBodyMiddleManagedClusterPage %}
-{% if resultCount > 0 %}
-              <div class="wa-stack wa-gap-0 ">
-                <div class="wa-cluster" style="margin-block-end: var(--wa-space-m);">
-                  <wa-button id="grid-csv-button" appearance="filled" variant="brand">
-                    <wa-icon slot="start" name="download"></wa-icon>
-                    Export CSV
-                  </wa-button>
-                  <wa-button id="grid-copy-button" appearance="filled" variant="brand">
-                    <wa-icon slot="start" name="copy"></wa-icon>
-                    Copy Selected Rows
-                  </wa-button>
-                </div>
-                <wa-data-grid id="site-results-grid" row-key="solrId" selectable with-search with-columns-menu with-column-menu reorderable resizable paginate>
+            {% block htmBodyMiddlePageLayout -%}
+            {% block htmBodyMiddleManagedClusterPage -%}
+            {% if resultCount > 0 -%}
+            <div class="wa-stack wa-gap-0 ">
+              <div class="wa-cluster" style="margin-block-end: var(--wa-space-m);">
+                <wa-button id="grid-csv-button" appearance="filled" variant="brand">
+                  <wa-icon slot="start" name="download"></wa-icon>
+                  Export CSV
+                </wa-button>
+                <wa-button id="grid-copy-button" appearance="filled" variant="brand">
+                  <wa-icon slot="start" name="copy"></wa-icon>
+                  Copy Selected Rows
+                </wa-button>
+              </div>
+              <wa-data-grid id="site-results-grid" row-key="solrId" selectable with-search with-columns-menu with-column-menu reorderable resizable paginate>
               {% if getColumnId is defined %}
                 <div>
                 </div>
@@ -561,17 +544,33 @@
                 <div>
                 </div>
               {% endif %}
-                </wa-data-grid>
-              </div>
-{% endif %}
-{%- endblock htmBodyMiddleManagedClusterPage %}
-{%- endblock htmBodyMiddlePageLayout %}
-
-{%- block htmBodyEndPageLayout %}
-{%- block htmBodyEndManagedClusterPage %}
-{%- include en-us/search/managed-cluster/ManagedClusterLocation.htm %}
+              {% if getColumnPk is defined %}
+                <div>
+                </div>
+              {% endif %}
+              {% if getColumnCreated is defined %}
+                <div>
+                </div>
+              {% endif %}
+              {% if getColumnModified is defined %}
+                <div>
+                </div>
+              {% endif %}
+              {% if getColumnArchived is defined %}
+                <div>
+                </div>
+              {% endif %}
+              </wa-data-grid>
             </div>
+            {% endif -%}
+            {% endblock htmBodyMiddleManagedClusterPage -%}
+            {% endblock htmBodyMiddlePageLayout -%}
+
+            {% block htmBodyEndPageLayout -%}
+            {% block htmBodyEndManagedClusterPage -%}
+            {% include en-us/search/managed-cluster/ManagedClusterLocation.htm -%}{{''}}
           </div>
-{%- endblock htmBodyEndManagedClusterPage %}
-  {{ super() }}
-{%- endblock htmBodyEndPageLayout %}
+        </div>
+        {% endblock htmBodyEndManagedClusterPage -%}
+        {{ super() -}}
+        {% endblock htmBodyEndPageLayout -%}

@@ -1,60 +1,60 @@
 {% extends "en-us/PageLayout.htm" %}
-{%- block htmTitlePageLayout %}
-{%- block htmTitleVirtualMachinePage %}
-    <title>{{ result.objectTitle }}</title>
-{%- endblock htmTitleVirtualMachinePage %}
-{%- endblock htmTitlePageLayout %}
+    {% block htmTitlePageLayout -%}
+    {% block htmTitleVirtualMachinePage -%}
+    <title>{{ result.objectTitle -}}</title>
+    {% endblock htmTitleVirtualMachinePage -%}
+    {% endblock htmTitlePageLayout -%}
 
-{%- block htmStylesPageLayout %}
-{{ super() }}
+    {% block htmStylesPageLayout -%}
+    {{ super() -}}
     <link rel="stylesheet" href="{{ staticBaseUrl }}/css/en-us/search/vm/VirtualMachine.css"/>
-{%- block htmStylesVirtualMachinePage %}
-{%- endblock htmStylesVirtualMachinePage %}
-{%- endblock htmStylesPageLayout %}
+    {% block htmStylesVirtualMachinePage -%}
+    {% endblock htmStylesVirtualMachinePage -%}
+    {% endblock htmStylesPageLayout -%}
 
-{%- block htmStylePageLayout %}
+    {% block htmStylePageLayout -%}
       :root {
-        --site-results-number-of-columns: 5;
+        --site-results-number-of-columns: 17;
       }
-{{ super() }}
-{%- block htmStyleVirtualMachinePage %}
-{%- endblock htmStyleVirtualMachinePage %}
-{%- endblock htmStylePageLayout %}
+    {{ super() -}}
+    {% block htmStyleVirtualMachinePage -%}
+    {% endblock htmStyleVirtualMachinePage -%}
+    {% endblock htmStylePageLayout -%}
 
-{%- block htmScriptsPageLayout %}
-{{ super() }}
-{%- block htmScriptsVirtualMachinePage %}
+    {% block htmScriptsPageLayout -%}
+    {{ super() -}}
+    {% block htmScriptsVirtualMachinePage -%}
     <script src="{{staticBaseUrl}}/js/en-us/search/vm/VirtualMachine.js"></script>
     <script type="module" src="{{staticBaseUrl}}/js/en-us/search/vm/VirtualMachineSearchPage.js"></script>
     <script type="module" src="{{staticBaseUrl}}/js/en-us/search/vm/VirtualMachineEditPage.js"></script>
     <script src="{{staticBaseUrl}}/js/en-us/search/hub/Hub.js"></script>
     <script src="{{staticBaseUrl}}/js/en-us/search/cluster/Cluster.js"></script>
-{%- endblock htmScriptsVirtualMachinePage %}
-{%- endblock htmScriptsPageLayout %}
+    {% endblock htmScriptsVirtualMachinePage -%}
+    {% endblock htmScriptsPageLayout -%}
 
-{%- block htmScriptPageLayout %}
-{%- block htmScriptVirtualMachinePage %}
+    {% block htmScriptPageLayout -%}
+    {% block htmScriptVirtualMachinePage -%}
     <script>
 
       function jsWebsocketVirtualMachine(vmResource, vars, $response) {
-{%- block jsWebsocketVirtualMachinePage %}{%- endblock %}
+        {% block jsWebsocketVirtualMachinePage %}{% endblock -%}
       }
 
       function jsTooltipVirtualMachine(e, feature) {
-{%- block jsTooltipVirtualMachinePage %}{%- endblock %}
+        {% block jsTooltipVirtualMachinePage %}{% endblock -%}
       }
 
       function htmTooltipVirtualMachine(feature, layer) {
-        return `{%- block htmTooltipVirtualMachinePage %}
+        return `{% block htmTooltipVirtualMachinePage %}
 <h3><i class="{{ classIconCssClasses }}  "></i><a href="${quoteattr(feature.properties.editPage)}">${feature.properties.objectTitle}</a></h3>
-{%- endblock htmTooltipVirtualMachinePage %}`;
+        {% endblock htmTooltipVirtualMachinePage -%}{{''}}`;
       }
 
       function jsLegendVirtualMachine(map) {
-{%- block jsLegendVirtualMachinePage %}
+        {% block jsLegendVirtualMachinePage -%}
         var div = L.DomUtil.create('div', 'info legend');
         var htm = '';
-        window.listVirtualMachine.forEach((result, index) => {
+        window.listVirtualMachinePage.forEach((result, index) => {
           if(result.location) {
             var shapes = [];
             if(Array.isArray(result.location))
@@ -68,7 +68,7 @@
         });
         div.innerHTML = htm;
         return div;
-{%- endblock jsLegendVirtualMachinePage %}
+        {% endblock jsLegendVirtualMachinePage -%}{{''}}
       }
 
       function htmLegendVirtualMachine(map, shape, result, index, count) {
@@ -78,7 +78,7 @@
         var htm = '';
         htm += `<div class="cursor-pointer " style="max-width: 400px; ">
 `;
-        htm += `{%- block htmLegendVirtualMachinePage %}
+        htm += `{% block htmLegendVirtualMachinePage -%}
     <div title="${quoteattr(title)}">
     <div style="width: 20px; ">
       <i class="{{ FONTAWESOME_STYLE }} fa-circle" style="color: ${color}; "></i>
@@ -87,7 +87,7 @@
       <span class="" data-solrId="${result.solrId}" onclick="window.mapLayers[this.getAttribute('data-solrId')].openPopup(); return false;" href="">${title}</span>
     </div>
     </div>
-{%- endblock htmLegendVirtualMachinePage %}`;
+{% endblock htmLegendVirtualMachinePage -%}`;
         htm += `
 </div>
 `;
@@ -95,24 +95,15 @@
       }
 
       function jsStyleVirtualMachine(feature) {
-{%- block jsStyleVirtualMachinePage %}
+        {% block jsStyleVirtualMachinePage -%}
         if(feature.geometry.type == 'Point') {
           return {
-            radius: 8
-            , fillColor: (feature.properties.locationColors && feature.properties.locationColors[feature.index] ? feature.properties.locationColors[feature.index] : (feature.properties.color ? feature.properties.color : '#000'))
-            , color: (feature.properties.locationColors && feature.properties.locationColors[feature.index] ? feature.properties.locationColors[feature.index] : (feature.properties.color ? feature.properties.color : '#000'))
-            , weight: 1
-            , opacity: 0.7
-            , fillOpacity: 0.7
-            , contextmenu: true
-            , contextmenuItems: [
-              {
-                text: 'Show coordinates'
-                , callback: function(event) {
-                  alert(event2.target.getLatLngs());
-                }
-              }
-            ]
+            "circle-radius": 8
+            , "circle-color": (feature.properties.locationColors && feature.properties.locationColors[feature.index] ? feature.properties.locationColors[feature.index] : (feature.properties.color ? feature.properties.color : '#000'))
+            , "circle-stroke-color": (feature.properties.locationColors && feature.properties.locationColors[feature.index] ? feature.properties.locationColors[feature.index] : (feature.properties.color ? feature.properties.color : '#000'))
+            , "circle-stroke-width": 1
+            , "circle-opacity": 0.7
+            , "circle-stroke-opacity": 0.7
           };
         } else if(feature.geometry.type == 'LineString') {
           return {
@@ -129,17 +120,17 @@
             , fillOpacity: 0.7
           };
         }
-{%- endblock jsStyleVirtualMachinePage %}
+        {% endblock jsStyleVirtualMachinePage -%}{{''}}
       }
 
       function facetChangeVirtualMachineSuccess(e) {
         var l = e.querySelector('.pageForm .listVirtualMachine')?.value;
         if(l)
-          window.listVirtualMachine = JSON.parse(l);
-{% block facetChangeVirtualMachineSuccess %}{%- endblock facetVirtualMachineSuccess %}
+          window.listVirtualMachinePage = JSON.parse(l);
+        {% block facetChangeVirtualMachineSuccess %}{% endblock facetVirtualMachineSuccess -%}{{''}}
       }
       function facetChangeVirtualMachineError(e) {
-{% block facetChangeVirtualMachineError %}{%- endblock facetVirtualMachineError %}
+        {% block facetChangeVirtualMachineError %}{% endblock facetVirtualMachineError %}{{''}}
       }
 
       function facetSimpleRangeVirtualMachineSuccess(e) {
@@ -156,7 +147,7 @@
 {% block facetRangeTimeZoneVirtualMachineSuccess %}      facetChangeVirtualMachineSuccess(e);{% endblock facetRangeTimeZoneVirtualMachineSuccess %}
       }
       function facetRangeTimeZoneVirtualMachineError(e) {
-{% block facetRangeTimeZoneVirtualMachineError %}      facetChangeVirtualMachineError(e);{%- endblock facetRangeTimeZoneVirtualMachineError %}
+{% block facetRangeTimeZoneVirtualMachineError %}      facetChangeVirtualMachineError(e);{% endblock facetRangeTimeZoneVirtualMachineError %}
       }
       function facetRangeTimeZoneVirtualMachine(e) {
         facetRangeTimeZone(e, facetRangeTimeZoneVirtualMachineSuccess, facetRangeTimeZoneVirtualMachineError);
@@ -166,7 +157,7 @@
 {% block facetRangeGapChangeVirtualMachineSuccess %}      facetChangeVirtualMachineSuccess(e);{% endblock facetRangeGapChangeVirtualMachineSuccess %}
       }
       function facetRangeGapChangeVirtualMachineError(e) {
-{% block facetRangeGapChangeVirtualMachineError %}      facetChangeVirtualMachineError(e);{%- endblock facetRangeGapChangeVirtualMachineError %}
+{% block facetRangeGapChangeVirtualMachineError %}      facetChangeVirtualMachineError(e);{% endblock facetRangeGapChangeVirtualMachineError %}
       }
       function facetRangeGapChangeVirtualMachine(classSimpleName, event) {
         facetRangeGapChange(classSimpleName, event, facetRangeGapChangeVirtualMachineSuccess, facetRangeGapChangeVirtualMachineError);
@@ -176,7 +167,7 @@
 {% block facetRangeStartChangeVirtualMachineSuccess %}      facetChangeVirtualMachineSuccess(e);{% endblock facetRangeStartChangeVirtualMachineSuccess %}
       }
       function facetRangeStartChangeVirtualMachineError(e) {
-{% block facetRangeStartChangeVirtualMachineError %}      facetChangeVirtualMachineError(e);{%- endblock facetRangeStartChangeVirtualMachineError %}
+{% block facetRangeStartChangeVirtualMachineError %}      facetChangeVirtualMachineError(e);{% endblock facetRangeStartChangeVirtualMachineError %}
       }
       function facetRangeStartChangeVirtualMachine(classSimpleName, event) {
         facetRangeStartChange(classSimpleName, event, facetRangeStartChangeVirtualMachineSuccess, facetRangeStartChangeVirtualMachineError);
@@ -186,7 +177,7 @@
 {% block facetRangeEndChangeVirtualMachineSuccess %}      facetChangeVirtualMachineSuccess(e);{% endblock facetRangeEndChangeVirtualMachineSuccess %}
       }
       function facetRangeEndChangeVirtualMachineError(e) {
-{% block facetRangeEndChangeVirtualMachineError %}      facetChangeVirtualMachineError(e);{%- endblock facetRangeEndChangeVirtualMachineError %}
+{% block facetRangeEndChangeVirtualMachineError %}      facetChangeVirtualMachineError(e);{% endblock facetRangeEndChangeVirtualMachineError %}
       }
       function facetRangeEndChangeVirtualMachine(classSimpleName, event) {
         facetRangeEndChange(classSimpleName, event, facetRangeEndChangeVirtualMachineSuccess, facetRangeEndChangeVirtualMachineError);
@@ -198,13 +189,25 @@
       await customElements.whenDefined('wa-data-grid');
       await grid.updateComplete;
       var initialDeparams = deparam(window.location.search ? window.location.search.substring(1) : window.location.search);
-      grid.data = window.listVirtualMachine;
+      grid.data = window.listVirtualMachinePage;
       grid.columns = [
-        { id: 'hubId', field: 'hubId', name: 'ACM Hub', label: 'ACM Hub', sortable: true, filterable: true, filterType: 'set'             },
-        { id: 'clusterName', field: 'clusterName', name: 'cluster name', label: 'cluster name', sortable: true, filterable: true, filterType: 'set'             },
-        { id: 'vmProject', field: 'vmProject', name: 'VM project', label: 'VM project', sortable: true, filterable: true             },
-        { id: 'vmName', field: 'vmName', name: 'VM name', label: 'VM name', sortable: true, filterable: true             },
-        { id: 'os', field: 'os', name: 'OS', label: 'OS', sortable: true, filterable: true             },
+        { id: 'hubId', field: 'hubId', hidden: false, name: 'ACM Hub', label: 'ACM Hub', sortable: true, filterable: true, filterType: 'set'             },
+        { id: 'clusterName', field: 'clusterName', hidden: false, name: 'cluster name', label: 'cluster name', sortable: true, filterable: true, filterType: 'set'             },
+        { id: 'vmProject', field: 'vmProject', hidden: false, name: 'VM project', label: 'VM project', sortable: true, filterable: true             },
+        { id: 'vmName', field: 'vmName', hidden: false, name: 'VM name', label: 'VM name', sortable: true, filterable: true             },
+        { id: 'os', field: 'os', hidden: false, name: 'OS', label: 'OS', sortable: true, filterable: true             },
+        { id: 'pk', field: 'pk', hidden: true, name: 'primary key', label: 'primary key', sortable: true, filterable: true             },
+        { id: 'created', field: 'created', hidden: true, name: 'created', label: 'created', sortable: true, filterable: true             },
+        { id: 'modified', field: 'modified', hidden: true, name: 'modified', label: 'modified', sortable: true, filterable: true             },
+        { id: 'archived', field: 'archived', hidden: true, name: 'archive', label: 'archive', sortable: true, filterable: true             },
+        { id: 'clusterResource', field: 'clusterResource', hidden: true, name: 'cluster auth resource', label: 'cluster auth resource', sortable: true, filterable: true             },
+        { id: 'description', field: 'description', hidden: true, name: 'description', label: 'description', sortable: true, filterable: true             },
+        { id: 'location', field: 'location', hidden: true, name: 'location', label: 'location', sortable: true, filterable: true             },
+        { id: 'id', field: 'id', hidden: true, name: 'entity ID', label: 'entity ID', sortable: true, filterable: true             },
+        { id: 'ngsildTenant', field: 'ngsildTenant', hidden: true, name: 'NGSILD-Tenant', label: 'NGSILD-Tenant', sortable: true, filterable: true             },
+        { id: 'ngsildPath', field: 'ngsildPath', hidden: true, name: 'NGSILD-Path', label: 'NGSILD-Path', sortable: true, filterable: true             },
+        { id: 'ngsildContext', field: 'ngsildContext', hidden: true, name: 'NGSILD context', label: 'NGSILD context', sortable: true, filterable: true             },
+        { id: 'ngsildData', field: 'ngsildData', hidden: true, name: 'NGSILD data', label: 'NGSILD data', sortable: true, filterable: true             },
       ];
       initialDeparams.filter(q => q.name === 'q' && q.value.startsWith('objectSuggest:')).forEach(q => {
         grid.searchTerm = q.value.slice(q.value.indexOf(':') + 1);
@@ -284,8 +287,15 @@
     <script type="module">
       window.STATIC_BASE_URL = '{{ STATIC_BASE_URL }}';
       window.DEFAULT_ZONE_ID = '{{ defaultZoneId }}';
+      window.DEFAULT_MAP_ZOOM = '{{ DEFAULT_MAP_ZOOM }}';
+      window.DEFAULT_MAP_PITCH = '{{ DEFAULT_MAP_PITCH }}';
+      window.DEFAULT_MAP_LOCATION = {{ DEFAULT_MAP_LOCATION }};
+      var l = document.querySelector('.pageForm .listVirtualMachine')?.value;
+      if(l)
+        window.listVirtualMachinePage = JSON.parse(l);
       {% if location is defined -%}
       import * as maplibregl from 'maplibre-gl';
+      window.maplibregl = maplibregl;
       import mapboxgl from 'mapbox-gl';
       window.mapboxgl = mapboxgl;
       import * as THREE from 'three';
@@ -293,35 +303,10 @@
       import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
       window.GLTFLoader = GLTFLoader;
       import { ThreeDManager } from 'maplibre-gl-three';
-      window.mapVirtualMachine = new maplibregl.Map({
-        style: 'https://tiles.openfreemap.org/styles/liberty'
-        , terrainSkirtLength: 'none'
-        , container: 'htmBodyGraphLocationVirtualMachinePage'
-        {% if zoom is defined -%}
-        , zoom: {{ zoom }}
-        {% endif -%}
-        , center: [ {{ location.coordinates[0] }}, {{ location.coordinates[1] }} ]
-        {% if pitch is defined -%}
-        , pitch: {{ pitch }}
-        {% endif -%}
-        {% if yaw is defined -%}
-        , bearing: {{ yaw }}
-        {% endif -%}
-        , maxPitch: 90
-        , canvasContextAttributes: { antialias: true }
-      });
-
-      window.mapVirtualMachine.addControl(new maplibregl.NavigationControl({ visualizePitch: true }));
-      window.mapVirtualMachine.on('load', async () => {
-        window.threeDManager = new ThreeDManager();
-        await window.threeDManager.init();
-        window.mapVirtualMachine.on('remove', () => window.threeDManager.destroy());
-
-        const layer = window.threeDManager.createLayer();
-        window.mapVirtualMachine.addLayer(layer);
-
-        await pageGraphVirtualMachine();
-      });
+      window.ThreeDManager = ThreeDManager;
+      import { MaplibreTerradrawControl } from 'maplibre-gl-terradraw';
+      window.MaplibreTerradrawControl = MaplibreTerradrawControl;
+      await pageGraphVirtualMachine();
       {% endif -%}
       Promise.all([
         customElements.whenDefined('wa-button')
@@ -439,9 +424,6 @@
           }
         {% endif %}
         }
-        var l = document.querySelector('.pageForm .listVirtualMachine')?.value;
-        if(l)
-          window.listVirtualMachine = JSON.parse(l);
         window.varsFq = JSON.parse('{{ toJsonObjectStringInApostrophes(varsFq) }}');
         window.varsRange = JSON.parse('{{ toJsonObjectStringInApostrophes(varsRange) }}');
         window.defaultRangeVar = '{{ defaultRangeVar }}';
@@ -682,7 +664,7 @@
             }
           });
         });
-{%- block htmScriptInitVirtualMachinePage %}{%- endblock htmScriptInitVirtualMachinePage %}
+        {% block htmScriptInitVirtualMachinePage %}{% endblock htmScriptInitVirtualMachinePage -%}{{''}}
       });
     </script>
     {% endblock htmScriptVirtualMachinePage -%}
@@ -698,20 +680,20 @@
       {% endblock websocketVirtualMachinePage -%}
       {% endblock websocketPageLayout -%}
 
-{%- block htmUrlVirtualMachinePage %}{{pageUri}}?q={{query.q}}&amp;rows={% if rows is defined %}{{rows}}{% else %}{{pagination.rows}}{% endif %}&amp;rows={% if start is defined %}{{start}}{% else %}{{pagination.start}}{% endif %}{% for item query.fq %}{% if fq == item %}{% else %}&fq={{fq}}:{{val}}{% endif %}{% endfor %}{% for item in query.sort %}{% if sort == item %}{% else %}&sort={{var}} {{order}}{% endif %}{% endfor %}{%- endblock htmUrlVirtualMachinePage %}
+{% block htmUrlVirtualMachinePage %}{{pageUri}}?q={{query.q}}&amp;rows={% if rows is defined %}{{rows}}{% else %}{{pagination.rows}}{% endif %}&amp;rows={% if start is defined %}{{start}}{% else %}{{pagination.start}}{% endif %}{% for item query.fq %}{% if fq == item %}{% else %}&fq={{fq}}:{{val}}{% endif %}{% endfor %}{% for item in query.sort %}{% if sort == item %}{% else %}&sort={{var}} {{order}}{% endif %}{% endfor %}{% endblock htmUrlVirtualMachinePage %}
 
-{%- if pageSearchButtons is not defined %}
-{%- set pageSearchButtons %}
-{% include en-us/search/vm/VirtualMachineSearchButtons.htm %}
-{%- endset pageSearchButtons %}
-{%- endif %}
-{%- if pageSearchFormButtons is not defined %}
-{%- set pageSearchFormButtons %}
-{% include en-us/search/vm/VirtualMachineSearchFormButtons.htm %}
-{%- endset pageSearchFormButtons %}
-{%- endif %}
-{%- if pageBreadcrumb is not defined %}
-{%- set pageBreadcrumb %}
+              {% if pageSearchButtons is not defined -%}
+              {% set pageSearchButtons -%}
+              {% include en-us/search/vm/VirtualMachineSearchButtons.htm -%}
+              {% endset pageSearchButtons -%}
+              {% endif -%}
+              {% if pageSearchFormButtons is not defined -%}
+              {% set pageSearchFormButtons -%}
+              {% include en-us/search/vm/VirtualMachineSearchFormButtons.htm -%}
+              {% endset pageSearchFormButtons -%}
+              {% endif -%}
+              {% if pageBreadcrumb is not defined -%}
+              {% set pageBreadcrumb -%}
               <wa-tooltip for="return-to-VirtualMachine">back to all virtual machines</wa-tooltip>
               <wa-breadcrumb>
                 <wa-breadcrumb-item id="return-to-VirtualMachine" variant="brand" href="{{ SITE_BASE_URL }}{{ pageUri }}">
@@ -722,29 +704,29 @@
                   a virtual machine
                 </wa-breadcrumb-item>
               </wa-breadcrumb>
-{%- endset pageBreadcrumb %}
-{%- endif  %}
+              {% endset pageBreadcrumb -%}
+              {% endif  -%}
 
-{%- block htmBodyStartPageLayout %}
-    {{ super() }}
-{%- block htmBodyStartVirtualMachinePage %}
-{% if resultCount > 0 %}
+              {% block htmBodyStartPageLayout -%}
+              {{ super() -}}
+              {% block htmBodyStartVirtualMachinePage -%}
+          {% if resultCount > 0 -%}
           <div class="wa-flank ">
             <h1 id="Page_objectTitle" class="Page_objectTitle">
               <i class="{{ FONTAWESOME_STYLE }} fa-sidebar"></i>
                {{ result.objectTitle | e }}
             </h1>
           </div>
-{% endif %}
-{% include en-us/search/vm/VirtualMachineSearchForm.htm %}
-{%- endblock htmBodyStartVirtualMachinePage %}
-{%- endblock htmBodyStartPageLayout %}
+          {% endif -%}
+          {% include en-us/search/vm/VirtualMachineSearchForm.htm -%}
+          {% endblock htmBodyStartVirtualMachinePage -%}
+          {% endblock htmBodyStartPageLayout -%}
 
-{%- block htmBodyMiddlePageLayout %}
-{%- block htmBodyMiddleVirtualMachinePage %}
-{%- include en-us/search/vm/VirtualMachineSidebar.htm %}
+        {% block htmBodyMiddlePageLayout -%}
+        {% block htmBodyMiddleVirtualMachinePage -%}
+        {% include en-us/search/vm/VirtualMachineSidebar.htm -%}
         <div class="pageContent ">
-{% if resultCount == 0 %}
+          {% if resultCount == 0 -%}
         <div class="wa-stack ">
           <wa-tooltip for="return-to-VirtualMachine">back to all virtual machines</wa-tooltip></wa-tooltip>
           <wa-breadcrumb>
@@ -764,31 +746,31 @@
             <p class="wa-caption-l ">A Red Hat OpenShift virtual machine</p>
           </div>
         </div>
-{% else %}
-{%- include en-us/search/vm/VirtualMachineSuggestedSearch.htm %}
-{% endif %}
-{%- block htmFormVirtualMachinePage %}
+          {% else -%}
+          {% include en-us/search/vm/VirtualMachineSuggestedSearch.htm -%}
+          {% endif -%}
+          {% block htmFormVirtualMachinePage -%}
           <form action="/en-us/api/vm" id="VirtualMachineForm" class="pageForm " onsubmit="event.preventDefault(); return false; ">
             <input name="FONTAWESOME_STYLE" class="FONTAWESOME_STYLE" type="hidden" value="{{ FONTAWESOME_STYLE }}"/>
-{% if result.vmResource is defined %}
+            {% if result.vmResource is defined -%}
             <input name="vmResource" class="valueVmResource" type="hidden" value="{{ result.vmResource }}"/>
-            {% endif %}
+            {% endif -%}
             <input name="focusId" type="hidden"/>
             <input name="pageResponse" id="pageResponse" class="pageResponse"  value='{{ toJsonObjectStringInApostrophes(pageResponse) }}' type="hidden"/>
             <input name="result" id="result" class="result"  value='{{ toJsonObjectStringInApostrophes(result) }}' type="hidden"/>
             <input name="listVirtualMachine" id="listVirtualMachine" class="listVirtualMachine"  value='{{ toJsonArrayStringInApostrophes(listVirtualMachine) }}' type="hidden"/>
           </form>
-{%- if resultCount >= 1 %}
-          {{ htmForm_searchpageVirtualMachine() }}
-{% endif -%}
-{%- endblock htmFormVirtualMachinePage %}
+          {% if resultCount >= 1 -%}
+          {{ htmForm_searchpageVirtualMachine() -}}
+          {% endif -%}
+          {% endblock htmFormVirtualMachinePage -%}
         </div>
-{%- endblock htmBodyMiddleVirtualMachinePage %}
-{%- endblock htmBodyMiddlePageLayout %}
+        {% endblock htmBodyMiddleVirtualMachinePage -%}
+        {% endblock htmBodyMiddlePageLayout -%}
 
-{%- block htmBodyEndPageLayout %}
-{%- block htmBodyEndVirtualMachinePage %}
-{%- include en-us/search/vm/VirtualMachineLocation.htm %}
-{%- endblock htmBodyEndVirtualMachinePage %}
-      {{ super() }}
-{%- endblock htmBodyEndPageLayout %}
+        {% block htmBodyEndPageLayout -%}
+        {% block htmBodyEndVirtualMachinePage -%}
+        {% include en-us/search/vm/VirtualMachineLocation.htm %}
+        {% endblock htmBodyEndVirtualMachinePage -%}
+      {{ super() -}}
+      {% endblock htmBodyEndPageLayout -%}
